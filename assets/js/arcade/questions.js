@@ -3,8 +3,8 @@
 // Python prints, SQL by running the query on minisql), never typed in by hand.
 //   makeQuestion(track, tier, rand) -> { track, prompt, code, lang, table, options, answer, why }
 //   CATCH_ROUNDS: rules for Syntax Catcher, each makes { rule, good: [text], bad: [{ t, why }] }
-import { query } from './minisql.js?v=40';
-import { PANDAS_Q, SHEET_Q, JS_Q, CATCH2 } from './questions2.js?v=40';
+import { query } from './minisql.js?v=41';
+import { PANDAS_Q, SHEET_Q, JS_Q, CATCH2 } from './questions2.js?v=41';
 
 // ---------------------------------------------------------------- helpers
 const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));

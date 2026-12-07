@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Model assistant · Learn · Sunflower Intelligence</title>
+  <meta name="description" content="Three helpers for the valuation and forecasting guides: fill the template’s Inputs sheet from SEC data, check a draft research report against your model, and be quizzed on your own workbook. Each runs free in your browser, or with Claude and your own API key.">
+  <meta name="theme-color" content="#192B49">
+  <link rel="canonical" href="https://ruibinray.github.io/sunflower-intelligence/learn/model-assistant/">
+  <meta property="og:title" content="Model assistant · Learn · Sunflower Intelligence">
+  <meta property="og:description" content="Fill the valuation template from a 10-K, have a draft report checked against your own model, and be quizzed on your workbook. The formulas still do the valuation.">
+  <meta property="og:image" content="https://ruibinray.github.io/sunflower-intelligence/assets/img/og-image.jpg">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <script>try{var p=JSON.parse(sessionStorage.getItem('si:portal')||'null');if(p&&Date.now()-p.t<6000&&p.url===location.pathname){document.documentElement.classList.add('is-arriving');document.documentElement.style.setProperty('--arrive',p.color)}}catch(e){}try{if(localStorage.getItem('si:outline')==='closed')document.documentElement.classList.add('outline-closed')}catch(e){}</script>
+  <link rel="preload" href="../../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/rooms.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/study.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/howto.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/assist.css?v=41">
+</head>
+<body class="room room--learn room--sub room--study page--assist" data-root="../../">
+  <a class="skip-link" href="#ledger">Skip to the assistant</a>
+  <!-- chrome:header -->
+  <header class="site-header">
+    <a class="wordmark" href="../../"><svg viewBox="-16 -16 32 32" aria-hidden="true"><defs><path id="wm-p" d="M0,-6.3C3,-8.6 2.8,-12.8 0,-15.4C-2.8,-12.8 -3,-8.6 0,-6.3Z" fill="#E8B923" stroke="#A97A0C" stroke-width=".6"/></defs><use href="#wm-p"/><use href="#wm-p" transform="rotate(27.7)"/><use href="#wm-p" transform="rotate(55.4)"/><use href="#wm-p" transform="rotate(83.1)"/><use href="#wm-p" transform="rotate(110.8)"/><use href="#wm-p" transform="rotate(138.5)"/><use href="#wm-p" transform="rotate(166.2)"/><use href="#wm-p" transform="rotate(193.8)"/><use href="#wm-p" transform="rotate(221.5)"/><use href="#wm-p" transform="rotate(249.2)"/><use href="#wm-p" transform="rotate(276.9)"/><use href="#wm-p" transform="rotate(304.6)"/><use href="#wm-p" transform="rotate(332.3)"/><circle r="6.6" fill="#5B3A12"/><circle r="6.6" fill="none" stroke="#C99216" stroke-width="1.3"/><circle r="2.6" fill="#3B240B"/></svg><span>Sunflower Intelligence</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Rooms">
+      <ul role="list">
+        <li><a href="../../finance/">Finance</a></li>
+        <li><a href="../../analytics/">Business analytics</a></li>
+        <li><a href="../../marketing/">Marketing</a></li>
+        <li><a href="../../models/">How I build the models</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+        <li><a href="../../learn/" aria-current="page">Learn</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn motion-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
+        <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="11.8" y="4" width="3.2" height="12" rx="1" fill="currentColor"/></svg>
+        <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M6 4.2v11.6c0 .7.8 1.1 1.4.7l8.6-5.8c.5-.3.5-1.1 0-1.4L7.4 3.5C6.8 3.1 6 3.5 6 4.2z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Rooms menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+  <!-- /chrome:header -->
+  <main>
+    <header class="canvas canvas--sub" aria-labelledby="room-title">
+      <a class="canvas-room" href="../../learn/"><img src="../../assets/img/flower-learn-160.webp" alt="" width="56" height="56"><span>Learn</span></a>
+      <h1 id="room-title" class="display is-long">Model assistant</h1>
+      <p class="chapter-note">Three helpers for the valuation and forecasting guides. One reads a 10-K into the template, one checks your report against your own model, one quizzes you on your workbook. The valuation itself stays in your spreadsheet’s formulas.</p>
+      <!-- chrome:subnav -->
+      <nav class="subnav" aria-label="Learn pages">
+        <ul role="list">
+          <li><a href="../">Study home</a></li>
+          <li><a href="../finance/">Finance & Accounting</a></li>
+          <li><a href="../analytics/">Business Analytics</a></li>
+          <li><a href="../marketing/">Marketing & Strategy</a></li>
+          <li><a href="../labs/">Labs</a></li>
+          <li><a href="../arcade/">Arcade</a></li>
+          <li><a href="../glossary/">Glossary</a></li>
+          <li><a href="../formulas/">Formulas</a></li>
+          <li><a href="../review/">Review</a></li>
+          <li><a href="../notebook/">Notebook</a></li>
+          <li><a href="../model-guide/">Model guide</a></li>
+          <li><a href="../valuation-model/">Valuation model</a></li>
+          <li><a href="../forecasting-model/">Forecasting model</a></li>
+          <li><a href="../model-assistant/" aria-current="page">Model assistant</a></li>
+          <li><a href="../lessons/">Plates</a></li>
+          <li><a href="../practise/">Skills check</a></li>
+          <li><a href="../curriculum/">Curriculum</a></li>
+        </ul>
+      </nav>
+      <!-- /chrome:subnav -->
+      <!-- chrome:toc -->
+      <nav aria-label="On this page"><ul class="toc" role="list"><li><a href="#autofill">10-K autofill</a></li><li><a href="#coach">Report coach</a></li><li><a href="#tutor">Practice tutor</a></li><li><a href="#connect">Optional: an Anthropic API key</a></li><li><a href="#privacy">What is sent, and what it costs</a></li></ul></nav>
+      <!-- /chrome:toc -->
+    </header>
+
+    <div class="ledger" id="ledger">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">The painting</a></li><li><a href="../">Learn</a></li><li aria-current="page">Model assistant</li></ol></nav>
+      <div class="ledger-intro">
+        <p class="lead">Three helpers for the <a href="../valuation-model/">valuation template</a> and the <a href="../forecasting-model/">forecasting template</a>: fill the inputs, check your report, and practise. None of them produces a target price or a rating. Those still come out of the workbook’s formulas, where you can check every step.</p>
+        <div class="hw-table table-scroll">
+          <table class="data-table">
+            <caption>Each helper runs two ways. You choose at the top of each one.</caption>
+            <thead><tr><th scope="col">Mode</th><th scope="col">How it works</th><th scope="col">Where your files go</th><th scope="col">Cost</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Without a key</th><td>Fixed rules that run in this page. The same input always gives the same result.</td><td>Nowhere. They stay in your browser.</td><td>Free</td></tr>
+              <tr><th scope="row">With Claude</th><td><strong>Claude Fable 5.2</strong>, Anthropic’s language model, reads the files. It can read prose and any report layout, and it can be wrong.</td><td>To Anthropic’s API, with <a href="#connect">your own API key</a>.</td><td>Your Anthropic account, usually cents to a few dollars a run</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <section class="tool" id="autofill" aria-labelledby="autofill-title">
+        <div class="tool-head"><h2 id="autofill-title">10-K autofill</h2><p>Fills the 31 statement lines of the template’s Inputs sheet for five fiscal years, and says where each number came from.</p></div>
+        <div class="hw-body">
+          <fieldset class="as-modes">
+            <legend class="visually-hidden">How to fill the inputs</legend>
+            <label><input type="radio" name="af-mode" value="rules" checked><span><strong>From SEC data</strong><small>No key. Free. Nothing leaves your browser. U.S. filers only.</small></span></label>
+            <label><input type="radio" name="af-mode" value="ai"><span><strong>From the filing, with Claude</strong><small>Your API key. Reads any annual report, in any layout.</small></span></label>
+          </fieldset>
+          <div data-mode-panel="af-mode:rules">
+            <p>Every number in a 10-K is tagged by the company when it files, and the SEC publishes all of a company’s tagged figures as one data file. This mode reads that file and picks the tag for each template line by fixed rules. No model reads anything, so the same file always gives the same numbers.</p>
+            <ol>
+              <li>Type the ticker and press <strong>Find</strong>.</li>
+              <li>Open the link it gives you. Your browser shows a page of data from sec.gov. Save it with <kbd>Ctrl</kbd>+<kbd>S</kbd> (<kbd>⌘</kbd>+<kbd>S</kbd> on a Mac), keeping the <code>.json</code> name.</li>
+              <li>Pick the saved file below. This extra step is needed because the SEC does not let another website fetch that file for you.</li>
+            </ol>
+            <div class="as-pick">
+              <form id="sec-find" class="as-find" autocomplete="off">
+                <div class="field">
+                  <label for="sec-q">Ticker, company name or CIK number</label>
+                  <input class="input" id="sec-q" type="text" spellcheck="false" placeholder="COST">
+                </div>
+                <button class="btn btn-secondary" type="submit">Find</button>
+              </form>
+              <div id="sec-hits" aria-live="polite"></div>
+              <div class="field">
+                <label for="sec-file">Company facts file from sec.gov (.json)</label>
+                <input id="sec-file" type="file" accept=".json,application/json,.txt">
+                <span class="field-hint">Read in your browser. It is not uploaded anywhere.</span>
+              </div>
+              <p class="as-status" id="sec-status" role="status" hidden></p>
+            </div>
+          </div>
+          <div data-mode-panel="af-mode:ai" hidden>
+          <ol>
+              <li>Get the 10-K as in <a href="../valuation-model/#edgar">step 2 of the valuation guide</a>. On the filing’s page in EDGAR, save the main document (right-click, <strong>Save as</strong>, “Webpage, HTML only”), or print it to PDF.</li>
+              <li>One 10-K has three years of income and cash flow and two balance sheets. For all five years, add the 10-K from two years earlier and the one from three years earlier: up to three files.</li>
+              <li>Run it, check the lines against the filing, then download the template with the numbers in place.</li>
+            </ol>
+          <div class="as-pick">
+              <div class="field">
+                <label for="af-files">Annual reports (up to 3)</label>
+                <input id="af-files" type="file" multiple accept=".pdf,.htm,.html,.xhtml,.txt">
+                <span class="field-hint">HTML from EDGAR (smallest and cheapest), PDF up to 22 MB, or plain text.</span>
+              </div>
+              <ul class="as-files" id="af-list" role="list" aria-label="Files picked"></ul>
+              <p class="field-hint" id="af-est" aria-live="polite"></p>
+              <div class="as-actions">
+                <button class="btn btn-primary" type="button" id="af-run" data-needs-key disabled>Read the filing</button>
+                <button class="btn btn-secondary" type="button" id="af-stop" hidden>Stop</button>
+              </div>
+              <p class="as-status" id="af-status" role="status" hidden></p>
+              <p class="field-hint" id="af-cost" hidden></p>
+            </div>
+          </div>
+          <div class="as-out" id="af-out" hidden></div>
+          <div class="hw-tip">
+            <strong>What each mode can and can’t do.</strong> From SEC data, the figures are exactly what the company tagged, in the latest filing for each year. It only works for companies that file with the SEC under U.S. GAAP, and a company that uses an unusual tag leaves that line empty for you to type in. Two lines the template defines as “everything else” are worked out as a remainder and marked. With Claude, the model transcribes printed figures and is told never to estimate; it can misread a table. Either way, the four reconciliation checks shown with the result are ordinary arithmetic done by this page, the same four as on the Inputs sheet. A check that reads OK means the lines add up; open the filing and spot-check a few lines anyway.
+          </div>
+        </div>
+      </section>
+
+      <section class="tool" id="coach" aria-labelledby="coach-title">
+        <div class="tool-head"><h2 id="coach-title">Report coach</h2><p>Pick your draft report and the workbook behind it. The coach checks the draft against the CFA Research Challenge format and against your own numbers, and tells you what to look at. It doesn’t rewrite anything.</p></div>
+        <div class="hw-body">
+          <fieldset class="as-modes">
+            <legend class="visually-hidden">How to check the draft</legend>
+            <label><input type="radio" name="co-mode" value="rules" checked><span><strong>Rule check</strong><small>No key. Free. Nothing leaves your browser. Word or text files.</small></span></label>
+            <label><input type="radio" name="co-mode" value="ai"><span><strong>Full read, with Claude</strong><small>Your API key. Reads the argument as well as the numbers; takes PDF too.</small></span></label>
+          </fieldset>
+          <ul>
+            <li><strong>Numbers that don’t match:</strong> a target price, WACC or forecast in the text that differs from the cell it came from.</li>
+            <li><strong>Missing sources:</strong> a table, chart or fact with no source line under it.</li>
+            <li><strong>Unsupported assumptions:</strong> a forecast that is stated but not argued from the 10-K, the industry or the economy. The rule check can only look for a forecast figure with no reason word near it (because, driven by, based on); judging the argument needs the Claude mode.</li>
+            <li><strong>Structure:</strong> the sections in <a href="../valuation-model/#report">step 13 of the valuation guide</a>, and a first page that stands alone.</li>
+          </ul>
+          <div class="as-pick">
+            <div class="as-two">
+              <div class="field">
+                <label for="co-report">Your draft report</label>
+                <input id="co-report" type="file" accept=".pdf,.docx,.txt,.md">
+                <span class="field-hint">Word (.docx) or text. PDF only in the Claude mode. Charts inside a Word file are not read.</span>
+                <ul class="as-files" id="co-report-list" role="list" aria-label="Report picked"></ul>
+              </div>
+              <div class="field">
+                <label for="co-model">Your model (optional, recommended)</label>
+                <input id="co-model" type="file" accept=".xlsx,.xlsm,.xls">
+                <span class="field-hint">The Excel workbook, saved from Excel so the calculated values are in the file.</span>
+                <ul class="as-files" id="co-model-list" role="list" aria-label="Model picked"></ul>
+              </div>
+            </div>
+            <p class="field-hint" id="co-est" aria-live="polite"></p>
+            <div class="as-actions">
+              <button class="btn btn-primary" type="button" id="co-run" data-needs-key="no" disabled>Check my draft</button>
+              <button class="btn btn-secondary" type="button" id="co-stop" hidden>Stop</button>
+            </div>
+            <p class="as-status" id="co-status" role="status" hidden></p>
+            <p class="field-hint" id="co-cost" hidden></p>
+          </div>
+          <div class="as-out" id="co-out" hidden></div>
+          <div class="hw-tip">
+            <strong>Why it won’t fix the report for you.</strong> A report you can defend is one you wrote. Each finding ends with a question or a pointer, not replacement text. The rule check matches words and numbers: it finds a figure only when it sits next to its name (“target price of $1,050”), and it will miss things and flag some that are fine. The coach also has no opinion on whether your rating is right: it checks that the report says what your model says, and that you’ve shown your evidence. If your course has rules on using AI tools, follow them and say that you used this.
+          </div>
+        </div>
+      </section>
+
+      <section class="tool" id="tutor" aria-labelledby="tutor-title">
+        <div class="tool-head"><h2 id="tutor-title">Practice tutor</h2><p>Attach your workbook and be asked about it, one question at a time, using your own numbers. Without a workbook, the questions use practice numbers.</p></div>
+        <div class="hw-body">
+          <fieldset class="as-modes">
+            <legend class="visually-hidden">How to practise</legend>
+            <label><input type="radio" name="tu-mode" value="rules" checked><span><strong>Quiz</strong><small>No key. Free. Eight questions marked by formula, with the working shown.</small></span></label>
+            <label><input type="radio" name="tu-mode" value="ai"><span><strong>Tutor chat, with Claude</strong><small>Your API key. Answer in your own words and ask follow-up questions.</small></span></label>
+          </fieldset>
+          <div class="as-pick">
+            <div class="as-two">
+              <div class="field">
+                <label for="tu-model">Your model (optional)</label>
+                <input id="tu-model" type="file" accept=".xlsx,.xlsm,.xls">
+                <span class="field-hint">The valuation workbook, saved from Excel so the calculated values are in the file. The Claude mode also reads the forecasting workbook.</span>
+                <ul class="as-files" id="tu-model-list" role="list" aria-label="Model picked"></ul>
+              </div>
+              <div class="field">
+                <label for="tu-topic">What to be asked about</label>
+                <select class="select" id="tu-topic">
+                  <option value="" data-topic="">Whatever matters most in my model</option>
+                  <option value="the cost of capital: beta, CAPM and WACC" data-topic="wacc">Cost of capital: beta, CAPM, WACC</option>
+                  <option value="the DCF: free cash flow, terminal value and sensitivity" data-topic="dcf">DCF: free cash flow and terminal value</option>
+                  <option value="the forecast assumptions and the three scenarios" data-topic="asm">Forecast assumptions and scenarios</option>
+                  <option value="how the three statements link and what balances them" data-topic="stmts">The three statements and the plug</option>
+                  <option value="peer multiples and the cross-check against the DCF" data-topic="mult">Peer multiples</option>
+                  <option value="revenue forecasting methods and how to compare their errors" data-topic="fcst">Forecasting methods and error</option>
+                </select>
+              </div>
+            </div>
+            <p class="field-hint" id="tu-est" aria-live="polite"></p>
+            <div class="as-actions">
+              <button class="btn btn-primary" type="button" id="tu-start" data-needs-key="no" disabled>Start a quiz</button>
+            </div>
+          </div>
+          <div class="as-quiz" id="qz" hidden></div>
+          <div class="as-chat" id="tu-chat" hidden>
+            <div class="as-log" id="tu-log" role="log" aria-live="polite" aria-label="Conversation with the tutor" tabindex="0"></div>
+            <div class="as-compose">
+              <label class="visually-hidden" for="tu-input">Your answer</label>
+              <textarea id="tu-input" rows="2" placeholder="Your answer. Enter sends; Shift+Enter makes a new line."></textarea>
+              <button class="btn btn-primary" type="button" id="tu-send" data-needs-key disabled>Send</button>
+              <button class="btn btn-secondary" type="button" id="tu-stop" hidden>Stop</button>
+            </div>
+            <p class="field-hint" id="tu-cost" hidden></p>
+          </div>
+          <div class="hw-tip">
+            <strong>What each mode is for.</strong> The quiz checks that you can do each calculation in your model by hand and know which way each lever moves the value; its marks are arithmetic. The tutor chat can take an answer in your own words and follow up on it. <strong>The tutor can be wrong:</strong> it reads the numbers in your file and reasons about them, and it sometimes misreads a cell or misstates a rule. When its explanation disagrees with the guide or your course notes, trust those and tell it so. It won’t give numbers to paste in, and it has no view on any stock.
+          </div>
+        </div>
+      </section>
+
+      <section class="tool" id="connect" aria-labelledby="connect-title">
+        <div class="tool-head"><h2 id="connect-title">Optional: an Anthropic API key</h2><p>Only the “with Claude” modes need this. One key runs all three; you pay Anthropic directly for what you use, and there is no charge from this site.</p></div>
+        <div class="hw-body" id="as-key">
+          <div class="hw-tip is-warn" role="note">
+            <strong>The Claude modes are different from the rest of the site.</strong> Everywhere else, your data stays in your browser. In a Claude mode, the files you pick are sent to Anthropic’s API so the model can read them, using your own API key and billed to your own Anthropic account. Nothing is sent to Sunflower Intelligence, which has no server. Details are in <a href="#privacy">what is sent, and what it costs</a>.
+          </div>
+          <ol>
+            <li>Create an account at <a href="https://platform.claude.com/" rel="noopener">platform.claude.com</a> and add a small amount of credit.</li>
+            <li>Open <strong>API keys</strong>, create a key, and copy it. It starts with <code>sk-ant-</code>.</li>
+            <li>Paste it here. Set a monthly spending limit in the Console if you want a ceiling.</li>
+          </ol>
+          <form id="key-form" class="as-keyform" autocomplete="off">
+            <div class="field">
+              <label for="key-input">Anthropic API key</label>
+              <input class="input" id="key-input" type="password" inputmode="text" spellcheck="false" autocomplete="off" placeholder="sk-ant-…" aria-describedby="key-hint key-error">
+              <span class="field-hint" id="key-hint">Kept in this browser tab only, and sent only to api.anthropic.com.</span>
+              <span class="as-err" id="key-error" role="alert" hidden></span>
+            </div>
+            <label class="as-check"><input type="checkbox" id="key-remember"> Remember it on this device (don’t tick this on a shared computer)</label>
+            <div class="as-actions">
+              <button class="btn btn-primary" type="submit">Use this key</button>
+              <button class="btn btn-secondary" type="button" id="key-forget" hidden>Forget the key</button>
+              <span class="as-keystate" id="key-state" aria-live="polite">No key yet.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="tool" id="privacy" aria-labelledby="privacy-title">
+        <div class="tool-head"><h2 id="privacy-title">What is sent, and what it costs</h2><p>Read this before you pick a file that isn’t public.</p></div>
+        <div class="hw-body">
+          <div class="hw-table table-scroll">
+            <table class="data-table">
+              <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">And without a key?</th><td>Nothing is sent. The SEC data file, your report and your workbook are read by this page in your browser, and the rest of this table does not apply. The only request is the one you make yourself when you open the SEC link.</td></tr>
+                <tr><th scope="row">In a Claude mode, where do my files go?</th><td>From your browser to <code>api.anthropic.com</code>, and nowhere else. PDFs are sent whole. HTML filings, Word reports and Excel workbooks are turned into plain text in your browser first, and only the text is sent.</td></tr>
+                <tr><th scope="row">Does Sunflower Intelligence see them?</th><td>No. The site is static files on GitHub Pages; it has no server, no database and no analytics on this page.</td></tr>
+                <tr><th scope="row">Does Anthropic keep them?</th><td>Under Anthropic’s commercial terms, API inputs and outputs are not used to train its models by default and are deleted after a retention period. Claude Fable 5.2 needs the standard 30-day retention, so it isn’t available to accounts set to zero retention. Check <a href="https://www.anthropic.com/legal/commercial-terms" rel="noopener">Anthropic’s terms</a> for what applies to your account.</td></tr>
+                <tr><th scope="row">Where is my API key?</th><td>In this tab’s session storage, or in this browser’s local storage if you ticked “remember”. It is sent only to Anthropic, as a request header. Anyone using this browser profile can use a remembered key, so use “Forget the key” on a shared computer.</td></tr>
+                <tr><th scope="row">What does it cost?</th><td>Claude Fable 5.2 is priced at $8 per million input tokens and $40 per million output tokens (Anthropic’s list price, November 2026). A 10-K as HTML is about 100,000 to 200,000 tokens, so an autofill is roughly $1 to $2 per filing. A report check with a workbook is roughly $0.50. A tutor session re-reads your workbook each turn at a cached rate, usually a few cents a turn after the first. Each tool shows an estimate before you run it and the actual figure afterwards.</td></tr>
+                <tr><th scope="row">What should I not upload?</th><td>Anything you’re not allowed to share with a third party: non-public company information, client work, exam papers, or someone else’s report.</td></tr>
+                <tr><th scope="row">Is this investment advice?</th><td>No. These are learning tools. None of them recommends a security, and nothing here should be used to decide a trade.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <!-- chrome:footer -->
+  <footer class="site-footer">
+    <h2>The other rooms</h2>
+    <ul class="rooms" role="list">
+      <li><a class="room-link" href="../../finance/" data-portal="#E8B923"><img src="../../assets/img/flower-finance-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Finance</strong><span>An obsession with yellow</span></span></a></li>
+      <li><a class="room-link" href="../../analytics/" data-portal="#192B49"><img src="../../assets/img/flower-analytics-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Business analytics</strong><span>The golden spiral</span></span></a></li>
+      <li><a class="room-link" href="../../marketing/" data-portal="#56632C"><img src="../../assets/img/flower-marketing-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Marketing</strong><span>Personal identity</span></span></a></li>
+      <li><a class="room-link" href="../../models/" data-portal="#252A31"><img src="../../assets/img/flower-models-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>How I build the models</strong><span>The cycle of life</span></span></a></li>
+      <li><a class="room-link" href="../../contact/" data-portal="#F6E7C1"><img src="../../assets/img/flower-contact-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Contact</strong><span>Gratitude and friendship</span></span></a></li>
+    </ul>
+    <div class="footer-meta">
+      <p><a href="../../">Back to the painting</a></p>
+      <p>Painting after Vincent van Gogh’s <i>Sunflowers</i> (1888–89), retouched for this site. Letters quoted from <a href="https://vangoghletters.org">vangoghletters.org</a>.</p>
+      <p>© <span data-year>2026</span> Ruibin Jin Yao</p>
+    </div>
+  </footer>
+  <!-- /chrome:footer -->
+  <script type="module" src="../../assets/js/pages/learn-assistant.js?v=41"></script>
+</body>
+</html>

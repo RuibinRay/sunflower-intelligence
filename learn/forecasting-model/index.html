@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Build a forecasting model · Learn · Sunflower Intelligence</title>
+  <meta name="description" content="Step by step, with screenshots: collect quarterly revenue from 10-Q filings, forecast it five ways in Excel (decomposition, exponential smoothing, Holt, Holt-Winters, regression), choose the method with the smallest error, and build forecast statements with a funding plug. Free template included.">
+  <meta name="theme-color" content="#192B49">
+  <link rel="canonical" href="https://ruibinray.github.io/sunflower-intelligence/learn/forecasting-model/">
+  <meta property="og:title" content="Build a forecasting model · Learn · Sunflower Intelligence">
+  <meta property="og:description" content="Five forecasting methods side by side, measured by their errors, then turned into quarterly statements. A free Excel template worked on Meta Platforms.">
+  <meta property="og:image" content="https://ruibinray.github.io/sunflower-intelligence/assets/img/og-image.jpg">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <script>try{var p=JSON.parse(sessionStorage.getItem('si:portal')||'null');if(p&&Date.now()-p.t<6000&&p.url===location.pathname){document.documentElement.classList.add('is-arriving');document.documentElement.style.setProperty('--arrive',p.color)}}catch(e){}try{if(localStorage.getItem('si:outline')==='closed')document.documentElement.classList.add('outline-closed')}catch(e){}</script>
+  <link rel="preload" href="../../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/base.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/rooms.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/study.css?v=41">
+  <link rel="stylesheet" href="../../assets/css/howto.css?v=41">
+</head>
+<body class="room room--learn room--sub room--study page--howto" data-root="../../" data-howto="forecasting-model">
+  <a class="skip-link" href="#ledger">Skip to the guide</a>
+  <!-- chrome:header -->
+  <header class="site-header">
+    <a class="wordmark" href="../../"><svg viewBox="-16 -16 32 32" aria-hidden="true"><defs><path id="wm-p" d="M0,-6.3C3,-8.6 2.8,-12.8 0,-15.4C-2.8,-12.8 -3,-8.6 0,-6.3Z" fill="#E8B923" stroke="#A97A0C" stroke-width=".6"/></defs><use href="#wm-p"/><use href="#wm-p" transform="rotate(27.7)"/><use href="#wm-p" transform="rotate(55.4)"/><use href="#wm-p" transform="rotate(83.1)"/><use href="#wm-p" transform="rotate(110.8)"/><use href="#wm-p" transform="rotate(138.5)"/><use href="#wm-p" transform="rotate(166.2)"/><use href="#wm-p" transform="rotate(193.8)"/><use href="#wm-p" transform="rotate(221.5)"/><use href="#wm-p" transform="rotate(249.2)"/><use href="#wm-p" transform="rotate(276.9)"/><use href="#wm-p" transform="rotate(304.6)"/><use href="#wm-p" transform="rotate(332.3)"/><circle r="6.6" fill="#5B3A12"/><circle r="6.6" fill="none" stroke="#C99216" stroke-width="1.3"/><circle r="2.6" fill="#3B240B"/></svg><span>Sunflower Intelligence</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Rooms">
+      <ul role="list">
+        <li><a href="../../finance/">Finance</a></li>
+        <li><a href="../../analytics/">Business analytics</a></li>
+        <li><a href="../../marketing/">Marketing</a></li>
+        <li><a href="../../models/">How I build the models</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+        <li><a href="../../learn/" aria-current="page">Learn</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn motion-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
+        <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="11.8" y="4" width="3.2" height="12" rx="1" fill="currentColor"/></svg>
+        <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M6 4.2v11.6c0 .7.8 1.1 1.4.7l8.6-5.8c.5-.3.5-1.1 0-1.4L7.4 3.5C6.8 3.1 6 3.5 6 4.2z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Rooms menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+  <!-- /chrome:header -->
+  <main>
+    <header class="canvas canvas--sub" aria-labelledby="room-title">
+      <a class="canvas-room" href="../../learn/"><img src="../../assets/img/flower-learn-160.webp" alt="" width="56" height="56"><span>Learn</span></a>
+      <h1 id="room-title" class="display is-long">Build a forecasting model</h1>
+      <p class="chapter-note">Forecast a company’s quarterly revenue five different ways, let the errors pick the winner, then turn it into income statements, balance sheets and cash flows that balance every quarter. Ten steps, all formulas.</p>
+      <!-- chrome:subnav -->
+      <nav class="subnav" aria-label="Learn pages">
+        <ul role="list">
+          <li><a href="../">Study home</a></li>
+          <li><a href="../finance/">Finance & Accounting</a></li>
+          <li><a href="../analytics/">Business Analytics</a></li>
+          <li><a href="../marketing/">Marketing & Strategy</a></li>
+          <li><a href="../labs/">Labs</a></li>
+          <li><a href="../arcade/">Arcade</a></li>
+          <li><a href="../glossary/">Glossary</a></li>
+          <li><a href="../formulas/">Formulas</a></li>
+          <li><a href="../review/">Review</a></li>
+          <li><a href="../notebook/">Notebook</a></li>
+          <li><a href="../model-guide/">Model guide</a></li>
+          <li><a href="../valuation-model/">Valuation model</a></li>
+          <li><a href="../forecasting-model/" aria-current="page">Forecasting model</a></li>
+          <li><a href="../model-assistant/">Model assistant</a></li>
+          <li><a href="../lessons/">Plates</a></li>
+          <li><a href="../practise/">Skills check</a></li>
+          <li><a href="../curriculum/">Curriculum</a></li>
+        </ul>
+      </nav>
+      <!-- /chrome:subnav -->
+      <!-- chrome:toc -->
+      <nav aria-label="On this page"><ul class="toc" role="list"><li><a href="#idea">The idea: compete methods, keep the best</a></li><li><a href="#data">Collect quarterly revenue from the 10-Qs</a></li><li><a href="#decomposition">Decomposition: seasonal index × trend</a></li><li><a href="#smoothing">Exponential smoothing: SES, Holt, Holt-Winters</a></li><li><a href="#regression">Regression with quarter dummies</a></li><li><a href="#compare">Compare the errors and choose</a></li><li><a href="#forecast">Forecast eight quarters and check against analysts</a></li><li><a href="#statements">Forecast statements and the commercial-paper plug</a></li><li><a href="#summary">Ratios and the written summary</a></li><li><a href="#own">Use the template for your own company</a></li></ul></nav>
+      <!-- /chrome:toc -->
+    </header>
+
+    <div class="ledger" id="ledger">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">The painting</a></li><li><a href="../">Learn</a></li><li aria-current="page">Forecasting model</li></ol></nav>
+      <div class="ledger-intro">
+        <p class="lead">This follows the method of the class Meta forecast workbook: quarterly revenue from the filings, a seasonal decomposition, three exponential smoothing models and a regression, a comparison by mean squared error, and forecast statements built as a percent of sales with commercial paper as the plug. The worked example is <strong>Meta Platforms (META)</strong>, with 47 quarters to September 2026. Every number in the template comes from a formula you can read; the only typing is the history and your assumptions.</p>
+        <div class="hw-downloads">
+          <div class="hw-dl">
+            <h2>Forecasting template (Excel)</h2>
+            <p>13 sheets: Data, Decomposition, SES, Holt, Holt-Winters, Regression, Compare, Forecast, FS Assumptions, Statements, Ratios, Summary. Filled in for Meta; paste your own quarters into Data.</p>
+            <a class="btn btn-primary" href="../../assets/downloads/sunflower-forecasting-template.xlsx" download>Download the template</a>
+            <span class="hw-meta">.xlsx · 55 KB · Excel, Google Sheets or Numbers (Solver step needs Excel or the Sheets Solver add-on)</span>
+          </div>
+          <div class="hw-dl">
+            <h2>Before this: the valuation model</h2>
+            <p>Where the 10-K numbers go, how to get from a forecast to a value per share, and how to write the report.</p>
+            <a class="btn btn-secondary" href="../valuation-model/">Open the valuation guide</a>
+          </div>
+          <div class="hw-dl">
+            <h2>Model assistant</h2>
+            <p>Be quizzed on your own forecasting workbook: why this method, what the error measures, where the plug comes from. Uses Claude with your own API key; your files are sent to Anthropic, not to this site.</p>
+            <a class="btn btn-secondary" href="../model-assistant/">Open the assistant</a>
+          </div>
+        </div>
+        <div class="hw-progress" aria-live="polite"><strong>0 of 10 steps done</strong><div class="hw-progress-bar" aria-hidden="true"><span></span></div></div>
+      </div>
+
+      <section class="tool" id="idea" aria-labelledby="idea-title">
+        <div class="tool-head"><h2 id="idea-title">The idea: compete methods, keep the best</h2><p>No single forecasting method is right for every company. So build several, test each on quarters it has already seen, and use the one that missed by least.</p></div>
+        <div class="hw-body">
+          <ol class="hw-pipeline" role="list">
+            <li><strong>Data</strong>47 quarters of revenue from 10-Qs and 10-Ks</li>
+            <li><strong>Five methods</strong>Decomposition, SES, Holt, Holt-Winters, regression</li>
+            <li><strong>Compare</strong>MSE, RMSE, MAE, MAPE on the last 12 quarters</li>
+            <li><strong>Forecast</strong>Next 8 quarters by the winner, with a 95% band</li>
+            <li><strong>Statements</strong>Costs and balances as a percent of revenue</li>
+            <li><strong>Plug</strong>Commercial paper fills any funding gap</li>
+          </ol>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>Method</th><th>What it assumes</th><th>Good for</th></tr></thead>
+            <tbody>
+              <tr><th>Decomposition</th><td>Revenue = trend × a fixed seasonal index for each quarter</td><td>Steady growth with a stable seasonal pattern</td></tr>
+              <tr><th>Simple exponential smoothing (SES)</th><td>No trend, no season; the next quarter looks like a weighted average of the recent past</td><td>Flat series; a baseline the others must beat</td></tr>
+              <tr><th>Holt</th><td>A level and a trend that both update each quarter</td><td>Growing series without seasons</td></tr>
+              <tr><th>Holt-Winters (multiplicative)</th><td>Level, trend and a season that all update</td><td>Growing series whose seasonal swings grow with it</td></tr>
+              <tr><th>Regression with quarter dummies</th><td>LN(revenue) is a straight line in time plus a fixed shift for Q1, Q2 and Q3</td><td>Constant percentage growth; easy to explain</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section class="tool" id="data" aria-labelledby="data-title">
+        <div class="tool-head"><h2 id="data-title">Collect quarterly revenue from the 10-Qs</h2><p>A quarterly forecast needs quarterly history. Three quarters a year come from 10-Q filings; the fourth you work out from the 10-K.</p></div>
+        <div class="hw-body">
+          <ol>
+            <li>On <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001326801&amp;type=10-Q">SEC EDGAR</a>, open the company and filter <em>Filing Type</em> to <strong>10-Q</strong>.</li>
+            <li>Open each filing’s main document. In <strong>Part I, Item 1</strong>, the condensed consolidated statement of income has a <em>Three Months Ended</em> column: that is the quarter’s revenue.</li>
+            <li>For the fourth quarter, open the 10-K and subtract: <strong>Q4 = full-year revenue − (Q1 + Q2 + Q3)</strong>.</li>
+            <li>Paste one row per quarter into the Data sheet, oldest first. Columns C to E (year, quarter, t) fill themselves.</li>
+          </ol>
+          <figure class="hw-shot"><div class="hw-frame" data-url="sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001326801&type=10-Q"><img src="../../assets/img/guides/sec-meta-10q.webp" alt="EDGAR company search results for Meta Platforms filtered to 10-Q, newest first: filed 2026-10-22, 2026-07-30, 2026-04-30 and earlier" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Meta’s 10-Q filings.</strong> The September 2026 quarter was filed on October 22, 2026. The fiscal year ends on December 31 (“Fiscal Year End: 1231”), so Q4 always comes from the 10-K.</figcaption></figure>
+          <figure class="hw-shot"><div class="hw-frame" data-url="meta-20260930.htm · Part I, Item 1 · Condensed Consolidated Statements of Income"><img src="../../assets/img/guides/meta-10q-income.webp" alt="Meta condensed consolidated statements of income for the three and nine months ended September 30, 2026 and 2025" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Three months ended September 30, 2026:</strong> revenue $64,601m (a year earlier $51,242m). Cost of revenue $13,369m, R&amp;D $20,054m, marketing &amp; sales $3,333m, G&amp;A $14,857m, operating income $12,988m, net income $9,860m.</figcaption></figure>
+          <p class="hw-tip"><strong>Shortcut, and a check.</strong> EDGAR’s <em>Interactive Data</em> button turns each filing’s statements into tables you can open in Excel. Many companies also post a quarterly “financial data” spreadsheet on their investor-relations site. Use either to speed up typing, but check a few quarters against the filing itself. And look out for one-off items: Meta’s Q3 2026 G&amp;A of $14.9bn is far above the $2.6–5.6bn of the three quarters before, and Q3 2025’s tax charge of $19.0bn was a one-off. Read the notes before assuming either repeats.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="decomposition" aria-labelledby="decomposition-title">
+        <div class="tool-head"><h2 id="decomposition-title">Decomposition: seasonal index × trend</h2><p>Strip out the season, fit a trend to what is left, and put the season back.</p></div>
+        <div class="hw-body">
+          <ol>
+            <li><strong>Centred moving average.</strong> A four-quarter average contains exactly one of each season, so it has no seasonality. Centre it by averaging two neighbouring four-quarter averages.</li>
+            <li><strong>Seasonal ratio.</strong> Revenue ÷ CMA shows how far each quarter sits above or below the smooth line.</li>
+            <li><strong>Seasonal index.</strong> Average the ratios for each quarter, then scale the four so they sum to 4.</li>
+            <li><strong>Trend.</strong> Deseasonalise (revenue ÷ index), take LN, and fit a straight line on the last 20 quarters. A line in LN is constant percentage growth.</li>
+          </ol>
+          <pre class="hw-fx"><span class="c">Decomposition sheet</span>
+MA(4), row 9         =AVERAGE(E6:E9)
+CMA(4), row 8        =(F9+F10)/2
+Revenue ÷ CMA        =E8/G8
+Raw index for Q1     =AVERAGEIF($C$6:$C$52,1,$H$6:$H$52)
+Normalised (sum 4)   =Q7*4/SUM($Q$7:$Q$10)
+Deseasonalised       =E6/I6
+Trend slope          =SLOPE(K33:K52,D33:D52)          <span class="c">on LN(deseasonalised), last 20 quarters</span>
+Trend                =EXP($Q$14+$Q$13*D6)
+Fitted               =L6*I6                          <span class="c">trend × season</span></pre>
+          <p>For Meta the fourth quarter (holiday advertising) has the largest index and the first quarter the smallest. The trend on the last five years works out to about 20% a year (the regression in step 5 finds the same). Decomposition’s error on the last 12 quarters: <strong>MAPE 3.37%</strong>.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="smoothing" aria-labelledby="smoothing-title">
+        <div class="tool-head"><h2 id="smoothing-title">Exponential smoothing: SES, Holt, Holt-Winters</h2><p>Each method keeps a running estimate and nudges it toward every new quarter by a fraction you choose: the smoothing constant.</p></div>
+        <div class="hw-body">
+          <pre class="hw-fx"><span class="c">SES: one constant (α)</span>
+Level     =$C$4*D8+(1-$C$4)*E7                 <span class="c">α × revenue + (1 − α) × last level</span>
+Fitted    =E7                                  <span class="c">the forecast is just the last level</span>
+
+<span class="c">Holt: level (α) and trend (β)</span>
+Level     =$C$4*D8+(1-$C$4)*(E7+F7)
+Trend     =$D$4*(E8-E7)+(1-$D$4)*F7
+Forecast h quarters ahead = level + h × trend
+
+<span class="c">Holt-Winters multiplicative: level (α), trend (β), season (γ)</span>
+Level     =$C$4*D11/G7+(1-$C$4)*(E10+F10)       <span class="c">revenue ÷ last year's season</span>
+Trend     =$D$4*(E11-E10)+(1-$D$4)*F10
+Season    =$E$4*D11/E11+(1-$E$4)*G7
+Fitted    =(E10+F10)*G7
+Forecast h ahead = (level + h × trend) × season of the same quarter last year</pre>
+          <h3>Fit the constants with Solver</h3>
+          <ol>
+            <li>Excel: <strong>Data › Solver</strong> (if it is missing, File › Options › Add-ins › Excel Add-ins › Go › tick Solver Add-in).</li>
+            <li><strong>Set Objective:</strong> the SSE cell, F4. <strong>To:</strong> Min.</li>
+            <li><strong>By Changing Variable Cells:</strong> C4 (SES), C4:D4 (Holt) or C4:E4 (Holt-Winters).</li>
+            <li><strong>Add constraints:</strong> each constant ≥ 0.05 and ≤ 0.95. Without them Solver often runs to 0 or 1, which just copies last quarter or ignores new data.</li>
+            <li>Solving method: <strong>GRG Nonlinear</strong>. Click Solve, then Keep Solver Solution.</li>
+          </ol>
+          <pre class="hw-fx"><span class="c">SSE, the objective (from the 9th quarter, after the start-up rows)</span>
+=SUMXMY2(D15:D53,H15:H53)</pre>
+          <p>The template already holds the fitted values: SES α = 0.839; Holt α = 0.466, β = 0.203; Holt-Winters α = 0.662, β = 0.488, γ = 0.95. A γ at the upper bound means Meta’s seasonal pattern has shifted fast enough that the model mostly trusts last year’s shape.</p>
+          <h3>Try it: Holt-Winters on Meta’s revenue</h3>
+          <div class="hw-try" id="hw-hw-try">
+            <div class="hw-ctrl">
+              <label for="hw-a">α, level <output id="hw-a-o"></output><input id="hw-a" type="range" min="10" max="990" step="1" value="662"></label>
+              <label for="hw-b">β, trend <output id="hw-b-o"></output><input id="hw-b" type="range" min="10" max="990" step="1" value="488"></label>
+              <label for="hw-g">γ, season <output id="hw-g-o"></output><input id="hw-g" type="range" min="10" max="990" step="1" value="950"></label>
+              <button class="btn btn-secondary" type="button" id="hw-reset">Back to Solver’s values</button>
+              <p class="note">The same 47 quarters and the same formulas as the template’s Holt-Winters sheet. Move a slider and watch the error.</p>
+            </div>
+            <div class="hw-out">
+              <p class="hw-big"><span id="hw-mape" aria-live="polite">2.40%</span><small>MAPE on the last 12 quarters · SSE <span id="hw-sse"></span></small></p>
+              <svg class="hw-svg" id="hw-chart" role="img" aria-label="Meta quarterly revenue, the Holt-Winters fitted values and the next eight quarters with a 95% band"></svg>
+              <div class="hw-legend"><span style="--c: var(--midnight)">Actual revenue</span><span style="--c: var(--series-2)">Fitted, one quarter ahead</span><span style="--c: var(--terracotta)">Forecast and 95% band</span></div>
+              <p class="note">Next quarter: <strong id="hw-next"></strong> · the four quarters after it: <strong id="hw-fy"></strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool" id="regression" aria-labelledby="regression-title">
+        <div class="tool-head"><h2 id="regression-title">Regression with quarter dummies</h2><p>The fifth method is a single equation, fitted by least squares with LINEST.</p></div>
+        <div class="hw-body">
+          <pre class="hw-fx"><span class="c">LN(revenue) = b0 + b1 × t + d1 × Q1 + d2 × Q2 + d3 × Q3      (Q4 is the base quarter)</span>
+Q1 dummy        =IF('Data'!D5=1,1,0)
+LN(revenue)     =LN(G6)
+b1 (per quarter) =INDEX(LINEST(H33:H52,C33:F52,TRUE,FALSE),1,4)
+b0 (intercept)  =INDEX(LINEST(H33:H52,C33:F52,TRUE,FALSE),1,5)
+Fitted          =EXP($M$6+$M$7*C6+$M$8*D6+$M$9*E6+$M$10*F6)
+Growth per year =EXP(M7*4)-1</pre>
+          <p class="hw-tip"><strong>LINEST returns coefficients in reverse order</strong> of the X columns: the last X variable comes first and the intercept last. That is why b1 (time, the first X column) is column 4 of the result and the intercept is column 5. Each dummy coefficient is the log difference from Q4; EXP(d1) − 1 is how much lower Q1 runs than Q4 on the same trend.</p>
+          <p>Fitted on the last 20 quarters (2021–2026), Meta’s regression error is <strong>MAPE 3.35%</strong>, almost the same as decomposition: both assume constant growth and a fixed season.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="compare" aria-labelledby="compare-title">
+        <div class="tool-head"><h2 id="compare-title">Compare the errors and choose</h2><p>Judge every method on the same 12 recent quarters, using only what it knew the quarter before.</p></div>
+        <div class="hw-body">
+          <pre class="hw-fx"><span class="c">Compare sheet, one row per method (Holt-Winters shown)</span>
+MSE    =SUMXMY2('Holt-Winters'!D42:D53,'Holt-Winters'!H42:H53)/COUNT('Holt-Winters'!D42:D53)
+RMSE   =SQRT(C9)
+MAE    =SUMPRODUCT(ABS(actual − fitted))/COUNT(actual)
+MAPE   =SUMPRODUCT(ABS(actual − fitted)/actual)/COUNT(actual)
+Method in use  =IF(C13=0,MATCH(MIN(F6:F10),F6:F10,0),C13)      <span class="c">0 = lowest MAPE; or type 1–5 to override</span></pre>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>Meta, last 12 quarters</th><th class="is-num">RMSE, $m</th><th class="is-num">MAPE</th><th class="is-num">Rank</th></tr></thead>
+            <tbody>
+              <tr class="is-strong"><td>Holt-Winters multiplicative</td><td class="is-num">1,425</td><td class="is-num">2.40%</td><td class="is-num">1</td></tr>
+              <tr><td>Regression with quarter dummies</td><td class="is-num">2,034</td><td class="is-num">3.35%</td><td class="is-num">2</td></tr>
+              <tr><td>Decomposition (CMA × trend)</td><td class="is-num">2,046</td><td class="is-num">3.37%</td><td class="is-num">3</td></tr>
+              <tr><td>Holt linear trend</td><td class="is-num">4,035</td><td class="is-num">6.45%</td><td class="is-num">4</td></tr>
+              <tr><td>Simple exponential smoothing</td><td class="is-num">5,107</td><td class="is-num">9.37%</td><td class="is-num">5</td></tr>
+            </tbody>
+            <caption>MSE punishes big misses (the class workbook’s measure); RMSE is the same in $ millions; MAPE is the easiest to explain and to compare across companies.</caption>
+          </table></div>
+          <p>The two methods without a season (SES and Holt) do worst, which tells you the seasonal pattern matters for Meta. Holt-Winters wins because its trend and season both adapt to the 2025–26 acceleration. If two methods were within a few tenths of a point, the simpler one (regression) would be the safer choice; here the gap is a full point.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="forecast" aria-labelledby="forecast-title">
+        <div class="tool-head"><h2 id="forecast-title">Forecast eight quarters and check against analysts</h2><p>Every method projects forward; column J picks the chosen one, and a band shows the uncertainty.</p></div>
+        <div class="hw-body">
+          <pre class="hw-fx"><span class="c">Forecast sheet</span>
+Holt-Winters, h ahead  =('Holt-Winters'!$E$53+C6*'Holt-Winters'!$F$53)*INDEX('Holt-Winters'!$G$50:$G$53,MOD(C6-1,4)+1)
+Chosen                 =CHOOSE('Compare'!$C$14,E6,F6,G6,H6,I6)
+95% band               =J6 ± 1.96*'Compare'!$C$16*SQRT(C6)      <span class="c">RMSE × √h: wider further out</span></pre>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>Meta revenue, $m</th><th class="is-num">Q4 26E</th><th class="is-num">Q1 27E</th><th class="is-num">Q2 27E</th><th class="is-num">Q3 27E</th><th class="is-num">Q4 27E</th><th class="is-num">FY2026E</th><th class="is-num">FY2027E</th></tr></thead>
+            <tbody>
+              <tr class="is-strong"><td>Holt-Winters (chosen)</td><td class="is-num">75,091</td><td class="is-num">68,248</td><td class="is-num">73,977</td><td class="is-num">77,667</td><td class="is-num">89,557</td><td class="is-num">256,804</td><td class="is-num">309,449</td></tr>
+              <tr><td>Growth on a year earlier</td><td class="is-num">+25.4%</td><td class="is-num">+21.2%</td><td class="is-num">+21.7%</td><td class="is-num">+20.2%</td><td class="is-num">+19.3%</td><td class="is-num">+27.8%</td><td class="is-num">+20.5%</td></tr>
+              <tr><td>Analyst consensus (Yahoo)</td><td class="is-num">75,180</td><td class="is-num">68,600</td><td></td><td></td><td></td><td class="is-num">256,910</td><td class="is-num">313,290</td></tr>
+            </tbody>
+            <caption>95% range for Q4 2026E: $72,298–77,884m. Consensus: Yahoo Finance › META › Analysis › Revenue Estimate, December 5, 2026.</caption>
+          </table></div>
+          <figure class="hw-shot"><div class="hw-frame" data-url="finance.yahoo.com/quote/META/analysis/"><img src="../../assets/img/guides/yahoo-meta-analysis.webp" alt="Yahoo Finance analysis page for Meta: revenue estimate table with current quarter 75.18B, next quarter 68.6B, current year 256.91B and next year 313.29B" width="990" height="860" loading="lazy" decoding="async"></div><figcaption><strong>The analysts’ numbers</strong> are a check, not an input. The template’s Q4 forecast is within 0.1% of the consensus; for 2027 it is 1.2% lower, because smoothing assumes growth keeps easing at the recent pace.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="tool" id="statements" aria-labelledby="statements-title">
+        <div class="tool-head"><h2 id="statements-title">Forecast statements and the commercial-paper plug</h2><p>With revenue settled, nearly everything else is a percent of it. One line is left free to make the balance sheet balance.</p></div>
+        <div class="hw-body">
+          <div class="hw-shots">
+            <figure class="hw-shot"><div class="hw-frame" data-url="meta-20260930.htm · Part I, Item 1 · Condensed Consolidated Balance Sheets"><img src="../../assets/img/guides/meta-10q-balance.webp" alt="Meta condensed consolidated balance sheets at September 30, 2026 and December 31, 2025" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>The last actual balance sheet</strong> is the starting point (Statements column G): cash $11,222m, marketable securities $71,227m, receivables $22,716m, PP&amp;E $253,222m, long-term debt $80,922m, equity $272,386m.</figcaption></figure>
+            <figure class="hw-shot"><div class="hw-frame" data-url="meta-20260930.htm · Part I, Item 1 · Condensed Consolidated Statements of Cash Flows"><img src="../../assets/img/guides/meta-10q-capex.webp" alt="Meta condensed consolidated statements of cash flows for the nine months ended September 30, 2026, showing purchases of property and equipment of 83,055 million" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Capex is year-to-date in a 10-Q.</strong> Nine months to September 2026: $83,055m. Subtract the six-month figure from the previous 10-Q to get the quarter: $33,942m in Q3.</figcaption></figure>
+          </div>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>FS Assumptions (yellow cells)</th><th class="is-num">Last 4 quarters</th><th class="is-num">Forecast</th></tr></thead>
+            <tbody>
+              <tr><td>Cost of revenue, % of revenue</td><td class="is-num">19.0%</td><td class="is-num">19.5%</td></tr>
+              <tr><td>R&amp;D / marketing &amp; sales / G&amp;A, % of revenue</td><td class="is-num">31.7% / 5.4% / 11.1%</td><td class="is-num">32% / 5.4% / 6.5%</td></tr>
+              <tr><td>Tax rate</td><td class="is-num">4.6% (one-offs)</td><td class="is-num">15%</td></tr>
+              <tr><td>Depreciation, % of last quarter’s PP&amp;E</td><td class="is-num">3.2%</td><td class="is-num">3.1%</td></tr>
+              <tr><td>Receivable days; other current assets, payables, accrued liabilities (% of quarterly revenue)</td><td class="is-num">32; 23% / 30% / 68%</td><td class="is-num">32; 22.8% / 29.6% / 68%</td></tr>
+              <tr><td>Capex, % of revenue (PP&amp;E method 2)</td><td class="is-num">43%</td><td class="is-num">45%</td></tr>
+              <tr><td>Dividends per quarter; buybacks; minimum cash</td><td class="is-num">$1,350m; 0</td><td class="is-num">$1,370m; 0; $10,000m</td></tr>
+            </tbody>
+            <caption>G&amp;A is set back to its normal level because Q3 2026 included an unusual charge. Write the reason for every override in the sheet’s notes column.</caption>
+          </table></div>
+          <pre class="hw-fx"><span class="c">Statements sheet, first forecast quarter (column H)</span>
+Revenue                =Forecast!J6
+Cost of revenue        =H7*'FS Assumptions'!H6
+Interest & other       ='FS Assumptions'!H16/4*(G24+G25)-'FS Assumptions'!H17/4*(G34+G36)   <span class="c">on last quarter's balances</span>
+PP&amp;E                   =IF(method=1, TREND(last 8 PP&amp;E, t), G29 + capex % × revenue − depreciation)
+Equity                 =G39+H18-'FS Assumptions'!H18-'FS Assumptions'!H19
+
+<span class="c">The plug</span>
+Funds needed           =H44-H45     <span class="c">(assets before cash + minimum cash) − (liabilities before CP + equity)</span>
+Commercial paper       =MAX(0,H46)
+Cash                   ='FS Assumptions'!H21+MAX(0,-H46)
+Check                  =ROUND(H31-H40,3)     <span class="c">must be 0 every quarter</span></pre>
+          <p class="hw-tip is-warn"><strong>Why the default is not TREND.</strong> The class workbook projects PP&amp;E with TREND() on past balances. For Meta that fits a straight line through a curve: it implies Q4 2026 capex of only about $13.8bn, when the company just spent $33.9bn in one quarter and has guided higher. So the template defaults to method 2, capex as a percent of revenue, and keeps TREND as option 1 for companies whose asset base grows steadily. Check what any method implies before trusting it.</p>
+          <p>Result: FY2027 revenue $309.4bn, operating margin 36.6%, net income $95.6bn, capex $139.3bn. Free cash flow is thin, so with $10bn of minimum cash and the dividend the plan needs up to <strong>$7.6bn of commercial paper</strong>, peaking in Q1 2028E. That is the AFN: the financing the forecast implies.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="summary" aria-labelledby="summary-title">
+        <div class="tool-head"><h2 id="summary-title">Ratios and the written summary</h2><p>The last two sheets turn the model into sentences and the ratios an analyst would quote.</p></div>
+        <div class="hw-body">
+          <p><strong>Ratios</strong> shows each quarter’s growth, margins, effective tax rate, receivable days, capex intensity, current ratio, debt to equity, return on equity and free cash flow, actual and forecast side by side, so a jump at the join between them is easy to spot.</p>
+          <p><strong>Summary</strong> writes five sentences from the numbers, for example:</p>
+          <pre class="hw-fx">="Next quarter ("&amp;TEXT(Forecast!B6,"mmm yyyy")&amp;"): revenue of $"&amp;TEXT(Forecast!J6,"#,##0")&amp;" million, …"</pre>
+          <ul>
+            <li><em>Method: Holt-Winters multiplicative, chosen because it has the lowest average error (MAPE 2.4%) over the last 12 quarters.</em></li>
+            <li><em>Next quarter (Dec 2026): revenue of $75,091 million, up 25.4% on the same quarter last year, with a rough 95% range of $72,298–77,884 million.</em></li>
+            <li><em>Funding: the plan needs up to $7,628 million of commercial paper (additional funds needed), peaking in Q1 2028E.</em></li>
+            <li><em>Balance sheet check: balances in every quarter.</em></li>
+          </ul>
+          <p>Change a smoothing constant, an assumption or the method on Compare, and every sentence rewrites itself.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="own" aria-labelledby="own-title">
+        <div class="tool-head"><h2 id="own-title">Use the template for your own company</h2><p>The sheets are built around 47 quarters. Keep that length and nothing else needs to move.</p></div>
+        <div class="hw-body">
+          <ol>
+            <li><strong>Data:</strong> paste your quarters over columns B (quarter end) and F (revenue), oldest first. If you have more or fewer than 47, insert or delete whole rows <em>inside</em> the table, not at its edges, so every range stretches with it, then copy the method sheets’ formulas down to match.</li>
+            <li><strong>Statements, column D–G:</strong> type the last four reported quarters of the income statement and the latest balance sheet from the 10-Q.</li>
+            <li><strong>FS Assumptions:</strong> the PP&amp;E history (8 quarters), then each yellow driver against its last-four-quarters reference in column C.</li>
+            <li><strong>Solver:</strong> refit the constants on SES, Holt and Holt-Winters (step 4).</li>
+            <li><strong>Compare:</strong> read the ranks, look at the charts, and override with 1–5 if you have a reason.</li>
+            <li><strong>Start sheet:</strong> “Balances every quarter” and “Cash flow ties to cash: Yes”.</li>
+          </ol>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>If you see…</th><th>It usually means…</th></tr></thead>
+            <tbody>
+              <tr><td>One quarter with a huge error on every method</td><td>A typing slip, an acquisition, or Q4 computed from the wrong full-year figure</td></tr>
+              <tr><td>Solver puts a constant at 0.05 or 0.95</td><td>The bound is binding: fine, but say so. If all three hit bounds, the method does not suit the series</td></tr>
+              <tr><td>Seasonal indices that do not sum to 4</td><td>A quarter number in Data is wrong (fiscal years that do not end in December need checking)</td></tr>
+              <tr><td>Commercial paper keeps growing</td><td>Capex, dividends or buybacks exceed cash generated: the plan needs long-term financing (FS Assumptions row 20)</td></tr>
+              <tr><td>Forecast far from consensus</td><td>Not necessarily wrong. Check which assumption drives the gap and explain it</td></tr>
+            </tbody>
+          </table></div>
+          <p class="hw-tip is-good"><strong>From forecast to value.</strong> The forecasting template gives you quarters; the valuation template needs years. Add up four quarters for each year’s revenue and use the margins as starting points on the valuation template’s Assumptions sheet. Then follow the <a href="../valuation-model/">valuation guide</a> from step 7.</p>
+          <p class="note">This page teaches a method. Meta’s numbers are an example taken from public filings on the dates shown; they are not a recommendation to buy or sell any security.</p>
+        </div>
+      </section>
+      <!-- tools:end -->
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources</h2>
+        <ol>
+          <li>Meta Platforms, Inc., Forms 10-Q and 10-K, 2015–2026, <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001326801">SEC EDGAR</a>; quarterly revenue via EDGAR XBRL company facts. 10-Q for the quarter ended September 30, 2026, filed October 22, 2026.</li>
+          <li>Yahoo Finance, META › Analysis, revenue estimates, captured December 5, 2026.</li>
+          <li>Holt, C. C. (1957/2004). Forecasting seasonals and trends by exponentially weighted moving averages. <i>International Journal of Forecasting</i>, 20(1), 5–10. Winters, P. R. (1960). Forecasting sales by exponentially weighted moving averages. <i>Management Science</i>, 6(3), 324–342.</li>
+          <li>Hyndman, R. J., &amp; Athanasopoulos, G. (2021). <a href="https://otexts.com/fpp3/"><i>Forecasting: Principles and Practice</i></a>, 3rd ed., chapters 3, 7 and 8.</li>
+          <li>Brigham, E. F., &amp; Ehrhardt, M. C., <i>Financial Management: Theory and Practice</i>: forecasting financial statements and additional funds needed.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <!-- chrome:footer -->
+  <footer class="site-footer">
+    <h2>The other rooms</h2>
+    <ul class="rooms" role="list">
+      <li><a class="room-link" href="../../finance/" data-portal="#E8B923"><img src="../../assets/img/flower-finance-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Finance</strong><span>An obsession with yellow</span></span></a></li>
+      <li><a class="room-link" href="../../analytics/" data-portal="#192B49"><img src="../../assets/img/flower-analytics-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Business analytics</strong><span>The golden spiral</span></span></a></li>
+      <li><a class="room-link" href="../../marketing/" data-portal="#56632C"><img src="../../assets/img/flower-marketing-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Marketing</strong><span>Personal identity</span></span></a></li>
+      <li><a class="room-link" href="../../models/" data-portal="#252A31"><img src="../../assets/img/flower-models-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>How I build the models</strong><span>The cycle of life</span></span></a></li>
+      <li><a class="room-link" href="../../contact/" data-portal="#F6E7C1"><img src="../../assets/img/flower-contact-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Contact</strong><span>Gratitude and friendship</span></span></a></li>
+    </ul>
+    <div class="footer-meta">
+      <p><a href="../../">Back to the painting</a></p>
+      <p>Painting after Vincent van Gogh’s <i>Sunflowers</i> (1888–89), retouched for this site. Letters quoted from <a href="https://vangoghletters.org">vangoghletters.org</a>.</p>
+      <p>© <span data-year>2026</span> Ruibin Jin Yao</p>
+    </div>
+  </footer>
+  <!-- /chrome:footer -->
+  <script type="module" src="../../assets/js/pages/learn-howto.js?v=41"></script>
+</body>
+</html>
