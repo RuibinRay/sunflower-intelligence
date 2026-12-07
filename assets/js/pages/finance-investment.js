@@ -1,10 +1,10 @@
 // finance-investment.js — capital budgeting: compare projects, the NPV profile, and capital rationing.
-import { initSite, syncRanges } from '../core/site.js?v=43';
-import { $, $$, h, s, onResize, debounce } from '../core/dom.js?v=43';
-import * as F from '../core/format.js?v=43';
-import { lineChart, barChart, tableTwin } from '../core/charts.js?v=43';
-import { verdict } from '../core/ui.js?v=43';
-import { npv, appraise, crossover, ration } from '../core/invest.js?v=43';
+import { initSite, syncRanges } from '../core/site.js?v=44';
+import { $, $$, h, s, onResize, debounce } from '../core/dom.js?v=44';
+import * as F from '../core/format.js?v=44';
+import { lineChart, barChart, tableTwin } from '../core/charts.js?v=44';
+import { verdict } from '../core/ui.js?v=44';
+import { npv, appraise, crossover, ration } from '../core/invest.js?v=44';
 
 initSite();
 

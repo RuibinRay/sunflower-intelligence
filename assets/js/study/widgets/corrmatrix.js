@@ -4,12 +4,12 @@
 // scatterplot, so a single number is never read without its picture. Numbers from core/correlation.js.
 //   { type: 'corrmatrix', title, columns: { 'High temperature (°F)': [...], … }, method: 'pearson',
 //     adjust: 'none' | 'bonferroni' | 'holm' | 'fdr_bh', alpha: 0.05, choose: true (offer method and adjustment), note }
-import { h, onResize } from '../../core/dom.js?v=43';
-import { xl } from '../xl.js?v=43';
-import { heatmap, scatter as drawScatter, tableTwin } from '../../core/charts.js?v=43';
-import * as C from '../../core/correlation.js?v=43';
-import * as F from '../../core/format.js?v=43';
-import { segmented } from '../dist-draw.js?v=43';
+import { h, onResize } from '../../core/dom.js?v=44';
+import { xl } from '../xl.js?v=44';
+import { heatmap, scatter as drawScatter, tableTwin } from '../../core/charts.js?v=44';
+import * as C from '../../core/correlation.js?v=44';
+import * as F from '../../core/format.js?v=44';
+import { segmented } from '../dist-draw.js?v=44';
 
 const minus = (t) => String(t).replace(/^-/, '−');
 const f2 = (v) => (Number.isFinite(v) ? minus(v.toFixed(2)) : '—');

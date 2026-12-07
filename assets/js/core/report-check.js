@@ -4,7 +4,7 @@
 // with no source line under it, and point at forecast sentences that carry no reason word. It cannot judge whether
 // an argument is good; every finding says what was matched so the student can see why it was raised.
 // Pure functions. The result has the same shape as the language-model coach's, so the page draws both the same way.
-import { MODEL_CELLS } from '../data/valuation-inputs.js?v=43';
+import { MODEL_CELLS } from '../data/valuation-inputs.js?v=44';
 
 export const SECTIONS = [
   { id: 'first', name: 'First page: rating, target price, current price, upside and a short thesis' },

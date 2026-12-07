@@ -1,7 +1,7 @@
 // learn-data-sources.js — Learn › Data sources: filters the directory of sources by text, category, cost and sign-up.
 // The cards are plain HTML, so the page works without this script; nothing is stored or sent anywhere.
-import { initSite } from '../core/site.js?v=43';
-import { $, $$ } from '../core/dom.js?v=43';
+import { initSite } from '../core/site.js?v=44';
+import { $, $$ } from '../core/dom.js?v=44';
 
 initSite();
 
