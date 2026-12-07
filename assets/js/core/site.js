@@ -1,6 +1,6 @@
 // site.js — behaviour shared by every page: rooms menu, motion switch, arrival through the portal.
-import { $, $$, store } from './dom.js?v=39';
-import { arrive, reset, leave } from './portal.js?v=39';
+import { $, $$, store } from './dom.js?v=42';
+import { arrive, reset, leave } from './portal.js?v=42';
 
 const root = document.documentElement;
 

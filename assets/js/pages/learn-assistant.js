@@ -1,16 +1,23 @@
 // learn-assistant.js — Learn › Model assistant: three helpers that sit beside the valuation and forecasting guides.
-//   1. 10-K autofill   reads a company's annual report and fills the template's Inputs sheet, with a source per line
+//   1. 10-K autofill   fills the template's Inputs sheet for five years, with a source per line
 //   2. Report coach    checks a draft report against the CFA Research Challenge format and the learner's own model
 //   3. Practice tutor  quizzes the learner on their own workbook
-// The language model only reads, checks and asks. The valuation is still done by the workbook's formulas, the four
-// reconciliation checks below are plain arithmetic in this file, and none of the three produces a rating or a price.
-// Requests go from this browser to Anthropic with the visitor's own API key (see core/ai.js).
-import { initSite } from '../core/site.js?v=39';
-import { $, $$, h, copyText } from '../core/dom.js?v=39';
-import { ask, key, usesProxy, AiError, MODEL_NAME, estimateTokens, estimateCost, costOf, echoContent } from '../core/ai.js?v=39';
-import { readForModel, loadXLSX } from '../core/ai-files.js?v=39';
-import { patchWorkbook, excelDate } from '../core/xlsx-patch.js?v=39';
-import { INPUT_SHEET, YEAR_COLS, INFO_ROWS, INPUT_LINES } from '../data/valuation-inputs.js?v=39';
+// Each has two modes. "rules" (the default) is fixed rules in this browser: SEC's tagged company facts for the
+// autofill (core/facts-inputs.js), word-and-number matching for the coach (core/report-check.js) and templated
+// questions marked by formula for the quiz (core/model-quiz.js). Nothing is sent anywhere. "ai" sends the picked
+// files from this browser to Anthropic with the visitor's own API key (core/ai.js).
+// In both, the valuation is still done by the workbook's formulas, the four reconciliation checks below are plain
+// arithmetic in this file, and none of the three produces a rating or a price.
+import { initSite } from '../core/site.js?v=42';
+import { $, $$, h, copyText } from '../core/dom.js?v=42';
+import { ask, key, usesProxy, AiError, MODEL_NAME, estimateTokens, estimateCost, costOf, echoContent } from '../core/ai.js?v=42';
+import { readForModel, loadXLSX } from '../core/ai-files.js?v=42';
+import { patchWorkbook, excelDate } from '../core/xlsx-patch.js?v=42';
+import { INPUT_SHEET, YEAR_COLS, INFO_ROWS, INPUT_LINES } from '../data/valuation-inputs.js?v=42';
+import { factsToInputs } from '../core/facts-inputs.js?v=42';
+import { lookupTicker, factsUrl, fetchFacts, companySearchUrl } from '../core/valuation-edgar.js?v=42';
+import { readModelFigures, checkReport, SECTION_NAMES } from '../core/report-check.js?v=42';
+import { buildQuiz, mark, observations } from '../core/model-quiz.js?v=42';
 
 initSite();
 const ROOT = document.body.dataset.root || '../../';
@@ -59,7 +66,7 @@ function paintKey() {
   $('#key-state').textContent = usesProxy() ? 'No key needed on this page.' : has ? (key.remembered() ? 'Key saved on this device.' : 'Key set for this tab. It is forgotten when you close the tab.') : 'No key yet.';
   $('#key-state').dataset.state = has || usesProxy() ? 'ok' : 'none';
   $('#key-forget').hidden = !has;
-  $$('[data-needs-key]').forEach((b) => { b.disabled = !(has || usesProxy()) || b.dataset.busy === '1' || b.dataset.ready === '0'; });
+  $$('[data-needs-key]').forEach((b) => { b.disabled = (b.dataset.needsKey !== 'no' && !(has || usesProxy())) || b.dataset.busy === '1' || b.dataset.ready === '0'; });
 }
 if (keyBox) {
   $('#key-form').addEventListener('submit', (e) => {
@@ -73,6 +80,22 @@ if (keyBox) {
     paintKey();
   });
   $('#key-forget').addEventListener('click', () => { key.clear(); paintKey(); });
+}
+
+// ------------------------------------------------------------------ the two modes of each helper
+/** Wires the radio group `name`: shows the panel for the chosen mode, and marks `buttons` as needing a key or not. */
+function modes(name, { buttons = [], onChange } = {}) {
+  const radios = $$(`input[name="${name}"]`);
+  const get = () => radios.find((r) => r.checked)?.value || 'rules';
+  const apply = () => {
+    const m = get();
+    $$(`[data-mode-panel^="${name}:"]`).forEach((p) => { p.hidden = p.dataset.modePanel !== `${name}:${m}`; });
+    buttons.forEach((b) => { b.dataset.needsKey = m === 'ai' ? 'yes' : 'no'; });
+    onChange?.(m);
+    paintKey();
+  };
+  radios.forEach((r) => r.addEventListener('change', apply));
+  return { get, apply };
 }
 
 // ------------------------------------------------------------------ running one request with a visible status
@@ -246,7 +269,7 @@ if (afBox) {
   };
 
   const render = (r) => {
-    const n = r.years.length, cs = checks(r);
+    const n = r.years.length, cs = checks(r), xbrl = r.mode === 'xbrl';
     const fmt = (l, v) => (v == null ? '—' : l.key === 'shares' || l.key === 'eps_r' ? n2.format(v) : n0.format(v));
     const body = [];
     let block = '';
@@ -256,28 +279,30 @@ if (afBox) {
       body.push(h('tr', {},
         h('th', { scope: 'row' }, l.label),
         ...r.years.map((_, i) => h('td', { class: `is-num${x?.values?.[i] == null ? ' as-null' : ''}` }, fmt(l, x?.values?.[i] ?? null))),
-        h('td', { class: 'as-src' }, x ? [h('span', {}, x.caption ? `“${x.caption}”` : ''), h('small', {}, x.where), x.note ? h('small', { class: 'as-note' }, x.note) : ''] : h('small', { class: 'as-note' }, 'Not returned.'))));
+        h('td', { class: 'as-src' }, x ? [x.derived ? h('span', { class: 'as-badge is-na' }, 'Worked out') : h('span', { class: xbrl ? 'as-tag' : '' }, x.caption ? (xbrl ? x.caption : `“${x.caption}”`) : ''), h('small', {}, x.where), x.note ? h('small', { class: 'as-note' }, x.note) : ''] : h('small', { class: 'as-note' }, 'Not returned.'))));
     }
     const bad = cs.some((c) => c.cells.includes('Check')), missing = INPUT_LINES.some((l) => (r.lines.find((y) => y.key === l.key)?.values || [null]).some((v) => v == null));
     out.replaceChildren(
       h('h3', {}, `${r.company.name || 'Company'}${r.company.ticker ? ` (${r.company.ticker})` : ''}: ${n} fiscal year${n === 1 ? '' : 's'} read`),
-      h('p', { class: 'field-hint' }, `The filing prints figures ${r.company.units || 'in its own units'}. Everything below is in ${r.company.currency || 'USD'} millions, as the template expects.`),
-      n < 5 ? h('p', { class: 'hw-tip is-warn' }, h('strong', {}, `Only ${n} of 5 years. `), 'A 10-K has three years of income and cash flow and two balance sheets. Add the 10-K from two years earlier (and, for the oldest balance sheet, the one from three or four years earlier) and run again. Until then the older columns are left blank, and the template’s growth rates for those years will show errors.') : '',
+      xbrl ? h('p', { class: 'field-hint' }, `From SEC EDGAR’s company facts for CIK ${r.source.cik}, read on ${r.source.retrieved}: the company’s own XBRL tags, the latest filed figure for each year, converted to ${r.company.currency || 'USD'} millions. Filings: `,
+        r.source.filings.flatMap((f, i) => [i ? ', ' : '', f.url ? h('a', { href: f.url, rel: 'noopener', target: '_blank' }, `FY${f.fy} ${f.form}`) : `FY${f.fy} ${f.form}`, f.filed ? ` (filed ${f.filed})` : '']), '.')
+        : h('p', { class: 'field-hint' }, `The filing prints figures ${r.company.units || 'in its own units'}. Everything below is in ${r.company.currency || 'USD'} millions, as the template expects.`),
+      n < 5 ? h('p', { class: 'hw-tip is-warn' }, h('strong', {}, `Only ${n} of 5 years. `), xbrl ? 'The company has fewer than five years of tagged annual figures. The older columns are left blank, and the template’s growth rates for those years will show errors.' : 'A 10-K has three years of income and cash flow and two balance sheets. Add the 10-K from two years earlier (and, for the oldest balance sheet, the one from three or four years earlier) and run again. Until then the older columns are left blank, and the template’s growth rates for those years will show errors.') : '',
       h('div', { class: 'hw-table table-scroll' }, h('table', { class: 'data-table as-table' },
-        h('caption', {}, 'Figures as read from the files you picked. Open the filing at the place shown and check each line before you rely on it.'),
-        h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Line'), ...r.years.map((y) => h('th', { scope: 'col', class: 'is-num' }, `FY${y.fy}`)), h('th', { scope: 'col' }, 'In the filing'))),
+        h('caption', {}, xbrl ? 'Figures as tagged by the company. “Worked out” lines are a remainder, not a tagged figure. Check a few lines against the filing before you rely on them.' : 'Figures as read from the files you picked. Open the filing at the place shown and check each line before you rely on it.'),
+        h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Line'), ...r.years.map((y) => h('th', { scope: 'col', class: 'is-num' }, `FY${y.fy}`)), h('th', { scope: 'col' }, xbrl ? 'XBRL tag and filing' : 'In the filing'))),
         h('tbody', {}, body))),
       h('h3', {}, 'The template’s four checks, worked out here'),
       h('div', { class: 'hw-table table-scroll' }, h('table', { class: 'data-table as-table' },
         h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Check'), ...r.years.map((y) => h('th', { scope: 'col' }, `FY${y.fy}`)))),
         h('tbody', {}, cs.map((c) => h('tr', {}, h('th', { scope: 'row' }, c.label, c.hint && c.cells.includes('Check') ? h('small', { class: 'as-note' }, c.hint) : ''), ...c.cells.map((v) => h('td', {}, h('span', { class: `as-badge is-${v === 'OK' ? 'ok' : v === 'Check' ? 'bad' : 'na'}` }, v)))))))),
-      bad || missing ? h('p', { class: 'hw-tip is-warn' }, h('strong', {}, bad ? 'A check does not reconcile. ' : 'Some figures were not found. '), 'Fix those lines by hand from the filing before you use the model. The download below still works; the same checks are on the Inputs sheet.') : h('p', { class: 'hw-tip is-good' }, h('strong', {}, 'All four checks reconcile in every year. '), 'That shows the lines add up to the reported totals. It does not show each one was read from the right place, so spot-check a few against the filing.'),
-      r.warnings?.length ? h('div', { class: 'hw-tip' }, h('strong', {}, 'Notes from the read'), h('ul', {}, r.warnings.map((w) => h('li', {}, w)))) : '',
+      bad || missing ? h('p', { class: 'hw-tip is-warn' }, h('strong', {}, bad ? 'A check does not reconcile. ' : 'Some figures were not found. '), 'Fix those lines by hand from the filing before you use the model. The download below still works; the same checks are on the Inputs sheet.') : h('p', { class: 'hw-tip is-good' }, h('strong', {}, 'All four checks reconcile in every year. '), xbrl ? 'The first two are bound to: the two “worked out” lines are defined as whatever makes them hold. The balance sheet check is a real test of the tagged totals. Spot-check a few lines against the filing.' : 'That shows the lines add up to the reported totals. It does not show each one was read from the right place, so spot-check a few against the filing.'),
+      r.warnings?.length ? h('div', { class: 'hw-tip' }, h('strong', {}, xbrl ? 'Notes' : 'Notes from the read'), h('ul', {}, r.warnings.map((w) => h('li', {}, w)))) : '',
       h('div', { class: 'as-actions' },
         h('button', { class: 'btn btn-primary', type: 'button', id: 'af-download' }, 'Download the template with these numbers'),
         h('button', { class: 'btn btn-secondary', type: 'button', id: 'af-copy' }, 'Copy the numbers for Excel')),
       h('p', { class: 'field-hint', id: 'af-action-note' }, 'Copy gives the block for Inputs!D25:H60: click cell D25 on the Inputs sheet and paste.'),
-      h('div', { class: 'hw-tip is-warn' }, h('strong', {}, 'Still Costco’s in the downloaded file: '), 'the share price, 52-week range, beta, risk-free rate, equity risk premium, credit spread and dividend (Inputs rows 12–20), the monthly prices on Beta, the peers on Multiples, the store drivers on Top-down, every driver on Assumptions, and the Risks. A 10-K does not contain them. Replace each one by following the guide, or the target price will mix two companies.'));
+      h('div', { class: 'hw-tip is-warn' }, h('strong', {}, 'Still Costco’s in the downloaded file: '), (xbrl ? 'the exchange and sector (Inputs rows 7–8), ' : '') + 'the share price, 52-week range, beta, risk-free rate, equity risk premium, credit spread and dividend (Inputs rows 12–20), the monthly prices on Beta, the peers on Multiples, the store drivers on Top-down, every driver on Assumptions, and the Risks. A 10-K does not contain them. Replace each one by following the guide, or the target price will mix two companies.'));
     $('#af-download').addEventListener('click', async (e) => {
       const btn = e.currentTarget, note = $('#af-action-note');
       btn.disabled = true;
@@ -314,12 +339,54 @@ if (afBox) {
     out.hidden = false;
     out.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
+  // ---- without a key: SEC's tagged company facts
+  const secStatus = $('#sec-status'), secHits = $('#sec-hits');
+  const say = (state, ...nodes) => { secStatus.hidden = false; secStatus.dataset.state = state; secStatus.replaceChildren(...nodes); };
+  const useFacts = (json) => {
+    const r = factsToInputs(json);
+    if (r.error) { say('error', h('strong', {}, r.error)); return; }
+    last = r;
+    render(r);
+    out.hidden = false;
+    say('done', h('strong', {}, `Read ${r.years.length} fiscal years for ${r.company.name}. Nothing was sent anywhere.`));
+    out.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
+  const offer = (hit) => {
+    const url = factsUrl(hit.cik);
+    secHits.replaceChildren(h('p', { class: 'hw-tip' }, h('strong', {}, `${hit.name}${hit.ticker ? ` (${hit.ticker})` : ''}. `),
+      h('a', { href: url, target: '_blank', rel: 'noopener' }, 'Open its company facts on sec.gov'), `, save that page as a .json file, and pick it below. The file is CIK${String(hit.cik).padStart(10, '0')}.json.`));
+  };
+  const choose = async (hit) => {
+    say('busy', h('strong', {}, 'Asking sec.gov directly…'));
+    try { useFacts(await fetchFacts(hit.cik)); secHits.replaceChildren(); }
+    catch { secStatus.hidden = true; offer(hit); }   // the usual case: SEC's data API does not allow requests from other sites
+  };
+  $('#sec-find').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = $('#sec-q').value.trim();
+    if (!q) return;
+    const hits = lookupTicker(q);
+    secStatus.hidden = true;
+    if (!hits.length) { secHits.replaceChildren(h('p', { class: 'hw-tip' }, h('strong', {}, 'Not in the built-in list of 160 large companies. '), 'Find the company on ', h('a', { href: companySearchUrl(q), target: '_blank', rel: 'noopener' }, 'EDGAR’s company search'), ', copy its CIK number, and type that number here.')); return; }
+    if (hits.length === 1) { choose(hits[0]); return; }
+    secHits.replaceChildren(h('ul', { class: 'as-hits', role: 'list' }, hits.map((x) => h('li', {}, h('button', { type: 'button', class: 'btn btn-secondary', onclick: () => choose(x) }, `${x.ticker} · ${x.name}`)))));
+  });
+  $('#sec-file').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    let json;
+    try { json = JSON.parse((await f.text()).replace(/^\uFEFF/, '')); }
+    catch { say('error', h('strong', {}, 'This file is not JSON. '), 'If your browser saved the page as .html or .txt with extra markup, save it again and choose “All files” or “Page source”, keeping the .json name.'); e.target.value = ''; return; }
+    e.target.value = '';
+    useFacts(json);
+  });
+  modes('af-mode', { buttons: [run] }).apply();
   // for tests in the browser console: SI_ASSIST.renderAutofill(result)
-  globalThis.SI_ASSIST = { ...(globalThis.SI_ASSIST || {}), renderAutofill: (r) => { last = r; render(r); out.hidden = false; }, cellMap, last: () => last };
+  globalThis.SI_ASSIST = { ...(globalThis.SI_ASSIST || {}), renderAutofill: (r) => { last = r; render(r); out.hidden = false; }, useFacts, cellMap, last: () => last };
 }
 
 // ====================================================================== 2. Report coach
-const CO_SECTIONS = ['First page: rating, target price, current price, upside and a short thesis', 'Business description', 'Industry overview and competitive positioning', 'Investment summary (thesis)', 'Valuation', 'Financial analysis', 'Investment risks', 'Environmental, social and governance', 'Sources under every table and chart'];
+const CO_SECTIONS = SECTION_NAMES;   // the same nine in both modes
 const CO_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['summary', 'sections', 'findings', 'strengths'],
   properties: {
@@ -362,18 +429,21 @@ Order findings by severity: must_fix (wrong or contradictory numbers, a missing 
 const coBox = $('#coach');
 if (coBox) {
   const run = $('#co-run'), out = $('#co-out');
-  const both = () => { const ok = [...report.ok(), ...model.ok()]; estimate($('#co-est'), ok, 5000); setReady(run, report.ok().length > 0); };
+  const both = () => { const ok = [...report.ok(), ...model.ok()]; if (mode.get() === 'ai') estimate($('#co-est'), ok, 5000); else $('#co-est').textContent = ''; setReady(run, report.ok().length > 0); };
+  const mode = modes('co-mode', { buttons: [run], onChange: () => both() });
   const report = picker({ input: $('#co-report'), list: $('#co-report-list'), accept: /\.(pdf|docx|txt|md)$/i, onChange: () => both() });
   const model = picker({ input: $('#co-model'), list: $('#co-model-list'), accept: /\.(xlsx|xlsm|xls)$/i, onChange: () => both() });
   setReady(run, false);
   const go = runner({ button: run, stop: $('#co-stop'), status: $('#co-status'), cost: $('#co-cost') });
   const SEV = { must_fix: 'Must fix', should_fix: 'Should fix', consider: 'Consider' };
   const KIND = { number_mismatch: 'Number doesn’t match the model', missing_source: 'Source missing', unsupported_assumption: 'Assumption not supported', structure: 'Structure', clarity: 'Clarity' };
-  const render = (r, hadModel) => {
+  const render = (r, hadModel, why = '') => {
+    const rules = r.mode === 'rules';
     out.replaceChildren(
       h('h3', {}, 'Where the draft stands'),
       h('p', {}, r.summary),
-      hadModel ? '' : h('p', { class: 'hw-tip is-warn' }, h('strong', {}, 'No workbook was provided. '), 'Numbers were only checked against each other inside the report. Add your model to have each figure checked against its cell.'),
+      rules ? h('p', { class: 'hw-tip' }, h('strong', {}, 'Checked by fixed rules in your browser; nothing was sent anywhere. '), 'Rules match words and numbers. A figure is only found when it sits next to its name, and a rule cannot tell a good argument from a bad one, so treat each finding as a place to look.') : '',
+      hadModel ? '' : h('p', { class: 'hw-tip is-warn' }, h('strong', {}, why || 'No workbook was provided. '), 'Numbers were only checked against each other inside the report. Add your model to have each figure checked against its cell.'),
       h('h3', {}, 'Sections'),
       h('ul', { class: 'as-sections', role: 'list' }, r.sections.map((sx) => h('li', { dataset: { status: sx.status } }, h('span', { class: `as-badge is-${sx.status === 'present' ? 'ok' : sx.status === 'thin' ? 'na' : 'bad'}` }, sx.status === 'present' ? 'Present' : sx.status === 'thin' ? 'Thin' : 'Missing'), h('strong', {}, sx.section), sx.note ? h('small', {}, sx.note) : ''))),
       h('h3', {}, `${r.findings.length} finding${r.findings.length === 1 ? '' : 's'}`),
@@ -384,19 +454,33 @@ if (coBox) {
         f.model_ref ? h('p', { class: 'as-ref' }, h('span', {}, 'In your model: '), h('code', {}, f.model_ref)) : '',
         f.question ? h('p', { class: 'as-q' }, f.question) : ''))) : h('p', {}, 'Nothing to flag.'),
       r.strengths?.length ? h('div', { class: 'hw-tip is-good' }, h('strong', {}, 'What already works'), h('ul', {}, r.strengths.map((sx) => h('li', {}, sx)))) : '',
-      h('p', { class: 'field-hint' }, 'The coach can miss things and can be wrong. It checks form and consistency; it has no view on whether your rating is right.'));
+      h('p', { class: 'field-hint' }, rules ? 'These rules miss things and flag some that are fine. They check form and consistency, and have no view on whether your rating is right.' : 'The coach can miss things and can be wrong. It checks form and consistency; it has no view on whether your rating is right.'));
     out.hidden = false;
     out.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
   run.addEventListener('click', async () => {
     const rep = report.ok()[0], mod = model.ok()[0];
     if (!rep) return;
+    if (mode.get() === 'rules') {
+      const st = $('#co-status');
+      st.hidden = false; $('#co-cost').hidden = true;
+      if (rep.kind === 'pdf') { st.dataset.state = 'error'; st.replaceChildren(h('strong', {}, 'A PDF can’t be read without a model. '), 'Pick the Word (.docx) or text version of the draft, or switch to the Claude mode.'); return; }
+      try {
+        const m = mod ? readModelFigures(await loadXLSX(ROOT), mod.bytes) : null;
+        const usable = !!(m && m.isValuation && !m.stale);
+        const why = !m ? '' : !m.isValuation ? 'This workbook is not the valuation template (it has no Summary, WACC, DCF and Inputs sheets). ' : m.stale ? 'The workbook has formulas but no calculated values: open it in Excel, save, and pick it again. ' : '';
+        render(checkReport(rep.text, m), usable, why);
+        st.dataset.state = 'done'; st.replaceChildren(h('strong', {}, 'Done. Nothing was sent anywhere.'));
+      } catch (e) { st.dataset.state = 'error'; st.replaceChildren(h('strong', {}, e instanceof Error ? e.message : 'Something went wrong.')); }
+      return;
+    }
     const content = [];
     if (mod) content.push({ type: 'text', text: 'The student’s workbook. Each cell is ADDRESS=value, with its formula in braces.' }, mod.block);
     content.push({ type: 'text', text: 'The student’s draft report:' }, rep.block, { type: 'text', text: `Review the draft${mod ? ' against the workbook' : ''}. The required sections are:\n${CO_SECTIONS.map((x) => `- ${x}`).join('\n')}` });
     const res = await go((signal, note) => ask({ system: CO_SYSTEM, schema: CO_SCHEMA, effort: 'high', maxTokens: 32000, signal, messages: [{ role: 'user', content }], onThinking: note.thinking, onText: (t) => note.stage(`Writing the review… ${n0.format(t.length)} characters,`) }));
     if (res) render(res.json, !!mod);
   });
+  mode.apply();
   globalThis.SI_ASSIST = { ...(globalThis.SI_ASSIST || {}), renderCoach: render };
 }
 
@@ -420,7 +504,78 @@ Style: plain and direct, under 150 words a turn. Light Markdown only (bold, shor
 const tuBox = $('#tutor');
 if (tuBox) {
   const log = $('#tu-log'), input = $('#tu-input'), send = $('#tu-send'), start = $('#tu-start'), total = $('#tu-cost');
-  const model = picker({ input: $('#tu-model'), list: $('#tu-model-list'), accept: /\.(xlsx|xlsm|xls)$/i, onChange: (it) => estimate($('#tu-est'), it.filter((f) => !f.error), 600) });
+  const qz = $('#qz');
+  const est = () => { if (mode.get() === 'ai') estimate($('#tu-est'), model.ok(), 600); else $('#tu-est').textContent = ''; };
+  const model = picker({ input: $('#tu-model'), list: $('#tu-model-list'), accept: /\.(xlsx|xlsm|xls)$/i, onChange: () => est() });
+  const mode = modes('tu-mode', { buttons: [start], onChange: (m) => { start.textContent = m === 'ai' ? 'Start a chat' : 'Start a quiz'; if (m === 'ai') qz.hidden = true; else $('#tu-chat').hidden = true; est(); } });
+  setReady(start, true);
+
+  // ---- without a key: eight templated questions, marked by formula
+  async function quiz() {
+    const mod = model.ok()[0];
+    let m = null, note = '';
+    if (mod) {
+      try { m = readModelFigures(await loadXLSX(ROOT), mod.bytes); } catch { m = null; }
+      if (!m?.isValuation) { note = 'This workbook is not the valuation template, so the questions use practice numbers.'; m = null; }
+      else if (m.stale) { note = 'The workbook has formulas but no calculated values, so the questions use practice numbers. Open it in Excel, save, and pick it again to be asked about your own figures.'; m = null; }
+    }
+    const qs = buildQuiz(m, { topic: $('#tu-topic').selectedOptions[0].dataset.topic || '', count: 8, seed: (Date.now() % 100000) + 1 });
+    const obs = observations(m);
+    let i = 0, score = 0;
+    const missed = [];
+    const head = h('div', { class: 'as-quiz-head' });
+    const card = h('div', { class: 'as-card' });
+    qz.replaceChildren(
+      note ? h('p', { class: 'hw-tip is-warn' }, note) : '',
+      obs.length ? h('div', { class: 'hw-tip' }, h('strong', {}, 'Worth a look in your model before you start'), h('ul', {}, obs.map((o) => h('li', {}, h('code', {}, o.ref), ' ', o.text)))) : '',
+      head, card);
+    qz.hidden = false;
+    const show = () => {
+      const q = qs[i];
+      if (!q) {
+        head.textContent = '';
+        card.replaceChildren(h('h3', { tabindex: '-1' }, `${score} of ${qs.length} right`),
+          missed.length ? h('div', {}, h('p', {}, 'Go back over:'), h('ul', {}, missed.map((x) => h('li', {}, `${x.topicName}: ${x.hint}`)))) : h('p', {}, 'Every one right. Try a single topic, or the tutor chat for questions in your own words.'),
+          h('div', { class: 'as-actions' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: quiz }, 'Another set')));
+        $('h3', card).focus();
+        return;
+      }
+      head.textContent = `Question ${i + 1} of ${qs.length} · ${q.topicName} · ${q.own ? 'your numbers' : 'practice numbers'}`;
+      const fb = h('div', { class: 'as-fb', role: 'status' });
+      const hint = h('p', { class: 'field-hint', hidden: true }, q.hint);
+      let field, done = false;
+      if (q.kind === 'mc') field = h('fieldset', { class: 'as-choices' }, h('legend', { class: 'visually-hidden' }, 'Choose one'), q.choices.map((c, k) => h('label', {}, h('input', { type: 'radio', name: `qz-${i}`, value: String(k) }), h('span', {}, c))));
+      else field = h('div', { class: 'field as-answer' }, h('label', { for: 'qz-in' }, `Your answer${q.unit ? ` (${q.unit})` : ''}`), h('input', { class: 'input', id: 'qz-in', type: 'text', inputmode: 'decimal', autocomplete: 'off' }));
+      const check = h('button', { class: 'btn btn-primary', type: 'submit' }, 'Check');
+      const next = h('button', { class: 'btn btn-primary', type: 'button', hidden: true, onclick: () => { i++; show(); } }, i === qs.length - 1 ? 'See the score' : 'Next question');
+      const form = h('form', { class: 'as-q-form', autocomplete: 'off' },
+        h('p', { class: 'as-prompt', tabindex: '-1' }, q.prompt),
+        q.refs.length ? h('p', { class: 'field-hint' }, 'From your workbook: ', q.refs.flatMap((r, k) => [k ? ', ' : '', h('code', {}, r)])) : '',
+        field, hint,
+        h('div', { class: 'as-actions' }, check, h('button', { class: 'btn btn-secondary', type: 'button', onclick: () => { hint.hidden = false; } }, 'Hint'), next),
+        fb);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (done) return;
+        const given = q.kind === 'mc' ? $('input:checked', field)?.value : $('input', field).value;
+        if (given == null) { fb.replaceChildren(h('p', { class: 'as-err' }, 'Choose one of the four.')); return; }
+        const res = mark(q, given);
+        if (res.invalid) { fb.replaceChildren(h('p', { class: 'as-err' }, 'Type a number.')); return; }
+        done = true;
+        if (res.ok) score++; else missed.push(q);
+        $$('input', field).forEach((x) => { x.disabled = true; });
+        check.hidden = true; next.hidden = false;
+        fb.dataset.ok = res.ok ? '1' : '0';
+        fb.replaceChildren(h('p', {}, h('strong', {}, res.ok ? 'Right. ' : `Not quite. The answer is ${res.right}. `), q.explain), q.inModel ? h('p', { class: 'field-hint' }, q.inModel) : '');
+        next.focus();
+      });
+      card.replaceChildren(form);
+      if (i > 0) $('.as-prompt', card).focus();
+    };
+    show();
+    qz.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
   let messages = [], spent = 0, ctl = null, busy = false;
   const setBusy = (b) => { busy = b; [send, start].forEach((x) => { x.dataset.busy = b ? '1' : '0'; }); $('#tu-stop').hidden = !b; paintKey(); };
   const bubble = (who, node) => { const el = h('div', { class: `as-msg is-${who}` }, h('span', { class: 'as-who' }, who === 'you' ? 'You' : 'Tutor'), h('div', { class: 'as-msg-body' }, node)); log.append(el); log.scrollTop = log.scrollHeight; return $('.as-msg-body', el); };
@@ -447,6 +602,8 @@ if (tuBox) {
     } finally { setBusy(false); input.focus(); }
   }
   start.addEventListener('click', () => {
+    if (mode.get() === 'rules') { quiz(); return; }
+    qz.hidden = true;
     const mod = model.ok()[0], topic = $('#tu-topic').value, label = $('#tu-topic').selectedOptions[0].textContent;
     messages = []; spent = 0; log.replaceChildren(); total.hidden = true;
     const ask1 = `Quiz me${topic ? ` on ${topic}` : ''}. ${mod ? 'Use my workbook.' : 'I have not attached a workbook.'}`;
@@ -456,6 +613,7 @@ if (tuBox) {
   const submit = () => { const t = input.value.trim(); if (!t || busy || !messages.length) return; input.value = ''; turn([{ type: 'text', text: t }], t); };
   send.addEventListener('click', submit);
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
+  mode.apply();
 }
 
 paintKey();

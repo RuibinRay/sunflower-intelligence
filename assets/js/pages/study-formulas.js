@@ -1,7 +1,7 @@
 // study-formulas.js — filter the formula library by words and, with ?course=f01, by course.
-import { initSite } from '../core/site.js?v=39';
-import { $, $$, debounce } from '../core/dom.js?v=39';
-import { scrollersFocusable } from '../study/common.js?v=39';
+import { initSite } from '../core/site.js?v=42';
+import { $, $$, debounce } from '../core/dom.js?v=42';
+import { scrollersFocusable } from '../study/common.js?v=42';
 
 initSite();
 scrollersFocusable();

@@ -1,14 +1,14 @@
 // learn.js — the Learn room: adaptive placement (IRT), practice by mastery (BKT) and spaced review (HLR).
-import { initSite, syncRanges } from '../core/site.js?v=39';
-import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=39';
-import * as F from '../core/format.js?v=39';
-import { lineChart, tableTwin } from '../core/charts.js?v=39';
-import * as L from '../core/learn.js?v=39';
-import { SKILLS, ITEMS } from '../data/learn-items.js?v=39';
-import { LESSON_META } from '../data/lessons/meta.js?v=39';
+import { initSite, syncRanges } from '../core/site.js?v=42';
+import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=42';
+import * as F from '../core/format.js?v=42';
+import { lineChart, tableTwin } from '../core/charts.js?v=42';
+import * as L from '../core/learn.js?v=42';
+import { SKILLS, ITEMS } from '../data/learn-items.js?v=42';
+import { LESSON_META } from '../data/lessons/meta.js?v=42';
 // The skills check lives at learn/practise/, two levels below the site root.
 const ROOT = '../../';
-import { DAY, ITEM, SKILL, loadState, saveState, clearState, updateTheta as thetaOf, questionCard as card, meter, button, listWords, durationWords, lessonHref, toolHref, nextLesson } from './learn-common.js?v=39';
+import { DAY, ITEM, SKILL, loadState, saveState, clearState, updateTheta as thetaOf, questionCard as card, meter, button, listWords, durationWords, lessonHref, toolHref, nextLesson } from './learn-common.js?v=42';
 
 initSite();
 const LESSON = Object.fromEntries(LESSON_META.map((m) => [m.id, m]));
