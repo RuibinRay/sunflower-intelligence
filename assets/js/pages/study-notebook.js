@@ -1,8 +1,8 @@
 // study-notebook.js — bookmarks, notes, and moving progress between browsers (download, load, clear).
-import { initSite } from '../core/site.js?v=41';
-import { $, h, download } from '../core/dom.js?v=41';
-import * as P from '../study/progress.js?v=41';
-import { describe } from '../study/common.js?v=41';
+import { initSite } from '../core/site.js?v=42';
+import { $, h, download } from '../core/dom.js?v=42';
+import * as P from '../study/progress.js?v=42';
+import { describe } from '../study/common.js?v=42';
 
 initSite();
 const root = document.body.dataset.root;

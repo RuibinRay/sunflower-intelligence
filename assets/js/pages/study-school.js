@@ -1,9 +1,9 @@
 // study-school.js — a school page: progress on each ready course card, and progress marks on the suggested order.
-import { initSite } from '../core/site.js?v=41';
-import { $$, h } from '../core/dom.js?v=41';
-import * as P from '../study/progress.js?v=41';
-import { pct } from '../study/common.js?v=41';
-import { MAP } from '../data/study/map.js?v=41';
+import { initSite } from '../core/site.js?v=42';
+import { $$, h } from '../core/dom.js?v=42';
+import * as P from '../study/progress.js?v=42';
+import { pct } from '../study/common.js?v=42';
+import { MAP } from '../data/study/map.js?v=42';
 
 initSite();
 function paint() {

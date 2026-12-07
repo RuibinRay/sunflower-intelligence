@@ -1,6 +1,6 @@
-// site.js — behaviour shared by every page: rooms menu, motion switch, arrival through the portal.
-import { $, $$, store } from './dom.js?v=41';
-import { arrive, reset, leave } from './portal.js?v=41';
+// site.js — behaviour shared by every page: rooms menu, site search, motion switch, arrival through the portal.
+import { $, $$, store } from './dom.js?v=42';
+import { arrive, reset, leave } from './portal.js?v=42';
 
 const root = document.documentElement;
 
@@ -44,6 +44,21 @@ function initMenu() {
   matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches) set(false); });
 }
 
+/** The header's search button, and Ctrl or Cmd + K from anywhere. The search itself loads on first use. */
+function initSearch() {
+  const btn = $('.search-btn');
+  const open = (from) => import('./search.js?v=42').then((m) => m.openSearch(from)).catch(() => {});
+  if (btn) {
+    btn.hidden = false;
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+    btn.title = `Search the site (${mac ? '⌘' : 'Ctrl'} K)`;
+    btn.addEventListener('click', () => open(btn));
+  }
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') { e.preventDefault(); open(btn || document.activeElement); }
+  });
+}
+
 /** Links marked data-portal open through the petal portal (plain clicks only; new-tab clicks stay native). */
 export function initPortalLinks(scope = document) {
   $$('a[data-portal]', scope).forEach((a) => a.addEventListener('click', (e) => {
@@ -80,6 +95,7 @@ export function initSite() {
   syncRanges();
   initMotion();
   initMenu();
+  initSearch();
   initPortalLinks();
   fitCanvas();
   $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });

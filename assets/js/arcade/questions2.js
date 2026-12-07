@@ -3,10 +3,10 @@
 // running the code on minipandas, formula answers from the site's spreadsheet engine, and JavaScript answers
 // from running the snippet. Each maker returns { prompt, code, lang, table, answer, wrong, why } or null to skip.
 //   PANDAS_Q, SHEET_Q, JS_Q: [{ gen, topic }]     CATCH2: more rounds for Syntax Catcher
-import { parse, exec } from './minipy.js?v=41';
-import { pandasModule } from './minipandas.js?v=41';
-import { jsCore } from './levels2.js?v=41';
-import { Sheet, evaluate, display, shiftFormula } from '../core/sheet.js?v=41';
+import { parse, exec } from './minipy.js?v=42';
+import { pandasModule } from './minipandas.js?v=42';
+import { jsCore } from './levels2.js?v=42';
+import { Sheet, evaluate, display, shiftFormula } from '../core/sheet.js?v=42';
 
 const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
 const pick = (r, list) => list[Math.floor(r() * list.length)];

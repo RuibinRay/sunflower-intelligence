@@ -1,12 +1,12 @@
 // marketing-growth.js — unit economics and A/B tests.
-import { initSite, syncRanges } from '../core/site.js?v=41';
-import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=41';
-import * as F from '../core/format.js?v=41';
-import * as S from '../core/stats.js?v=41';
-import { parseTable, isNumeric } from '../core/csv.js?v=41';
-import { barChart, scatter, tableTwin, Tooltip, lineChart } from '../core/charts.js?v=41';
-import { unitEconomics, readUnitEconomics, PRESETS } from '../core/saas.js?v=41';
-import { compareRates, sampleSize } from '../core/abtest.js?v=41';
+import { initSite, syncRanges } from '../core/site.js?v=42';
+import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=42';
+import * as F from '../core/format.js?v=42';
+import * as S from '../core/stats.js?v=42';
+import { parseTable, isNumeric } from '../core/csv.js?v=42';
+import { barChart, scatter, tableTwin, Tooltip, lineChart } from '../core/charts.js?v=42';
+import { unitEconomics, readUnitEconomics, PRESETS } from '../core/saas.js?v=42';
+import { compareRates, sampleSize } from '../core/abtest.js?v=42';
 initSite();
 
 const DAY = 86400000;
