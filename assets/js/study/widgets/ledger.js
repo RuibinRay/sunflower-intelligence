@@ -3,9 +3,9 @@
 // The journal sits beside the T-accounts. "Post next entry" posts one entry, fills in its posting references and
 // marks where each line lands; the trial balance updates. In balance mode the balances stay hidden until the
 // student has worked each one out (after every entry is posted).
-import { h } from '../../core/dom.js?v=42';
-import { verdict } from '../../core/ui.js?v=42';
-import * as U from '../labs/accounting-ui.js?v=42';
+import { h } from '../../core/dom.js?v=43';
+import { verdict } from '../../core/ui.js?v=43';
+import * as U from '../labs/accounting-ui.js?v=43';
 
 const { A } = U;
 

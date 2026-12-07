@@ -212,6 +212,7 @@ export function homePage({ courses, glossary, formulas, featured }) {
           <li><a href="formulas/"><b>Formulas</b><span>${formulas.length} formulas with every symbol and unit defined.</span></a></li>
           <li><a href="review/"><b>Review</b><span class="tk-review">Flashcards and the questions you missed, brought back when they’re due.</span></a></li>
           <li><a href="notebook/"><b>Notebook</b><span>Your notes and bookmarks, and moving your progress to another browser.</span></a></li>
+          <li><a href="data-sources/"><b>Data sources</b><span>Where to get finance, analytics and marketing data: 45 sources, what each costs and how to get it.</span></a></li>
           <li><a href="lessons/"><b>Plates</b><span>Nineteen short lessons on the ideas behind the site’s tools.</span></a></li>
           <li><a href="practise/"><b>Skills check</b><span>An adaptive placement check and practice across those nineteen skills.</span></a></li>
           <li><a href="curriculum/"><b>Curriculum</b><span>All ${catalog.COURSES.length} courses, their prerequisites and what is built.</span></a></li>

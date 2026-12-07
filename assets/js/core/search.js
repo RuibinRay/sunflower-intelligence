@@ -1,6 +1,6 @@
 // search.js — the header's site search: one box over every room, tool and Learn page.
 // Loaded on first use by site.js. The index is assets/js/data/site-index.json, written by tools/chrome.mjs.
-import { h } from './dom.js?v=42';
+import { h } from './dom.js?v=43';
 
 const ROOT = new URL('../../../', import.meta.url);
 const VERSION = new URL(import.meta.url).search;

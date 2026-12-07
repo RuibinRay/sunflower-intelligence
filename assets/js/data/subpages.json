@@ -227,6 +227,13 @@
       "group": "Reference"
     },
     {
+      "slug": "data-sources",
+      "name": "Data sources",
+      "blurb": "Where and how to get data: 45 finance, business analytics and marketing sources, from SEC EDGAR and FRED to Kaggle, Google Trends and Apify, with cost and access for each.",
+      "tools": [],
+      "group": "Reference"
+    },
+    {
       "slug": "lessons",
       "name": "Plates",
       "blurb": "Nineteen short lessons on the ideas behind the site’s tools.",
