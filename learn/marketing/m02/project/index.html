@@ -15,10 +15,10 @@
   <script>try{var p=JSON.parse(sessionStorage.getItem('si:portal')||'null');if(p&&Date.now()-p.t<6000&&p.url===location.pathname){document.documentElement.classList.add('is-arriving');document.documentElement.style.setProperty('--arrive',p.color)}}catch(e){}try{if(localStorage.getItem('si:outline')==='closed')document.documentElement.classList.add('outline-closed')}catch(e){}</script>
   <link rel="preload" href="../../../../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../../assets/css/base.css?v=39">
-  <link rel="stylesheet" href="../../../../assets/css/rooms.css?v=39">
-  <link rel="stylesheet" href="../../../../assets/css/study.css?v=39">
-  <link rel="stylesheet" href="../../../../assets/css/lab-mix.css?v=39">
+  <link rel="stylesheet" href="../../../../assets/css/base.css?v=40">
+  <link rel="stylesheet" href="../../../../assets/css/rooms.css?v=40">
+  <link rel="stylesheet" href="../../../../assets/css/study.css?v=40">
+  <link rel="stylesheet" href="../../../../assets/css/lab-mix.css?v=40">
 </head>
 <body class="room room--learn room--sub room--study school--marketing page--project" data-root="../../../../" data-course="m02" data-slug="project">
   <a class="skip-link" href="#ledger">Skip to the project</a>
@@ -30,12 +30,15 @@
         <li><a href="../../../../finance/">Finance</a></li>
         <li><a href="../../../../analytics/">Business analytics</a></li>
         <li><a href="../../../../marketing/">Marketing</a></li>
-        <li><a href="../../../../models/">How I build the models</a></li>
-        <li><a href="../../../../contact/">Contact</a></li>
         <li><a href="../../../../learn/" aria-current="page">Learn</a></li>
+        <li><a href="../../../../models/" title="How I build the models">Models</a></li>
+        <li><a href="../../../../contact/">Contact</a></li>
       </ul>
     </nav>
     <div class="header-tools">
+      <button class="icon-btn search-btn" type="button" hidden aria-haspopup="dialog" aria-label="Search the site" title="Search the site">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
       <button class="icon-btn motion-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
         <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="11.8" y="4" width="3.2" height="12" rx="1" fill="currentColor"/></svg>
         <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M6 4.2v11.6c0 .7.8 1.1 1.4.7l8.6-5.8c.5-.3.5-1.1 0-1.4L7.4 3.5C6.8 3.1 6 3.5 6 4.2z" fill="currentColor"/></svg>
@@ -99,6 +102,67 @@
       <li><a class="room-link" href="../../../../models/" data-portal="#252A31"><img src="../../../../assets/img/flower-models-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>How I build the models</strong><span>The cycle of life</span></span></a></li>
       <li><a class="room-link" href="../../../../contact/" data-portal="#F6E7C1"><img src="../../../../assets/img/flower-contact-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Contact</strong><span>Gratitude and friendship</span></span></a></li>
     </ul>
+    <nav class="sitemap" aria-label="Site map">
+      <div class="sitemap-col">
+        <h3><a href="../../../../finance/">Finance</a></h3>
+        <ul role="list">
+          <li><a href="../../../../finance/valuation/">Valuation</a></li>
+          <li><a href="../../../../finance/company-intelligence/">Company Intelligence</a></li>
+          <li><a href="../../../../finance/company-valuation/">Company Valuation Studio</a></li>
+          <li><a href="../../../../finance/investment/">Investment decisions</a></li>
+          <li><a href="../../../../finance/stocks/">Stock analysis</a></li>
+          <li><a href="../../../../finance/risk/">Risk management</a></li>
+          <li><a href="../../../../finance/markets/">Bonds and options</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><a href="../../../../analytics/">Business analytics</a></h3>
+        <ul role="list">
+          <li><a href="../../../../analytics/explore/">Explore your data</a></li>
+          <li><a href="../../../../analytics/supervised/">Supervised learning</a></li>
+          <li><a href="../../../../analytics/unsupervised/">Unsupervised learning</a></li>
+          <li><a href="../../../../analytics/forecast/">Forecasting</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><a href="../../../../marketing/">Marketing</a></h3>
+        <ul role="list">
+          <li><a href="../../../../marketing/segmentation/">Market segmentation</a></li>
+          <li><a href="../../../../marketing/map/">Market map</a></li>
+          <li><a href="../../../../marketing/pricing/">Pricing</a></li>
+          <li><a href="../../../../marketing/growth/">Growth and experiments</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col sitemap-col--wide">
+        <h3><a href="../../../../learn/" aria-current="true">Learn</a></h3>
+        <ul role="list">
+          <li><a href="../../../../learn/finance/">Finance & Accounting</a></li>
+          <li><a href="../../../../learn/analytics/">Business Analytics</a></li>
+          <li><a href="../../../../learn/marketing/">Marketing & Strategy</a></li>
+          <li><a href="../../../../learn/labs/">Labs</a></li>
+          <li><a href="../../../../learn/arcade/">Arcade</a></li>
+          <li><a href="../../../../learn/review/">Review</a></li>
+          <li><a href="../../../../learn/practise/">Skills check</a></li>
+          <li><a href="../../../../learn/glossary/">Glossary</a></li>
+          <li><a href="../../../../learn/formulas/">Formulas</a></li>
+          <li><a href="../../../../learn/notebook/">Notebook</a></li>
+          <li><a href="../../../../learn/lessons/">Plates</a></li>
+          <li><a href="../../../../learn/curriculum/">Curriculum</a></li>
+          <li><a href="../../../../learn/model-guide/">Model guide</a></li>
+          <li><a href="../../../../learn/valuation-model/">Valuation model</a></li>
+          <li><a href="../../../../learn/forecasting-model/">Forecasting model</a></li>
+          <li><a href="../../../../learn/model-assistant/">Model assistant</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3>About</h3>
+        <ul role="list">
+          <li><a href="../../../../models/">How I build the models</a></li>
+          <li><a href="../../../../contact/">Contact</a></li>
+          <li><a href="../../../../">The painting</a></li>
+        </ul>
+      </div>
+    </nav>
     <div class="footer-meta">
       <p><a href="../../../../">Back to the painting</a></p>
       <p>Painting after Vincent van Gogh’s <i>Sunflowers</i> (1888–89), retouched for this site. Letters quoted from <a href="https://vangoghletters.org">vangoghletters.org</a>.</p>
@@ -106,6 +170,6 @@
     </div>
   </footer>
   <!-- /chrome:footer -->
-  <script type="module" src="../../../../assets/js/pages/study-project.js?v=39"></script>
+  <script type="module" src="../../../../assets/js/pages/study-project.js?v=40"></script>
 </body>
 </html>

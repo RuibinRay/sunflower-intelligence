@@ -5,12 +5,12 @@
 // The language model only reads, checks and asks. The valuation is still done by the workbook's formulas, the four
 // reconciliation checks below are plain arithmetic in this file, and none of the three produces a rating or a price.
 // Requests go from this browser to Anthropic with the visitor's own API key (see core/ai.js).
-import { initSite } from '../core/site.js?v=39';
-import { $, $$, h, copyText } from '../core/dom.js?v=39';
-import { ask, key, usesProxy, AiError, MODEL_NAME, estimateTokens, estimateCost, costOf, echoContent } from '../core/ai.js?v=39';
-import { readForModel, loadXLSX } from '../core/ai-files.js?v=39';
-import { patchWorkbook, excelDate } from '../core/xlsx-patch.js?v=39';
-import { INPUT_SHEET, YEAR_COLS, INFO_ROWS, INPUT_LINES } from '../data/valuation-inputs.js?v=39';
+import { initSite } from '../core/site.js?v=40';
+import { $, $$, h, copyText } from '../core/dom.js?v=40';
+import { ask, key, usesProxy, AiError, MODEL_NAME, estimateTokens, estimateCost, costOf, echoContent } from '../core/ai.js?v=40';
+import { readForModel, loadXLSX } from '../core/ai-files.js?v=40';
+import { patchWorkbook, excelDate } from '../core/xlsx-patch.js?v=40';
+import { INPUT_SHEET, YEAR_COLS, INFO_ROWS, INPUT_LINES } from '../data/valuation-inputs.js?v=40';
 
 initSite();
 const ROOT = document.body.dataset.root || '../../';
