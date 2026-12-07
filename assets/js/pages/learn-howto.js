@@ -2,8 +2,8 @@
 // Excel template. The page adds a progress tracker (kept in this browser), a screenshot viewer, copy buttons for the
 // formulas, and two small live versions of the template's arithmetic: the DCF (valuation page) and Holt-Winters
 // smoothing (forecasting page). The numbers match the workbook's; nothing is sent anywhere.
-import { initSite } from '../core/site.js?v=39';
-import { $, $$, h, s, store, copyText } from '../core/dom.js?v=39';
+import { initSite } from '../core/site.js?v=41';
+import { $, $$, h, s, store, copyText } from '../core/dom.js?v=41';
 
 initSite();
 const page = document.body.dataset.howto || 'howto';

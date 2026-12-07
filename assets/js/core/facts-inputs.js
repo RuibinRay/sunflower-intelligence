@@ -4,7 +4,7 @@
 // filing each number came from. Two lines the template defines as "everything else" (other operating expenses, and
 // interest income and other, net) are worked out as the remainder and are marked as such.
 // Pure function: the same JSON always gives the same result. US GAAP filers only.
-import { CIKS, filingIndexUrl } from './valuation-edgar.js?v=39';
+import { CIKS, filingIndexUrl } from './valuation-edgar.js?v=41';
 
 const FORMS = /^(10-K|10-K\/A|20-F|20-F\/A|40-F|40-F\/A)$/;
 const DAY = 86400000;
