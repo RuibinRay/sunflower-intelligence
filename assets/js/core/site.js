@@ -1,6 +1,6 @@
 // site.js — behaviour shared by every page: rooms menu, site search, motion switch, arrival through the portal.
-import { $, $$, store } from './dom.js?v=40';
-import { arrive, reset, leave } from './portal.js?v=40';
+import { $, $$, store } from './dom.js?v=41';
+import { arrive, reset, leave } from './portal.js?v=41';
 
 const root = document.documentElement;
 
@@ -47,7 +47,7 @@ function initMenu() {
 /** The header's search button, and Ctrl or Cmd + K from anywhere. The search itself loads on first use. */
 function initSearch() {
   const btn = $('.search-btn');
-  const open = (from) => import('./search.js?v=40').then((m) => m.openSearch(from)).catch(() => {});
+  const open = (from) => import('./search.js?v=41').then((m) => m.openSearch(from)).catch(() => {});
   if (btn) {
     btn.hidden = false;
     const mac = /Mac|iPhone|iPad/.test(navigator.platform || '');

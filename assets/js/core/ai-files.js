@@ -86,7 +86,8 @@ export function workbookToText(XLSX, u8, { maxCells = 14000 } = {}) {
   return { text: parts.join('\n\n'), sheets: wb.SheetNames, formulas, empty, cells, truncated };
 }
 
-/** Reads one picked file into { name, kind, block, chars, pdfBytes, info }. `block` is a Messages content block. */
+/** Reads one picked file into { name, kind, block, chars, pdfBytes, info, text, bytes }. `block` is a Messages content
+ *  block; `text` is the same text unwrapped and `bytes` the workbook itself, for the modes that use no model. */
 export async function readForModel(file, { root } = {}) {
   const e = ext(file.name);
   const u8 = new Uint8Array(await file.arrayBuffer());
@@ -101,5 +102,5 @@ export async function readForModel(file, { root } = {}) {
   else if (e === 'xlsx' || e === 'xlsm' || e === 'xls') { const w = workbookToText(await loadXLSX(root), u8); text = w.text; info = w; }
   else throw new Error(`${file.name}: this file type isn’t supported here.`);
   if (!text.trim()) throw new Error(`${file.name} has no readable text.`);
-  return { name: file.name, kind: e, chars: text.length, pdfBytes: 0, info, block: { type: 'text', text: `<file name="${file.name.replace(/"/g, '')}">\n${text}\n</file>` } };
+  return { name: file.name, kind: e, chars: text.length, pdfBytes: 0, info, text, bytes: /^xls/.test(e) ? u8 : null, block: { type: 'text', text: `<file name="${file.name.replace(/"/g, '')}">\n${text}\n</file>` } };
 }

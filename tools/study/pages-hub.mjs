@@ -142,7 +142,7 @@ export function homePage({ courses, glossary, formulas, featured }) {
             <ol class="path-list" role="list">${p.courses.map((id, k) => { const c = C[id]; const ready = built.has(id); return `<li class="${ready ? 'is-ready' : 'is-planned'}${k === start ? ' is-start' : ''}" data-course="${id}"><span class="pl-n" aria-hidden="true">${k + 1}</span>${ready ? `<a href="${c.school}/${id}/"><b>${c.code}</b> ${esc(c.title)}</a> ${k === start ? '<span class="start-tag">Start here</span> ' : ''}<span class="pl-status"></span>` : `<span><b>${c.code}</b> ${esc(c.title)}</span> <span class="status-chip is-planned">Planned</span>`}</li>`; }).join('')}</ol>
           </div>`;
   }).join('');
-  const labs = catalog.LABS.map((l) => `<li class="lab-card"><a href="labs/${l.id}/"><span class="lab-name">${l.name}</span><span class="lab-blurb">${esc(l.blurb)}</span><span class="lab-course">${C[l.course].code} ${esc(C[l.course].title)}</span></a></li>`).join('');
+  const labs = catalog.LABS.map((l) => `<li class="lab-card"><a href="labs/${l.id}/"><span class="lab-name">${esc(l.name)}</span><span class="lab-blurb">${esc(l.blurb)}</span><span class="lab-course">${l.course ? `${C[l.course].code} ${esc(C[l.course].title)}` : esc(l.tag)}</span></a></li>`).join('');
   const feat = featured.map((f) => `<li class="feat-card"><a href="${f.href.replace(/^learn\//, '')}"><span class="feat-code">${f.code} · lesson ${f.n}</span><span class="feat-title">${f.title}</span><span class="feat-blurb">${inline(f.blurb, {})}</span><span class="feat-meta">${f.minutes} min</span></a></li>`).join('');
   return `${head({ title: 'Learn', desc: 'Free university-level courses in financial accounting, data cleaning and the marketing mix, with labs, practice that tracks mastery, and spaced review. Progress stays in your browser.', path: 'learn/', root })}${open({ root, bodyClass: 'page--home', skip: 'Skip to the courses' })}
     <header class="canvas" aria-labelledby="room-title">
@@ -246,13 +246,13 @@ export function homePage({ courses, glossary, formulas, featured }) {
 // ---------------------------------------------------------------- labs hub
 export function labsPage({ courses }) {
   const root = '../../';
-  const cards = catalog.LABS.map((l) => `<li class="lab-card"><a href="${l.id}/"><span class="lab-name">${l.name}</span><span class="lab-blurb">${esc(l.blurb)}</span><span class="lab-course">${C[l.course].code} ${esc(C[l.course].title)}</span></a></li>`).join('');
-  return `${head({ title: 'Labs · Learn', desc: 'Interactive workbenches: an accounting lab, a data cleaning lab and a marketing mix simulator.', path: 'learn/labs/', root })}${open({ root, bodyClass: 'page--labs', skip: 'Skip to the labs' })}
-    ${roomCanvas({ root, title: 'Labs', note: 'Where you do the work: record transactions, clean a dataset, plan a product launch. Every lab is free and runs in your browser.' })}
+  const cards = catalog.LABS.map((l) => `<li class="lab-card"><a href="${l.id}/"><span class="lab-name">${esc(l.name)}</span><span class="lab-blurb">${esc(l.blurb)}</span><span class="lab-course">${l.course ? `${C[l.course].code} ${esc(C[l.course].title)}` : esc(l.tag)}</span></a></li>`).join('');
+  return `${head({ title: 'Labs · Learn', desc: 'Interactive workbenches: an accounting lab, a data cleaning lab, a marketing mix simulator and an S&P 500 forecast lab.', path: 'learn/labs/', root })}${open({ root, bodyClass: 'page--labs', skip: 'Skip to the labs' })}
+    ${roomCanvas({ root, title: 'Labs', note: 'Where you do the work: record transactions, clean a dataset, plan a product launch, test a forecast. Every lab is free and runs in your browser.' })}
 
     <div class="ledger" id="ledger">
       ${breadcrumb([['The painting', root], ['Learn', `${root}learn/`], ['Labs']])}
-      <div class="ledger-intro"><p class="lead">Each lab is built for one course and used inside its lessons, cut down to the step being taught. Here you get the whole instrument. The businesses, data and markets in them are fictional, made up so that every mistake a lab shows you is one it was designed to contain.</p></div>
+      <div class="ledger-intro"><p class="lead">Three labs are built for one course each and used inside its lessons, cut down to the step being taught. Here you get the whole instrument. The businesses, data and markets in them are fictional, made up so that every mistake a lab shows you is one it was designed to contain. The forecast lab is the exception: it runs on the real S&amp;P 500 since 1871.</p></div>
       <ul class="lab-cards lab-cards--big" role="list">${cards}</ul>
     </div>${close({ root, script: 'study-hub' })}`;
 }

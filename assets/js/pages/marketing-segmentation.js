@@ -1,15 +1,15 @@
 // marketing-segmentation.js — market segmentation (survey-based) and RFM customer value.
-import { initSite, syncRanges } from '../core/site.js?v=40';
-import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=40';
-import * as F from '../core/format.js?v=40';
-import * as S from '../core/stats.js?v=40';
-import { parseTable, isNumeric } from '../core/csv.js?v=40';
-import { barChart, tableTwin, Tooltip, divergingColor } from '../core/charts.js?v=40';
-import { customerOrders } from '../core/rng.js?v=40';
-import { chips, checkedIn, verdict, splitRows, whenNear, afterPaint } from '../core/ui.js?v=40';
-import { dataSource } from '../core/datasource.js?v=40';
-import { kmeans, silhouette, standardise } from '../core/classify.js?v=40';
-import { shopperSurvey, indexVsAverage, segmentSizes, nameSegments, needsFit, targetScores } from '../core/market.js?v=40';
+import { initSite, syncRanges } from '../core/site.js?v=41';
+import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=41';
+import * as F from '../core/format.js?v=41';
+import * as S from '../core/stats.js?v=41';
+import { parseTable, isNumeric } from '../core/csv.js?v=41';
+import { barChart, tableTwin, Tooltip, divergingColor } from '../core/charts.js?v=41';
+import { customerOrders } from '../core/rng.js?v=41';
+import { chips, checkedIn, verdict, splitRows, whenNear, afterPaint } from '../core/ui.js?v=41';
+import { dataSource } from '../core/datasource.js?v=41';
+import { kmeans, silhouette, standardise } from '../core/classify.js?v=41';
+import { shopperSurvey, indexVsAverage, segmentSizes, nameSegments, needsFit, targetScores } from '../core/market.js?v=41';
 initSite();
 
 // ================================================================ needs-based segmentation
