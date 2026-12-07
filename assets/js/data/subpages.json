@@ -160,103 +160,120 @@
       "slug": "finance",
       "name": "Finance & Accounting",
       "blurb": "Courses in recording, preparing and analysing financial information, and in financial decisions.",
-      "tools": []
+      "tools": [],
+      "group": "Schools"
     },
     {
       "slug": "analytics",
       "name": "Business Analytics",
       "blurb": "Courses in preparing, describing and modelling data.",
-      "tools": []
+      "tools": [],
+      "group": "Schools"
     },
     {
       "slug": "marketing",
       "name": "Marketing & Strategy",
       "blurb": "Courses in customers, the marketing mix and strategy.",
-      "tools": []
+      "tools": [],
+      "group": "Schools"
     },
     {
       "slug": "labs",
       "name": "Labs",
       "blurb": "Workbenches where you do the work: accounting, data cleaning and the marketing mix.",
-      "tools": []
+      "tools": [],
+      "group": "Practise"
     },
     {
       "slug": "arcade",
       "name": "Arcade",
       "blurb": "Pixel games that teach Python, pandas, SQL, spreadsheets, HTML, CSS and JavaScript from scratch, with endless runs of new questions.",
-      "tools": []
-    },
-    {
-      "slug": "glossary",
-      "name": "Glossary",
-      "blurb": "Every term the courses define, searchable.",
-      "tools": []
-    },
-    {
-      "slug": "formulas",
-      "name": "Formulas",
-      "blurb": "Every formula with its symbols and units.",
-      "tools": []
+      "tools": [],
+      "group": "Practise"
     },
     {
       "slug": "review",
       "name": "Review",
       "blurb": "Flashcards and the questions you got wrong, when they are due.",
-      "tools": []
-    },
-    {
-      "slug": "notebook",
-      "name": "Notebook",
-      "blurb": "Your notes and bookmarks, and moving your progress between browsers.",
-      "tools": []
-    },
-    {
-      "slug": "model-guide",
-      "name": "Model guide",
-      "blurb": "Which model to use and why, with animated DCF, WACC, diversification and regression, and guided practice.",
-      "tools": []
-    },
-    {
-      "slug": "valuation-model",
-      "name": "Valuation model",
-      "blurb": "Step by step with screenshots: 10-K to Excel, WACC, DCF, multiples, a rating and a CFA-style report. Free template.",
-      "tools": []
-    },
-    {
-      "slug": "forecasting-model",
-      "name": "Forecasting model",
-      "blurb": "Five forecasting methods compared by error, then quarterly statements with a funding plug. Worked on Meta. Free template.",
-      "tools": []
-    },
-    {
-      "slug": "model-assistant",
-      "name": "Model assistant",
-      "blurb": "Fill the valuation template from SEC data, check a draft report against your model, and be quizzed on your workbook. Free in your browser, or with Claude and your own API key.",
-      "tools": []
-    },
-    {
-      "slug": "data-sources",
-      "name": "Data sources",
-      "blurb": "Where and how to get data: 45 finance, business analytics and marketing sources, from SEC EDGAR and FRED to Kaggle, Google Trends and Apify, with cost and access for each.",
-      "tools": []
-    },
-    {
-      "slug": "lessons",
-      "name": "Plates",
-      "blurb": "Nineteen short lessons on the ideas behind the site’s tools.",
-      "tools": []
+      "tools": [],
+      "group": "Practise"
     },
     {
       "slug": "practise",
       "name": "Skills check",
       "blurb": "The adaptive placement check and practice across the site’s nineteen skills.",
-      "tools": []
+      "tools": [],
+      "group": "Practise"
+    },
+    {
+      "slug": "glossary",
+      "name": "Glossary",
+      "blurb": "Every term the courses define, searchable.",
+      "tools": [],
+      "group": "Reference"
+    },
+    {
+      "slug": "formulas",
+      "name": "Formulas",
+      "blurb": "Every formula with its symbols and units.",
+      "tools": [],
+      "group": "Reference"
+    },
+    {
+      "slug": "notebook",
+      "name": "Notebook",
+      "blurb": "Your notes and bookmarks, and moving your progress between browsers.",
+      "tools": [],
+      "group": "Reference"
+    },
+    {
+      "slug": "data-sources",
+      "name": "Data sources",
+      "blurb": "Where and how to get data: 45 finance, business analytics and marketing sources, from SEC EDGAR and FRED to Kaggle, Google Trends and Apify, with cost and access for each.",
+      "tools": [],
+      "group": "Reference"
+    },
+    {
+      "slug": "lessons",
+      "name": "Plates",
+      "blurb": "Nineteen short lessons on the ideas behind the site’s tools.",
+      "tools": [],
+      "group": "Reference"
     },
     {
       "slug": "curriculum",
       "name": "Curriculum",
       "blurb": "All 32 courses, their prerequisites and what is built.",
-      "tools": []
+      "tools": [],
+      "group": "Reference"
+    },
+    {
+      "slug": "model-guide",
+      "name": "Model guide",
+      "blurb": "Which model to use and why, with animated DCF, WACC, diversification and regression, and guided practice.",
+      "tools": [],
+      "group": "Model guides"
+    },
+    {
+      "slug": "valuation-model",
+      "name": "Valuation model",
+      "blurb": "Step by step with screenshots: 10-K to Excel, WACC, DCF, multiples, a rating and a CFA-style report. Free template.",
+      "tools": [],
+      "group": "Model guides"
+    },
+    {
+      "slug": "forecasting-model",
+      "name": "Forecasting model",
+      "blurb": "Five forecasting methods compared by error, then quarterly statements with a funding plug. Worked on Meta. Free template.",
+      "tools": [],
+      "group": "Model guides"
+    },
+    {
+      "slug": "model-assistant",
+      "name": "Model assistant",
+      "blurb": "Fill the valuation template from SEC data, check a draft report against your model, and be quizzed on your workbook. Free in your browser, or with Claude and your own API key.",
+      "tools": [],
+      "group": "Model guides"
     }
   ]
 }

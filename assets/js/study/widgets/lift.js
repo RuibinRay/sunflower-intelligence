@@ -5,13 +5,13 @@
 // of contacting the top groups. Numbers from core/customer.js liftTable and core/classify.js roc.
 //   { type: 'lift', title, y: { name, values (0/1), yes: 'lapsed' }, scores: { 'Model': [...], 'Recency only': [...] },
 //     k: 10, cost?: { contact: 2, value: 15 }, note }
-import { h, onResize } from '../../core/dom.js?v=42';
-import { xl } from '../xl.js?v=42';
-import { lineChart } from '../../core/charts.js?v=42';
-import * as CU from '../../core/customer.js?v=42';
-import { roc } from '../../core/classify.js?v=42';
-import * as F from '../../core/format.js?v=42';
-import { segmented } from '../dist-draw.js?v=42';
+import { h, onResize } from '../../core/dom.js?v=43';
+import { xl } from '../xl.js?v=43';
+import { lineChart } from '../../core/charts.js?v=43';
+import * as CU from '../../core/customer.js?v=43';
+import { roc } from '../../core/classify.js?v=43';
+import * as F from '../../core/format.js?v=43';
+import { segmented } from '../dist-draw.js?v=43';
 
 /** Lift table and AUC for one score (exported for the checker). */
 export function compute(y, score, k = 10) { return { ...CU.liftTable(y, score, k), auc: roc(y, score).auc }; }
