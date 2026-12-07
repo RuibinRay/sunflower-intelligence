@@ -229,6 +229,12 @@
       "tools": []
     },
     {
+      "slug": "model-assistant",
+      "name": "Model assistant",
+      "blurb": "Fill the valuation template from a 10-K, check a draft report against your model, and be quizzed on your workbook. Uses Claude with your own API key.",
+      "tools": []
+    },
+    {
       "slug": "lessons",
       "name": "Plates",
       "blurb": "Nineteen short lessons on the ideas behind the site’s tools.",
