@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Build a company valuation model · Learn · Sunflower Intelligence</title>
+  <meta name="description" content="Step by step, with screenshots: find a company’s 10-K on SEC EDGAR and its market data on Yahoo Finance, build a formula-driven Excel valuation (three statements, WACC, DCF, multiples, scenarios) and write a CFA-style research report. Free template included.">
+  <meta name="theme-color" content="#192B49">
+  <link rel="canonical" href="https://ruibinray.github.io/sunflower-intelligence/learn/valuation-model/">
+  <meta property="og:title" content="Build a company valuation model · Learn · Sunflower Intelligence">
+  <meta property="og:description" content="From a ticker to a rated research report: where every number comes from, the formulas that turn them into a target price, and a free Excel template that recalculates when you change an assumption.">
+  <meta property="og:image" content="https://ruibinray.github.io/sunflower-intelligence/assets/img/og-image.jpg">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <script>try{var p=JSON.parse(sessionStorage.getItem('si:portal')||'null');if(p&&Date.now()-p.t<6000&&p.url===location.pathname){document.documentElement.classList.add('is-arriving');document.documentElement.style.setProperty('--arrive',p.color)}}catch(e){}try{if(localStorage.getItem('si:outline')==='closed')document.documentElement.classList.add('outline-closed')}catch(e){}</script>
+  <link rel="preload" href="../../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/base.css?v=42">
+  <link rel="stylesheet" href="../../assets/css/rooms.css?v=42">
+  <link rel="stylesheet" href="../../assets/css/study.css?v=42">
+  <link rel="stylesheet" href="../../assets/css/howto.css?v=42">
+</head>
+<body class="room room--learn room--sub room--study page--howto" data-root="../../" data-howto="valuation-model">
+  <a class="skip-link" href="#ledger">Skip to the guide</a>
+  <!-- chrome:header -->
+  <header class="site-header">
+    <a class="wordmark" href="../../"><svg viewBox="-16 -16 32 32" aria-hidden="true"><defs><path id="wm-p" d="M0,-6.3C3,-8.6 2.8,-12.8 0,-15.4C-2.8,-12.8 -3,-8.6 0,-6.3Z" fill="#E8B923" stroke="#A97A0C" stroke-width=".6"/></defs><use href="#wm-p"/><use href="#wm-p" transform="rotate(27.7)"/><use href="#wm-p" transform="rotate(55.4)"/><use href="#wm-p" transform="rotate(83.1)"/><use href="#wm-p" transform="rotate(110.8)"/><use href="#wm-p" transform="rotate(138.5)"/><use href="#wm-p" transform="rotate(166.2)"/><use href="#wm-p" transform="rotate(193.8)"/><use href="#wm-p" transform="rotate(221.5)"/><use href="#wm-p" transform="rotate(249.2)"/><use href="#wm-p" transform="rotate(276.9)"/><use href="#wm-p" transform="rotate(304.6)"/><use href="#wm-p" transform="rotate(332.3)"/><circle r="6.6" fill="#5B3A12"/><circle r="6.6" fill="none" stroke="#C99216" stroke-width="1.3"/><circle r="2.6" fill="#3B240B"/></svg><span>Sunflower Intelligence</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Rooms">
+      <ul role="list">
+        <li><a href="../../finance/">Finance</a></li>
+        <li><a href="../../analytics/">Business analytics</a></li>
+        <li><a href="../../marketing/">Marketing</a></li>
+        <li><a href="../../models/">How I build the models</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+        <li><a href="../../learn/" aria-current="page">Learn</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn motion-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
+        <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="11.8" y="4" width="3.2" height="12" rx="1" fill="currentColor"/></svg>
+        <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M6 4.2v11.6c0 .7.8 1.1 1.4.7l8.6-5.8c.5-.3.5-1.1 0-1.4L7.4 3.5C6.8 3.1 6 3.5 6 4.2z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Rooms menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+  <!-- /chrome:header -->
+  <main>
+    <header class="canvas canvas--sub" aria-labelledby="room-title">
+      <a class="canvas-room" href="../../learn/"><img src="../../assets/img/flower-learn-160.webp" alt="" width="56" height="56"><span>Learn</span></a>
+      <h1 id="room-title" class="display is-long">Build a company valuation model</h1>
+      <p class="chapter-note">From a ticker to a rated research report in thirteen steps. Every number has a source you can see, every calculation is an Excel formula you can check, and the template recalculates when you change an assumption.</p>
+      <!-- chrome:subnav -->
+      <nav class="subnav" aria-label="Learn pages">
+        <ul role="list">
+          <li><a href="../">Study home</a></li>
+          <li><a href="../finance/">Finance & Accounting</a></li>
+          <li><a href="../analytics/">Business Analytics</a></li>
+          <li><a href="../marketing/">Marketing & Strategy</a></li>
+          <li><a href="../labs/">Labs</a></li>
+          <li><a href="../arcade/">Arcade</a></li>
+          <li><a href="../glossary/">Glossary</a></li>
+          <li><a href="../formulas/">Formulas</a></li>
+          <li><a href="../review/">Review</a></li>
+          <li><a href="../notebook/">Notebook</a></li>
+          <li><a href="../model-guide/">Model guide</a></li>
+          <li><a href="../valuation-model/" aria-current="page">Valuation model</a></li>
+          <li><a href="../forecasting-model/">Forecasting model</a></li>
+          <li><a href="../model-assistant/">Model assistant</a></li>
+          <li><a href="../lessons/">Plates</a></li>
+          <li><a href="../practise/">Skills check</a></li>
+          <li><a href="../curriculum/">Curriculum</a></li>
+        </ul>
+      </nav>
+      <!-- /chrome:subnav -->
+      <!-- chrome:toc -->
+      <nav aria-label="On this page"><ul class="toc" role="list"><li><a href="#plan">What you are building</a></li><li><a href="#edgar">Find the 10-K on SEC EDGAR</a></li><li><a href="#statements">Copy five years of statements into Inputs</a></li><li><a href="#business">Read Items 1, 1A and 7 for the drivers</a></li><li><a href="#market">Market data from Yahoo Finance or Investing.com</a></li><li><a href="#rates">The risk-free rate and the equity risk premium</a></li><li><a href="#forecast">Top-down drivers and the three scenarios</a></li><li><a href="#model">The three statements, and the plug that balances them</a></li><li><a href="#wacc">Beta by regression, then the WACC</a></li><li><a href="#dcf">The DCF, the sensitivity grid and the reverse DCF</a></li><li><a href="#multiples">Peer multiples, the target price and the rating</a></li><li><a href="#scenarios">Scenarios, risks and the football field</a></li><li><a href="#report">Write the report, and use the template for your own company</a></li></ul></nav>
+      <!-- /chrome:toc -->
+    </header>
+
+    <div class="ledger" id="ledger">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">The painting</a></li><li><a href="../">Learn</a></li><li aria-current="page">Valuation model</li></ol></nav>
+      <div class="ledger-intro">
+        <p class="lead">You will build what an equity analyst builds: five years of financial statements from the annual report, a five-year forecast, the cost of capital, a discounted cash flow valuation, a comparison with similar companies, a target price and a rating, and a written report in the format of the CFA Institute Research Challenge. The worked example is <strong>Costco Wholesale (COST)</strong>, with filings to August 2026 and prices of December 4, 2026. Nothing here is an opinion produced by software: the template does arithmetic, and the judgement is yours.</p>
+        <div class="hw-downloads">
+          <div class="hw-dl">
+            <h2>Valuation template (Excel)</h2>
+            <p>15 sheets with live formulas: Inputs, Top-down, Assumptions, Model, Ratios, Beta, WACC, DCF, Multiples, Scenarios, Risks, Summary, Report and Sources. Filled in for Costco; replace the yellow cells with your company.</p>
+            <a class="btn btn-primary" href="../../assets/downloads/sunflower-company-valuation-template.xlsx" download>Download the template</a>
+            <span class="hw-meta">.xlsx · 56 KB · works in Excel, Google Sheets and Numbers</span>
+          </div>
+          <div class="hw-dl">
+            <h2>Next: the forecasting model</h2>
+            <p>How to forecast quarterly revenue five ways, pick the method with the smallest error, and build the statements as a percent of sales. Worked on Meta Platforms.</p>
+            <a class="btn btn-secondary" href="../forecasting-model/">Open the forecasting guide</a>
+          </div>
+          <div class="hw-dl">
+            <h2>Model assistant</h2>
+            <p>Fill the Inputs sheet from a 10-K, have your draft report checked against your model, and be quizzed on your own workbook. Uses Claude with your own API key; your files are sent to Anthropic, not to this site.</p>
+            <a class="btn btn-secondary" href="../model-assistant/">Open the assistant</a>
+          </div>
+        </div>
+        <div class="hw-progress" aria-live="polite"><strong>0 of 13 steps done</strong><div class="hw-progress-bar" aria-hidden="true"><span></span></div></div>
+      </div>
+
+      <section class="tool" id="plan" aria-labelledby="plan-title">
+        <div class="tool-head"><h2 id="plan-title">What you are building</h2><p>The model is a chain. Each link takes its numbers from the one before, so a change anywhere flows through to the rating.</p></div>
+        <div class="hw-body">
+          <ol class="hw-pipeline" role="list">
+            <li><strong>Sources</strong>10-K on SEC EDGAR, prices on Yahoo Finance, Treasury yield, equity risk premium</li>
+            <li><strong>Inputs</strong>Five years of statements typed once, with checks</li>
+            <li><strong>Top-down</strong>Economy → industry → company revenue growth</li>
+            <li><strong>Assumptions</strong>One row per driver; base, bull and bear</li>
+            <li><strong>Model</strong>Income statement, balance sheet, cash flow, five years ahead</li>
+            <li><strong>WACC</strong>Regression beta, CAPM, cost of debt, weights</li>
+            <li><strong>Valuation</strong>DCF, sensitivity, reverse DCF, peer multiples</li>
+            <li><strong>Rating and report</strong>Target price, BUY / HOLD / SELL rule, report text</li>
+          </ol>
+          <h3>Choosing a company</h3>
+          <ul>
+            <li>It files a 10-K with the SEC (a U.S. listing), so every input has a public source.</li>
+            <li>It has at least five years of history and positive operating cash flow; a DCF of a company that burns cash depends almost entirely on the terminal value.</li>
+            <li>Avoid banks and insurers for a first model: debt is their raw material, so free cash flow to the firm does not describe them. They are valued on equity cash flows and book value instead.</li>
+            <li>If your course bans certain companies (for example the one in the class example), check the list first.</li>
+          </ul>
+          <h3>The report you will write</h3>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>Section (CFA Research Challenge order)</th><th>What goes in it</th><th>Where the numbers come from</th></tr></thead>
+            <tbody>
+              <tr><th>1. Executive summary</th><td>Rating, target price, upside, three-point investment thesis</td><td>Summary sheet; Report sheet section 1</td></tr>
+              <tr><th>2. Business overview, governance, ESG</th><td>What the company sells and to whom; board, management, ownership; ESG targets</td><td>10-K Item 1; proxy statement (DEF 14A); company sustainability report</td></tr>
+              <tr><th>3. Industry and competitive positioning</th><td>Market growth, share, competitors, why the company wins or loses</td><td>Top-down sheet; Multiples sheet; 10-K Item 1 and Item 7</td></tr>
+              <tr><th>4. Financial analysis</th><td>History and forecast of growth, margins, returns, leverage; forecast assumptions</td><td>Model, Ratios and Assumptions sheets</td></tr>
+              <tr><th>5. Valuation</th><td>WACC, DCF, multiples, scenarios, sensitivity, reverse DCF</td><td>WACC, DCF, Multiples, Scenarios sheets</td></tr>
+              <tr><th>6. Investment risks</th><td>Each risk with probability, impact and mitigant; a risk matrix</td><td>Risks sheet; 10-K Item 1A</td></tr>
+              <tr><th>7. Appendices and references</th><td>Statements, ratios, model tables; a source under every table and chart</td><td>Every sheet; Sources sheet</td></tr>
+            </tbody>
+            <caption>A report is typically 10–15 pages plus appendices. The Report sheet drafts the numeric sentences for each section; the analysis in brackets is yours to write.</caption>
+          </table></div>
+          <p class="hw-tip"><strong>Colour code in the template.</strong> Blue text on yellow is an input you type. Black is a formula: never type over it. Green is a link to another sheet. Gold marks a switch or a key output.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="edgar" aria-labelledby="edgar-title">
+        <div class="tool-head"><h2 id="edgar-title">Find the 10-K on SEC EDGAR</h2><p>The annual report filed with the U.S. Securities and Exchange Commission is the primary source for every historical number in the model. It is free and needs no account.</p></div>
+        <div class="hw-body">
+          <ol>
+            <li>Go to <a href="https://www.sec.gov/edgar/search/">sec.gov/edgar/search</a> and type the ticker or company name. Pick the company from the list.</li>
+            <li>On the company page, type <strong>10-K</strong> in <em>Filing Type</em> and press Search. You now see one annual report per year.</li>
+            <li>Click <strong>Documents</strong> on the latest 10-K, then the main document (the <code>.htm</code> file named after the ticker and date, for Costco <code>cost-20260830.htm</code>).</li>
+            <li>Use the browser’s find (Ctrl/⌘ + F) to jump to “CONSOLIDATED STATEMENTS OF INCOME”, “BALANCE SHEETS” and “CASH FLOWS”, all in <strong>Item 8</strong>.</li>
+          </ol>
+          <div class="hw-shots">
+            <figure class="hw-shot"><div class="hw-frame" data-url="sec.gov/edgar/search"><img src="../../assets/img/guides/sec-search.webp" alt="SEC EDGAR full-text search page with a search box for keyword, ticker, company name or CIK" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>EDGAR search.</strong> Type a ticker such as COST; the company’s CIK (its permanent ID) appears in the suggestions.</figcaption></figure>
+            <figure class="hw-shot"><div class="hw-frame" data-url="sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000909832&type=10-K"><img src="../../assets/img/guides/sec-filings.webp" alt="EDGAR company search results for Costco filtered to 10-K filings, newest first, filed 2026-10-07, 2025-10-08, 2024-10-09 and earlier" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Filtered to 10-K.</strong> Costco’s fiscal 2026 annual report was filed on October 7, 2026. <em>Interactive Data</em> shows the same statements as tables you can download to Excel.</figcaption></figure>
+          </div>
+          <figure class="hw-shot"><div class="hw-frame" data-url="sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"><img src="../../assets/img/guides/10k-cover.webp" alt="Cover page of Costco’s Form 10-K for the fiscal year ended August 30, 2026, showing the trading symbol COST and the NASDAQ Global Select Market" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>The cover page</strong> gives the fiscal year end (August 30, 2026), the exact company name, the ticker and the exchange: the first four cells of the Inputs sheet.</figcaption></figure>
+          <p class="hw-tip"><strong>Five years from two filings.</strong> A 10-K shows three years of income and cash flow statements and two balance sheets. For five years, open the 10-K from two years earlier as well (here FY2024’s, filed October 2024) and take FY2022–FY2023 from it. If a later filing restated a number, use the later one.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="statements" aria-labelledby="statements-title">
+        <div class="tool-head"><h2 id="statements-title">Copy five years of statements into Inputs</h2><p>Only 31 lines are needed. You type totals; the template works out the “other” lines itself, so the balance sheet always adds up.</p></div>
+        <div class="hw-body">
+          <div class="hw-shots">
+            <figure class="hw-shot"><div class="hw-frame" data-url="cost-20260830.htm · Item 8 · Consolidated Statements of Income"><img src="../../assets/img/guides/10k-income.webp" alt="Costco consolidated statements of income for the 52 weeks ended August 30, 2026, August 31, 2025 and September 1, 2024" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Income statement.</strong> Total revenue $303,154m (net sales plus membership fees), merchandise costs $264,279m, SG&amp;A $27,190m, operating income $11,685m, net income $9,226m, diluted shares 444,427 thousand.</figcaption></figure>
+            <figure class="hw-shot"><div class="hw-frame" data-url="cost-20260830.htm · Item 8 · Consolidated Balance Sheets"><img src="../../assets/img/guides/10k-balance.webp" alt="Costco consolidated balance sheets at August 30, 2026 and August 31, 2025" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Balance sheet.</strong> Cash $20,207m, short-term investments $1,094m, receivables $3,959m, inventories $19,324m, total assets $89,045m, current portion of long-term debt $2,248m, long-term debt $3,914m, total equity $35,803m.</figcaption></figure>
+          </div>
+          <figure class="hw-shot"><div class="hw-frame" data-url="cost-20260830.htm · Item 8 · Consolidated Statements of Cash Flows"><img src="../../assets/img/guides/10k-cashflow.webp" alt="Costco consolidated statements of cash flows for fiscal 2026, 2025 and 2024" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Cash flow statement.</strong> Depreciation and amortization $2,674m, net cash from operating activities $15,817m, additions to property and equipment $6,435m, repurchases of common stock $848m, cash dividends $2,458m.</figcaption></figure>
+          <h3>Where each input is in the 10-K</h3>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>Inputs row</th><th>10-K line (Item 8)</th><th class="is-num">Costco FY2026, $m</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><th>Revenue</th><td>Total revenue</td><td class="is-num">303,154</td><td>Include membership fees or any second revenue line</td></tr>
+              <tr><th>Cost of revenue</th><td>Merchandise costs</td><td class="is-num">264,279</td><td>Called cost of sales, cost of goods sold or cost of revenue elsewhere</td></tr>
+              <tr><th>SG&amp;A</th><td>Selling, general and administrative</td><td class="is-num">27,190</td><td></td></tr>
+              <tr><th>R&amp;D, Other operating</th><td>Research and development; any other operating line</td><td class="is-num">0</td><td>Pre-opening, restructuring or impairment go in Other</td></tr>
+              <tr><th>Operating income</th><td>Operating income</td><td class="is-num">11,685</td><td>Used only as a check</td></tr>
+              <tr><th>Interest expense</th><td>Interest expense</td><td class="is-num">145</td><td>Type as a positive number</td></tr>
+              <tr><th>Interest income &amp; other</th><td>Interest income and other, net</td><td class="is-num">711</td><td></td></tr>
+              <tr><th>Income tax</th><td>Provision for income taxes</td><td class="is-num">3,025</td><td></td></tr>
+              <tr><th>Noncontrolling interests</th><td>Net income attributable to noncontrolling interests</td><td class="is-num">0</td><td>Costco: $71m in FY2022, none since</td></tr>
+              <tr><th>Net income</th><td>Net income attributable to the company</td><td class="is-num">9,226</td><td>Check</td></tr>
+              <tr><th>Diluted shares</th><td>Shares used in calculation, diluted (thousands ÷ 1,000)</td><td class="is-num">444.427m</td><td>In millions in the template</td></tr>
+              <tr><th>Cash; Short-term investments</th><td>Cash and cash equivalents; Short-term investments</td><td class="is-num">20,207; 1,094</td><td></td></tr>
+              <tr><th>Receivables; Inventories</th><td>Receivables, net; Merchandise inventories</td><td class="is-num">3,959; 19,324</td><td></td></tr>
+              <tr><th>Total current assets</th><td>Total current assets</td><td class="is-num">46,582</td><td>Other current assets are worked out from it</td></tr>
+              <tr><th>PP&amp;E</th><td>Property and equipment, net</td><td class="is-num">35,633</td><td></td></tr>
+              <tr><th>Total assets</th><td>Total assets</td><td class="is-num">89,045</td><td></td></tr>
+              <tr><th>Accounts payable</th><td>Accounts payable</td><td class="is-num">22,591</td><td></td></tr>
+              <tr><th>Short-term debt</th><td>Current portion of long-term debt (+ any short-term borrowings)</td><td class="is-num">2,248</td><td></td></tr>
+              <tr><th>Total current liabilities</th><td>Total current liabilities</td><td class="is-num">43,952</td><td></td></tr>
+              <tr><th>Long-term debt</th><td>Long-term debt, excluding current portion</td><td class="is-num">3,914</td><td>Leases are left out on both sides of the valuation</td></tr>
+              <tr><th>Total liabilities; Total equity</th><td>Total liabilities; Total equity</td><td class="is-num">53,242; 35,803</td><td>Equity including noncontrolling interests</td></tr>
+              <tr><th>Cash from operations; D&amp;A</th><td>Net cash provided by operating activities; Depreciation and amortization</td><td class="is-num">15,817; 2,674</td><td></td></tr>
+              <tr><th>Capex; Dividends; Buybacks</th><td>Additions to property and equipment; Cash dividend payments; Repurchases of common stock</td><td class="is-num">6,435; 2,458; 848</td><td>Positive numbers</td></tr>
+            </tbody>
+            <caption>Source: Costco Wholesale Corporation, Form 10-K for the fiscal year ended August 30, 2026 (SEC EDGAR). Column C of the Inputs sheet repeats the location for every line.</caption>
+          </table></div>
+          <h3>The checks</h3>
+          <p>Below the inputs, four rows must say <strong>OK</strong> for every year: revenue minus costs equals reported operating income; the rebuilt net income equals the reported one; assets equal liabilities plus equity; and current assets are at least the lines inside them. The Start sheet summarises them. “Check” almost always means a cost line was missed (put it in Other operating expenses) or equity was typed without noncontrolling interests.</p>
+          <pre class="hw-fx"><span class="c">Inputs, operating-income check (one per year)</span>
+=IF(ABS(D28-D29-D30-D31-D32-D33)&lt;1,"OK","Check")</pre>
+        </div>
+      </section>
+
+      <section class="tool" id="business" aria-labelledby="business-title">
+        <div class="tool-head"><h2 id="business-title">Read Items 1, 1A and 7 for the drivers</h2><p>The statements tell you what happened. The text around them tells you why, and what management plans: that is where the forecast assumptions come from.</p></div>
+        <div class="hw-body">
+          <div class="hw-shots">
+            <figure class="hw-shot"><div class="hw-frame" data-url="cost-20260830.htm · Item 7 · Highlights for 2026"><img src="../../assets/img/guides/10k-mdna.webp" alt="Costco 10-K Item 7 highlights for 2026: 28 new warehouses, net sales up 10%, membership fee revenue up 11%, and comparable sales table" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Item 7, MD&amp;A.</strong> 28 new warehouses (25 net), net sales +10%, comparable sales +8% for the total company, membership fees +11%: the raw material for the Top-down sheet.</figcaption></figure>
+            <figure class="hw-shot"><div class="hw-frame" data-url="cost-20260830.htm · Item 1A · Risk Factors"><img src="../../assets/img/guides/10k-risk.webp" alt="Costco 10-K Item 1A risk factors, beginning with dependence on U.S. and Canadian operations and the risks of expansion" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Item 1A, Risk Factors.</strong> Management’s own list of what could go wrong. Pick the four to six that would move the value most and score them on the Risks sheet.</figcaption></figure>
+          </div>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>Fact (Costco FY2026 10-K)</th><th>Where</th><th>Goes to</th></tr></thead>
+            <tbody>
+              <tr><td>939 warehouses at year end (914 a year earlier, 890 two years earlier)</td><td>Item 1 Business; Item 2 Properties</td><td>Top-down: store count</td></tr>
+              <tr><td>Plans to open up to 33 warehouses in FY2027, including 5 relocations</td><td>Item 7 Overview</td><td>Top-down: net new warehouses (28)</td></tr>
+              <tr><td>Comparable sales +8% (total company), +7% excluding gasoline and currency</td><td>Item 7 Results of Operations</td><td>Top-down: comparable sales history</td></tr>
+              <tr><td>84.1 million paid members; renewal rate 92.3% in the U.S. and Canada, 89.8% worldwide</td><td>Item 7 Highlights</td><td>Report section 2; bull/bear reasoning</td></tr>
+              <tr><td>Capital expenditure of about $7.5bn expected in FY2027</td><td>Item 7 Liquidity and Capital Resources</td><td>Assumptions: capex % of revenue</td></tr>
+              <tr><td>Gasoline about 11% of net sales; 292 warehouses outside the U.S.</td><td>Item 7; Item 1</td><td>Risks: fuel prices, currency</td></tr>
+            </tbody>
+          </table></div>
+          <p class="hw-tip"><strong>For governance and ESG,</strong> open the proxy statement (form DEF 14A on the same EDGAR page): board size and independence, who chairs it, executive pay and the largest shareholders. The company’s sustainability report gives its own climate and labour targets.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="market" aria-labelledby="market-title">
+        <div class="tool-head"><h2 id="market-title">Market data from Yahoo Finance or Investing.com</h2><p>The filings give the business; the market gives the price you are judging, the risk measure and the peers.</p></div>
+        <div class="hw-body">
+          <ol>
+            <li>Go to <a href="https://finance.yahoo.com/quote/COST/">finance.yahoo.com/quote/COST</a>. From <strong>Summary</strong> copy the closing price, the 52-week range and the forward dividend into Inputs.</li>
+            <li>Open <strong>Statistics</strong>. Copy <em>Beta (5Y Monthly)</em>, and for each peer the trailing P/E, Enterprise Value/EBITDA, Enterprise Value/Revenue and Price/Book into the Multiples sheet.</li>
+            <li>Open <strong>Historical Data</strong>, set the range to five years and the frequency to <strong>Monthly</strong>, and copy the <em>Adj Close</em> column into the Beta sheet. Do the same for the S&amp;P 500 (ticker <code>^GSPC</code>). Adjusted closes include dividends and splits, so returns are total returns.</li>
+            <li>Note the date and time you took the price. The valuation is “as of” that date (Inputs: valuation date).</li>
+          </ol>
+          <div class="hw-shots">
+            <figure class="hw-shot"><div class="hw-frame" data-url="finance.yahoo.com/quote/COST/"><img src="../../assets/img/guides/yahoo-quote.webp" alt="Yahoo Finance summary page for Costco: previous close, 52-week range 844.06–1,123.67, beta 0.82, forward dividend 5.88" width="990" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Summary.</strong> Close $1,105.04 on December 4, 2026 (shown at the top of every tab); 52-week range $844.06–$1,123.67; beta 0.82; forward dividend $5.88 (0.53%).</figcaption></figure>
+            <figure class="hw-shot"><div class="hw-frame" data-url="finance.yahoo.com/quote/COST/key-statistics/"><img src="../../assets/img/guides/yahoo-stats.webp" alt="Yahoo Finance statistics page for Costco: market cap 485.34B, enterprise value 476.95B, trailing P/E 52.76, forward P/E 48.42" width="990" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Statistics.</strong> Market cap $485.3bn, enterprise value $477.0bn, trailing P/E 52.8. The same page for WMT, TGT, BJ, DG and KR fills the peer table.</figcaption></figure>
+          </div>
+          <figure class="hw-shot"><div class="hw-frame" data-url="finance.yahoo.com/quote/COST/history/?frequency=1mo"><img src="../../assets/img/guides/yahoo-history.webp" alt="Yahoo Finance historical prices for Costco, monthly, December 2021 to December 2026, with Adj Close column and dividend rows" width="990" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Historical Data, Monthly.</strong> 61 month-end prices give 60 monthly returns. Dividend rows (such as the $30 special dividend in November 2026) are not prices: leave them out.</figcaption></figure>
+          <h3>Using Investing.com instead</h3>
+          <p>Investing.com has the same three things on different tabs. Search the company, then use the stock’s <strong>Overview</strong> page for the price, 52-week range and beta, the <strong>Financials › Ratios</strong> page for valuation multiples, and <strong>Historical Data</strong> with the time frame set to <em>Monthly</em> for prices you can download. Investing.com blocks automated browsers, so there is no screenshot here; the steps are the same. Whichever site you use, use the same one for the company and its peers, because sites define “trailing” and “enterprise value” slightly differently.</p>
+          <p class="hw-tip"><strong>Picking peers.</strong> Choose companies that sell to the same customers with a similar business model, not just the same sector label. Costco’s are Walmart (which owns Sam’s Club), Target, BJ’s Wholesale, Dollar General and Kroger. Four to eight peers is enough; the median protects you from one odd multiple.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="rates" aria-labelledby="rates-title">
+        <div class="tool-head"><h2 id="rates-title">The risk-free rate and the equity risk premium</h2><p>Two numbers from outside the company that set the return investors demand from it.</p></div>
+        <div class="hw-body">
+          <div class="hw-shots">
+            <figure class="hw-shot"><div class="hw-frame" data-url="home.treasury.gov · Daily Treasury Par Yield Curve Rates"><img src="../../assets/img/guides/treasury-table.webp" alt="U.S. Treasury daily par yield curve rates for December 2026; the 10-year column shows 5.01 on 12/04/2026" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Risk-free rate.</strong> The 10-year Treasury yield on the valuation date: 5.01% on December 4, 2026. Use the 10-year because the cash flows being valued are long-dated.</figcaption></figure>
+            <figure class="hw-shot"><div class="hw-frame" data-url="pages.stern.nyu.edu/~adamodar · Historical Implied Equity Risk Premiums"><img src="../../assets/img/guides/damodaran-erp.webp" alt="Aswath Damodaran’s table of historical implied equity risk premiums for the S&P 500, by year" width="1360" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Equity risk premium.</strong> Professor Damodaran (NYU Stern) publishes the premium implied by S&amp;P 500 prices each January: 4.23% at the start of 2026. Download the spreadsheet (histimpl.xls) and take the latest year.</figcaption></figure>
+          </div>
+          <p class="hw-tip"><strong>Cost of debt.</strong> Add a credit spread to the risk-free rate. For a company rated AA or A, use the spread in Damodaran’s ratings table, or the yield on the company’s own bonds (FINRA’s bond data, or Investing.com › Bonds). Costco: 5.01% + 0.70% = 5.71% before tax.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="forecast" aria-labelledby="forecast-title">
+        <div class="tool-head"><h2 id="forecast-title">Top-down drivers and the three scenarios</h2><p>Forecast revenue from things you can explain (stores and how much each sells), then costs as a percent of revenue. Every driver sits next to its own five-year history.</p></div>
+        <div class="hw-body">
+          <p>On <strong>Top-down</strong>, the economy comes first (GDP and inflation assumptions, from the Congressional Budget Office, the Federal Reserve’s projections or the IMF), then the company’s own drivers. For a warehouse club, revenue growth is comparable-store growth plus new stores, which open at about half the sales of a mature store:</p>
+          <pre class="hw-fx"><span class="c">Top-down: revenue growth for each forecast year</span>
+= (1 + comparable sales) × (1 + warehouse growth × new-store productivity) − 1
+<span class="c">In the sheet, FY2027 (column I):</span>
+=(1+I17)*(1+I13*I14)-1</pre>
+          <p>Base case comparable sales fade from 6.0% to 4.0% over five years; the bull case adds 1.5 points and the bear case takes off 2.5. Base revenue growth comes out at 7.6% in FY2027 falling to 5.4% in FY2031. For a different business swap the drivers: units × price, subscribers × revenue per user, or market size × share.</p>
+          <p>On <strong>Assumptions</strong>, each driver has a five-year average beside it. Pick the case in cell D5 (1 Base, 2 Bull, 3 Bear); the bold “live” row picks the matching line with <code>CHOOSE</code>, which is exactly how the class Caterpillar model switches scenarios:</p>
+          <pre class="hw-fx"><span class="c">Assumptions: the live row for revenue growth, FY2027 (rows 10–12 are base, bull, bear)</span>
+=CHOOSE($D$5,I10,I11,I12)</pre>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>Driver (base case)</th><th class="is-num">FY2022–26 average</th><th class="is-num">Forecast</th><th>Reason</th></tr></thead>
+            <tbody>
+              <tr><td>Cost of revenue, % of revenue</td><td class="is-num">87.4%</td><td class="is-num">87.15%</td><td>FY2026 was 87.18%; mix shifts slowly toward membership fees</td></tr>
+              <tr><td>SG&amp;A, % of revenue</td><td class="is-num">8.9%</td><td class="is-num">8.95%</td><td>Flat: scale offsets wage growth</td></tr>
+              <tr><td>Capex, % of revenue</td><td class="is-num">1.9%</td><td class="is-num">2.3% → 2.2%</td><td>Guidance of ~$7.5bn for FY2027</td></tr>
+              <tr><td>Depreciation, % of revenue</td><td class="is-num">0.87%</td><td class="is-num">0.90% → 0.94%</td><td>Follows the capex step-up</td></tr>
+              <tr><td>Tax rate</td><td class="is-num">24.9%</td><td class="is-num">24.7%</td><td>FY2026 effective rate</td></tr>
+              <tr><td>Receivable / inventory / payable days</td><td class="is-num">4 / 29 / 31</td><td class="is-num">4.8 / 26.7 / 31.2</td><td>Latest year: members pay at the till; suppliers are paid after goods sell</td></tr>
+              <tr><td>Dividends / buybacks, % of net income</td><td class="is-num">—</td><td class="is-num">30% / 10%</td><td>Regular dividend only; specials are not forecast</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section class="tool" id="model" aria-labelledby="model-title">
+        <div class="tool-head"><h2 id="model-title">The three statements, and the plug that balances them</h2><p>The Model sheet holds five actual years (read from Inputs) and five forecast years (built from Assumptions) side by side.</p></div>
+        <div class="hw-body">
+          <ol>
+            <li><strong>Income statement:</strong> revenue × growth, each cost as a percent of revenue. Interest is charged on <em>last year’s</em> debt and cash, which avoids a circular reference.</li>
+            <li><strong>Balance sheet:</strong> receivables, inventory and payables from days; PP&amp;E = last year + capex − depreciation; equity = last year + net income − dividends − buybacks.</li>
+            <li><strong>Cash flow:</strong> net income + depreciation − the increase in working capital − capex + financing. Its ending cash becomes the balance-sheet cash, so the sheet balances by construction.</li>
+            <li><strong>The plug.</strong> If cash would fall below a minimum, a revolving credit line borrows the difference: the additional funds needed (AFN) from class. When cash is plentiful it stays at zero.</li>
+          </ol>
+          <pre class="hw-fx"><span class="c">Model: cash before borrowing, then the revolver (AFN), FY2027</span>
+<span class="k">Cash before revolver</span> = last year's cash + CFO + CFI + financing before the revolver
+<span class="k">Revolver</span>             =MAX(0,H48+'Assumptions'!I40-I70)      <span class="c">last revolver + minimum cash − cash before it</span>
+<span class="c">Check row: must be 0 in every year</span>
+=ROUND(I42-I52,3)</pre>
+          <pre class="hw-fx"><span class="c">Free cash flow to the firm (the class formula)</span>
+FCFF = EBIT × (1 − tax rate) + depreciation − capex − increase in working capital</pre>
+          <p class="hw-tip is-good"><strong>Result for Costco (base case).</strong> Revenue grows from $303bn to $415bn by FY2031; operating margin holds at 3.9%; EPS rises from $20.76 to $29.58; FCFF rises from $7.5bn to $8.1bn; no borrowing is needed. The balance check reads 0 in all ten years.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="wacc" aria-labelledby="wacc-title">
+        <div class="tool-head"><h2 id="wacc-title">Beta by regression, then the WACC</h2><p>Beta measures how much the share moves with the market. You can take Yahoo’s or estimate it yourself; doing both is a useful check.</p></div>
+        <div class="hw-body">
+          <pre class="hw-fx"><span class="c">Beta sheet: 60 monthly returns of the stock (E) and the S&amp;P 500 (F)</span>
+Monthly return      =C6/C5-1
+Raw beta            =SLOPE(E6:E65,F6:F65)
+Adjusted beta       =0.67*raw + 0.33          <span class="c">(Blume: betas drift toward 1)</span>
+Correlation         =CORREL(E6:E65,F6:F65)</pre>
+          <p>Costco’s regression beta is <strong>0.82</strong>, the same as Yahoo’s published figure; adjusted, 0.88. Cell D4 of the WACC sheet picks which one to use.</p>
+          <pre class="hw-fx"><span class="c">WACC sheet</span>
+Cost of equity (CAPM)  = Rf + β × ERP       = 5.01% + 0.82 × 4.23% = 8.48%
+Cost of debt, after tax = (Rf + spread)(1 − t) = 5.71% × (1 − 24.7%)  = 4.30%
+Weights at market value: equity $491.1bn (price × diluted shares), debt $6.2bn → 98.8% / 1.2%
+WACC = 98.8% × 8.48% + 1.2% × 4.30% = <span class="k">8.43%</span></pre>
+          <p>A sensitivity grid under the WACC shows how it moves with beta (down) and the equity risk premium (across), with the same formulas written out in each cell.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="dcf" aria-labelledby="dcf-title">
+        <div class="tool-head"><h2 id="dcf-title">The DCF, the sensitivity grid and the reverse DCF</h2><p>Discount five years of free cash flow and a terminal value at the WACC, roll forward to the price date, then move from the firm to the shares.</p></div>
+        <div class="hw-body">
+          <pre class="hw-fx"><span class="c">DCF sheet</span>
+Discount factor      =1/(1+WACC)^t
+Terminal value       =M14*(1+C21)/(C20-C21)            <span class="c">FCFF₂₀₃₁ × (1 + g) ÷ (WACC − g)</span>
+EV at fiscal year end =SUM(PV of FCFF) + TV × discount factor₅
+EV today             = EV × (1 + WACC)^(days from year end to price date ÷ 365)
+Equity value         = EV − debt + cash and short-term investments − minority interests
+Value per share      = equity value ÷ diluted shares</pre>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>Costco, base case</th><th class="is-num">$ millions</th></tr></thead>
+            <tbody>
+              <tr><td>PV of FCFF, FY2027–31</td><td class="is-num">28,018</td></tr>
+              <tr><td>Terminal value at FY2031 (g = 3.0%)</td><td class="is-num">153,765</td></tr>
+              <tr><td>PV of terminal value (79% of EV)</td><td class="is-num">102,606</td></tr>
+              <tr><td>Enterprise value today</td><td class="is-num">133,434</td></tr>
+              <tr><td>− Debt + cash and investments</td><td class="is-num">+15,139</td></tr>
+              <tr class="is-strong"><td>Equity value</td><td class="is-num">148,573</td></tr>
+              <tr class="is-strong"><td>Value per share (÷ 444.4m shares)</td><td class="is-num">$334.30</td></tr>
+            </tbody>
+          </table></div>
+          <h3>Try it: the DCF in a few lines</h3>
+          <div class="hw-try" id="hw-dcf-try">
+            <div class="hw-ctrl">
+              <label for="try-wacc">WACC <output id="try-wacc-o"></output><input id="try-wacc" type="range" min="60" max="110" step="0.001" value="84.268"></label>
+              <label for="try-g">Terminal growth <output id="try-g-o"></output><input id="try-g" type="range" min="0" max="60" step="1" value="30"></label>
+              <button class="btn btn-secondary" type="button" id="try-reset">Back to the template’s values</button>
+              <p class="note">Same cash flows, debt, cash, share count and price date as the template’s base case.</p>
+            </div>
+            <div class="hw-out">
+              <p class="hw-big" id="try-price" aria-live="polite">$334.30</p>
+              <p id="try-up" class="note"></p>
+              <svg class="hw-svg" id="try-chart" role="img" aria-label="Present value of each year’s free cash flow and of the terminal value"></svg>
+              <p class="note">Terminal value share of value: <strong id="try-tv"></strong> · implied exit multiple: <strong id="try-mult"></strong> EV/EBITDA · growth the market price implies at this WACC: <strong id="try-impl"></strong></p>
+            </div>
+          </div>
+          <h3>Sensitivity: value per share</h3>
+          <div class="table-scroll hw-table"><table class="data-table hw-sheet">
+            <thead><tr><th>g \ WACC</th><th>7.43%</th><th>7.93%</th><th>8.43%</th><th>8.93%</th><th>9.43%</th></tr></thead>
+            <tbody>
+              <tr><th>2.0%</th><td class="is-num">344</td><td class="is-num">318</td><td class="is-num">296</td><td class="is-num">277</td><td class="is-num">260</td></tr>
+              <tr><th>2.5%</th><td class="is-num">370</td><td class="is-num">339</td><td class="is-num">313</td><td class="is-num">292</td><td class="is-num">273</td></tr>
+              <tr><th>3.0%</th><td class="is-num">402</td><td class="is-num">365</td><td class="is-num key">334</td><td class="is-num">309</td><td class="is-num">288</td></tr>
+              <tr><th>3.5%</th><td class="is-num">442</td><td class="is-num">396</td><td class="is-num">359</td><td class="is-num">330</td><td class="is-num">305</td></tr>
+              <tr><th>4.0%</th><td class="is-num">494</td><td class="is-num">436</td><td class="is-num">390</td><td class="is-num">354</td><td class="is-num">325</td></tr>
+            </tbody>
+            <caption>Each cell is a full revaluation written as a formula, for example =((NPV(I$50,$I$14:$M$14)+$M$14*(1+$H51)/(I$50-$H51)/(1+I$50)^5)*(1+I$50)^$C$26+$C$28+$C$29-$C$30)/$C$32, so it works without Excel’s data tables.</caption>
+          </table></div>
+          <h3>The reverse DCF: what is the market assuming?</h3>
+          <p>Turn the question round. Keep the five forecast years and ask what growth after FY2031 would make the DCF equal today’s price. For Costco the answer is <strong>7.1% a year, forever</strong>, more than twice long-run nominal GDP growth. That is the honest finding of this model: Costco is an excellent business, and the price already assumes it stays excellent for decades. Whether you agree is the argument of your report.</p>
+          <pre class="hw-fx"><span class="c">DCF sheet: perpetual growth implied by the market price</span>
+Terminal value needed = (market EV ÷ (1 + WACC)^stub − PV of FCFF) ÷ discount factor₅
+Implied g             = (TV needed × WACC − FCFF₂₀₃₁) ÷ (TV needed + FCFF₂₀₃₁)</pre>
+        </div>
+      </section>
+
+      <section class="tool" id="multiples" aria-labelledby="multiples-title">
+        <div class="tool-head"><h2 id="multiples-title">Peer multiples, the target price and the rating</h2><p>A second, independent view of value: what investors pay for similar companies, applied to this one.</p></div>
+        <div class="hw-body">
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>Method</th><th class="is-num">Costco metric</th><th class="is-num">Peer median</th><th class="is-num">Value per share</th></tr></thead>
+            <tbody>
+              <tr><td>P/E × diluted EPS</td><td class="is-num">$20.76</td><td class="is-num">16.9×</td><td class="is-num">$351.66</td></tr>
+              <tr><td>EV/EBITDA × EBITDA, + net cash</td><td class="is-num">$14,359m</td><td class="is-num">12.1×</td><td class="is-num">$425.33</td></tr>
+              <tr><td>EV/Revenue × revenue, + net cash</td><td class="is-num">$303,154m</td><td class="is-num">0.86×</td><td class="is-num">$620.69</td></tr>
+              <tr><td>P/B × book equity</td><td class="is-num">$35,803m</td><td class="is-num">5.3×</td><td class="is-num">$426.97</td></tr>
+              <tr class="is-strong"><td>Equal-weighted</td><td></td><td></td><td class="is-num">$456.16</td></tr>
+            </tbody>
+            <caption>Peers: Walmart, Target, BJ’s Wholesale, Dollar General, Kroger (Yahoo Finance › Statistics, December 2026). Costco trades at 53.2× earnings and 33.1× EBITDA against peer medians of 16.9× and 12.1×.</caption>
+          </table></div>
+          <pre class="hw-fx"><span class="c">Summary sheet</span>
+Target price  = DCF × 70% + multiples × 30%      = $334.30 × 0.7 + $456.16 × 0.3 = <span class="k">$370.86</span>
+Total return  = target ÷ price − 1 + dividend yield = −66.4% + 0.5% = −65.9%
+Rating        =IF(C14&gt;=C16,"BUY",IF(C14&lt;=C17,"SELL","HOLD"))   <span class="c">thresholds +15% / −15%, inputs you can change</span></pre>
+          <p>The template also states the class rule beside the rating: buy only when the expected return beats the cost of equity (the Caterpillar report’s 25.6% against 13.1%). Here −65.9% against 8.5%, so both rules say <strong>SELL</strong>. Use the weights and thresholds your course or firm uses, and say so in the report.</p>
+          <figure class="hw-shot"><div class="hw-frame" data-url="finance.yahoo.com/quote/COST/analysis/"><img src="../../assets/img/guides/yahoo-analysis.webp" alt="Yahoo Finance analysis page for Costco: earnings trends and revenue estimates for the current quarter, next quarter, current year and next year" width="990" height="860" loading="lazy" decoding="async"></div><figcaption><strong>Sanity check against analysts.</strong> Yahoo › Analysis shows consensus revenue of $329.9bn for FY2027; the template’s base case is $326.1bn. If yours is far from consensus, your report should explain why.</figcaption></figure>
+          <p class="hw-tip is-warn"><strong>When the model disagrees with the market by this much,</strong> check the inputs before believing it: a wrong share count or a missed zero changes everything. Then look for what the market sees that the model does not. For Costco the gap is the multiple investors pay for a very steady business with loyal members; the DCF at an 8.4% WACC does not reward steadiness beyond its low beta. Saying this clearly is better analysis than forcing the numbers to agree.</p>
+        </div>
+      </section>
+
+      <section class="tool" id="scenarios" aria-labelledby="scenarios-title">
+        <div class="tool-head"><h2 id="scenarios-title">Scenarios, risks and the football field</h2><p>One number hides the uncertainty. Show the range.</p></div>
+        <div class="hw-body">
+          <ol>
+            <li>Set Assumptions D5 to 3 (bear) and copy the DCF value into Scenarios D, then 1 (base) and 2 (bull). Return D5 to 1. Probabilities of 25 / 50 / 25 give the weighted value.</li>
+            <li>On Risks, type each risk, its category, and its probability and impact (Low, Medium or High). The score (1–9) and the risk matrix are formulas.</li>
+            <li>The Summary sheet draws the football field: the 52-week range, the DCF sensitivity range, the scenario range and the multiples range against the current price and the target.</li>
+          </ol>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>Costco</th><th class="is-num">Bear</th><th class="is-num">Base</th><th class="is-num">Bull</th><th class="is-num">Weighted</th></tr></thead>
+            <tbody><tr><td>DCF value per share</td><td class="is-num">$204.38</td><td class="is-num">$334.30</td><td class="is-num">$405.21</td><td class="is-num">$319.55</td></tr></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section class="tool" id="report" aria-labelledby="report-title">
+        <div class="tool-head"><h2 id="report-title">Write the report, and use the template for your own company</h2><p>The Report sheet writes every sentence that is only numbers. You write the reasons.</p></div>
+        <div class="hw-body">
+          <p>Each paragraph on the Report sheet is a text formula. For example, the first sentence of the executive summary:</p>
+          <pre class="hw-fx">="We issue a "&amp;Summary!C18&amp;" recommendation on "&amp;Inputs!D5&amp;" with a target price of $"&amp;TEXT(Summary!C11,"#,##0.00")&amp;", "&amp;IF(Summary!C12&gt;=0,"an upside of ","a downside of ")&amp;TEXT(ABS(Summary!C12),"0.0%")&amp;" …"</pre>
+          <p>which today reads: <em>“We issue a SELL recommendation on Costco Wholesale Corporation with a target price of $370.86, a downside of 66.4% from the closing price of $1,105.04 on December 4, 2026.”</em> Change an assumption and the sentence rewrites itself. Copy the paragraphs into your document, then write the parts in brackets: the thesis, the business and governance description, why the company deserves (or not) its premium, and the mitigants for each risk.</p>
+          <h3>What makes it read like a professional report</h3>
+          <ul>
+            <li>The first page stands alone: rating, target, price, upside, a three-line thesis, and a small table of key financials (the Summary sheet has it).</li>
+            <li>Every table and chart has a title, units and a source line underneath (“Source: Costco 10-K FY2026; analyst estimates”).</li>
+            <li>The forecast is argued, not asserted: each big assumption points to evidence in the 10-K, the industry or the economy.</li>
+            <li>Valuation shows its sensitivity, scenarios and a cross-check, and says what the market price implies.</li>
+            <li>Risks are specific to the company, scored, and paired with what would mitigate them.</li>
+            <li>Numbers match everywhere: the target in the summary is the target in the valuation section.</li>
+          </ul>
+          <h3>Your own company: the checklist</h3>
+          <ol>
+            <li>Inputs: replace sections 1 and 2; every check reads OK.</li>
+            <li>Top-down: replace the store drivers with your company’s (units × price, users × revenue per user…). Keep the result in the three growth rows.</li>
+            <li>Assumptions: set each driver against its five-year history; write the reason in column O.</li>
+            <li>Beta: paste 61 monthly prices for the stock and the S&amp;P 500.</li>
+            <li>Multiples: replace the peers.</li>
+            <li>Scenarios: record bear, base and bull again; Risks: write your own.</li>
+            <li>Start sheet: “All OK” and “Yes, every year” before you trust the rating.</li>
+          </ol>
+          <div class="table-scroll hw-table"><table class="data-table">
+            <thead><tr><th>If you see…</th><th>It usually means…</th></tr></thead>
+            <tbody>
+              <tr><td>“Check” on Inputs</td><td>A cost line or noncontrolling interest was missed; units mixed (thousands vs millions)</td></tr>
+              <tr><td>Terminal value above 85% of EV</td><td>The forecast years are not doing the work: extend them, or test the growth rate</td></tr>
+              <tr><td>A huge negative value</td><td>Terminal growth at or above WACC, or capex far above depreciation forever</td></tr>
+              <tr><td>The revolver keeps growing</td><td>Payouts, buybacks or capex exceed the cash the business makes: the plan needs financing</td></tr>
+              <tr><td>DCF and multiples far apart</td><td>Peers are not comparable, or growth and returns differ: explain it rather than averaging it away</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">This page teaches a method. The Costco numbers are an example taken from public filings on the dates shown; they are not a recommendation to buy or sell any security.</p>
+        </div>
+      </section>
+      <!-- tools:end -->
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Sources</h2>
+        <ol>
+          <li>Costco Wholesale Corporation, Form 10-K for the fiscal years ended August 30, 2026 and September 1, 2024, <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0000909832&amp;type=10-K">SEC EDGAR</a>.</li>
+          <li>Yahoo Finance: COST summary, statistics, historical prices and analysis; WMT, TGT, BJ, DG and KR statistics; S&amp;P 500 (^GSPC) monthly prices. Captured December 5, 2026.</li>
+          <li>U.S. Department of the Treasury, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612">Daily Treasury Par Yield Curve Rates</a>, December 2026.</li>
+          <li>Damodaran, A., <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/implpr.html">Historical Implied Equity Risk Premiums</a>, NYU Stern, January 2026.</li>
+          <li>CFA Institute Research Challenge, equity research report format. Koller, Goedhart and Wessels (2020), <i>Valuation</i>, 7th ed.; Damodaran (2012), <i>Investment Valuation</i>, 3rd ed.</li>
+          <li>Blume, M. (1971). On the assessment of risk. <i>The Journal of Finance</i>, 26(1), 1–10 (adjusted beta).</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <!-- chrome:footer -->
+  <footer class="site-footer">
+    <h2>The other rooms</h2>
+    <ul class="rooms" role="list">
+      <li><a class="room-link" href="../../finance/" data-portal="#E8B923"><img src="../../assets/img/flower-finance-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Finance</strong><span>An obsession with yellow</span></span></a></li>
+      <li><a class="room-link" href="../../analytics/" data-portal="#192B49"><img src="../../assets/img/flower-analytics-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Business analytics</strong><span>The golden spiral</span></span></a></li>
+      <li><a class="room-link" href="../../marketing/" data-portal="#56632C"><img src="../../assets/img/flower-marketing-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Marketing</strong><span>Personal identity</span></span></a></li>
+      <li><a class="room-link" href="../../models/" data-portal="#252A31"><img src="../../assets/img/flower-models-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>How I build the models</strong><span>The cycle of life</span></span></a></li>
+      <li><a class="room-link" href="../../contact/" data-portal="#F6E7C1"><img src="../../assets/img/flower-contact-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Contact</strong><span>Gratitude and friendship</span></span></a></li>
+    </ul>
+    <div class="footer-meta">
+      <p><a href="../../">Back to the painting</a></p>
+      <p>Painting after Vincent van Gogh’s <i>Sunflowers</i> (1888–89), retouched for this site. Letters quoted from <a href="https://vangoghletters.org">vangoghletters.org</a>.</p>
+      <p>© <span data-year>2026</span> Ruibin Jin Yao</p>
+    </div>
+  </footer>
+  <!-- /chrome:footer -->
+  <script type="module" src="../../assets/js/pages/learn-howto.js?v=42"></script>
+</body>
+</html>

@@ -217,6 +217,24 @@
       "tools": []
     },
     {
+      "slug": "valuation-model",
+      "name": "Valuation model",
+      "blurb": "Step by step with screenshots: 10-K to Excel, WACC, DCF, multiples, a rating and a CFA-style report. Free template.",
+      "tools": []
+    },
+    {
+      "slug": "forecasting-model",
+      "name": "Forecasting model",
+      "blurb": "Five forecasting methods compared by error, then quarterly statements with a funding plug. Worked on Meta. Free template.",
+      "tools": []
+    },
+    {
+      "slug": "model-assistant",
+      "name": "Model assistant",
+      "blurb": "Fill the valuation template from SEC data, check a draft report against your model, and be quizzed on your workbook. Free in your browser, or with Claude and your own API key.",
+      "tools": []
+    },
+    {
       "slug": "lessons",
       "name": "Plates",
       "blurb": "Nineteen short lessons on the ideas behind the site’s tools.",

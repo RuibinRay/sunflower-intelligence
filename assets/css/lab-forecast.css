@@ -1,0 +1,30 @@
+/* lab-forecast.css — the S&P 500 Forecast Lab (learn/labs/forecast/).
+   Built on base.css and rooms.css: their tokens, .bench, .chart marks, .data-table, .verdict and buttons. */
+.fl-bench { gap: var(--s-5); min-width: 0; }
+.fl-bench > * { min-width: 0; }
+.fl-check { display: flex; gap: var(--s-2); align-items: center; font-weight: 700; font-size: var(--t-sm); }
+.fl-check input { width: 18px; height: 18px; accent-color: var(--midnight); }
+.fl-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--s-5); }
+.fl-fig { margin: 0; min-width: 0; }
+.fl-fig figcaption, .fl-h3 { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: 1.2rem; margin: 0 0 var(--s-2); }
+.fl-h3 { margin-top: var(--s-3); }
+.fl-notes { display: grid; gap: var(--s-2); }
+.fl-notes p { font-size: var(--t-sm); color: var(--ink-2); max-width: var(--measure); }
+.fl-pick { max-width: 26rem; }
+.fl-stack { display: grid; gap: var(--s-3); }
+.fl-stack:focus { outline: none; }
+.fl-stack:empty { display: none; }
+/* the idea column is prose: let it wrap, keep the numbers on one line */
+.fl-wrap td:nth-child(2) { white-space: normal; min-width: 15rem; max-width: 26rem; color: var(--ink-2); }
+.fl-bench .data-table tr.is-strong th, .fl-bench .data-table tr.is-strong td { background: #F7E9C3; }
+.fl-knob-table td { white-space: normal; }
+.fl-knobs { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.fl-knobs .field { min-width: 9.5rem; }
+.fl-knobs .field label { font-size: var(--t-xs); color: var(--ink-3); }
+.fl-knobs .select { min-height: 38px; font-size: var(--t-sm); }
+.fl-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: var(--s-3) var(--s-5); margin: 0; }
+.fl-key dt { font-weight: 700; font-size: var(--t-sm); }
+.fl-key dd { margin: 2px 0 0; font-size: var(--t-sm); color: var(--ink-2); }
+.fl-prose { max-width: var(--measure); }
+.fl-prose li + li { margin-top: var(--s-3); }
+.fl-prose code { font-size: .9em; overflow-wrap: anywhere; }

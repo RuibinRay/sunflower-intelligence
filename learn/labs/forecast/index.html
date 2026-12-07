@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>S&P 500 Forecast Lab · Learn · Sunflower Intelligence</title>
+  <meta name="description" content="Eleven simple methods forecast the S&P 500 a year ahead from data back to 1871. Score them against what happened, tune them, and see what survives years they never saw.">
+  <meta name="theme-color" content="#192B49">
+  <link rel="canonical" href="https://ruibinray.github.io/sunflower-intelligence/learn/labs/forecast/">
+  <meta property="og:title" content="S&P 500 Forecast Lab · Sunflower Intelligence">
+  <meta property="og:description" content="Eleven simple methods forecast the S&P 500 a year ahead from data back to 1871. Score them against what happened, tune them, and see what survives years they never saw.">
+  <meta property="og:image" content="https://ruibinray.github.io/sunflower-intelligence/assets/img/og-image.jpg">
+  <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+  <script>try{var p=JSON.parse(sessionStorage.getItem('si:portal')||'null');if(p&&Date.now()-p.t<6000&&p.url===location.pathname){document.documentElement.classList.add('is-arriving');document.documentElement.style.setProperty('--arrive',p.color)}}catch(e){}</script>
+  <link rel="preload" href="../../../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=42">
+  <link rel="stylesheet" href="../../../assets/css/rooms.css?v=42">
+  <link rel="stylesheet" href="../../../assets/css/study.css?v=42">
+  <link rel="stylesheet" href="../../../assets/css/lab-forecast.css?v=42">
+</head>
+<body class="room room--learn room--sub room--lab">
+  <a class="skip-link" href="#ledger">Skip to the lab</a>
+  <!-- chrome:header -->
+  <header class="site-header">
+    <a class="wordmark" href="../../../"><svg viewBox="-16 -16 32 32" aria-hidden="true"><defs><path id="wm-p" d="M0,-6.3C3,-8.6 2.8,-12.8 0,-15.4C-2.8,-12.8 -3,-8.6 0,-6.3Z" fill="#E8B923" stroke="#A97A0C" stroke-width=".6"/></defs><use href="#wm-p"/><use href="#wm-p" transform="rotate(27.7)"/><use href="#wm-p" transform="rotate(55.4)"/><use href="#wm-p" transform="rotate(83.1)"/><use href="#wm-p" transform="rotate(110.8)"/><use href="#wm-p" transform="rotate(138.5)"/><use href="#wm-p" transform="rotate(166.2)"/><use href="#wm-p" transform="rotate(193.8)"/><use href="#wm-p" transform="rotate(221.5)"/><use href="#wm-p" transform="rotate(249.2)"/><use href="#wm-p" transform="rotate(276.9)"/><use href="#wm-p" transform="rotate(304.6)"/><use href="#wm-p" transform="rotate(332.3)"/><circle r="6.6" fill="#5B3A12"/><circle r="6.6" fill="none" stroke="#C99216" stroke-width="1.3"/><circle r="2.6" fill="#3B240B"/></svg><span>Sunflower Intelligence</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Rooms">
+      <ul role="list">
+        <li><a href="../../../finance/">Finance</a></li>
+        <li><a href="../../../analytics/">Business analytics</a></li>
+        <li><a href="../../../marketing/">Marketing</a></li>
+        <li><a href="../../../models/">How I build the models</a></li>
+        <li><a href="../../../contact/">Contact</a></li>
+        <li><a href="../../../learn/" aria-current="page">Learn</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn motion-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
+        <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="11.8" y="4" width="3.2" height="12" rx="1" fill="currentColor"/></svg>
+        <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M6 4.2v11.6c0 .7.8 1.1 1.4.7l8.6-5.8c.5-.3.5-1.1 0-1.4L7.4 3.5C6.8 3.1 6 3.5 6 4.2z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Rooms menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+  <!-- /chrome:header -->
+
+  <main>
+    <header class="canvas canvas--sub" aria-labelledby="room-title">
+      <a class="canvas-room" href="../../"><img src="../../../assets/img/flower-learn-160.webp" alt="" width="56" height="56"><span>Learn</span></a>
+      <p class="plate-no">Lab · Real market data</p>
+      <h1 id="room-title" class="display is-long">S&P 500 Forecast Lab</h1>
+      <p class="chapter-note">Forecast the index a year ahead with eleven simple methods, check every forecast against what happened, then try to improve them without fooling yourself.</p>
+      <!-- chrome:subnav -->
+      <nav class="subnav" aria-label="Learn pages">
+        <ul role="list">
+          <li><a href="../../">Study home</a></li>
+          <li><a href="../../finance/">Finance & Accounting</a></li>
+          <li><a href="../../analytics/">Business Analytics</a></li>
+          <li><a href="../../marketing/">Marketing & Strategy</a></li>
+          <li><a href="../../labs/" aria-current="true">Labs</a></li>
+          <li><a href="../../arcade/">Arcade</a></li>
+          <li><a href="../../glossary/">Glossary</a></li>
+          <li><a href="../../formulas/">Formulas</a></li>
+          <li><a href="../../review/">Review</a></li>
+          <li><a href="../../notebook/">Notebook</a></li>
+          <li><a href="../../model-guide/">Model guide</a></li>
+          <li><a href="../../valuation-model/">Valuation model</a></li>
+          <li><a href="../../forecasting-model/">Forecasting model</a></li>
+          <li><a href="../../model-assistant/">Model assistant</a></li>
+          <li><a href="../../lessons/">Plates</a></li>
+          <li><a href="../../practise/">Skills check</a></li>
+          <li><a href="../../curriculum/">Curriculum</a></li>
+        </ul>
+      </nav>
+      <!-- /chrome:subnav -->
+      <nav aria-label="On this page"><ul class="toc" role="list"><li><a href="#data">The data</a></li><li><a href="#one">One forecast</a></li><li><a href="#every">Every year</a></li><li><a href="#improve">Improve it</a></li><li><a href="#exam">The final exam</a></li><li><a href="#next">The open forecasts</a></li><li><a href="#built">How it is built</a></li></ul></nav>
+    </header>
+
+    <div class="ledger" id="ledger">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../../">The painting</a></li><li><a href="../../">Learn</a></li><li><a href="../">Labs</a></li><li aria-current="page">S&P 500 Forecast Lab</li></ol></nav>
+      <div class="ledger-intro">
+        <p class="lead">Train a method on the S&amp;P 500 up to the end of one year, forecast the next, and see how close it came. Then do it for every year, tune the methods, and find out how much of the improvement was real.</p>
+        <p class="note">The data are real. The lab is for learning how forecasts are built and tested; it is not investment advice and recommends nothing.</p>
+      </div>
+      <div id="fl-status" role="status" aria-live="polite"><p class="note">Loading 155 years of data…</p></div>
+
+      <section class="tool" id="data" aria-labelledby="data-title">
+        <div class="tool-head">
+          <h2 id="data-title">The data</h2>
+          <p>One row per year since 1871: the index level, and what was known about valuation and interest rates at each year end. Everything on this page is computed from it in your browser.</p>
+        </div>
+        <div class="bench bench-stack fl-bench">
+          <label class="fl-check"><input type="checkbox" id="fl-div"> Count dividends as well as the price change (total return)</label>
+          <dl class="stats-row" id="fl-stats"></dl>
+          <div class="fl-two">
+            <figure class="fl-fig"><figcaption>The index since 1871</figcaption><div id="fl-level"></div></figure>
+            <figure class="fl-fig"><figcaption>What one year can do, 1950 onward</figcaption><div id="fl-hist"></div></figure>
+          </div>
+          <div class="fl-notes" id="fl-source"></div>
+        </div>
+      </section>
+
+      <section class="tool" id="one" aria-labelledby="one-title">
+        <div class="tool-head">
+          <h2 id="one-title">One forecast</h2>
+          <p>Stand at the end of a year. Each method is fitted on what had happened by then and nothing later, and names a return for the year ahead. The range beside it is built from the method’s own past misses: it is where the outcome would have landed in four years out of five.</p>
+        </div>
+        <div class="bench bench-stack fl-bench">
+          <div class="field fl-pick"><label for="fl-origin">Stand at the end of</label><select class="select" id="fl-origin"></select></div>
+          <p class="note" id="fl-one-brief"></p>
+          <div id="fl-one-table"></div>
+          <div class="input-actions"><button class="btn btn-primary" type="button" id="fl-reveal">Show what happened</button></div>
+          <div id="fl-one-verdict" class="fl-stack" tabindex="-1" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="tool" id="every" aria-labelledby="every-title">
+        <div class="tool-head">
+          <h2 id="every-title">Every year, not one</h2>
+          <p>The same exercise repeated at the end of every year since 1949, each time using only earlier data. This is a walk-forward backtest, and it is the only kind worth reading: every forecast in it was made blind.</p>
+        </div>
+        <div class="bench bench-stack fl-bench">
+          <div class="field fl-pick"><label for="fl-method">Draw the forecasts of</label><select class="select" id="fl-method"></select></div>
+          <div id="fl-walk"></div>
+          <p class="note" id="fl-walk-note"></p>
+          <h3 class="fl-h3">The scoreboard, default settings</h3>
+          <div id="fl-board"></div>
+          <dl class="fl-key">
+            <div><dt>Typical miss (RMSE)</dt><dd>Root-mean-square error, in percentage points of return. Big misses count extra. Methods are ranked on it.</dd></div>
+            <div><dt>Skill vs average</dt><dd>The share of the plain average’s squared error that the method removes. Above zero beats the benchmark, below zero loses to it.</dd></div>
+            <div><dt>Average miss</dt><dd>Mean absolute error: the size of the miss in an ordinary year.</dd></div>
+            <div><dt>Leans</dt><dd>Whether the forecasts ran high or low on average, and by how much.</dd></div>
+            <div><dt>Direction right</dt><dd>How often the method called up or down correctly.</dd></div>
+            <div><dt>Range held</dt><dd>How often the outcome fell inside the method’s range. The target is 80%.</dd></div>
+          </dl>
+          <div id="fl-board-verdict" class="fl-stack"></div>
+        </div>
+      </section>
+
+      <section class="tool" id="improve" aria-labelledby="improve-title">
+        <div class="tool-head">
+          <h2 id="improve-title">Improve it, honestly</h2>
+          <p>Every method has settings. Change them and the scoreboard moves. The trap is that any setting chosen because it scored well on some years will look good on those years. So the history is cut in two: tuning years you may look at as often as you like, and test years you do not open until you have finished.</p>
+        </div>
+        <div class="bench bench-stack fl-bench">
+          <div class="field fl-pick"><label for="fl-split">Test years begin in</label><select class="select" id="fl-split"><option value="1990">1990</option><option value="2000" selected>2000</option><option value="2010">2010</option></select><p class="field-hint" id="fl-split-note"></p></div>
+          <div id="fl-knobs"></div>
+          <div class="input-actions">
+            <button class="btn btn-primary" type="button" id="fl-tune">Try every combination on the tuning years</button>
+            <button class="btn btn-secondary" type="button" id="fl-reset">Reset to defaults</button>
+          </div>
+          <p class="note" id="fl-tune-status" role="status" aria-live="polite"></p>
+          <h3 class="fl-h3">The scoreboard, your settings, tuning years only</h3>
+          <div id="fl-tuned"></div>
+          <p class="note" id="fl-tuned-note"></p>
+        </div>
+      </section>
+
+      <section class="tool" id="exam" aria-labelledby="exam-title">
+        <div class="tool-head">
+          <h2 id="exam-title">The final exam</h2>
+          <p>The test years have played no part in choosing settings. Open them once, when you are done, and the score is honest. Open them, go back, adjust and open them again, and you are tuning on the test. The page counts.</p>
+        </div>
+        <div class="bench bench-stack fl-bench">
+          <p class="note" id="fl-looks"></p>
+          <div class="input-actions"><button class="btn btn-primary" type="button" id="fl-open">Open the test years</button></div>
+          <div id="fl-test" class="fl-stack" tabindex="-1" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="tool" id="next" aria-labelledby="next-title">
+        <div class="tool-head">
+          <h2 id="next-title">The open forecasts</h2>
+          <p>The same methods, with your settings, pointed at years that have not finished. No setting on this page was chosen with these outcomes in view, which makes them the cleanest test there is. Come back and score them.</p>
+        </div>
+        <div class="bench bench-stack fl-bench">
+          <div id="fl-next"></div>
+          <div id="fl-next-verdict" class="fl-stack"></div>
+        </div>
+      </section>
+
+      <section class="tool" id="built" aria-labelledby="built-title">
+        <div class="tool-head">
+          <h2 id="built-title">How it is built, and what it leaves out</h2>
+        </div>
+        <div class="prose fl-prose">
+          <ul>
+            <li><strong>No peeking.</strong> A forecast for year Y+1 uses rows dated Y or earlier. Regressions are refitted at every year end on the pairs available then. A test in the repository changes everything after a given year and checks that no earlier forecast moves.</li>
+            <li><strong>Ranges.</strong> A method’s range in a given year is its forecast plus the 10th and 90th percentile of the misses it had already made by then. No bell curve is assumed. A method needs 20 scored forecasts before it gets a range.</li>
+            <li><strong>Thirty years first.</strong> No method forecasts until it has 30 completed years behind it. Scoring starts in 1950.</li>
+            <li><strong>Yearly, on purpose.</strong> Shiller’s monthly prices are averages of daily closes. Averaging makes one month’s change look related to the next even when it is not, which would flatter momentum methods on monthly data. December to December, that effect is negligible.</li>
+            <li><strong>What it leaves out.</strong> Taxes, costs, inflation, and anything a professional forecaster would add: earnings forecasts, credit spreads, positioning, news. The inputs are the classic ones from the academic literature, where the usual finding is the one this lab shows: over one year, very little beats the long-run average.</li>
+            <li><strong>Longer horizons are different.</strong> Valuation says more about the next ten years than the next one. This lab tests one-year forecasts only, because ten-year forecasts leave too few independent periods to score.</li>
+            <li><strong>Rolling it forward.</strong> <code>python3 tools/build_sp500_lab.py</code> fetches the source file again and rewrites <code>assets/data/sp500-lab.json</code>. After a December is in, the year that just ended is scored and the next one becomes the open forecast. <code>node tests/forecast-lab.test.mjs</code> checks the engine.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- chrome:footer -->
+  <footer class="site-footer">
+    <h2>The other rooms</h2>
+    <ul class="rooms" role="list">
+      <li><a class="room-link" href="../../../finance/" data-portal="#E8B923"><img src="../../../assets/img/flower-finance-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Finance</strong><span>An obsession with yellow</span></span></a></li>
+      <li><a class="room-link" href="../../../analytics/" data-portal="#192B49"><img src="../../../assets/img/flower-analytics-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Business analytics</strong><span>The golden spiral</span></span></a></li>
+      <li><a class="room-link" href="../../../marketing/" data-portal="#56632C"><img src="../../../assets/img/flower-marketing-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Marketing</strong><span>Personal identity</span></span></a></li>
+      <li><a class="room-link" href="../../../models/" data-portal="#252A31"><img src="../../../assets/img/flower-models-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>How I build the models</strong><span>The cycle of life</span></span></a></li>
+      <li><a class="room-link" href="../../../contact/" data-portal="#F6E7C1"><img src="../../../assets/img/flower-contact-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Contact</strong><span>Gratitude and friendship</span></span></a></li>
+    </ul>
+    <div class="footer-meta">
+      <p><a href="../../../">Back to the painting</a></p>
+      <p>Painting after Vincent van Gogh’s <i>Sunflowers</i> (1888–89), retouched for this site. Letters quoted from <a href="https://vangoghletters.org">vangoghletters.org</a>.</p>
+      <p>© <span data-year>2026</span> Ruibin Jin Yao</p>
+    </div>
+  </footer>
+  <!-- /chrome:footer -->
+  <script type="module" src="../../../assets/js/pages/lab-forecast.js?v=42"></script>
+</body>
+</html>
