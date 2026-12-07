@@ -2,10 +2,10 @@
 //   Table Tamer (pandas, run by minipy.js + minipandas.js), Cell Craft (spreadsheet formulas, run by the site's
 //   own engine in core/sheet.js) and Script Lab (JavaScript, really run: in a worker in the browser).
 // Like levels.js this file has no DOM in it, so tests/arcade.test.mjs can run every level's solution.
-import { parse, exec, PyError, show } from './minipy.js?v=42';
-import { pandasModule, plain, samePlain } from './minipandas.js?v=42';
-import { gradeFormula, shiftFormula, Sheet, parseRange, parseAddr, addr } from '../core/sheet.js?v=42';
-import { mulberry32 } from '../core/rng.js?v=42';
+import { parse, exec, PyError, show } from './minipy.js?v=44';
+import { pandasModule, plain, samePlain } from './minipandas.js?v=44';
+import { gradeFormula, shiftFormula, Sheet, parseRange, parseAddr, addr } from '../core/sheet.js?v=44';
+import { mulberry32 } from '../core/rng.js?v=44';
 
 const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
 const pick = (r, list) => list[ri(r, 0, list.length - 1)];

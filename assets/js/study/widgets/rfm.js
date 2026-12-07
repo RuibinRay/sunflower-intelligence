@@ -5,11 +5,11 @@
 // much a "segment" depends on choices made before any marketing. Numbers from core/customer.js.
 //   { type: 'rfm', title, customers: [{ id, recency, frequency, monetary }], k: 5, choose: true (offer method and k),
 //     method: 'quantile' | 'ntile', show: ['cuts', 'grid', 'segments'], unit: 'visits', note }
-import { h } from '../../core/dom.js?v=42';
-import { xl } from '../xl.js?v=42';
-import * as CU from '../../core/customer.js?v=42';
-import * as F from '../../core/format.js?v=42';
-import { segmented } from '../dist-draw.js?v=42';
+import { h } from '../../core/dom.js?v=44';
+import { xl } from '../xl.js?v=44';
+import * as CU from '../../core/customer.js?v=44';
+import * as F from '../../core/format.js?v=44';
+import { segmented } from '../dist-draw.js?v=44';
 
 /** The scored customers and their groupings (exported for the checker). */
 export function compute(customers, { k = 5, method = 'quantile' } = {}) {

@@ -11,15 +11,15 @@
 //
 // The project's data (`WORKSHOP_*`) is separate: lessons and module tests must not use it or its scenario (Lantern's
 // barista workshops; a survey of past attendees and newsletter readers; rival workshop providers).
-import { DATA } from './data.js?v=42';
-import { BUSINESS } from '../m01/case.js?v=42';
-import { COMPETITORS, LANTERN as M02_LANTERN, DEFAULT_PLAN as M02_PLAN } from '../m02/market.js?v=42';
-import { standardise, kmeans, silhouette } from '../../../core/classify.js?v=42';
-import { ward, cutTree, adjustedRand } from '../../../core/ml.js?v=42';
-import { indexVsAverage, segmentSizes, needsFit } from '../../../core/market.js?v=42';
-import { chisqIndependence, anova1 } from '../../../core/inference.js?v=42';
-import * as PM from '../../../core/percmap.js?v=42';
-import { tableCells } from '../b03/case.js?v=42';
+import { DATA } from './data.js?v=44';
+import { BUSINESS } from '../m01/case.js?v=44';
+import { COMPETITORS, LANTERN as M02_LANTERN, DEFAULT_PLAN as M02_PLAN } from '../m02/market.js?v=44';
+import { standardise, kmeans, silhouette } from '../../../core/classify.js?v=44';
+import { ward, cutTree, adjustedRand } from '../../../core/ml.js?v=44';
+import { indexVsAverage, segmentSizes, needsFit } from '../../../core/market.js?v=44';
+import { chisqIndependence, anova1 } from '../../../core/inference.js?v=44';
+import * as PM from '../../../core/percmap.js?v=44';
+import { tableCells } from '../b03/case.js?v=44';
 
 export { BUSINESS, COMPETITORS, M02_LANTERN, tableCells };
 

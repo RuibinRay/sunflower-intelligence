@@ -1,10 +1,10 @@
 // learn-lessons.js — the lesson library: what you've read, your mastery of each skill, and what to read next.
-import { initSite } from '../core/site.js?v=42';
-import { $, $$ } from '../core/dom.js?v=42';
-import * as F from '../core/format.js?v=42';
-import * as L from '../core/learn.js?v=42';
-import { LESSON_META } from '../data/lessons/meta.js?v=42';
-import { loadState, nextLesson } from './learn-common.js?v=42';
+import { initSite } from '../core/site.js?v=44';
+import { $, $$ } from '../core/dom.js?v=44';
+import * as F from '../core/format.js?v=44';
+import * as L from '../core/learn.js?v=44';
+import { LESSON_META } from '../data/lessons/meta.js?v=44';
+import { loadState, nextLesson } from './learn-common.js?v=44';
 
 initSite();
 

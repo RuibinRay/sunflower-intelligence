@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Where and how to get data · Learn · Sunflower Intelligence</title>
+  <meta name="description" content="A curated directory of 45 data sources for finance, business analytics and marketing: SEC EDGAR, Yahoo Finance, FRED, Kaggle, Census, Google Trends, Keyword Planner, Apify scrapers and more, with what each has, how to get it, what it costs and what it is good for.">
+  <meta name="theme-color" content="#192B49">
+  <link rel="canonical" href="https://ruibinray.github.io/sunflower-intelligence/learn/data-sources/">
+  <meta property="og:title" content="Where and how to get data · Learn · Sunflower Intelligence">
+  <meta property="og:description" content="Finance, business analytics and marketing data sources in one place: what each has, how to get it, whether it is free, and what it is good for.">
+  <meta property="og:image" content="https://ruibinray.github.io/sunflower-intelligence/assets/img/og-image.jpg">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <script>try{var p=JSON.parse(sessionStorage.getItem('si:portal')||'null');if(p&&Date.now()-p.t<6000&&p.url===location.pathname){document.documentElement.classList.add('is-arriving');document.documentElement.style.setProperty('--arrive',p.color)}}catch(e){}try{if(localStorage.getItem('si:outline')==='closed')document.documentElement.classList.add('outline-closed')}catch(e){}</script>
+  <link rel="preload" href="../../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/base.css?v=44">
+  <link rel="stylesheet" href="../../assets/css/rooms.css?v=44">
+  <link rel="stylesheet" href="../../assets/css/study.css?v=44">
+  <link rel="stylesheet" href="../../assets/css/howto.css?v=44">
+  <link rel="stylesheet" href="../../assets/css/datasources.css?v=44">
+</head>
+<body class="room room--learn room--sub room--study page--datasources" data-root="../../">
+  <a class="skip-link" href="#ledger">Skip to the directory</a>
+  <!-- chrome:header -->
+  <header class="site-header">
+    <a class="wordmark" href="../../"><svg viewBox="-16 -16 32 32" aria-hidden="true"><defs><path id="wm-p" d="M0,-6.3C3,-8.6 2.8,-12.8 0,-15.4C-2.8,-12.8 -3,-8.6 0,-6.3Z" fill="#E8B923" stroke="#A97A0C" stroke-width=".6"/></defs><use href="#wm-p"/><use href="#wm-p" transform="rotate(27.7)"/><use href="#wm-p" transform="rotate(55.4)"/><use href="#wm-p" transform="rotate(83.1)"/><use href="#wm-p" transform="rotate(110.8)"/><use href="#wm-p" transform="rotate(138.5)"/><use href="#wm-p" transform="rotate(166.2)"/><use href="#wm-p" transform="rotate(193.8)"/><use href="#wm-p" transform="rotate(221.5)"/><use href="#wm-p" transform="rotate(249.2)"/><use href="#wm-p" transform="rotate(276.9)"/><use href="#wm-p" transform="rotate(304.6)"/><use href="#wm-p" transform="rotate(332.3)"/><circle r="6.6" fill="#5B3A12"/><circle r="6.6" fill="none" stroke="#C99216" stroke-width="1.3"/><circle r="2.6" fill="#3B240B"/></svg><span>Sunflower Intelligence</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Rooms">
+      <ul role="list">
+        <li><a href="../../finance/">Finance</a></li>
+        <li><a href="../../analytics/">Business analytics</a></li>
+        <li><a href="../../marketing/">Marketing</a></li>
+        <li><a href="../../learn/" aria-current="page">Learn</a></li>
+        <li><a href="../../models/" title="How I build the models">Models</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn search-btn" type="button" hidden aria-haspopup="dialog" aria-label="Search the site" title="Search the site">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn motion-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
+        <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="11.8" y="4" width="3.2" height="12" rx="1" fill="currentColor"/></svg>
+        <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M6 4.2v11.6c0 .7.8 1.1 1.4.7l8.6-5.8c.5-.3.5-1.1 0-1.4L7.4 3.5C6.8 3.1 6 3.5 6 4.2z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Rooms menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+  <!-- /chrome:header -->
+  <main>
+    <header class="canvas canvas--sub" aria-labelledby="room-title">
+      <a class="canvas-room" href="../../learn/"><img src="../../assets/img/flower-learn-160.webp" alt="" width="56" height="56"><span>Learn</span></a>
+      <h1 id="room-title" class="display is-long">Where and how to get data</h1>
+      <p class="chapter-note">Every model starts with numbers from somewhere. These are the places analysts, students and marketers get them: what each source has, how to get it, what it costs, and what it is good for.</p>
+      <!-- chrome:subnav -->
+      <nav class="subnav subnav--grouped" aria-label="Learn pages">
+        <ul role="list">
+          <li><a href="../">Study home</a></li>
+          <li class="subnav-label"><span>Schools</span></li>
+          <li><a href="../finance/">Finance & Accounting</a></li>
+          <li><a href="../analytics/">Business Analytics</a></li>
+          <li><a href="../marketing/">Marketing & Strategy</a></li>
+          <li class="subnav-label"><span>Practise</span></li>
+          <li><a href="../labs/">Labs</a></li>
+          <li><a href="../arcade/">Arcade</a></li>
+          <li><a href="../review/">Review</a></li>
+          <li><a href="../practise/">Skills check</a></li>
+          <li class="subnav-label"><span>Reference</span></li>
+          <li><a href="../glossary/">Glossary</a></li>
+          <li><a href="../formulas/">Formulas</a></li>
+          <li><a href="../notebook/">Notebook</a></li>
+          <li><a href="../data-sources/" aria-current="page">Data sources</a></li>
+          <li><a href="../lessons/">Plates</a></li>
+          <li><a href="../curriculum/">Curriculum</a></li>
+          <li class="subnav-label"><span>Model guides</span></li>
+          <li><a href="../model-guide/">Model guide</a></li>
+          <li><a href="../valuation-model/">Valuation model</a></li>
+          <li><a href="../forecasting-model/">Forecasting model</a></li>
+          <li><a href="../model-assistant/">Model assistant</a></li>
+        </ul>
+      </nav>
+      <!-- /chrome:subnav -->
+      <!-- chrome:toc -->
+      <nav aria-label="On this page"><ul class="toc" role="list"><li><a href="#finance">Finance</a></li><li><a href="#analytics">Business analytics</a></li><li><a href="#marketing">Marketing</a></li><li><a href="#responsibly">How to use data responsibly</a></li></ul></nav>
+      <!-- /chrome:toc -->
+    </header>
+
+    <div class="ledger" id="ledger">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../">The painting</a></li><li><a href="../">Learn</a></li><li aria-current="page">Data sources</li></ol></nav>
+      <div class="ledger-intro">
+        <p class="lead">Forty-five sources in three groups: <a href="#finance">finance</a> (filings, prices, rates, the economy), <a href="#analytics">business analytics</a> (datasets and official statistics) and <a href="#marketing">marketing</a> (search demand, competitors’ ads and traffic, social media). Every link opens the source’s own site in a new tab. Start with the free, official source when there is one, and use the others to fill gaps or check it.</p>
+        <form class="ds-filters" id="ds-filters" role="search" aria-label="Filter the data sources" onsubmit="return false">
+          <div class="ds-field ds-field--search">
+            <label class="field-label" for="ds-q">Search</label>
+            <input class="input" id="ds-q" type="search" autocomplete="off" placeholder="e.g. 10-K, stock prices, keywords, Instagram" aria-controls="finance analytics marketing">
+          </div>
+          <fieldset class="ds-field">
+            <legend class="field-label">Category</legend>
+            <div class="segmented">
+              <input type="radio" name="ds-cat" id="ds-cat-all" value="all" checked><label for="ds-cat-all">All</label>
+              <input type="radio" name="ds-cat" id="ds-cat-finance" value="finance"><label for="ds-cat-finance">Finance</label>
+              <input type="radio" name="ds-cat" id="ds-cat-analytics" value="analytics"><label for="ds-cat-analytics">Business analytics</label>
+              <input type="radio" name="ds-cat" id="ds-cat-marketing" value="marketing"><label for="ds-cat-marketing">Marketing</label>
+            </div>
+          </fieldset>
+          <fieldset class="ds-field">
+            <legend class="field-label">Cost</legend>
+            <div class="ds-chips">
+              <label class="chip"><input type="checkbox" name="ds-cost" value="free" checked><span>Free</span></label>
+              <label class="chip"><input type="checkbox" name="ds-cost" value="freemium" checked><span>Free tier</span></label>
+              <label class="chip"><input type="checkbox" name="ds-cost" value="paid" checked><span>Paid</span></label>
+              <label class="chip"><input type="checkbox" id="ds-nosignup"><span>No sign-up</span></label>
+            </div>
+          </fieldset>
+          <p class="ds-status" id="ds-status" aria-live="polite"></p>
+        </form>
+        <dl class="ds-legend">
+          <div><dt><span class="ds-cost is-free">Free</span></dt><dd>Everything on the list is free to use.</dd></div>
+          <div><dt><span class="ds-cost is-freemium">Free tier</span></dt><dd>Useful for free, with limits; more for a fee.</dd></div>
+          <div><dt><span class="ds-cost is-paid">Paid</span></dt><dd>Mostly paid; check for a trial or student access through your library.</dd></div>
+        </dl>
+      </div>
+
+      <section class="tool" id="finance" data-cat="finance" aria-labelledby="finance-title">
+        <div class="tool-head"><h2 id="finance-title">Finance</h2><p>Company filings, prices, interest rates and the economy: the inputs to a valuation or forecasting model. <span class="ds-count" data-total="15">15 sources</span></p></div>
+        <ul class="ds-grid" role="list">
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>SEC EDGAR</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Every filing a U.S.-listed company makes: 10-K annual and 10-Q quarterly reports, 8-K news, proxy statements, insider trades, and the financial statements as tagged XBRL data.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Search by company name or ticker, filter by form type, open the filing. The free JSON APIs (company facts, submissions) need no key, only a User-Agent header with your name and email.</p>
+              <p class="ds-good"><strong>Good for:</strong> The primary source for a valuation model: five years of statements straight from the 10-K.</p>
+              <p class="ds-links"><a class="ds-go" href="https://www.sec.gov/search-filings" target="_blank" rel="noopener">Open SEC EDGAR<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a><a class="ds-also" href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">Full-text search<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a><a class="ds-also" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener">EDGAR APIs<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>Yahoo Finance</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Quotes, daily/weekly/monthly price history with dividends and splits, summary statistics, analyst estimates and condensed financial statements for stocks, ETFs, indices and currencies.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free to view on the quote page’s Historical Data tab; the Download button may need a paid plan. yfinance is an unofficial open-source Python library, for personal and research use under Yahoo’s terms.</p>
+              <p class="ds-good"><strong>Good for:</strong> Monthly prices for a stock and the S&amp;P 500 to estimate beta.</p>
+              <p class="ds-links"><a class="ds-go" href="https://finance.yahoo.com/" target="_blank" rel="noopener">Open Yahoo Finance<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a><a class="ds-also" href="https://github.com/ranaroussi/yfinance" target="_blank" rel="noopener">yfinance (Python)<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>Investing.com</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">Global prices for stocks, indices, bonds, currencies, commodities and crypto, an economic calendar, and historical data tables.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free to browse. Downloading historical data needs a free account; some tools sit behind the paid InvestingPro plan.</p>
+              <p class="ds-good"><strong>Good for:</strong> Bond yields and prices for non-U.S. markets that Yahoo does not cover well.</p>
+              <p class="ds-links"><a class="ds-go" href="https://www.investing.com/" target="_blank" rel="noopener">Open Investing.com<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>FRED (St. Louis Fed)</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Over 800,000 U.S. and international economic time series: GDP, inflation, unemployment, interest rates, Treasury yields, exchange rates.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Search a series, chart it, then download CSV or Excel. A free API key (with a free account) gives programmatic access.</p>
+              <p class="ds-good"><strong>Good for:</strong> Risk-free rates, inflation and GDP growth for the top-down part of a forecast.</p>
+              <p class="ds-links"><a class="ds-go" href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">Open FRED<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>U.S. Treasury yield curve</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Daily par yield curve rates from 1 month to 30 years, plus real yields and bill rates, published by the Treasury itself.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Pick the month or year, read the table, or download CSV. No account.</p>
+              <p class="ds-good"><strong>Good for:</strong> The 10-year Treasury yield as the risk-free rate in CAPM.</p>
+              <p class="ds-links"><a class="ds-go" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener">Open U.S. Treasury yield curve<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Damodaran Online</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Download</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Professor Aswath Damodaran’s (NYU Stern) yearly datasets: equity risk premiums, betas, margins, multiples and cost of capital by industry, for the U.S. and the world.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free Excel downloads, updated every January. No account.</p>
+              <p class="ds-good"><strong>Good for:</strong> Industry betas, an implied equity risk premium and sanity checks on margins and multiples.</p>
+              <p class="ds-links"><a class="ds-go" href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html" target="_blank" rel="noopener">Open Damodaran Online<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Macrotrends</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Long-run charts and tables of company financials, ratios and share prices, plus economic and commodity history.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free to view; there is no official download or API, so copy tables by hand and check the numbers against the filing.</p>
+              <p class="ds-good"><strong>Good for:</strong> A quick ten-plus-year view of revenue, margins or P/E before you build the model.</p>
+              <p class="ds-links"><a class="ds-go" href="https://www.macrotrends.net/" target="_blank" rel="noopener">Open Macrotrends<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Stooq</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Download</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Free historical prices for world stocks, indices, currencies, bonds and commodities, daily and intraday.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Download a single ticker as CSV from its page, or bulk files from the database page. No account.</p>
+              <p class="ds-good"><strong>Good for:</strong> Bulk price history for many tickers when you need more than one at a time.</p>
+              <p class="ds-links"><a class="ds-go" href="https://stooq.com/db/h/" target="_blank" rel="noopener">Open Stooq<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>Nasdaq Data Link</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>API</li><li>Download</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">The former Quandl: a catalogue of financial, economic and alternative datasets from many publishers, some free and most premium.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free account for an API key; access through the website, Excel add-in, Python or R. Premium datasets are paid subscriptions.</p>
+              <p class="ds-good"><strong>Good for:</strong> Pulling a dataset straight into Python or R with one function call.</p>
+              <p class="ds-links"><a class="ds-go" href="https://data.nasdaq.com/" target="_blank" rel="noopener">Open Nasdaq Data Link<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>Alpha Vantage</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>API</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">A market data API: stock, forex and crypto prices, company fundamentals, earnings, economic indicators and technical indicators.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Claim a free API key; the free tier has a small daily request limit, paid plans raise it. Returns JSON or CSV.</p>
+              <p class="ds-good"><strong>Good for:</strong> Learning to fetch market data with code in a class project.</p>
+              <p class="ds-links"><a class="ds-go" href="https://www.alphavantage.co/" target="_blank" rel="noopener">Open Alpha Vantage<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>Finviz</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">A stock screener with valuation, profitability and technical filters, heat maps, and insider trading and news summaries.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free to screen and view with delayed data; exporting results to CSV needs the paid Elite plan.</p>
+              <p class="ds-good"><strong>Good for:</strong> Finding a peer group for a multiples valuation.</p>
+              <p class="ds-links"><a class="ds-go" href="https://finviz.com/" target="_blank" rel="noopener">Open Finviz<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Company investor-relations pages</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">The company’s own site for investors: earnings releases, presentation slides, earnings-call webcasts and transcripts, annual reports and sometimes Excel financial supplements.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Search “[company] investor relations”. Free; sign up for email alerts if you follow the company. The link is Costco’s, the example in the valuation guide.</p>
+              <p class="ds-good"><strong>Good for:</strong> Management’s guidance and segment detail that the 10-K summarises.</p>
+              <p class="ds-links"><a class="ds-go" href="https://investor.costco.com/" target="_blank" rel="noopener">Open Company investor-relations pages<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>World Bank Open Data</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Development indicators for every country: GDP, population, inflation, trade, education, health, going back to 1960.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Browse by country or indicator and download CSV or Excel, or use the free API. No account.</p>
+              <p class="ds-good"><strong>Good for:</strong> Country comparisons and market sizing; the Market map tool on this site uses it.</p>
+              <p class="ds-links"><a class="ds-go" href="https://data.worldbank.org/" target="_blank" rel="noopener">Open World Bank Open Data<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>IMF Data</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">The World Economic Outlook forecasts, balance of payments, exchange rates, government finance and financial soundness data.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Download tables or query the data portal; the WEO database comes out each April and October. No account for most data.</p>
+              <p class="ds-good"><strong>Good for:</strong> Country GDP and inflation forecasts for a top-down revenue forecast.</p>
+              <p class="ds-links"><a class="ds-go" href="https://www.imf.org/en/Data" target="_blank" rel="noopener">Open IMF Data<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Kenneth French Data Library</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Download</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Monthly and daily returns for the Fama-French factors (market, size, value, profitability, investment, momentum) and many sorted portfolios.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free CSV downloads, no account. Returns are in percent.</p>
+              <p class="ds-good"><strong>Good for:</strong> Factor regressions, and a market risk premium history.</p>
+              <p class="ds-links"><a class="ds-go" href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html" target="_blank" rel="noopener">Open Kenneth French Data Library<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+        </ul>
+        <p class="ds-empty" hidden>No finance sources match. Clear the search or filters.</p>
+      </section>
+
+      <section class="tool" id="analytics" data-cat="analytics" aria-labelledby="analytics-title">
+        <div class="tool-head"><h2 id="analytics-title">Business analytics</h2><p>Datasets to clean, describe and model, from practice sets to official statistics. <span class="ds-count" data-total="13">13 sources</span></p></div>
+        <ul class="ds-grid" role="list">
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Kaggle Datasets</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Download</li><li>API</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">Hundreds of thousands of community-uploaded datasets on almost any subject, many with notebooks that show how others analysed them.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free account needed to download; or use the Kaggle API with a key. Check each dataset’s licence and source before you rely on it.</p>
+              <p class="ds-good"><strong>Good for:</strong> Practice datasets for a regression, classification or clustering project.</p>
+              <p class="ds-links"><a class="ds-go" href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">Open Kaggle Datasets<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Google Dataset Search</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">A search engine for datasets across the web: government portals, universities, journals and repositories.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Search, then follow the link to the publisher to download. Free, no account.</p>
+              <p class="ds-good"><strong>Good for:</strong> Finding who publishes data on a niche topic.</p>
+              <p class="ds-links"><a class="ds-go" href="https://datasetsearch.research.google.com/" target="_blank" rel="noopener">Open Google Dataset Search<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Data.gov</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Download</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">The U.S. government’s open data catalogue: hundreds of thousands of datasets from federal agencies, states and cities.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Search the catalogue and download CSV, JSON or other formats from each agency. Free, no account.</p>
+              <p class="ds-good"><strong>Good for:</strong> Real public data on transport, health, energy, business and more.</p>
+              <p class="ds-links"><a class="ds-go" href="https://data.gov/" target="_blank" rel="noopener">Open Data.gov<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>UCI Machine Learning Repository</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Download</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Classic, well-documented datasets used in teaching and research: Iris, Adult income, Bank Marketing, Online Retail and hundreds more.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free download, no account; the ucimlrepo Python package loads a dataset by its ID.</p>
+              <p class="ds-good"><strong>Good for:</strong> Clean benchmark data for learning a machine-learning method.</p>
+              <p class="ds-links"><a class="ds-go" href="https://archive.ics.uci.edu/" target="_blank" rel="noopener">Open UCI Machine Learning Repository<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>U.S. Census Bureau</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Population, income, housing, business and trade statistics, including the American Community Survey and County Business Patterns.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Build tables on data.census.gov and download them; a free API key gives programmatic access.</p>
+              <p class="ds-good"><strong>Good for:</strong> Demographics for market sizing or a location decision.</p>
+              <p class="ds-links"><a class="ds-go" href="https://data.census.gov/" target="_blank" rel="noopener">Open U.S. Census Bureau<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Bureau of Labor Statistics</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">U.S. employment, wages, consumer and producer prices (CPI, PPI), productivity and consumer spending.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free; download tables or use the public API (a free registration raises the limits).</p>
+              <p class="ds-good"><strong>Good for:</strong> Inflation-adjusting a series, or wage data for a cost forecast.</p>
+              <p class="ds-links"><a class="ds-go" href="https://www.bls.gov/data/" target="_blank" rel="noopener">Open Bureau of Labor Statistics<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Eurostat</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Official statistics for the European Union and its member states: economy, population, trade, industry, energy.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Browse the database, customise a table and download it, or use the API. Free, no account.</p>
+              <p class="ds-good"><strong>Good for:</strong> Comparing European countries on one consistent definition.</p>
+              <p class="ds-links"><a class="ds-go" href="https://ec.europa.eu/eurostat/data/database" target="_blank" rel="noopener">Open Eurostat<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Our World in Data</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Charts and cleaned datasets on long-run global change: population, health, energy, environment, poverty, technology.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Every chart has a Download tab for CSV; free and openly licensed (CC BY). No account.</p>
+              <p class="ds-good"><strong>Good for:</strong> Ready-to-use country time series with clear sources.</p>
+              <p class="ds-links"><a class="ds-go" href="https://ourworldindata.org/" target="_blank" rel="noopener">Open Our World in Data<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Hugging Face Datasets</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Download</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">A hub of text, image, audio and tabular datasets, mostly for machine learning, each with a data card.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Browse and download free; the datasets Python library loads one by name. Some datasets are gated and need a free account.</p>
+              <p class="ds-good"><strong>Good for:</strong> Text data for sentiment analysis or classification.</p>
+              <p class="ds-links"><a class="ds-go" href="https://huggingface.co/datasets" target="_blank" rel="noopener">Open Hugging Face Datasets<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>AWS Open Data Registry</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Download</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Large public datasets hosted on Amazon S3: satellite imagery, genomics, weather, transport, the Common Crawl web archive.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free to access; many can be read with the AWS command line without an account, others need a free AWS account. You pay only for compute you run.</p>
+              <p class="ds-good"><strong>Good for:</strong> Big data projects that won’t fit in a spreadsheet.</p>
+              <p class="ds-links"><a class="ds-go" href="https://registry.opendata.aws/" target="_blank" rel="noopener">Open AWS Open Data Registry<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>BigQuery public datasets</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>API</li><li>Web</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">Public datasets you can query with SQL in Google BigQuery: Google Analytics sample data, GitHub, Stack Overflow, NOAA weather, Chicago taxi trips and more.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Needs a Google Cloud account; the BigQuery sandbox works without a credit card and a monthly amount of querying is free.</p>
+              <p class="ds-good"><strong>Good for:</strong> Practising SQL on real, large tables.</p>
+              <p class="ds-links"><a class="ds-go" href="https://cloud.google.com/bigquery/public-data" target="_blank" rel="noopener">Open BigQuery public datasets<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>data.world</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Download</li><li>API</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">A data catalogue and community where people share and query datasets, with SQL in the browser.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free community account to download and query public datasets; business plans are paid.</p>
+              <p class="ds-good"><strong>Good for:</strong> Finding a dataset and querying it without installing anything.</p>
+              <p class="ds-links"><a class="ds-go" href="https://data.world/" target="_blank" rel="noopener">Open data.world<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="paid">
+              <div class="ds-top"><h3>Statista</h3><span class="ds-cost is-paid">Paid</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">Statistics and charts on markets, industries, consumers and companies, gathered from many sources.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Mostly paid; some charts are free to view. Many universities give students access through the library. Always cite Statista’s original source.</p>
+              <p class="ds-good"><strong>Good for:</strong> A quick market-size number for an industry overview.</p>
+              <p class="ds-links"><a class="ds-go" href="https://www.statista.com/" target="_blank" rel="noopener">Open Statista<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+        </ul>
+        <p class="ds-empty" hidden>No business analytics sources match. Clear the search or filters.</p>
+      </section>
+
+      <section class="tool" id="marketing" data-cat="marketing" aria-labelledby="marketing-title">
+        <div class="tool-head"><h2 id="marketing-title">Marketing</h2><p>Search demand, competitors’ ads and traffic, and social media data, with the scrapers and tools that collect it. <span class="ds-count" data-total="17">17 sources</span></p></div>
+        <ul class="ds-grid" role="list">
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>Apify Instagram Scraper</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Scraper</li><li>API</li><li>Download</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">An Apify “actor” that collects public Instagram data: profiles, posts, hashtags, captions, comments, likes and follower counts.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free Apify account with a small monthly credit; you pay per result after that. Run it in the browser, export CSV, Excel or JSON, or call it by API.</p>
+              <p class="ds-good"><strong>Good for:</strong> Comparing competitors’ posting frequency and engagement.</p>
+              <p class="ds-links"><a class="ds-go" href="https://apify.com/apify/instagram-scraper" target="_blank" rel="noopener">Open Apify Instagram Scraper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a><a class="ds-also" href="https://apify.com/store" target="_blank" rel="noopener">Apify Store<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>Apify Google Maps Scraper</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Scraper</li><li>API</li><li>Download</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">Extracts Google Maps places: name, category, address, rating, review count, opening hours, website and, optionally, reviews.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Same Apify account and credit; enter a search term and area, run, and export the table.</p>
+              <p class="ds-good"><strong>Good for:</strong> Mapping every competitor in a city with their ratings.</p>
+              <p class="ds-links"><a class="ds-go" href="https://apify.com/compass/crawler-google-places" target="_blank" rel="noopener">Open Apify Google Maps Scraper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>Apify TikTok Scraper</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Scraper</li><li>API</li><li>Download</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">Collects public TikTok videos by hashtag, profile or search: views, likes, shares, comments, captions and music. The Apify Store has similar actors for YouTube, X, Facebook, Amazon and more.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Same Apify account and credit; export CSV, Excel or JSON.</p>
+              <p class="ds-good"><strong>Good for:</strong> Measuring which content formats in a niche get the most views.</p>
+              <p class="ds-links"><a class="ds-go" href="https://apify.com/clockworks/tiktok-scraper" target="_blank" rel="noopener">Open Apify TikTok Scraper<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Google Ads Keyword Planner</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">Monthly Google search volume ranges, trends, competition and suggested bids for keywords, with ideas for related keywords.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free inside a Google Ads account (you can set one up without running a campaign). Accounts with no ad spend see volume ranges rather than exact figures. Download to CSV.</p>
+              <p class="ds-good"><strong>Good for:</strong> Estimating demand for a product from what people search for.</p>
+              <p class="ds-links"><a class="ds-go" href="https://ads.google.com/home/tools/keyword-planner/" target="_blank" rel="noopener">Open Google Ads Keyword Planner<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Google Trends</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">How interest in a search term changes over time and across regions, indexed from 0 to 100, with related topics and rising queries.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free, no account. Compare up to five terms and download each chart as CSV.</p>
+              <p class="ds-good"><strong>Good for:</strong> Spotting seasonality and comparing brands’ search interest.</p>
+              <p class="ds-links"><a class="ds-go" href="https://trends.google.com/" target="_blank" rel="noopener">Open Google Trends<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Google Search Console</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li>API</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">For a site you own: the Google searches that show it, clicks, impressions, average position and indexing problems.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free with a Google account; you must verify that you own the site. Export to Sheets or CSV, or use the API.</p>
+              <p class="ds-good"><strong>Good for:</strong> Learning which queries bring visitors to your own website.</p>
+              <p class="ds-links"><a class="ds-go" href="https://search.google.com/search-console/about" target="_blank" rel="noopener">Open Google Search Console<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Google Analytics</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li>API</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">For a site or app you own: visitors, traffic sources, pages, events and conversions. The Google Merchandise Store demo account shows real data to practise on.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free (GA4) with a Google account; add the tag to your site. Export reports, or use BigQuery export.</p>
+              <p class="ds-good"><strong>Good for:</strong> Measuring a campaign’s traffic and conversions.</p>
+              <p class="ds-links"><a class="ds-go" href="https://marketingplatform.google.com/about/analytics/" target="_blank" rel="noopener">Open Google Analytics<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Meta Ad Library</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>API</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Every ad currently running on Facebook, Instagram, Messenger and Audience Network, searchable by advertiser or keyword; spend and reach for political and EU ads.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free to search without logging in. The API needs a Meta developer account and identity check.</p>
+              <p class="ds-good"><strong>Good for:</strong> Seeing a competitor’s current ad creative and messaging.</p>
+              <p class="ds-links"><a class="ds-go" href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener">Open Meta Ad Library<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>Google Ads Transparency Center</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Ads shown by verified advertisers across Google Search, YouTube, Display and Shopping, with dates and regions.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free, no account. Search an advertiser or website.</p>
+              <p class="ds-good"><strong>Good for:</strong> Competitor ad research on Google and YouTube.</p>
+              <p class="ds-links"><a class="ds-go" href="https://adstransparency.google.com/" target="_blank" rel="noopener">Open Google Ads Transparency Center<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="free">
+              <div class="ds-top"><h3>TikTok Creative Center</h3><span class="ds-cost is-free">Free</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Top-performing TikTok ads, trending hashtags, songs, creators and videos by country and industry.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free to browse; some detail needs a free TikTok for Business login.</p>
+              <p class="ds-good"><strong>Good for:</strong> Finding trends and ad formats before planning TikTok content.</p>
+              <p class="ds-links"><a class="ds-go" href="https://ads.tiktok.com/business/creativecenter/" target="_blank" rel="noopener">Open TikTok Creative Center<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="paid">
+              <div class="ds-top"><h3>Semrush</h3><span class="ds-cost is-paid">Paid</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li>API</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">SEO and competitive intelligence: keyword volumes and difficulty, competitors’ organic and paid keywords, backlinks, site audits.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Paid plans; a free account allows a few searches a day, and there is a free trial.</p>
+              <p class="ds-good"><strong>Good for:</strong> Seeing which keywords a competitor ranks and advertises for.</p>
+              <p class="ds-links"><a class="ds-go" href="https://www.semrush.com/" target="_blank" rel="noopener">Open Semrush<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="paid">
+              <div class="ds-top"><h3>Ahrefs</h3><span class="ds-cost is-paid">Paid</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li>API</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">Backlink and keyword research, rank tracking and site audits, built on a large web crawl.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Paid plans. Ahrefs Webmaster Tools is free for sites you own, and the free tools (keyword generator, backlink checker) give limited results.</p>
+              <p class="ds-good"><strong>Good for:</strong> Backlink analysis of a competitor’s website.</p>
+              <p class="ds-links"><a class="ds-go" href="https://ahrefs.com/" target="_blank" rel="noopener">Open Ahrefs<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a><a class="ds-also" href="https://ahrefs.com/free-seo-tools" target="_blank" rel="noopener">Free SEO tools<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>Ubersuggest</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Keyword ideas with search volume, difficulty and cost per click, plus domain overviews and content ideas.</p>
+              <p class="ds-how"><strong>How to get it:</strong> A few free searches a day; paid plans (including a lifetime option) remove the limits.</p>
+              <p class="ds-good"><strong>Good for:</strong> A cheaper starting point for keyword research.</p>
+              <p class="ds-links"><a class="ds-go" href="https://ubersuggest.com/" target="_blank" rel="noopener">Open Ubersuggest<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>AnswerThePublic</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">The questions, prepositions and comparisons people search around a keyword, from autocomplete data, shown as a map or list.</p>
+              <p class="ds-how"><strong>How to get it:</strong> A limited number of free searches a day; paid plans for more and for CSV export.</p>
+              <p class="ds-good"><strong>Good for:</strong> Content and FAQ ideas in the customer’s own words.</p>
+              <p class="ds-links"><a class="ds-go" href="https://answerthepublic.com/" target="_blank" rel="noopener">Open AnswerThePublic<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>Similarweb</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Estimated website and app traffic: visits, sources, countries, referring sites and audience overlap with competitors.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free website lookups with limited detail; full data and export are paid. Treat the figures as estimates.</p>
+              <p class="ds-good"><strong>Good for:</strong> Comparing the size of competitors’ websites and where their traffic comes from.</p>
+              <p class="ds-links"><a class="ds-go" href="https://www.similarweb.com/" target="_blank" rel="noopener">Open Similarweb<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>SparkToro</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li>Download</li><li class="is-signup">Sign-up needed</li></ul>
+              <p class="ds-what">Audience research: the websites, podcasts, social accounts and words an audience engages with.</p>
+              <p class="ds-how"><strong>How to get it:</strong> A free account gives a few searches a month; paid plans for more.</p>
+              <p class="ds-good"><strong>Good for:</strong> Choosing where to place ads or find partners for a niche audience.</p>
+              <p class="ds-links"><a class="ds-go" href="https://sparktoro.com/" target="_blank" rel="noopener">Open SparkToro<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+            <li class="ds-card" data-cost="freemium">
+              <div class="ds-top"><h3>Social Blade</h3><span class="ds-cost is-freemium">Free tier</span></div>
+              <ul class="ds-tags" role="list" aria-label="Access"><li>Web</li><li class="is-open">No sign-up</li></ul>
+              <p class="ds-what">Public follower, view and growth statistics for YouTube, Twitch, Instagram, TikTok and X accounts, with history charts.</p>
+              <p class="ds-how"><strong>How to get it:</strong> Free to look up; paid membership removes ads and adds features.</p>
+              <p class="ds-good"><strong>Good for:</strong> Tracking an influencer’s or brand’s audience growth over time.</p>
+              <p class="ds-links"><a class="ds-go" href="https://socialblade.com/" target="_blank" rel="noopener">Open Social Blade<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </li>
+        </ul>
+        <p class="ds-empty" hidden>No marketing sources match. Clear the search or filters.</p>
+      </section>
+
+      <section class="tool" id="responsibly" aria-labelledby="responsibly-title">
+        <div class="tool-head"><h2 id="responsibly-title">How to use data responsibly</h2><p>Getting data is easy; using it in a way you can defend takes a few checks.</p></div>
+        <div class="hw-body">
+          <ul>
+            <li><strong>Read the terms of service and the licence.</strong> Free to view is not the same as free to download, republish or use commercially. Kaggle, Hugging Face and data.world datasets each carry their own licence; market-data sites such as Yahoo Finance and Investing.com restrict redistribution.</li>
+            <li><strong>Prefer an official download or API to scraping.</strong> When you do scrape, respect the site’s <code>robots.txt</code> and rate limits, collect only public data, and don’t get around logins, paywalls or CAPTCHAs.</li>
+            <li><strong>Treat personal data carefully.</strong> Names, usernames, photos, reviews and contact details are personal data even when they are public. Laws such as the GDPR (Europe) and the CCPA (California) apply to how you collect, store and use them. Collect the minimum you need, aggregate or anonymise it, keep it secure, and delete it when the project ends. Don’t use scraped contact details for unsolicited messages.</li>
+            <li><strong>Cite the source and the date.</strong> Write where each number came from and when you took it, under every table and chart, so someone else can check it. Cite the original publisher, not the aggregator.</li>
+            <li><strong>Check before you trust.</strong> Compare a figure with a second source, especially from third-party sites; tie company numbers back to the 10-K. Estimates from tools like Similarweb or Keyword Planner are ranges, not measurements.</li>
+            <li><strong>Mind the cost.</strong> Pay-per-result scrapers and cloud queries can add up: set a spending limit before a large run.</li>
+          </ul>
+          <p class="note">This directory lists sources for learning and research. Inclusion is not an endorsement, and plans, prices and limits change: check each provider’s own site. Links checked December 2026.</p>
+        </div>
+      </section>
+      <!-- tools:end -->
+    </div>
+  </main>
+  <!-- chrome:footer -->
+  <footer class="site-footer">
+    <h2>The other rooms</h2>
+    <ul class="rooms" role="list">
+      <li><a class="room-link" href="../../finance/" data-portal="#E8B923"><img src="../../assets/img/flower-finance-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Finance</strong><span>An obsession with yellow</span></span></a></li>
+      <li><a class="room-link" href="../../analytics/" data-portal="#192B49"><img src="../../assets/img/flower-analytics-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Business analytics</strong><span>The golden spiral</span></span></a></li>
+      <li><a class="room-link" href="../../marketing/" data-portal="#56632C"><img src="../../assets/img/flower-marketing-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Marketing</strong><span>Personal identity</span></span></a></li>
+      <li><a class="room-link" href="../../models/" data-portal="#252A31"><img src="../../assets/img/flower-models-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>How I build the models</strong><span>The cycle of life</span></span></a></li>
+      <li><a class="room-link" href="../../contact/" data-portal="#F6E7C1"><img src="../../assets/img/flower-contact-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Contact</strong><span>Gratitude and friendship</span></span></a></li>
+    </ul>
+    <nav class="sitemap" aria-label="Site map">
+      <div class="sitemap-col">
+        <h3><a href="../../finance/">Finance</a></h3>
+        <ul role="list">
+          <li><a href="../../finance/valuation/">Valuation</a></li>
+          <li><a href="../../finance/company-intelligence/">Company Intelligence</a></li>
+          <li><a href="../../finance/company-valuation/">Company Valuation Studio</a></li>
+          <li><a href="../../finance/investment/">Investment decisions</a></li>
+          <li><a href="../../finance/stocks/">Stock analysis</a></li>
+          <li><a href="../../finance/risk/">Risk management</a></li>
+          <li><a href="../../finance/markets/">Bonds and options</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><a href="../../analytics/">Business analytics</a></h3>
+        <ul role="list">
+          <li><a href="../../analytics/explore/">Explore your data</a></li>
+          <li><a href="../../analytics/supervised/">Supervised learning</a></li>
+          <li><a href="../../analytics/unsupervised/">Unsupervised learning</a></li>
+          <li><a href="../../analytics/forecast/">Forecasting</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><a href="../../marketing/">Marketing</a></h3>
+        <ul role="list">
+          <li><a href="../../marketing/segmentation/">Market segmentation</a></li>
+          <li><a href="../../marketing/map/">Market map</a></li>
+          <li><a href="../../marketing/pricing/">Pricing</a></li>
+          <li><a href="../../marketing/growth/">Growth and experiments</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col sitemap-col--wide">
+        <h3><a href="../../learn/" aria-current="true">Learn</a></h3>
+        <ul role="list">
+          <li><a href="../../learn/finance/">Finance & Accounting</a></li>
+          <li><a href="../../learn/analytics/">Business Analytics</a></li>
+          <li><a href="../../learn/marketing/">Marketing & Strategy</a></li>
+          <li><a href="../../learn/labs/">Labs</a></li>
+          <li><a href="../../learn/arcade/">Arcade</a></li>
+          <li><a href="../../learn/review/">Review</a></li>
+          <li><a href="../../learn/practise/">Skills check</a></li>
+          <li><a href="../../learn/glossary/">Glossary</a></li>
+          <li><a href="../../learn/formulas/">Formulas</a></li>
+          <li><a href="../../learn/notebook/">Notebook</a></li>
+          <li><a href="../../learn/data-sources/">Data sources</a></li>
+          <li><a href="../../learn/lessons/">Plates</a></li>
+          <li><a href="../../learn/curriculum/">Curriculum</a></li>
+          <li><a href="../../learn/model-guide/">Model guide</a></li>
+          <li><a href="../../learn/valuation-model/">Valuation model</a></li>
+          <li><a href="../../learn/forecasting-model/">Forecasting model</a></li>
+          <li><a href="../../learn/model-assistant/">Model assistant</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3>About</h3>
+        <ul role="list">
+          <li><a href="../../models/">How I build the models</a></li>
+          <li><a href="../../contact/">Contact</a></li>
+          <li><a href="../../">The painting</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="footer-meta">
+      <p><a href="../../">Back to the painting</a></p>
+      <p>Painting after Vincent van Gogh’s <i>Sunflowers</i> (1888–89), retouched for this site. Letters quoted from <a href="https://vangoghletters.org">vangoghletters.org</a>.</p>
+      <p>© <span data-year>2026</span> Ruibin Jin Yao</p>
+    </div>
+  </footer>
+  <!-- /chrome:footer -->
+  <script type="module" src="../../assets/js/pages/learn-data-sources.js?v=44"></script>
+</body>
+</html>
