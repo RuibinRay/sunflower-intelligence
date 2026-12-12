@@ -1,10 +1,8 @@
 // assess-final.js — F07 final: all three modules, 22 items; 70% passes. No hints; solutions on review. Marlow Garden
 // Centre and its figures are fictional and introduced here; the Lantern items ask new questions of case.js's model.
-import { MODEL as M, DCF as D, OPENING as O, scenario, FORECAST as F, ASSUME as A } from './case.js?v=45';
+import { MODEL as M, scenario, FORECAST as F, ASSUME as A } from './case.js?v=45';
 
 const R = M.rows;
-const pmt = (P, r, n) => P * r / (1 - (1 + r) ** -n);
-const glass = pmt(48000, 0.08 / 12, 48);
 const s70 = scenario({ termAmount: 70000 });
 const MG = '$#,##0';
 
@@ -65,11 +63,14 @@ export const items = [
   },
   // ---------------------------------------------------------------- module 2
   {
-    id: 'f07-fn-8', lesson: 'working-capital-and-capex', type: 'num', kind: 'numerical',
-    prompt: 'Marlow pays its plant nurseries in 45 days. Its cost of goods next year is forecast at $438,000. What payables should the model show at the year end?',
-    answer: 54000, check: () => 438000 * 45 / 365, unit: '$', places: 0, tol: 1,
-    solution: '438,000 × 45 ÷ 365 = 54,000 dollars.',
+    id: 'f07-fn-23', lesson: 'working-capital-and-capex', type: 'mc', kind: 'conceptual',
+    prompt: 'Marlow’s modeller forecasts inventory as 60 days of sales instead of 60 days of cost of goods sold. What does that do to the forecast?',
+    options: ['It overstates inventory, because stock is held at cost, not at selling price', 'Nothing, because sales and cost of goods grow at the same rate', 'It understates inventory, because sales are smaller than the cost of goods sold', 'It moves inventory from current assets into non-current assets'],
+    answer: 0,
+    feedback: { 1: 'Growing at the same rate does not make the levels equal: sales include the margin.', 2: 'Sales are larger than cost of goods by the gross margin.', 3: 'The driver changes the amount, not where inventory sits on the balance sheet.' },
+    solution: 'Inventory is held at cost, so its days are measured against cost of goods sold. Using sales adds the margin to every unit held and overstates the cash tied up in stock.',
   },
+
   {
     id: 'f07-fn-9', lesson: 'working-capital-and-capex', type: 'num', kind: 'numerical',
     prompt: 'Marlow’s net property and equipment is $180,000 at the start of the year. It builds a $48,000 glasshouse, in use from 1 April and depreciated over 20 years, and its other assets depreciate by $15,000. What is net property and equipment at the year end?',
@@ -85,11 +86,14 @@ export const items = [
     solution: 'More stock means cash spent before it is recovered from customers.',
   },
   {
-    id: 'f07-fn-11', lesson: 'debt-schedules', type: 'num', kind: 'numerical',
-    prompt: `Marlow’s $48,000 glasshouse loan at 8% a year is repaid in 48 equal monthly payments of $${glass.toFixed(2)}. How much interest does Marlow pay over the life of the loan?`,
-    answer: Math.round(glass * 48 - 48000), check: () => pmt(48000, 0.08 / 12, 48) * 48 - 48000, unit: '$', places: 0, tol: 1,
-    solution: `48 × ${glass.toFixed(2)} − 48,000 = ${Math.round(glass * 48 - 48000).toLocaleString('en-US')} dollars: everything paid beyond the amount borrowed is interest.`,
+    id: 'f07-fn-24', lesson: 'debt-schedules', type: 'mc', kind: 'conceptual',
+    prompt: 'Lantern’s debt schedule splits each loan’s year-end balance into the principal due within the next year and the rest. Why does the split matter to Coastline’s current-ratio covenant?',
+    options: ['The principal due within a year is a current liability, so it lowers the current ratio', 'The split changes the interest the model charges in the next year', 'Only the long-term part counts as debt when the bank tests the covenant', 'The split matters only for the tax deduction on the interest'],
+    answer: 0,
+    feedback: { 1: 'Interest depends on the balance outstanding, however it is split.', 2: 'The covenant’s current liabilities include the current portion; that is why it matters.', 3: 'Tax is unaffected; the split is a balance sheet classification.' },
+    solution: 'Next year’s principal is a current liability: the bigger it is, the lower the current ratio. That is why a larger term loan helps the covenant by less than its full amount.',
   },
+
   {
     id: 'f07-fn-12', lesson: 'debt-schedules', type: 'num', kind: 'numerical',
     prompt: `At 31 December 2029 Lantern owes $${Math.round(R[1].debtEnd).toLocaleString('en-US')} on its van note and term loan, of which $${Math.round(R[1].currentDebt).toLocaleString('en-US')} is due during 2030. How much should the balance sheet show as long-term debt?`,
@@ -132,19 +136,23 @@ export const items = [
     solution: '820,000 − (140,000 − 35,000) = 715,000 dollars; leases stay out of net debt because their cost is already in the cash flows.',
   },
   {
-    id: 'f07-fn-18', lesson: 'dcf-model', type: 'mc', kind: 'conceptual',
-    prompt: 'Why does Lantern’s DCF calculate tax on EBIT rather than on profit after interest?',
-    options: ['Because Lantern pays no interest', 'The interest tax shield is counted in the WACC’s after-tax cost of debt', 'Because tax law charges tax on EBIT', 'To make the result more conservative than a normal valuation would be'],
-    answer: 1,
-    feedback: { 0: 'Lantern pays interest on several loans.', 2: 'Tax is charged on profit after interest; the choice avoids double counting.', 3: 'It is about consistency, not caution.' },
-    solution: 'FCFF is the cash flow of the business as if unlevered; the benefit of deducting interest enters through the after-tax cost of debt.',
+    id: 'f07-fn-25', lesson: 'dcf-model', type: 'mc', kind: 'conceptual',
+    prompt: 'A modeller values a business at 31 December 2027 and subtracts the net debt his forecast shows for 31 December 2032 to reach the equity value. What is wrong?',
+    options: ['Net debt must be measured at the valuation date, before the forecast’s repayments', 'Nothing: the latest net debt in the forecast is the best estimate of what the business owes', 'Net debt should be left out, because free cash flow to the firm is after interest', 'He should subtract the average net debt over the five forecast years, to smooth the repayments'],
+    answer: 0,
+    feedback: { 1: 'The repayments between the two dates come out of the free cash flows being valued; using the 2032 balance counts them twice.', 2: 'FCFF is before interest; that is why debt is subtracted at the end.', 3: 'An average mixes dates and still counts part of the repayments twice.' },
+    solution: 'Enterprise value is a value at the valuation date, so the claims subtracted from it must be measured then: the debt and cash at 31 December 2027.',
   },
+
   {
-    id: 'f07-fn-19', lesson: 'dcf-model', type: 'num', kind: 'numerical',
-    prompt: `Lantern’s terminal value is $${Math.round(D.tv).toLocaleString('en-US')} at the end of 2032 and its WACC 11.16%. What is it worth at the end of 2027, five years earlier?`,
-    answer: Math.round(D.pvTv), check: () => D.tv / (1 + D.wacc) ** 5, unit: '$', places: 0, tol: 60,
-    solution: `${Math.round(D.tv).toLocaleString('en-US')} ÷ 1.1116⁵ = ${Math.round(D.pvTv).toLocaleString('en-US')} dollars.`,
+    id: 'f07-fn-26', lesson: 'dcf-model', type: 'mc', kind: 'applied',
+    prompt: 'Marlow’s DCF has a terminal value of $2,400,000 at the end of its forecast, when its EBITDA is $200,000. Listed garden-centre chains (fictional comparables) trade at about 9 times EBITDA. What should the modeller conclude?',
+    options: ['The terminal value implies 12 times EBITDA, above listed peers: test the growth and discount rate', 'The terminal value implies 12 times EBITDA, so Marlow is worth more than the listed chains', 'The terminal value implies 8.3% of EBITDA, so it is far too low', 'Nothing: an implied multiple cannot be compared with traded multiples'],
+    answer: 0,
+    feedback: { 1: 'A small private business would normally be valued below listed chains; a higher multiple is a warning, not a finding.', 2: 'The multiple is the terminal value divided by EBITDA: 2,400,000 ÷ 200,000 = 12.', 3: 'That comparison is exactly what the implied multiple is for: a sense check.' },
+    solution: '2,400,000 ÷ 200,000 = 12 times EBITDA, above the 9 times listed chains fetch and well above what a small private business would. The long-run growth or the discount rate behind the terminal value is probably too generous.',
   },
+
   {
     id: 'f07-fn-20', lesson: 'scenarios-and-sensitivity', type: 'num', kind: 'numerical',
     prompt: `With a $70,000 term loan, Lantern’s current ratio at the end of 2028 is ${s70.ratios[0].toFixed(2)}. By how many points of ratio does it fall short of the 1.2 covenant?`,
@@ -152,13 +160,14 @@ export const items = [
     solution: `1.2 − ${s70.ratios[0].toFixed(2)} = ${(1.2 - s70.ratios[0]).toFixed(2)}: closer than with $60,000, but still a breach.`,
   },
   {
-    id: 'f07-fn-21', lesson: 'scenarios-and-sensitivity', type: 'mc', kind: 'applied',
-    prompt: 'Marlow’s tornado chart puts the price of compost at the top, but the modeller gave compost a ±40% range and everything else ±5%. What should a reviewer conclude?',
-    options: ['Compost is the business’s biggest risk', 'The ranking mostly reflects the ranges chosen; redo it with comparable ranges', 'Tornado charts cannot be used for garden centres', 'The other assumptions are now shown to be unimportant and can be left out of the scenarios'],
-    answer: 1,
-    feedback: { 0: 'It might be, but this chart cannot show it fairly.', 2: 'They work for any business.', 3: 'With fair ranges they might matter a great deal.' },
-    solution: 'A tornado ranks swings, and swings depend on the ranges given. Use equally plausible ranges before reading the order.',
+    id: 'f07-fn-27', lesson: 'scenarios-and-sensitivity', type: 'mc', kind: 'conceptual',
+    prompt: 'Marlow’s adviser weights its base case at 70% and a downturn at 30% and reports an expected current ratio of 1.25 against a 1.2 covenant, although the downturn case alone shows 1.05. What is wrong with presenting it that way?',
+    options: ['A covenant holds or it does not; the average hides the downturn’s breach', 'The probabilities should be equal, so the expected ratio should be a simple average', 'Expected values may be used only for discount rates, not for ratios', 'Nothing: 1.25 is above 1.2, so the covenant is safe'],
+    answer: 0,
+    feedback: { 1: 'Any weights would still blend a pass with a breach.', 2: 'Expected values can be calculated for anything; the problem is what they hide.', 3: 'In the downturn the covenant breaks; the average does not change that.' },
+    solution: 'Probability weighting suits an investor comparing outcomes on one scale. A lender needs the downside on its own: show the scenarios side by side and the stress point, not an average of a pass and a breach.',
   },
+
   {
     id: 'f07-fn-22', lesson: 'model-review-and-presentation', type: 'mc', kind: 'applied',
     prompt: 'Marlow’s balance check is zero in the first forecast year, then +2,000, +4,000, +6,000 in the next three. Its glasshouse loan repays $2,000 of principal a year from the second year. What is the likely error?',

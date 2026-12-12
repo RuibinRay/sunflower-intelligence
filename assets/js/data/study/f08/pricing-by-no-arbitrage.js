@@ -20,7 +20,7 @@ const eurToday = E.amount / (1 + E.rEur) ** T, usdToday = eurToday * E.spot, usd
 const margin = (Fq - Ffx) * E.amount;
 const later = 1.1000, valueLater = forwardValue({ F: later, K: Fq, r, T: 0.25 }) * E.amount;
 // Brightcup: a forward on a share that pays a dividend
-const B = COMPANIES.brightcup, bT = 0.75, div = B.dps, divPV = div / (1 + r) ** (4 / 12);
+const B = COMPANIES.brightcup, bT = 1, divT = 0.75, div = B.dps, divPV = div / (1 + r) ** divT;
 const Fb = forwardPrice({ S: B.price, r, T: bT, income: divPV }), FbNoDiv = forwardPrice({ S: B.price, r, T: bT });
 
 export default {
@@ -42,9 +42,9 @@ export default {
   ],
   case: 'lantern',
   concept: [
-    { case: `Coastline has quoted Lantern $${r4(Fq)} a euro for €${$(E.amount)} on ${E.due}. The euro costs $${r4(E.spot)} today. Ana wonders why the forward rate is higher than today’s: does the bank expect the euro to rise? And is $${r4(Fq)} a fair price, or is she paying too much? On Coastline’s website she finds the rates it pays and charges: ${(r * 100).toFixed(1)}% a year on dollars and ${(E.rEur * 100).toFixed(1)}% on euros, both compounded annually. That is enough to answer both questions.` },
+    { case: `Coastline has quoted Lantern $${r4(Fq)} a euro for €${$(E.amount)} on ${E.due}. The euro costs $${r4(E.spot)} today. Ana wonders why the forward rate is higher than today’s: does the bank expect the euro to rise? And is $${r4(Fq)} a fair price, or is she paying too much? On Coastline’s website she finds the money-market rates it quotes: ${(r * 100).toFixed(1)}% a year on dollars and ${(E.rEur * 100).toFixed(1)}% on euros, both compounded annually. That is enough to answer both questions.` },
     { h: 'Two ways to own the asset later' },
-    { p: 'Suppose someone wants to own one unit of an asset that pays no income, such as standard-grade green coffee, in six months. There are two ways. They can agree a forward today at price <i>F</i> and pay <i>F</i> in six months. Or they can borrow the spot price <i>S</i> today, buy the asset and store it, and repay the loan with interest in six months, <i>S</i>(1 + <i>r</i>)<sup><i>T</i></sup>. Both end with the asset in six months and nothing else, so they must cost the same; otherwise a trader could do one and the reverse of the other and keep the difference with no risk and none of their own money. That is an <g>arbitrage</g>, and the forward price that prevents it is the <g>no-arbitrage price</g>.' },
+    { p: 'Suppose someone wants to own one unit of an asset that pays no income and costs nothing to hold, such as a share that pays no dividend, in six months. There are two ways. They can agree a forward today at price <i>F</i> and pay <i>F</i> in six months. Or they can borrow the spot price <i>S</i> today, buy the asset and hold it, and repay the loan with interest in six months, <i>S</i>(1 + <i>r</i>)<sup><i>T</i></sup>. Both end with the asset in six months and nothing else, so they must cost the same; otherwise a trader could do one and the reverse of the other and keep the difference with no risk and none of their own money. That is an <g>arbitrage</g>, and the forward price that prevents it is the <g>no-arbitrage price</g>.' },
     { math: String.raw`F_0 = S_0\,(1+r)^T` },
     { p: 'The rule has a natural reading: the forward price is the spot price plus the cost of carrying the asset until delivery. The <g>cost of carry</g> is the interest on the money tied up, plus the cost of storing and insuring the asset, less any income it pays while held.' },
     { math: String.raw`F_0 = \big(S_0 - I + U\big)(1+r)^T` },
@@ -67,7 +67,7 @@ export default {
   ],
   theory: [
     { h: 'A forward on a share that pays a dividend' },
-    { p: `A share pays dividends to whoever holds it, so a trader who carries a share earns the dividend and the forward price is lower by its value. Brightcup Coffee’s shares trade at $${$2(B.price)} (F06) and it is due to pay a dividend of $${$2(div)} in four months. Its present value is $${$2(div)} ÷ 1.045<sup>4/12</sup> = $${$2(divPV)}, so the nine-month forward price is ($${$2(B.price)} − $${$2(divPV)}) × 1.045<sup>0.75</sup> = $${$2(Fb)}. Without the dividend it would be $${$2(FbNoDiv)}.` },
+    { p: `A share pays dividends to whoever holds it, so a trader who carries a share earns the dividend and the forward price is lower by its value. Brightcup Coffee’s shares trade at $${$2(B.price)} (F06) and it is due to pay its annual dividend of $${$2(div)} in June, nine months from now. Its present value is $${$2(div)} ÷ 1.045<sup>0.75</sup> = $${$2(divPV)}, so the one-year forward price is ($${$2(B.price)} − $${$2(divPV)}) × 1.045 = $${$2(Fb)}. Without the dividend it would be $${$2(FbNoDiv)}.` },
     { h: 'Continuous compounding' },
     { p: 'Many textbooks and traders use continuously compounded rates, which make the formulas tidy. With a continuous rate <i>r</i> and income paid continuously at a yield <i>q</i> (a share index’s dividends, or a foreign currency’s interest rate), the forward price is:' },
     { math: String.raw`F_0 = S_0\,e^{(r-q)T}` },
@@ -88,7 +88,7 @@ export default {
       ],
       align: ['l', 'r'],
     } },
-    { p: `Building it herself fixes $${$2(usdAtT)}, against $${$(D.euroBankCost)} with Coastline’s forward. In practice she would not get Coastline’s deposit rate on euros and its lending rate on dollars at the same time, and the paperwork would cost more than $${$(margin)}, so the forward is the sensible choice. The parity calculation tells her the quote is fair.` },
+    { p: `Building it herself fixes $${$2(usdAtT)}, against $${$(D.euroBankCost)} with Coastline’s forward. In practice she would earn less than 2.5% on a euro deposit and pay more than 4.5% to borrow dollars, and the paperwork would cost more than $${$(margin)}, so the forward is the sensible choice. The parity calculation tells her the quote is fair.` },
     { h: 'The value of a forward after the market moves' },
     { p: 'A forward is worth nothing on the day it is agreed. Afterwards it gains or loses value as the forward price for the same date moves. The holder of a long forward with delivery price <i>K</i> could, at any time <i>t</i>, sell a new forward for the same date at today’s forward price <i>F<sub>t</sub></i>. The two together fix a payment of <i>F<sub>t</sub></i> − <i>K</i> at maturity, whatever happens, so that is what the old forward is worth, discounted to today.' },
     { math: String.raw`f_t = \frac{F_t - K}{(1+r)^{T-t}}\quad\text{(long; the short is the negative)}` },
@@ -100,7 +100,7 @@ export default {
     { math: String.raw`S_0\,(1+r_{\text{lend}})^T - c \;\le\; F_0 \;\le\; S_0\,(1+r_{\text{borrow}})^T + c` },
     { p: 'Here <i>c</i> stands for trading costs. For assets that large institutions trade cheaply in huge amounts, such as share indexes, government bonds and the main currencies, the band is very narrow, and the textbook price is a good guide. For a thinly traded commodity, or an asset that is hard to sell short, the band is wider. Lantern itself cannot arbitrage Coastline’s quote; it can only compare it with the band and decide whether the bank’s margin is reasonable.' },
     { h: 'Commodities and convenience yield' },
-    { p: 'For commodities that people consume, the forward price can sit below the full cost of carry, and the reverse cash-and-carry may not correct it. Arbitrage would need someone to sell coffee they hold and buy it back forward, but a roaster holds coffee to keep roasting, not to trade it. Holding the physical commodity has a value to such users, the <g>convenience yield</g>: protection against running out when supplies are short. When stocks are low, the convenience yield is high and forward prices can be below spot, a pattern called <g>backwardation</g>. When stocks are ample, forward prices sit near full carry, above spot: <g>contango</g>.' },
+    { p: 'For commodities that people consume, the forward price can sit below the full cost of carry, and the reverse cash-and-carry may not correct it. Arbitrage would need someone to sell coffee they hold and buy it back forward, but a roaster holds coffee to keep roasting, not to trade it. Holding the physical commodity has a value to such users, the <g>convenience yield</g>: protection against running out when supplies are short. When stocks are low, the convenience yield is high and forward prices can be below spot, a pattern called <g>backwardation</g>. When stocks are ample, forward prices sit near full carry, above spot: <g>contango</g>. (Some texts, following Keynes, use “normal backwardation” and “contango” in another sense: for a futures price below or above the spot price expected at delivery.)' },
   ],
   formulas: [
     { id: 'na-carry', name: 'Forward price by cost of carry',
@@ -120,11 +120,11 @@ export default {
   ],
   examples: [
     { level: 'simple', title: 'A forward on Brightcup shares', fictional: true,
-      setup: `Brightcup Coffee’s shares trade at $${$2(B.price)}. It will pay a dividend of $${$2(div)} in four months. The interest rate is 4.5% a year. Find the nine-month forward price.`,
+      setup: `Brightcup Coffee’s shares trade at $${$2(B.price)}. It will pay its annual dividend of $${$2(div)} in June, nine months from now. The interest rate is 4.5% a year (annual compounding). Find the one-year forward price.`,
       steps: [
-        `Present value of the dividend: ${$2(div)} ÷ 1.045<sup>4/12</sup> = ${$2(divPV)}.`,
+        `Present value of the dividend: ${$2(div)} ÷ 1.045<sup>0.75</sup> = ${$2(divPV)}.`,
         `Spot less the dividend’s value: ${$2(B.price)} − ${$2(divPV)} = ${$2(B.price - divPV)}.`,
-        `Grow at 4.5% for nine months: ${$2(B.price - divPV)} × 1.045<sup>0.75</sup> = ${$2(Fb)}.`,
+        `Grow at 4.5% for a year: ${$2(B.price - divPV)} × 1.045 = ${$2(Fb)}.`,
       ],
       answer: `$${$2(Fb)} a share.`,
       interpretation: 'A buyer of the forward does not receive the dividend, so pays less than the full carry on $42.00.' },
@@ -160,8 +160,8 @@ export default {
     { title: 'Valuing an old forward at maturity prices without discounting', html: 'The gain F<sub>t</sub> − K is received at maturity; today’s value is its present value.' },
   ],
   application: [
-    { p: 'Banks price currency forwards for customers in exactly this way: from the spot rate and the two currencies’ interest rates for the period, plus a margin. The difference between the forward and spot rates, quoted in small units called forward points, is published for each period alongside spot rates, and a business can check any quote against them. When large banks briefly found covered interest-rate parity failing, after 2008, it was because their own cost of borrowing and their limits on balance sheets stopped them from doing the arbitrage, not because the logic had changed.' },
-    { p: 'Index arbitrage is the cost-of-carry model at work every second. Trading firms watch the futures price of a share index against the prices of the shares in it. When the futures price moves above the cost of carry on the shares (interest less dividends), they sell futures and buy the shares; when it falls below, they do the reverse. Their trades are so fast and cheap that index futures and their shares rarely drift apart by more than a few hundredths of a percent.' },
+    { p: 'Banks price currency forwards for customers in exactly this way: from the spot rate and the two currencies’ interest rates for the period, plus a margin. The difference between the forward and spot rates, quoted in small units called forward points, is published for each period alongside spot rates, and a business can check any quote against them. Since 2008, covered interest-rate parity has failed persistently, by small amounts, between major currencies, because banks’ own cost of borrowing and their limits on balance sheets stop them from doing the arbitrage at scale, not because the logic has changed.' },
+    { p: 'Index arbitrage is the cost-of-carry model at work every second. Trading firms watch the futures price of a share index against the prices of the shares in it. When the futures price moves above the cost of carry on the shares (interest less dividends), they sell futures and buy the shares; when it falls below, they do the reverse. Their trades are so fast and cheap that index futures and their shares rarely drift far apart.' },
     { p: 'The cost-of-carry model also explains the shape of commodity futures prices from one delivery month to the next. A market in contango, with each month dearer than the last by about the cost of storage and interest, signals ample stocks. A market in backwardation signals a shortage that makes holding the physical commodity valuable now. Commodity traders watch these spreads as closely as the prices themselves.' },
     { case: `Ana accepts Coastline’s forward at $${r4(Fq)}: the margin of about $${$(margin)} is less than the cost of doing it herself. She also notes that Kilnworth’s fixed price of $37.50 a kg is not a forward on any traded asset, so no arbitrage pins it down; it reflects Kilnworth’s own costs and how much it charges to take Lantern’s risk. The next lesson turns to a contract that fixes interest rates: the swap.` },
   ],
@@ -171,7 +171,7 @@ export default {
     'If F is too high, sell forward and buy spot (cash-and-carry); if too low, sell spot and buy forward (reverse cash-and-carry).',
     'Covered interest-rate parity: F = S(1 + r<sub>d</sub>)<sup>T</sup> ÷ (1 + r<sub>f</sub>)<sup>T</sup>. The higher-rate currency trades at a forward discount.',
     'An existing long forward is worth (F<sub>t</sub> − K) ÷ (1 + r)<sup>T − t</sup>.',
-    'Forward prices are not forecasts; for consumption commodities, convenience yield can hold them below full carry (backwardation).',
+    'Forward prices are not forecasts; for consumption commodities, convenience yield can hold them below full carry, even below spot (backwardation).',
   ],
   glossary: [
     { term: 'No-arbitrage price', def: 'The price of a contract at which no trader can make a riskless profit, with none of their own money, by trading it against other assets.' },
@@ -187,6 +187,7 @@ export default {
   ],
   references: [
     { text: 'Hull, J. C. (2022). <i>Options, Futures, and Other Derivatives</i> (11th ed.), chapter 5, “Determination of forward and futures prices”. Pearson.' },
+    { text: 'Fama, E. F. (1984). Forward and spot exchange rates. <i>Journal of Monetary Economics</i>, 14(3), 319–338.' },
     { text: 'Du, W., Tepper, A. &amp; Verdelhan, A. (2018). Deviations from covered interest rate parity. <i>The Journal of Finance</i>, 73(3), 915–957.', url: 'https://doi.org/10.1111/jofi.12620' },
   ],
   checks: [
@@ -196,10 +197,10 @@ export default {
     { what: 'Sale', value: Fmkt * K.futures.size, shown: 34000 },
     { what: 'Arbitrage profit', value: Fmkt * K.futures.size - repay, shown: 879.02, tol: 0.005 },
     { what: 'Arbitrage per contract', value: arbContract, shown: 879.02, tol: 0.005 },
-    { what: 'Dividend PV', value: divPV, shown: 0.84, tol: 0.005 },
-    { what: 'Brightcup less dividend', value: B.price - divPV, shown: 41.16, tol: 0.005 },
-    { what: 'Brightcup forward', value: Fb, shown: 42.54, tol: 0.005 },
-    { what: 'Brightcup forward no dividend', value: FbNoDiv, shown: 43.41, tol: 0.005 },
+    { what: 'Dividend PV', value: divPV, shown: 0.82, tol: 0.005 },
+    { what: 'Brightcup less dividend', value: B.price - divPV, shown: 41.18, tol: 0.005 },
+    { what: 'Brightcup forward', value: Fb, shown: 43.03, tol: 0.005 },
+    { what: 'Brightcup forward no dividend', value: FbNoDiv, shown: 43.89, tol: 0.005 },
     { what: 'Parity forward', value: Ffx, shown: 1.0905, tol: 0.00005 },
     { what: 'Bank quote', value: Fq, shown: 1.092, tol: 0.00005 },
     { what: 'Hundredths of a cent', value: (Fq - Ffx) * 1e4, shown: 15, tol: 0.5 },

@@ -19,6 +19,9 @@ const twoMonths = 236000 / 10 * 2;
 const runRate = DERIVED.normalisedEbitda2027 + twoMonths * (1 - 0.31) - 92000 / 10 * 2 - 40000 / 10 * 2;
 const n = (x) => (Math.round(x) + 0).toLocaleString('en-US');
 const r2 = (x) => x.toFixed(2);
+const dscr28 = (x) => x.model.rows[0].ebitda / (x.model.rows[0].interest + x.model.rows[0].debtPrincipal);
+// the lesson's explorer with the loan in $1,000 steps, so the break-even can be found to the thousand
+const EXPLORER = { ...SCW['sc-explorer'], inputs: SCW['sc-explorer'].inputs.map((i) => (i.id === 'loan' ? { ...i, step: 1000 } : i)) };
 
 const M$ = '$#,##0', P = '0.0%';
 const fcCols = ['D', 'E', 'F', 'G', 'H'];
@@ -68,15 +71,16 @@ export default {
     },
     {
       id: 'covenant', title: 'Test the covenant and the loan',
-      html: 'The scenario explorer runs the whole linked model. Set the committee case (online 65%, cafés 3%, Cold Brew 90%), then try the $60,000 and $80,000 loans and search for the smallest loan that passes a flat 1.2 covenant.',
-      tool: { kind: 'widget', widget: SCW['sc-explorer'] },
+      html: 'The scenario explorer runs the whole linked model; here its loan slider moves in $1,000 steps. Set the committee case (online 65%, cafés 3%, Cold Brew 90%), then try the $60,000 and $80,000 loans and search for the smallest loan that passes a flat 1.2 covenant: bracket it, then halve the range.',
+      tool: { kind: 'widget', widget: EXPLORER },
       items: [
         { id: 'f07-pj-5', type: 'num', kind: 'numerical', prompt: 'With the original $60,000 loan, what is the committee case’s current ratio at the end of 2028? Give two decimal places.', answer: Math.round(C60.ratios[0] * 100) / 100, check: () => C60.ratios[0], unit: '×', places: 2, tol: 0.006,
           solution: `${r2(C60.ratios[0])}: well below 1.2, with $${n(C60.model.rows[0].loc)} still drawn on the line of credit.` },
         { id: 'f07-pj-6', type: 'num', kind: 'numerical', prompt: 'With the $80,000 loan Ana proposes, what is the committee case’s current ratio at the end of 2028?', answer: Math.round(C80.ratios[0] * 100) / 100, check: () => C80.ratios[0], unit: '×', places: 2, tol: 0.006,
           solution: `${r2(C80.ratios[0])}: below a flat 1.2, above the stepped covenant’s 0.9 for 2028.` },
-        { id: 'f07-pj-7', type: 'num', kind: 'numerical', prompt: 'To the nearest thousand dollars, what is the smallest term loan for which the committee case passes a flat 1.2 covenant at every year end?', answer: Math.ceil(NEED / 1000) * 1000, check: () => Math.ceil(NEED / 1000) * 1000, unit: '$', places: 0, tol: 500,
-          solution: `The break-even is $${n(NEED)}: $${n(Math.ceil(NEED / 1000) * 1000)} is the smallest whole thousand that passes.` },
+        { id: 'f07-pj-7', type: 'num', kind: 'numerical', prompt: 'Searching in the explorer’s $1,000 steps, what is the smallest whole-thousand term loan for which the committee case passes a flat 1.2 covenant at every year end?', answer: Math.ceil(NEED / 1000) * 1000, check: () => Math.ceil(NEED / 1000) * 1000, unit: '$', places: 0, tol: 1,
+          wrong: [{ value: Math.floor(NEED / 1000) * 1000, say: `That fails: the 2028 ratio is ${scenario({ ...COMMITTEE, termAmount: Math.floor(NEED / 1000) * 1000 }).ratios[0].toFixed(3)}, just under 1.2. Round up, not to the nearest thousand.` }, { value: Math.ceil(NEED / 5000) * 5000, say: 'That passes, but a smaller whole thousand does too: keep halving the range.' }],
+          solution: `The break-even is $${n(NEED)}: $${n(Math.ceil(NEED / 1000) * 1000)} is the smallest whole thousand that passes; $${n(Math.floor(NEED / 1000) * 1000)} leaves 2028 at ${scenario({ ...COMMITTEE, termAmount: Math.floor(NEED / 1000) * 1000 }).ratios[0].toFixed(3)}.` },
         { id: 'f07-pj-8', type: 'mc', kind: 'applied',
           prompt: 'With $80,000, does the committee case meet Ana’s stepped covenant (0.9, 1.0, then 1.2)?',
           options: ['No: it fails in 2028', 'Yes: every year end meets its step', 'Only from 2030 onward, after the line is repaid', 'It cannot be told without a monthly model'],
@@ -107,7 +111,7 @@ export default {
             'Names the main risks (Cold Brew’s launch, slower growth) and the controls: a quarterly cash forecast for 2028, and reporting actual results against the model.',
             'States the model’s simplifications and that it balances in every year and scenario.',
           ],
-          model: `<b>Recommendation.</b> Lend Lantern $80,000 over five years at 7.5%, with a current-ratio covenant of at least 0.9 at 31 December 2028, 1.0 in 2029 and 1.2 from 2030. <b>Evidence.</b> In Ana’s base case the ratio is ${scenario({ termAmount: 80000 }).ratios.map(r2).join(', ')} at the year ends 2028–2032, above a flat 1.2 throughout. In the committee’s more cautious case (online growth at 65% of plan, cafés at 3%, 10% fewer Cold Brew cans) it is ${C80.ratios.map(r2).join(', ')}: inside the stepped covenant every year, with the line of credit repaid during 2029. Meeting a flat 1.2 in the committee case would need a loan of about $${n(Math.ceil(NEED / 1000) * 1000)}; the stepped covenant protects the bank at lower debt. <b>Risks.</b> 2028 is the investment year: Cold Brew’s launch costs are fixed while its volume is not, and coverage is thin until 2029. Lantern will send a quarterly cash forecast for 2028 and quarterly actual-versus-forecast reports. <b>Model.</b> Three linked statements, 2028–2032, balancing in every year and scenario; annual, so quarter ends are covered by the quarterly forecast; the second kitchen’s rent expensed and book depreciation used for tax, both stated.` },
+          model: `<b>Recommendation.</b> Lend Lantern $80,000 over five years at 7.5%, with a current-ratio covenant of at least 0.9 at 31 December 2028, 1.0 in 2029 and 1.2 from 2030. <b>Evidence.</b> In Ana’s base case the ratio is ${scenario({ termAmount: 80000 }).ratios.map(r2).join(', ')} at the year ends 2028–2032, above a flat 1.2 throughout. In the committee’s more cautious case (online growth at 65% of plan, cafés at 3%, 10% fewer Cold Brew cans) it is ${C80.ratios.map(r2).join(', ')}: inside the stepped covenant every year, with the line of credit repaid during 2028. Meeting a flat 1.2 in the committee case would need a loan of about $${n(Math.ceil(NEED / 1000) * 1000)}; the stepped covenant protects the bank at lower debt. <b>Risks.</b> 2028 is the investment year: Cold Brew’s launch costs are fixed while its volume is not, and in the committee case EBITDA covers only about a third of 2028’s debt service (${dscr28(C80).toFixed(2)} times); the rest comes from the new loan and Hollis’s equity. Lantern will send a quarterly cash forecast for 2028 and quarterly actual-versus-forecast reports. <b>Model.</b> Three linked statements, 2028–2032, balancing in every year and scenario; annual, so quarter ends are covered by the quarterly forecast; the second kitchen’s rent expensed and book depreciation used for tax, both stated.` },
       ],
     },
   ],
@@ -126,6 +130,8 @@ export default {
       ['committee ratio 2028 at 80k', C80.ratios[0], 1.09, 0.005],
       ['break-even loan', NEED, 90224, 1],
       ['stepped covenant met at 80k', stepped(C80) ? 1 : 0, 1, 0],
+      ['committee line of credit end 2028 at 80k', C80.model.rows[0].loc, 0, 0.5],
+      ['committee DSCR 2028 at 80k', dscr28(C80), 0.33, 0.005],
       ['committee case equity', C60.equity, 430852, 1],
       ['base equity', scenario({}).equity, Math.round(scenario({}).equity), 0.5],
       ['history EBITDA 2027', HISTORY[2027].ebitda, 52587, 0.5],

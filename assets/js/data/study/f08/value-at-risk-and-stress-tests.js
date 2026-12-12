@@ -2,7 +2,7 @@
 // value-at-risk-and-stress-tests.ex.js. Figures from case.js: BOOK, BOOK_VALUE and BOOK_RETURNS (Hollis Avery's
 // $500,000 of investments, with F06's SIMULATED monthly returns, January 2013 – December 2027), VAR (core/risk.js:
 // historical and normal VaR and expected shortfall, a rolling backtest and Kupiec's test), QUOTES and INDEX_FUTURES.
-import { BOOK, BOOK_VALUE as V, BOOK_RETURNS as R, BOOK_MONTHS as M, VAR, OPT as O, INDEX_FUTURES as IF } from './case.js?v=45';
+import { BOOK, BOOK_VALUE as V, BOOK_RETURNS as R, BOOK_MONTHS as M, VAR, OPT as O, INDEX_FUTURES as IF, QUOTES as Q } from './case.js?v=45';
 import { historical, parametric, christoffersen } from '../../../core/risk.js?v=45';
 import { mean, sd } from '../../../core/stats.js?v=45';
 
@@ -18,11 +18,12 @@ const bt = VAR.backtest, excMonths = bt.at.filter((_, i) => bt.hit[i]).map((t) =
 const sc = { brightcup: -0.40, market: -0.20, bonds: 0.02 };
 const lossBook = -(BOOK.brightcup * sc.brightcup + BOOK.market * sc.market + BOOK.bonds * sc.bonds);
 const putsPay = Math.max(40 - O.S * (1 + sc.brightcup), 0) * O.holding, futGain = -sc.market * IF.level * IF.multiplier;
+const putsNow = Q[40].put * O.holding, putsChange = putsPay - putsNow;   // the puts' value today, and their gain to expiry
 
 export default {
   slug: 'value-at-risk-and-stress-tests',
   title: 'Value at Risk and stress tests',
-  blurb: 'After the hedges, how much could still be lost? Measure the risk in Hollis Avery’s investments with Value at Risk and expected shortfall, by history and by the normal distribution, test whether the measure would have worked, and ask what the numbers miss with stress tests.',
+  blurb: 'How much could still be lost? Measure the risk in Hollis Avery’s investments (before his hedges) with Value at Risk and expected shortfall, by history and by the normal distribution, test whether the measure would have worked, and ask what the numbers miss with stress tests.',
   status: 'draft',
   objectives: [
     'Define Value at Risk and expected shortfall, and calculate them from historical returns and from a normal distribution.',
@@ -37,7 +38,7 @@ export default {
   ],
   case: 'lantern',
   concept: [
-    { case: `Hollis’s listed investments are worth $${$(V)}: $${$(BOOK.brightcup)} in Brightcup, $${$(BOOK.market)} in the Harbourline market fund and $${$(BOOK.bonds)} in a bond fund. He has bought puts on Brightcup and is thinking about index futures. Before deciding, he wants one number: how much could he lose in a bad month? Ana uses F06’s fifteen years of monthly returns for the three holdings, which are <b>simulated for teaching</b>, not real market data.` },
+    { case: `Hollis’s listed investments are worth $${$(V)}: $${$(BOOK.brightcup)} in Brightcup, $${$(BOOK.market)} in the Harbourline market fund and $${$(BOOK.bonds)} in a bond fund. He has bought puts on Brightcup and is thinking about index futures. Before deciding, he wants one number: how much could the investments themselves lose in a bad month? The measures below leave his puts and any futures out; the stress tests at the end put them back in. Ana uses F06’s fifteen years of monthly returns for the three holdings, which are <b>simulated for teaching</b>, not real market data.` },
     { h: 'Value at Risk' },
     { p: '<g>Value at Risk</g> (VaR) answers a precise question: over a given horizon, what loss will be exceeded only with a small probability? A one-month 95% VaR of $25,000 means that in 95 months out of 100 the portfolio should lose less than $25,000, and in about 5 it should lose more. VaR has three parts: the horizon, the confidence level and the loss. Losses are written as positive numbers.' },
     { math: String.raw`\Pr(\text{Loss} > \text{VaR}_c) = 1 - c` },
@@ -68,11 +69,11 @@ export default {
     { h: 'Choosing the confidence level and horizon' },
     { p: 'The confidence level and horizon depend on what the number is for. A trading desk that can close its positions in a day uses a one-day horizon; a pension fund that reviews its strategy once a year may look at a year. Higher confidence describes rarer losses but rests on fewer observations: at 99% with 180 months, the historical estimate depends on two months. Banks’ regulatory measures have used 99% over ten days for VaR and 97.5% for expected shortfall; Hollis, who looks at his portfolio monthly, uses one month at 95%.' },
     { h: 'Horizon and the square-root-of-time rule' },
-    { p: `VaR for a longer horizon is often scaled from a short one. If returns are independent from month to month, the variance over h months is h times the monthly variance, so the standard deviation grows with √h. A three-month 95% VaR is then about √3 × $${$(h95.var * V)} = $${$(Math.sqrt(3) * h95.var * V)}. The rule ignores the mean, which matters more over long horizons, and fails when returns are not independent: in crises, bad months tend to follow bad months.` },
+    { p: `VaR for a longer horizon is often scaled from a short one. If returns are independent and identically distributed from month to month, the variance over h months is h times the monthly variance, so the standard deviation grows with √h. VaR scales the same way only if the distribution keeps its shape as months are added, which holds exactly for normal returns with a mean near zero. A three-month 95% VaR is then about √3 × $${$(h95.var * V)} = $${$(Math.sqrt(3) * h95.var * V)}. The rule ignores the mean, which matters more over long horizons, and fails when returns are not independent (in crises, bad months tend to follow bad months) or when fat tails thin out as months are added.` },
     { math: String.raw`\text{VaR}_{h} \approx \sqrt{h}\;\text{VaR}_{1}` },
     { h: 'Backtesting: would it have worked?' },
     { p: `A VaR measure makes a testable promise: at 95%, losses should exceed it in about 5% of periods. A <g>backtest</g> checks the promise on data the measure did not see. Ana estimates the 95% historical VaR each month from the previous 60 months only, then checks the next month. Over the ${bt.n} months from ${monthName(M[bt.at[0]])} to December 2027, the loss exceeded the VaR ${bt.exceptions} times, exactly the ${(bt.n * 0.05).toFixed(0)} expected.` },
-    { p: `Kupiec’s test asks whether the number of exceptions is consistent with the promised 5%. With ${bt.exceptions} of ${bt.n} its p-value is ${VAR.kupiec.p.toFixed(2)}: no evidence against the model. But when the exceptions came matters too. They fell in ${excMonths.map(monthName).join(', ')}. Christoffersen’s test of independence asks whether an exception makes another more likely next month; its p-value here is ${cInd.pInd.toFixed(3)}, below 0.05. The exceptions came mostly in clusters, early in 2020 and in the first half of 2022, when a measure built on five calm years was slow to see the new risk. A VaR can be right on average and still wrong when it matters most.` },
+    { p: `Kupiec’s test asks whether the number of exceptions is consistent with the promised 5%. With ${bt.exceptions} of ${bt.n} its p-value is ${VAR.kupiec.p.toFixed(2)}: no evidence against the model. But when the exceptions came matters too. They fell in ${excMonths.map(monthName).join(', ')}. Christoffersen’s test of independence asks whether an exception makes another more likely next month; its p-value here is ${cInd.pInd.toFixed(3)}, below 0.05 (with only ${bt.exceptions} exceptions the test’s approximation is rough, so treat the p-value as indicative). The exceptions came mostly in clusters, early in 2020 and in the first half of 2022, when a measure built on five calm years was slow to see the new risk. A VaR can be right on average and still wrong when it matters most.` },
     { h: 'What VaR misses' },
     { list: [
       '<b>The size of the tail.</b> VaR says nothing about how much is lost beyond it. Two portfolios with the same VaR can have very different worst cases; expected shortfall partly fixes this.',
@@ -91,13 +92,13 @@ export default {
         ['Market fund', $(BOOK.market), `(${$(-BOOK.market * sc.market)})`],
         ['Bond fund', $(BOOK.bonds), $(BOOK.bonds * sc.bonds)],
         ['<b>Book without hedges</b>', `<b>${$(V)}</b>`, `<b>(${$(lossBook)})</b>`],
-        [`${$(O.holding)} Brightcup $40 puts (Brightcup at $${(O.S * (1 + sc.brightcup)).toFixed(2)})`, '', $(putsPay)],
+        [`${$(O.holding)} Brightcup $40 puts, value at expiry (Brightcup at $${(O.S * (1 + sc.brightcup)).toFixed(2)})`, '', $(putsPay)],
         ['One index futures contract sold', '', $(futGain)],
         ['<b>Book with both hedges</b>', '', `<b>(${$(lossBook - putsPay - futGain)})</b>`],
       ],
       align: ['l', 'r', 'r'],
     } },
-    { p: `The scenario would cost Hollis $${$(lossBook)}, three times his 95% VaR and more than his worst simulated month. His puts would recover $${$(putsPay)} and one index futures contract $${$(futGain)}, leaving a loss of $${$(lossBook - putsPay - futGain)}. Stress tests show what VaR cannot: how the hedges behave in exactly the event they were bought for.` },
+    { p: `The scenario would cost Hollis $${$(lossBook)}, three times his 95% VaR and more than his worst simulated month. His puts would recover $${$(putsPay)} and one index futures contract $${$(futGain)}, leaving a loss of $${$(lossBook - putsPay - futGain)}. The puts already have a value of $${$(putsNow)} today, so counted as a change in value they add $${$(putsChange)} and the hedged loss is $${$(lossBook - putsChange - futGain)}. Stress tests show what VaR cannot: how the hedges behave in exactly the event they were bought for.` },
     { h: 'Using the measures together' },
     { p: 'Risk managers use the measures as a set. VaR and expected shortfall summarise ordinary risk in a number that can be compared across portfolios and over time, and used to set limits. Backtests check that the numbers can be trusted. Stress tests explore the rare events that statistics cannot see, and show which positions drive the losses. None of them says what the next crisis will be; together they make it less likely that a portfolio is exposed to one without anyone knowing.' },
   ],
@@ -108,11 +109,11 @@ export default {
     { id: 'vr-es', name: 'Normal expected shortfall',
       tex: String.raw`\text{ES}_c = \Big(\sigma\,\frac{\varphi(z_{1-c})}{1-c} - \mu\Big)\,V`,
       where: [[String.raw`\varphi`, 'The standard normal density', ''], [String.raw`\mu,\ \sigma`, 'Mean and standard deviation of the return', ''], [String.raw`z_{1-c}`, 'The standard normal quantile', ''], [String.raw`V`, 'Portfolio value', '$'], [String.raw`c`, 'Confidence level', '']],
-      note: 'Historical ES is simply the average of the returns at or beyond the VaR.' },
+      note: 'Historical ES is the average of the returns at or beyond the VaR.' },
     { id: 'vr-time', name: 'Square-root-of-time scaling',
       tex: String.raw`\text{VaR}_h \approx \sqrt{h}\,\text{VaR}_1`,
       where: [[String.raw`h`, 'Horizon in periods', ''], [String.raw`\text{VaR}_1`, 'VaR for one period', '$']],
-      assumptions: 'Independent, identically distributed returns with mean near zero.' },
+      assumptions: 'Independent, identically distributed, normal returns with mean near zero.' },
     { id: 'vr-kupiec', name: 'Expected exceptions in a backtest',
       tex: String.raw`\text{Expected exceptions} = n\,(1-c)`,
       where: [ [String.raw`n`, 'Number of periods tested', ''], [String.raw`c`, 'Confidence level', '']] },
@@ -153,16 +154,16 @@ export default {
   ],
   mistakes: [
     { title: 'Reading VaR as the worst case', html: 'A 95% VaR is exceeded in about one period in twenty. The worst case is much larger, which is why expected shortfall and stress tests exist.' },
-    { title: 'Mixing horizons', html: 'A monthly VaR is not an annual one. Scale with √h only if returns are independent, and remember the rule ignores the mean.' },
+    { title: 'Mixing horizons', html: 'A monthly VaR is not an annual one. Scale with √h only if returns are independent and identically distributed (and roughly normal), and remember the rule ignores the mean.' },
     { title: 'Trusting a 99% figure from a short history', html: 'With 180 months, a 99% historical VaR rests on two observations. More confidence needs more data or a model.' },
     { title: 'Judging a backtest by the count alone', html: 'The right number of exceptions can hide a model that fails in clusters, exactly when risk changes.' },
     { title: 'Stress-testing only the past', html: 'Historical scenarios are useful, but the scenario that hurts most is often one that has not happened yet. Design hypothetical scenarios around the portfolio’s weak points.' },
   ],
   application: [
-    { p: 'Banks report VaR for their trading books every day, and regulators use VaR and expected shortfall, with backtests and traffic-light rules on the number of exceptions, to set the capital banks must hold against market risk. Since 2009, regulators’ stress tests, such as the Federal Reserve’s annual tests of large US banks, have become as important as the models: they set out a severe recession and market crash and require each bank to show it would still have enough capital. Asset managers, pension funds and insurers use the same tools to set risk limits and report to their boards.' },
-    { p: 'VaR became an industry standard in the 1990s. A bank’s chief executive famously asked for a single daily figure for the firm’s market risk, and the method the bank developed, published in 1994 as RiskMetrics, made variance–covariance VaR widely available. Its appeal was a single number that a board could understand; its danger, the same number trusted too far, became plain in 2007 and 2008, when losses far beyond VaR arrived together.' },
+    { p: 'Banks report VaR for their trading books every day, and regulators use VaR and expected shortfall, with backtests and traffic-light rules on the number of exceptions, to set the capital banks must hold against market risk. Since the 2007–2009 crisis, regulators’ stress tests, such as the Federal Reserve’s annual tests of large US banks, have become as important as the models: they set out a severe recession and market fall and require each bank to show it would still have enough capital. Asset managers, pension funds and insurers use the same tools to set risk limits and report to their boards.' },
+    { p: 'VaR became an industry standard in the 1990s. J.P. Morgan’s RiskMetrics, set out in a freely available technical document (its fourth edition appeared in 1996), made variance–covariance VaR and the data to compute it widely available. Its appeal was a single number that a board could understand; its danger, the same number trusted too far, became plain in 2007 and 2008, when losses far beyond VaR arrived together.' },
     { p: 'Businesses use the ideas too. Cash flow at risk applies VaR to a company’s operating cash flow: for Lantern, the coffee price that would be exceeded only in one year in twenty, and the EBITDA it would leave, is a way to set how much coffee to hedge. Stress tests are a standard part of a lender’s credit review, as Coastline’s scenarios in F07 showed.' },
-    { case: `Hollis now has his number: in a typical bad month (one in twenty) he could lose about $${$(h95.var * V)}, and in a severe scenario $${$(lossBook)} without hedges and $${$(lossBook - putsPay - futGain)} with them. He keeps the puts and sells one index contract until Brightcup’s results. Ana writes up Lantern’s own exposures, hedges and the risk that remains for Hollis as Lantern’s investor: the course project.` },
+    { case: `Hollis now has his number: in one month in twenty his investments could lose more than about $${$(h95.var * V)} before counting his hedges, and in a severe scenario $${$(lossBook)} without hedges and $${$(lossBook - putsPay - futGain)} with them. He keeps the puts and sells one index contract until Brightcup’s results. Ana writes up Lantern’s own exposures, hedges and the risk that remains for Hollis as Lantern’s investor: the course project.` },
   ],
   summary: [
     'VaR at confidence c over a horizon is the loss exceeded with probability 1 − c; expected shortfall is the average loss beyond it.',
@@ -177,11 +178,13 @@ export default {
     { term: 'Expected shortfall', def: 'The average loss in the cases where the loss exceeds VaR. Also called conditional VaR.' },
     { term: 'Historical simulation', def: 'Estimating VaR by applying today’s holdings to past periods’ returns and reading the loss quantile from the results.' },
     { term: 'Backtest', def: 'A check of a risk measure against outcomes it did not use, such as counting how often losses exceeded the VaR forecast.' },
-    { term: 'Stress test', def: 'An estimate of a portfolio’s or institution’s loss in a specified severe scenario, historical or hypothetical, without regard to its probability.' },
+    { term: 'Stress test', def: 'An estimate of what a specified severe scenario, historical or hypothetical, would do to a portfolio, a business or an institution (its loss, or whether it breaks a limit such as a covenant or a minimum cash balance), without regard to the scenario’s probability; a reverse stress test starts from the failure and works back to the scenarios that cause it.' },
   ],
   references: [
     { text: 'Jorion, P. (2006). <i>Value at Risk: The New Benchmark for Managing Financial Risk</i> (3rd ed.). McGraw-Hill.' },
-    { text: 'Basel Committee on Banking Supervision (2019). <i>Minimum capital requirements for market risk</i>. Bank for International Settlements.', url: 'https://www.bis.org/bcbs/publ/d457.htm' },
+    { text: 'Basel Committee on Banking Supervision (2019). <i>Minimum capital requirements for market risk</i>. Bank for International Settlements.', url: 'https://www.bis.org/bcbs/publ/d457.htm', checked: '2026-12-12' },
+    { text: 'J.P. Morgan and Reuters (1996). <i>RiskMetrics: Technical Document</i> (4th ed.). MSCI research page.', url: 'https://www.msci.com/research-and-insights/paper/1996-riskmetrics-technical-document', checked: '2026-12-12' },
+    { text: 'Board of Governors of the Federal Reserve System. “Stress Tests”.', url: 'https://www.federalreserve.gov/supervisionreg/stress-tests-capital-planning.htm', checked: '2026-12-12' },
   ],
   checks: [
     { what: 'Book', value: V, shown: 500000 },
@@ -220,6 +223,9 @@ export default {
     { what: 'Puts pay', value: putsPay, shown: 14800, tol: 0.5 },
     { what: 'Futures gain', value: futGain, shown: 50000, tol: 0.5 },
     { what: 'Hedged loss', value: lossBook - putsPay - futGain, shown: 10600, tol: 0.5 },
+    { what: 'Puts today', value: putsNow, shown: 2180, tol: 0.5 },
+    { what: 'Puts change', value: putsChange, shown: 12620, tol: 0.5 },
+    { what: 'Hedged loss, change in value', value: lossBook - putsChange - futGain, shown: 12780, tol: 0.5 },
     { what: 'Futures value', value: IF.level * IF.multiplier, shown: 250000 },
   ],
 };

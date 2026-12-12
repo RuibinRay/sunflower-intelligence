@@ -129,7 +129,7 @@ export const check = [
     options: ['Hollis’s 20% required return against the 11.16% WACC', 'An error in the model’s cash flow statement for 2028', 'The café leases, which the model forgets to subtract as debt', 'The line of credit, which the model treats as equity'],
     answer: 0,
     feedback: { 1: 'The model balances and its FCFF ties to the statements.', 2: 'Leaving leases out of net debt is consistent with FCFF after lease payments.', 3: 'The line of credit is in net debt.' },
-    solution: 'At 20% the same forecast gives about $214,000, close to his price: the discount rate, reflecting his risk and illiquidity, explains most of the gap.',
+    solution: 'At 20% the same forecast gives about $214,000, much nearer his price: the discount rate, reflecting his risk and illiquidity, explains most of the gap.',
   },
   {
     id: 'f07-dcf-k5', type: 'num', kind: 'numerical',

@@ -70,7 +70,7 @@ export const guided = [
   {
     id: 'f08-sw-g4', type: 'mc', kind: 'conceptual',
     prompt: 'Why is the floating side of a swap worth its notional on a reset date?',
-    options: ['It will pay the market rate each period, like a floating bond priced at par', 'Because the floating rate never changes during the life of the swap', 'Because the notional principal is paid on every reset date', 'Because floating rates are always equal to the swap rate'],
+    options: ['It will pay the market rate each period, like a floating bond priced at par', 'The floating rate is fixed at the start and never changes during the life of the swap', 'The notional principal is paid in full to the floating receiver on every reset date', 'Floating rates are always equal to the swap rate'],
     answer: 0,
     feedback: { 1: 'It changes every period; that is why it is always worth par at a reset.', 2: 'The notional is never exchanged in an interest-rate swap.', 3: 'They differ; the swap rate is fixed, the floating rate moves.' },
     hints: ['What is a bond worth whose coupon is always the going market rate?'],
@@ -100,19 +100,19 @@ export const independent = [
   },
   {
     id: 'f08-sw-i4', type: 'classify', kind: 'conceptual',
-    prompt: 'Does each party gain or lose value when market interest rates rise?',
+    prompt: 'When market interest rates rise, is each party better or worse off?',
     items: ['A company paying fixed on a swap', 'A bank receiving fixed on a swap', 'A company with an unhedged floating-rate loan', 'An investor holding a fixed-rate bond'],
-    categories: ['Gains', 'Loses'],
+    categories: ['Better off', 'Worse off'],
     answer: [0, 1, 1, 1],
-    solution: 'Paying fixed gains when rates rise. Receiving fixed (like holding a fixed bond) loses, and a floating-rate borrower pays more.',
+    solution: 'Paying fixed gains when rates rise. Receiving fixed (like holding a fixed bond) loses value. The floating-rate borrower’s loan is still worth par at each reset, but it pays more interest.',
   },
   {
     id: 'f08-sw-i5', type: 'mc', kind: 'applied',
-    prompt: 'A US company issues a 5-year bond in euros to fund a German plant whose profits are in euros. Its lenders want euros; its shareholders want dollar profits. What does a currency swap from euros into dollars do?',
-    options: ['Turns its euro payments into dollar payments at a rate fixed today', 'Turns its fixed-rate euro debt into floating-rate euro debt', 'Removes the need to repay the euro principal at maturity', 'Guarantees that the plant’s euro profits are worth more in dollars'],
+    prompt: 'A US company issues a 5-year bond in euros because euro investors offer it a lower rate, but it needs dollars for a plant in Ohio. What does a currency swap from euros into dollars do?',
+    options: ['Turns its euro payments into dollar payments at a rate fixed today', 'Turns its fixed-rate euro debt into floating-rate euro debt', 'Removes the need to repay the euro principal at maturity', 'Guarantees that the plant’s dollar profits will always cover the interest'],
     answer: 0,
-    feedback: { 1: 'That would be an interest-rate swap in euros.', 2: 'The principal is still repaid; the swap supplies the euros in exchange for dollars.', 3: 'A swap fixes the exchange of payments; it does not change the plant’s profits.' },
-    solution: 'The company exchanges principal at the start and at maturity and swaps euro interest for dollar interest, so its debt behaves like dollar debt. (With euro profits, it might prefer to keep some euro debt as a natural hedge.)',
+    feedback: { 1: 'That would be an interest-rate swap in euros.', 2: 'The principal is still repaid; the swap supplies the euros in exchange for dollars.', 3: 'A swap fixes the exchange of payments; it does not change what the plant earns.' },
+    solution: 'The company exchanges principal at the start (euros for the dollars it needs) and at maturity, and swaps euro interest for dollar interest, so its debt behaves like dollar debt that matches the plant’s dollar income.',
   },
 ];
 
@@ -140,7 +140,7 @@ export const check = [
   {
     id: 'f08-sw-k4', type: 'mc', kind: 'applied',
     prompt: 'A company with a floating-rate loan expects its revenues to rise with interest rates (it lends to its customers at floating rates). Should it swap the loan to fixed?',
-    options: ['Probably not: its floating costs are already offset by revenues', 'Yes, because fixed-rate debt is always less risky for a company', 'Yes, because swaps always reduce a company’s interest cost', 'No, because swaps cannot be used with loans from banks'],
+    options: ['Probably not: its floating costs are already offset by revenues', 'Yes: fixed-rate debt is always less risky for a company, whatever its revenues', 'Yes: swaps always reduce the interest cost a company pays its bank', 'No: swaps cannot be used with loans from banks'],
     answer: 0,
     feedback: { 1: 'Fixing the rate would create a mismatch with its floating revenues.', 2: 'A swap at a fair rate changes risk, not the expected cost.', 3: 'Swaps are widely used to hedge bank loans.' },
     solution: 'Its natural hedge already matches floating costs to floating revenues; fixing the debt would add risk.',
@@ -154,7 +154,7 @@ export const check = [
   {
     id: 'f08-sw-k6', type: 'mc', kind: 'conceptual',
     prompt: 'Since the reforms after 2008, how is the counterparty risk of most standard swaps between dealers handled?',
-    options: ['Central clearing, with margin posted as values change', 'By requiring each swap to be repaid in full every year', 'By banning swaps between banks', 'By exchanging the notional principal at the start'],
+    options: ['Central clearing, with margin posted as values change', 'By requiring each swap to be repaid in full every year', 'By banning swaps between banks and making them trade futures instead', 'By exchanging the notional principal at the start'],
     answer: 0,
     feedback: { 1: 'Swaps run for their full term; collateral covers changes in value.', 2: 'Interbank swaps remain the core of the market.', 3: 'The notional is not exchanged in an interest-rate swap.' },
     solution: 'Standard swaps are cleared through central counterparties, which collect margin as their values change, like futures.',

@@ -81,7 +81,7 @@ export const guided = [
   {
     id: 'f08-ml-g4', type: 'mc', kind: 'conceptual',
     prompt: 'Why can a short seller lose more than the money in the account?',
-    options: ['A share’s price can rise without limit', 'Because the broker charges interest on the sale proceeds', 'Because short sellers must also buy a put option', 'Because the borrowed shares must be returned within a day'],
+    options: ['A share’s price can rise without limit', 'The broker charges interest on the sale proceeds', 'Short sellers must also buy a put option', 'The borrowed shares must be returned within a day'],
     answer: 0,
     feedback: { 1: 'The proceeds are held as collateral; fees are small next to the price risk.', 2: 'A put is optional, and would limit the loss.', 3: 'Shares can usually be borrowed for long periods, subject to recall.' },
     hints: ['What is the most the price could rise to?'],

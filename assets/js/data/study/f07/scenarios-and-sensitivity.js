@@ -18,6 +18,10 @@ const TORNADO = [
 const W = [0.0916, 0.1016, V.wacc, 0.1216, 0.1316], G = [0.015, 0.02, 0.025, 0.03, 0.035];
 const grid = W.map((w) => G.map((g) => dcf(M, { ...V, wacc: w, terminalGrowth: g }).equity));
 const Y = M.years.map((y) => `${y}`);
+const swing = (t) => t.eHi - t.eLo;
+const [tCans, tOnline, tCafe] = TORNADO;
+const waccSwing = grid[0][2] - grid[4][2];
+const headroom80 = (b80.ratios[0] - 1.2) / 1.2;
 const rat = (x) => x.toFixed(2);
 
 export default {
@@ -61,7 +65,7 @@ export default {
     { p: 'Coastline tests the covenant at each quarter end, but Lantern’s model has one column a year. A business whose year-end ratio passes can still fail at the end of March or September, if cash dips during the year: before a large annual payment, say, or during a seasonal low. An annual model cannot see that. The fix for a covenant this close is a quarterly or monthly cash model for the first year or two, built from the same assumptions, with the annual model taking over after that. Ana’s proposal says so, and commits to sending Coastline a quarterly cash forecast for 2028.' },
     { h: 'Finding the input that just meets the target' },
     { p: `Often the useful question is not “what happens if?” but “what would it take?”. Excel’s Goal Seek changes one input until a formula reaches a target value. Here the target is a condition, every year’s current ratio at least 1.2, so the model searches: it tries loan amounts, keeps the half of the range in which the answer lies, and repeats until the range is a dollar wide. The base case passes in every year with a term loan of at least $${n(needBase)}; under slow growth it needs $${n(needSlow)}.` },
-    { p: `A borrower should not ask for the exact break-even amount: covenants need <g>covenant headroom</g>, a margin for the forecast being wrong. With $80,000, Lantern’s base case ratios are ${b80.ratios.map(rat).join(', ')}: comfortably above 1.2 in every year. Under slow growth, $80,000 would still leave ${rat(s80.ratios[0])} in 2028 and ${rat(s80.ratios[1])} in 2029.` },
+    { p: `A borrower should not ask for the exact break-even amount: covenants need <g>covenant headroom</g>, a margin for the forecast being wrong. With $80,000, Lantern’s base case ratios are ${b80.ratios.map(rat).join(', ')}: above 1.2 in every year, though with only about ${pc(headroom80, 0)} headroom in 2028. Under slow growth, $80,000 would still leave ${rat(s80.ratios[0])} in 2028 and ${rat(s80.ratios[1])} in 2029.` },
     { h: 'One assumption at a time: the tornado' },
     { p: 'A <g>tornado chart</g> ranks assumptions by their effect. Each is moved to a plausible low and high value while everything else stays at the base case, and the resulting range of the output is drawn as a bar; the longest bars go at the top, which gives the chart its shape. For Lantern’s 2028 covenant the ranking is:' },
     { table: {
@@ -71,7 +75,7 @@ export default {
       align: ['l', 'r', 'r', 'r', 'r'],
       note: `Base case: 2028 ratio ${rat(base.ratios[0])}, equity $${n(base.equity)}. Ranges are Ana’s judgement of plausible outcomes, not statistical bounds.`,
     } },
-    { p: 'Cold Brew’s volume matters most to 2028, because the launch costs are fixed while its sales are not: every can short is margin lost against costs already committed. For the equity value the ranking is different: growth in the established lines matters more over five years, and the discount rate, below, matters more than any of them. A tornado is only as good as its ranges; giving one assumption a range twice as wide as the others will put it at the top whatever its real importance.' },
+    { p: `Cold Brew’s volume matters most to 2028, because the launch costs are fixed while its sales are not: every can short is margin lost against costs already committed. For the equity value the ranking is different: online growth swings it most ($${n(swing(tOnline))}), with Cold Brew volume and café growth close behind ($${n(swing(tCans))} and $${n(swing(tCafe))}); and across the table below’s range of discount rates (two points either side of the WACC), the discount rate moves it more than any of them ($${n(waccSwing)}). A tornado is only as good as its ranges; giving one assumption a range twice as wide as the others will put it at the top whatever its real importance.` },
     { h: 'Two at a time: the sensitivity table' },
     { p: 'For the valuation, the two most uncertain inputs are the discount rate and long-run growth, and they interact through the terminal value. A two-way table, the spreadsheet’s Data Table, shows every combination:' },
     { table: {
@@ -85,7 +89,7 @@ export default {
     { h: 'Weighting scenarios' },
     { p: 'Some analysts go one step further and weight each scenario by a probability, to give an expected value: if Ana thought the base case 60% likely, slow growth 30% and an upside 10%, the probability-weighted equity value would be the sum of each value times its weight. Expected values are useful for an investor comparing opportunities, because they put upside and downside on one scale. They are much less useful for a lender, whose concern is the downside alone, and they hide the fact that the probabilities are guesses. A covenant either holds or it does not; an average of a pass and a breach is not a meaningful number. That is why Lantern’s proposal to Coastline shows the scenarios side by side instead of averaging them, and why the stress test, which asks how bad things can get before the plan breaks, is the more useful tool for the bank.' },
     { h: 'From stress test to recommendation' },
-    { p: `Stress testing ends in a decision. Ana’s options are to borrow more, to cut or delay spending, or to negotiate the covenant. The model can show each. A $80,000 loan passes the base case in every year with headroom. Slow growth breaks the 1.2 covenant in 2028 and 2029 even then, but at ${rat(s80.ratios[0])} and ${rat(s80.ratios[1])} it would pass a covenant that starts at 0.9 for 2028, rises to 1.0 for 2029 and reaches 1.2 from 2030, a step-up that lenders often agree to for a business in its investment year.` },
+    { p: `Stress testing ends in a decision. Ana’s options are to borrow more, to cut or delay spending, or to negotiate the covenant. The model can show each. An $80,000 loan passes the base case in every year. Slow growth breaks the 1.2 covenant in 2028 and 2029 even then, but at ${rat(s80.ratios[0])} and ${rat(s80.ratios[1])} it would pass a covenant that starts at 0.9 for 2028, rises to 1.0 for 2029 and reaches 1.2 from 2030, a step-up that lenders often agree to for a business in its investment year.` },
     { callout: 'warn', title: 'Sensitivity is not probability', html: 'A scenario table says what happens if; it does not say how likely each scenario is. Weighting scenarios by probabilities, or running a Monte Carlo simulation, can help, but the probabilities are judgements too. The value of a stress test is that it shows the limits of a plan before reality does.' },
   ],
   formulas: [
@@ -119,11 +123,11 @@ export default {
       steps: [
         `Bracket the answer: $60,000 fails (2028: ${rat(base.ratios[0])}); $120,000 passes in both cases.`,
         'Halve the range: try the midpoint, keep the half in which the answer lies (the lower half if the midpoint passes, the upper if it fails), and repeat.',
-        `After about twenty halvings the range is under a dollar: $${n(needBase)} for the base case and $${n(needSlow)} under slow growth.`,
+        `After about sixteen halvings the range is under a dollar: $${n(needBase)} for the base case and $${n(needSlow)} under slow growth.`,
         `Check: $${n(Math.ceil(needBase / 1000) * 1000)} gives ${rat(scenario({ termAmount: Math.ceil(needBase / 1000) * 1000 }).ratios[0])} in 2028; $${n(Math.floor(needBase / 1000) * 1000)} gives ${rat(scenario({ termAmount: Math.floor(needBase / 1000) * 1000 }).ratios[0])}.`,
       ],
       answer: `At least $${n(needBase)} in the base case, $${n(needSlow)} under slow growth.`,
-      interpretation: 'The first-order estimate in lesson 6 (about $11,000 more cash) was too low, because a bigger loan also adds to next year’s principal, a current liability. The full model gives the right answer.' },
+      interpretation: 'The first-order estimate in lesson 6 (about $11,000 more cash) was too low, because a bigger loan also adds to next year’s principal, a current liability, and part of it is repaid within 2028. The full model gives the right answer.' },
     { level: 'applied', title: 'Ana’s proposal to Coastline', fictional: true,
       setup: 'Draft the financing proposal the model supports: the loan amount and covenant terms, with the scenario evidence for each.',
       steps: [
@@ -145,7 +149,7 @@ export default {
     { title: 'Testing only value, not survival', html: 'A plan can be valuable and still fail a covenant or run out of cash in one year. Stress the cash and the covenants as well as the valuation.' },
   ],
   application: [
-    { p: 'Banks run their own downside cases on every loan above a modest size, often a standard haircut such as revenue 10% below the borrower’s plan. A borrower who arrives with a downside case already run, and terms that survive it, saves the bank work and usually gets a faster answer. Investors do the same with valuation: the sensitivity table is the first page many of them read.' },
+    { p: 'Banks run their own downside cases on every loan above a modest size, often by cutting the borrower’s revenue forecast by a set percentage. A borrower who arrives with a downside case already run, and terms that survive it, saves the bank work and usually gets a faster answer. Investors do the same with valuation: the sensitivity table is the first page many of them read.' },
     { p: 'Large companies formalise this as stress testing and reverse stress testing: start from a failure (a covenant breach, a credit downgrade) and work backwards to the conditions that would cause it. Lantern’s search for the smallest loan is a small reverse stress test.' },
     { case: `Ana’s proposal goes to Coastline: an $80,000 loan and a stepped covenant, with the base and slow-growth scenarios attached. The final lesson makes sure the model behind it would survive a reviewer’s scrutiny, and presents it.` },
   ],
@@ -158,7 +162,7 @@ export default {
     'Stress the plan’s survival (cash, covenants) as well as its value, and turn the results into terms: Lantern’s $80,000 loan and stepped covenant.',
   ],
   glossary: [
-    { term: 'Stress test', def: 'A test of how badly conditions must turn before a plan breaks a limit, such as a covenant, a credit line or a minimum cash balance; a reverse stress test starts from the failure and works back to its causes.' },
+    { term: 'Stress test', def: 'An estimate of what a specified severe scenario, historical or hypothetical, would do to a portfolio, a business or an institution (its loss, or whether it breaks a limit such as a covenant or a minimum cash balance), without regard to the scenario’s probability; a reverse stress test starts from the failure and works back to the scenarios that cause it.' },
     { term: 'Scenario selector', def: 'An input that chooses which set of scenario assumptions a model uses, so that one set of calculations serves every scenario.' },
     { term: 'Stepped covenant', def: 'A covenant whose limit changes over time, typically looser in a borrower’s investment years and tightening as its forecast earnings arrive.' },
   ],
@@ -170,6 +174,12 @@ export default {
     ...Object.values(S).flatMap((x) => [...x.ratios.map((r, t) => ({ what: `${x.name} ratio ${t}`, value: r, shown: Math.round(r * 100) / 100, tol: 0.005 })), { what: `${x.name} equity`, value: x.equity, shown: Math.round(x.equity), tol: 0.5 }]),
     ...TORNADO.flatMap((t) => [{ what: `${t.name} lo`, value: t.lo, shown: Math.round(t.lo * 100) / 100, tol: 0.005 }, { what: `${t.name} hi`, value: t.hi, shown: Math.round(t.hi * 100) / 100, tol: 0.005 }, { what: `${t.name} eLo`, value: t.eLo, shown: Math.round(t.eLo), tol: 0.5 }, { what: `${t.name} eHi`, value: t.eHi, shown: Math.round(t.eHi), tol: 0.5 }]),
     ...grid.flatMap((row, i) => row.map((v, j) => ({ what: `grid ${i},${j}`, value: v, shown: Math.round(v), tol: 0.5 }))),
+    { what: 'Online equity swing', value: swing(tOnline), shown: Math.round(swing(tOnline)), tol: 0.5 },
+    { what: 'Cans equity swing', value: swing(tCans), shown: Math.round(swing(tCans)), tol: 0.5 },
+    { what: 'Café equity swing', value: swing(tCafe), shown: Math.round(swing(tCafe)), tol: 0.5 },
+    { what: 'WACC ±2 point swing', value: waccSwing, shown: Math.round(waccSwing), tol: 0.5 },
+    { what: 'Headroom 2028 at 80k (%)', value: headroom80 * 100, shown: 3, tol: 0.5 },
+    { what: 'Halvings from 60,000 to under 1', value: Math.ceil(Math.log2(60000)), shown: 16 },
     { what: 'Need base', value: needBase, shown: Math.round(needBase), tol: 0.5 },
     { what: 'Need slow', value: needSlow, shown: Math.round(needSlow), tol: 0.5 },
     ...b80.ratios.map((r, t) => ({ what: `b80 ${t}`, value: r, shown: Math.round(r * 100) / 100, tol: 0.005 })),

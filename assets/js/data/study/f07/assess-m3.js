@@ -1,11 +1,14 @@
 // assess-m3.js — F07 module 3 test: Valuation and review (dcf-model, scenarios-and-sensitivity,
 // model-review-and-presentation). No hints; full solutions shown on review. Tidewater Kayaks and its figures are
-// fictional and introduced here; the Lantern items ask new questions of case.js's model, scenarios and DCF.
-import { DCF as D, SCENARIO_RESULTS as S, scenario, MODEL as M } from './case.js?v=45';
+// fictional and introduced here; the Lantern items ask new questions of case.js's model and scenarios.
+import { SCENARIO_RESULTS as S, MODEL as M } from './case.js?v=45';
 
 const TW = { ebit: 60000, tax: 0.25, dep: 14000, capex: 22000, dNwc: 3000 };
 const twFcff = TW.ebit * (1 - TW.tax) + TW.dep - TW.capex - TW.dNwc;
-const e90 = scenario({ termAmount: 90000 }).ratios[0];
+const twEv = 30000 / 1.12 + 36000 / 1.12 ** 2 + (40000 + 500000) / 1.12 ** 3;
+// Lantern's capital spending and depreciation, and the balance check if capital spending never left cash (cumulative)
+const capexRun = M.capex.map((c, t) => M.capex.slice(0, t + 1).reduce((a, b) => a + b, 0));
+const usd = (x) => `$${Math.round(x).toLocaleString('en-US')}`;
 
 export const items = [
   {
@@ -14,12 +17,12 @@ export const items = [
     answer: twFcff, check: () => 60000 * 0.75 + 14000 - 22000 - 3000, unit: '$', places: 0, tol: 1,
     wrong: [{ value: twFcff - 5000, say: 'Interest is not deducted from FCFF: it is a payment to lenders, whose cost is in the WACC.' }],
     solution: '60,000 × 0.75 + 14,000 − 22,000 − 3,000 = 34,000 dollars; the $5,000 of interest plays no part.',
-  },
-  {
-    id: 'f07-m3-2', lesson: 'dcf-model', type: 'num', kind: 'numerical',
-    prompt: 'Tidewater’s last forecast year has NOPAT of $52,000 and operating working capital of $20,000. Long-run growth is 2% and its WACC 12%. Using a normalised year (capital spending equal to depreciation, working capital growing with sales), what is the terminal value at the end of the forecast?',
-    answer: (52000 * 1.02 - 0.02 * 20000) / 0.10, check: () => (52000 * 1.02 - 0.02 * 20000) / (0.12 - 0.02), unit: '$', places: 0, tol: 1,
-    solution: 'FCFF next year: 52,000 × 1.02 − 0.02 × 20,000 = 52,640; terminal value 52,640 ÷ 0.10 = 526,400 dollars.',
+  },  {
+    id: 'f07-m3-11', lesson: 'dcf-model', type: 'num', kind: 'numerical',
+    prompt: 'Tidewater’s forecast free cash flow to the firm is $30,000, $36,000 and $40,000 in the next three years, each arriving at the year end, and its terminal value at the end of year 3 is $500,000. Its WACC is 12%. What is its enterprise value today?',
+    answer: Math.round(twEv), check: () => 30000 / 1.12 + 36000 / 1.12 ** 2 + 40000 / 1.12 ** 3 + 500000 / 1.12 ** 3, unit: '$', places: 0, tol: 2,
+    wrong: [{ value: Math.round(30000 / 1.12 + 36000 / 1.12 ** 2 + 40000 / 1.12 ** 3 + 500000), say: 'The terminal value is a value at the end of year 3: discount it for three years like year 3’s cash flow.' }, { value: Math.round(30000 / 1.12 + 36000 / 1.12 ** 2 + 40000 / 1.12 ** 3 + 500000 / 1.12 ** 4), say: 'The terminal value is dated at the end of year 3, not year 4: discount it for three years.' }],
+    solution: `30,000 ÷ 1.12 + 36,000 ÷ 1.12² + (40,000 + 500,000) ÷ 1.12³ = 26,786 + 28,699 + 384,361 = ${Math.round(twEv).toLocaleString('en-US')} dollars.`,
   },
   {
     id: 'f07-m3-3', lesson: 'dcf-model', type: 'mc', kind: 'conceptual',
@@ -28,26 +31,27 @@ export const items = [
     answer: 0,
     feedback: { 1: 'Treating leases as debt is allowed, but then their cost must be added back to the cash flows.', 2: 'Adding rent back is half of the alternative treatment; doing only that is still inconsistent.', 3: 'Changing the rate does not undo a double count.' },
     solution: 'Either keep leases as operating costs and out of net debt, or treat them as debt and add their cost back to FCFF. Mixing the two counts them twice.',
+  },  {
+    id: 'f07-m3-12', lesson: 'dcf-model', type: 'num', kind: 'numerical',
+    prompt: 'Tidewater’s founders are offered $120,000 for 30% of the company, paid in as new shares. Their DCF of the business as it stands, before any new money, values the equity at $310,000. By how much does the DCF value exceed the like-for-like value the offer implies?',
+    answer: 30000, check: () => 310000 - (120000 / 0.30 - 120000), unit: '$', places: 0, tol: 1,
+    wrong: [{ value: -90000, say: '$400,000 is the post-money value, which includes the investor’s own $120,000. A DCF before the new money compares with the pre-money value.' }, { value: 190000, say: '$120,000 is what the investor pays for 30%, not the value of the business.' }],
+    solution: 'Post-money 120,000 ÷ 0.30 = 400,000; pre-money 400,000 − 120,000 = 280,000. The DCF before new money is a pre-money figure: 310,000 − 280,000 = 30,000 dollars more.',
   },
   {
-    id: 'f07-m3-4', lesson: 'dcf-model', type: 'num', kind: 'numerical',
-    prompt: `Lantern’s DCF gives an enterprise value of $${Math.round(D.ev).toLocaleString('en-US')}, of which the terminal value contributes $${Math.round(D.pvTv).toLocaleString('en-US')}. What share of the value comes from after 2032, as a percentage to the nearest whole number?`,
-    answer: Math.round(D.tvShare * 100), check: () => D.pvTv / D.ev * 100, unit: '%', places: 0, tol: 0.6,
-    solution: `${Math.round(D.pvTv).toLocaleString('en-US')} ÷ ${Math.round(D.ev).toLocaleString('en-US')} = ${(D.tvShare * 100).toFixed(1)}%: most of Lantern’s value rests on the long-run assumptions.`,
-  },
-  {
-    id: 'f07-m3-5', lesson: 'scenarios-and-sensitivity', type: 'mc', kind: 'applied',
-    prompt: 'Ana tests a three-month delay to the second kitchen and finds the 2028 current ratio barely moves. Hollis says that means kitchen risk does not matter. What is the best reply?',
-    options: ['The delay barely moves the covenant, but other kitchen risks, such as weaker sales, could', 'He is right: no kitchen risk can affect the business', 'The test must be wrong, because a delay to a new kitchen always hurts its first year of results badly', 'Delays matter only to value, never to cash'],
+    id: 'f07-m3-13', lesson: 'dcf-model', type: 'mc', kind: 'conceptual',
+    prompt: 'In Tidewater’s DCF the terminal value supplies 85% of the enterprise value. What should the modeller conclude?',
+    options: ['The value rests mostly on long-run growth and the discount rate: test them', 'The forecast is too short: add years until the share falls below half', 'The valuation is invalid, because a terminal value may never exceed half the total', 'Nothing: the share tells you nothing about how reliable the answer is'],
     answer: 0,
-    feedback: { 1: 'One scenario tests one risk; weaker kitchen sales would not move its costs back with them.', 2: 'The test is right: costs and sales move back together.', 3: 'A delay moves both cash and value a little; here, little.' },
-    solution: 'A delay shifts the kitchen’s sales and costs together. Lower sales after opening would not, so it is a different risk and needs its own scenario.',
+    feedback: { 1: 'A longer forecast moves value into the explicit years but still rests on the same long-run assumptions; no threshold makes it safe.', 2: 'High shares are common for young businesses whose cash flows come later; they are a warning, not an error.', 3: 'The share shows how much of the answer depends on two uncertain inputs.' },
+    solution: 'A high terminal share is normal for a growing business but means the answer hangs on growth after the forecast and on the discount rate: show a range of both, and an implied exit multiple, before relying on it.',
   },
   {
-    id: 'f07-m3-6', lesson: 'scenarios-and-sensitivity', type: 'num', kind: 'numerical',
-    prompt: `With a $90,000 term loan instead of $60,000, Lantern’s 2028 current ratio is ${e90.toFixed(2)}. What is its headroom over the 1.2 covenant, as a percentage of the limit, to one decimal place?`,
-    answer: Math.round((e90 - 1.2) / 1.2 * 1000) / 10, check: () => (e90 - 1.2) / 1.2 * 100, unit: '%', places: 1, tol: 0.3,
-    solution: `(${e90.toFixed(2)} − 1.2) ÷ 1.2 = ${((e90 - 1.2) / 1.2 * 100).toFixed(1)}%.`,
+    id: 'f07-m3-14', lesson: 'scenarios-and-sensitivity', type: 'num', kind: 'numerical',
+    prompt: 'A hotel’s modeller searches for the smallest equity injection that keeps cash above its minimum at every year end. $200,000 fails and $400,000 passes. She then finds that $300,000 passes and $250,000 fails. Halving the range, which amount should she try next ($)?',
+    answer: 275000, check: () => (250000 + 300000) / 2, unit: '$', places: 0, tol: 1,
+    wrong: [{ value: 350000, say: '$300,000 already passes, so the answer lies below it: between the last failure ($250,000) and the last pass ($300,000).' }, { value: 225000, say: '$250,000 fails, so the answer lies above it.' }],
+    solution: 'The answer lies between the highest failure (250,000) and the lowest pass (300,000): try (250,000 + 300,000) ÷ 2 = 275,000 dollars. Each try halves the range.',
   },
   {
     id: 'f07-m3-7', lesson: 'scenarios-and-sensitivity', type: 'multi', kind: 'conceptual',
@@ -56,6 +60,13 @@ export const items = [
     answer: [0, 1, 3],
     feedback: { 2: 'Copies drift apart as they are corrected.', 4: 'A covenant either holds or it does not; averaging hides a breach.' },
     solution: 'One model with scenario inputs, consistent stories and comparable ranges. Copies drift; averaging pass and fail hides the risk a lender cares about.',
+  },  {
+    id: 'f07-m3-15', lesson: 'scenarios-and-sensitivity', type: 'mc', kind: 'conceptual',
+    prompt: 'Why is a DCF’s equity value usually shown in a two-way table of the WACC against long-run growth, instead of two separate one-way sensitivities?',
+    options: ['The two interact through the terminal value’s denominator', 'A two-way table shows how likely each combination of the two inputs is', 'A spreadsheet data table cannot vary a discount rate on its own', 'One-way sensitivities apply only to operating assumptions, not to rates'],
+    answer: 0,
+    feedback: { 1: 'Sensitivity tables show outcomes, not probabilities.', 2: 'A one-input data table works for any input, rates included.', 3: 'Any input can be varied one at a time; the problem is that these two interact.' },
+    solution: 'The terminal value divides by (WACC − g), so the effect of one depends on the level of the other. A grid shows every combination; two one-way lines would miss the interaction.',
   },
   {
     id: 'f07-m3-8', lesson: 'scenarios-and-sensitivity', type: 'mc', kind: 'applied',
@@ -64,19 +75,28 @@ export const items = [
     answer: 0,
     feedback: { 1: 'A scenario shows what happens if; it is not a prediction.', 2: 'The downside complements the base case; it does not replace it.', 3: 'Lenders keep covenants; they may agree to change their levels.' },
     solution: 'It shows the plan’s weak point: a plausible slowdown breaches for two years, which is why Ana proposes a larger loan and a stepped covenant.',
-  },
-  {
+  },  {
     id: 'f07-m3-9', lesson: 'model-review-and-presentation', type: 'mc', kind: 'applied',
     prompt: 'Reviewing a model, you set every growth rate to zero and revenue still rises in 2030. What does that tell you?',
     options: ['Something besides the growth inputs drives 2030 revenue: find it', 'The model is working correctly, because inflation always raises revenue whatever the growth inputs say', 'The growth inputs need to be set to a negative value instead', 'Nothing, because extreme-input tests are not meaningful'],
     answer: 0,
     feedback: { 1: 'A forecast with no growth should be flat unless another input says otherwise; find which one.', 2: 'Negative growth would hide the problem, not explain it.', 3: 'Obvious inputs with obvious answers are exactly how logic errors surface.' },
     solution: 'With growth at zero, revenue should be flat. A rise means a typed number, a wrong reference or an input you did not know about: trace the 2030 cell.',
+  },  {
+    id: 'f07-m3-16', lesson: 'model-review-and-presentation', type: 'mc', kind: 'applied',
+    prompt: 'After an edit to Lantern’s model, the balance check (assets − liabilities − equity) reads as in the table. What is the most likely error?',
+    data: { table: { head: ['', '2028', '2029', '2030', '2031', '2032'], rows: [['Balance check', ...capexRun.map(usd)], ['Capital spending', ...M.capex.map(usd)], ['Depreciation', ...M.dep.map(usd)]] } },
+    options: ['Capital spending is added to fixed assets but never leaves cash', 'Depreciation is added back twice in operating cash flow every year', 'Dividends are never deducted from retained earnings', 'The opening balance sheet does not balance'],
+    answer: 0,
+    feedback: { 1: 'Then the check would grow by each year’s depreciation, starting at about $36,000, not by capital spending.', 2: 'That would make the check negative and start only when dividends do, in 2030.', 3: 'An opening error is the same amount every year; this one grows.' },
+    solution: 'The check is positive (assets too high) and equals the running total of capital spending: 105,000, then + 25,000 a year, then + 79,000. The assets were added but the cash paid for them never left the investing section. Add the outflow and the check returns to zero.',
   },
   {
-    id: 'f07-m3-10', lesson: 'model-review-and-presentation', type: 'num', kind: 'numerical',
-    prompt: `Lantern’s capital spending is $${M.capex[2].toLocaleString('en-US')} in 2030 and its depreciation $${Math.round(M.dep[2]).toLocaleString('en-US')}. What is the ratio of capital spending to depreciation, to two decimal places?`,
-    answer: Math.round(M.capex[2] / M.dep[2] * 100) / 100, check: () => M.capex[2] / M.dep[2], unit: '×', places: 2, tol: 0.006,
-    solution: `${M.capex[2].toLocaleString('en-US')} ÷ ${Math.round(M.dep[2]).toLocaleString('en-US')} = ${(M.capex[2] / M.dep[2]).toFixed(2)}: below 1, explained by the newness of the 2028 assets.`,
+    id: 'f07-m3-17', lesson: 'model-review-and-presentation', type: 'mc', kind: 'applied',
+    prompt: 'Ana’s draft summary for Coastline opens with Lantern’s history since 2026, then lists every assumption, then the base case, and states the loan request in its last paragraph. What should a reviewer ask her to change first?',
+    options: ['Lead with the request and its terms, then the evidence, then the risks', 'Add a chart for every assumption so that nothing is left out of it', 'Drop the downside case so that the summary fits on one page', 'Nothing: a credit committee reads every page in order anyway'],
+    answer: 0,
+    feedback: { 1: 'One message per chart; a chart for everything buries the answer.', 2: 'The downside is what a lender most needs to see.', 3: 'Decision-makers read the first lines; the answer belongs there.' },
+    solution: 'A summary answers the reader’s question first (the loan and covenant asked for), then gives the evidence from the base case, then the downside and risks; history and assumptions support it later.',
   },
 ];

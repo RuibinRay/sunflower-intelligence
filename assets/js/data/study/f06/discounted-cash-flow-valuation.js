@@ -240,7 +240,7 @@ export default {
     'PVGO = P₀ − EPS ÷ r_E: $10.99 of Morrow & Pike’s price pays for growth. A reverse DCF reads the growth (2.54%) a price implies.',
   ],
   glossary: [
-    { term: 'Intrinsic value', def: 'What an asset is worth on an analyst’s estimate of the cash it will produce and the return its risk requires, as distinct from its market price.' },
+    { term: 'Intrinsic value', def: 'What something is worth on its own terms rather than at its market price. For a share or business: an estimate of the present value of the cash it will produce, at a rate that rewards its risk. For an option: what it would pay if exercised now, max(S − K, 0) for a call and max(K − S, 0) for a put.' },
     { term: 'Dividend discount model', def: 'A valuation of a share as the present value of the dividends it is expected to pay, discounted at the cost of equity. The Gordon growth model is its constant-growth form. Abbreviated DDM.' },
     { term: 'Free cash flow to the firm', def: 'The cash a company’s operations generate after tax and after the investment in long-lived assets and working capital needed to sustain them, before any payment to lenders or shareholders: EBIT × (1 − tax rate) + depreciation and amortisation − capital spending − the increase in net working capital. Abbreviated FCFF.' },
     { term: 'Present value of growth opportunities', def: 'The part of a share’s price above the value of its current earnings as a no-growth perpetuity (earnings per share ÷ cost of equity): what investors pay for expected profitable growth. Abbreviated PVGO.' },

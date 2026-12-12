@@ -63,17 +63,26 @@ export const items = [
     solution: '0.75 × 3.0 ÷ 4.5 = 0.50.',
   },
   {
-    id: 'f08-dg-10', lesson: 'margin-leverage-and-short-selling', type: 'num', kind: 'numerical',
-    prompt: 'An investor has $10,000 of her own money and a broker that requires 50% initial margin. What is the largest value of shares she can buy?',
-    answer: 20000, check: () => 10000 / 0.5, unit: '$', places: 0, tol: 1,
-    solution: 'Her $10,000 must be at least half the purchase: 10,000 ÷ 0.5 = $20,000, with $10,000 borrowed.',
+    id: 'f08-dg-12', lesson: 'margin-leverage-and-short-selling', type: 'num', kind: 'numerical',
+    prompt: 'An investor pays half of the $24,000 cost of 500 shares at $48 and borrows the rest from her broker. The broker’s maintenance margin is 25%. By what percentage can the share price fall before she receives a margin call (%)?',
+    answer: 33.33, check: () => (1 - (24000 * 0.5) / (500 * (1 - 0.25)) / 48) * 100, unit: '%', places: 2, tol: 0.05,
+    wrong: [
+      { value: 25, say: 'The call comes when her equity is 25% of the shares’ value, not when the price has fallen 25%. Solve (500P − 12,000) ÷ 500P = 0.25.' },
+      { value: 50, say: 'At a 50% fall her equity would be zero; the call comes earlier, when equity falls to 25% of the shares’ value.' },
+      { value: 75, say: 'That is 1 − m. The call price is the loan ÷ (shares × (1 − m)); compare it with $48.' },
+    ],
+    solution: 'Loan $12,000. The call comes at P* = L ÷ n(1 − m) = 12,000 ÷ (500 × 0.75) = $32.00, a fall of 1 − 32 ÷ 48 = 33.33%.',
   },
   {
-    id: 'f08-dg-11', lesson: 'value-at-risk-and-stress-tests', type: 'num', kind: 'numerical',
-    prompt: 'A fund’s one-month 95% VaR is $30,000. Assuming independent months and a mean near zero, what is its four-month VaR ($)?',
-    answer: 60000, check: () => 30000 * Math.sqrt(4), unit: '$', places: 0, tol: 1,
-    wrong: [{ value: 120000, say: 'VaR grows with the square root of time: √4 = 2, not 4.' }],
-    solution: '30,000 × √4 = $60,000.',
+    id: 'f08-dg-13', lesson: 'value-at-risk-and-stress-tests', type: 'num', kind: 'numerical',
+    prompt: 'A fund worth $200,000 has 40 months of returns. Its three worst months were −8%, −6% and −4%. What is its one-month 95% historical expected shortfall ($)?',
+    answer: 14000, check: () => (0.08 + 0.06) / 2 * 200000, unit: '$', places: 0, tol: 1,
+    wrong: [
+      { value: 12000, say: 'The worst 5% of 40 months is 2 months, not 3; and the second-worst month alone marks the edge of the tail (about the VaR), not its average.' },
+      { value: 16000, say: 'That is the worst month alone. Expected shortfall averages all the months in the worst 5%.' },
+      { value: 8000, say: 'That is the third-worst month, outside the worst 5% of 40 months.' },
+    ],
+    solution: 'The worst 5% of 40 months is 2 months, −8% and −6%. Expected shortfall is their average loss, 7% × $200,000 = $14,000.',
   },
 ];
 

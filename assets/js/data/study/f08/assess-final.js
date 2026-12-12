@@ -1,4 +1,4 @@
-// assess-final.js — F08 final: all three modules, 22 items; 70% passes. No hints; solutions on review. Kestrel Air,
+// assess-final.js — F08 final: all three modules, 23 items; 70% passes. No hints; solutions on review. Kestrel Air,
 // Northwind Avocado Growers, Lumen Labs and all their figures are fictional and introduced here. Option items use
 // continuously compounded rates.
 import { discountFactors, swapRate, oneStep } from '../../../core/derivatives.js?v=45';
@@ -11,7 +11,7 @@ const bsPut = blackScholes({ S: 80, K: 80, T: 0.5, r: 0.04, sigma: 0.35, type: '
 export const items = [
   // ---------------------------------------------------------------- module 1
   {
-    id: 'f08-fn-1', lesson: 'why-firms-hedge', type: 'num', kind: 'numerical',
+    id: 'f08-fn-1', lesson: 'why-firms-hedge', type: 'num', kind: 'applied',
     prompt: 'Kestrel Air (fictional) will burn 40 million gallons of jet fuel next year and has fixed the price of 60% of it. By how much does its fuel bill rise if the price of unhedged fuel rises $0.10 a gallon?',
     answer: 1600000, check: () => 40e6 * (1 - 0.6) * 0.1, unit: '$', places: 0, tol: 1,
     wrong: [{ value: 4000000, say: 'Only the 40% left unhedged is exposed.' }, { value: 2400000, say: 'That is the hedged 60%, whose price is fixed.' }],
@@ -95,7 +95,7 @@ export const items = [
   {
     id: 'f08-fn-13', lesson: 'binomial-pricing', type: 'mc', kind: 'conceptual',
     prompt: 'An analyst is sure Lumen Labs will rise. Why does that belief not change the call’s no-arbitrage price?',
-    options: ['The share price already reflects such views, and the call is priced against it', 'Because option prices are set by the exchange each morning', 'Because calls ignore the direction of the share price', 'Because the analyst’s view must be checked by the regulator'],
+    options: ['The share price already reflects such views, and the call is priced against it', 'Option prices are set by the exchange each morning before trading opens', 'Calls ignore the direction in which the share price moves', 'The analyst’s view must first be checked and approved by the regulator'],
     answer: 0,
     feedback: { 1: 'Prices come from trading, held in line by replication.', 2: 'Call values rise with the share price; direction matters to the payoff, not to the replication price.', 3: 'Views are not regulated.' },
     solution: 'The call is replicated from the share and borrowing at today’s prices; beliefs enter only through the share price itself.',
@@ -115,16 +115,26 @@ export const items = [
   },
   // ---------------------------------------------------------------- module 3
   {
-    id: 'f08-fn-16', lesson: 'hedging-with-derivatives', type: 'num', kind: 'numerical',
-    prompt: 'Northwind sold futures at $1.85 a lb. When it sells its crop, spot is $1.60 and the futures $1.68. What price has it effectively received ($ a lb)?',
-    answer: 1.77, check: () => 1.6 + (1.85 - 1.68), unit: '$', places: 2, tol: 0.005,
-    solution: '1.60 + (1.85 − 1.68) = $1.77 = F₀ + closing basis (1.85 − 0.08).',
+    id: 'f08-fn-23', lesson: 'hedging-with-derivatives', type: 'num', kind: 'numerical',
+    prompt: 'Northwind sold futures at $1.85 a lb and bought them back at $1.72 on the day it sold its crop. Counting the crop sale and the futures gain together, it effectively received $1.79 a lb. What was the spot price that day ($ a lb)?',
+    answer: 1.66, check: () => 1.79 - (1.85 - 1.72), unit: '$', places: 2, tol: 0.005,
+    wrong: [
+      { value: 1.92, say: 'The futures gained 1.85 − 1.72 = 0.13 a lb, which is part of the 1.79; subtract it to find the spot price.' },
+      { value: 1.72, say: 'That is the futures price when the hedge was lifted. Spot is the effective price less the futures gain.' },
+      { value: 1.85, say: 'That is the futures price when the hedge was set.' },
+    ],
+    solution: 'Effective price = S₁ + (F₀ − F₁), so S₁ = 1.79 − (1.85 − 1.72) = $1.66. The closing basis was 1.66 − 1.72 = −0.06, and 1.85 + (−0.06) = 1.79 checks.',
   },
   {
-    id: 'f08-fn-17', lesson: 'hedging-with-derivatives', type: 'num', kind: 'numerical',
-    prompt: 'Kestrel hedges $84 million of jet fuel with heating-oil futures worth $105,000 a contract, using a hedge ratio of 0.70. How many contracts does it buy?',
-    answer: 560, check: () => 0.7 * 84e6 / 105000, unit: '', places: 0, tol: 0.5,
-    solution: '0.70 × 84,000,000 ÷ 105,000 = 560 contracts.',
+    id: 'f08-fn-24', lesson: 'hedging-with-derivatives', type: 'steps', kind: 'numerical',
+    prompt: 'Kestrel hedges $84 million of next quarter’s jet fuel with crude-oil futures of 1,000 barrels at $75.00 a barrel. Monthly proportional changes in the jet-fuel price have a standard deviation of 4.2%, those in the crude-oil futures 5.6%, and their correlation is 0.84.',
+    steps: [
+      { id: 'f08-fn-24a', type: 'num', kind: 'numerical', prompt: 'If Kestrel uses the minimum-variance hedge, what share of the variance of its fuel cost will the hedge remove (%, 2 decimals)?', answer: 70.56, check: () => 0.84 ** 2 * 100, unit: '%', places: 2, tol: 0.01,
+        wrong: [{ value: 84, say: 'That is the correlation itself. Hedge effectiveness is the correlation squared.' }, { value: 29.44, say: 'That is the share of the variance left, 1 − ρ². The hedge removes ρ².' }] },
+      { id: 'f08-fn-24b', type: 'num', kind: 'numerical', prompt: 'How many futures contracts should Kestrel buy (1 decimal)?', answer: 705.6, check: () => 0.84 * 0.042 / 0.056 * 84e6 / (1000 * 75), unit: '', places: 1, tol: 0.1,
+        wrong: [{ value: 1120, say: 'That hedges one for one. Multiply by the hedge ratio h* = ρσ<sub>S</sub> ÷ σ<sub>F</sub> = 0.63.' }, { value: 940.8, say: 'That multiplies by the correlation alone; h* = 0.84 × 4.2 ÷ 5.6.' }, { value: 705600, say: 'That divides by the price of one barrel. Divide by the value of a whole contract, 1,000 × $75 = $75,000.' }] },
+    ],
+    solution: 'The hedge removes ρ² = 0.84² = 70.56% of the variance. h* = 0.84 × 4.2 ÷ 5.6 = 0.63; one contract is worth 1,000 × $75 = $75,000, so N* = 0.63 × 84,000,000 ÷ 75,000 = 705.6: buy about 706 contracts.',
   },
   {
     id: 'f08-fn-18', lesson: 'margin-leverage-and-short-selling', type: 'num', kind: 'numerical',
@@ -133,12 +143,15 @@ export const items = [
     solution: 'Equity 60,000 − 45,000 = 15,000; 15,000 ÷ 45,000 = 33.3%, just above a 30% maintenance margin.',
   },
   {
-    id: 'f08-fn-19', lesson: 'margin-leverage-and-short-selling', type: 'mc', kind: 'conceptual',
-    prompt: 'Why can a fall in prices feed on itself when many investors use borrowed money?',
-    options: ['Margin calls force sales, which push prices lower and bring more calls', 'Lenders cut interest rates, which encourages more borrowing to buy', 'Short sellers must close their positions when prices fall', 'Falling prices raise the value of the collateral lenders hold'],
-    answer: 0,
-    feedback: { 1: 'Lenders tend to raise margins in volatile markets, not cut rates.', 2: 'Short sellers profit from falls; forced buying comes after rises.', 3: 'Falling prices lower collateral values.' },
-    solution: 'A liquidity spiral: forced selling meets few buyers, prices fall further, and margins rise.',
+    id: 'f08-fn-25', lesson: 'margin-leverage-and-short-selling', type: 'num', kind: 'applied',
+    prompt: 'An investor bought 1,000 Lumen Labs shares at $50, borrowing half the cost. In a volatile week her broker raises its maintenance margin from 25% to 35%. By how much does the share price that brings a margin call rise ($)?',
+    answer: 5.13, check: () => 25000 / (1000 * 0.65) - 25000 / (1000 * 0.75), unit: '$', places: 2, tol: 0.01,
+    wrong: [
+      { value: 33.33, say: 'That is the call price at 25%. The question asks how far it moves when the margin rises to 35%.' },
+      { value: 38.46, say: 'That is the new call price; subtract the old one, $33.33.' },
+      { value: 5, say: 'That is 10% of $50, but the call price is L ÷ n(1 − m), which does not move in proportion to the margin. Work out both call prices.' },
+    ],
+    solution: 'Loan $25,000. At 25%: P* = 25,000 ÷ (1,000 × 0.75) = $33.33. At 35%: P* = 25,000 ÷ (1,000 × 0.65) = $38.46. The call now comes $5.13 sooner: higher margins in a volatile market force calls, and sales, earlier, which is how a liquidity spiral feeds itself.',
   },
   {
     id: 'f08-fn-20', lesson: 'value-at-risk-and-stress-tests', type: 'num', kind: 'numerical',
@@ -156,9 +169,17 @@ export const items = [
     solution: 'Clustered exceptions show slow adaptation; volatility weighting (for example EWMA) and stress tests address it.',
   },
   {
-    id: 'f08-fn-22', lesson: 'value-at-risk-and-stress-tests', type: 'num', kind: 'numerical',
+    id: 'f08-fn-22', lesson: 'value-at-risk-and-stress-tests', type: 'num', kind: 'applied',
     prompt: 'A $1,000,000 index fund holding is protected by index puts struck 10% below today’s level, bought for $18,000. In a stress test the index falls 25%. What is the total loss including the premium ($)?',
     answer: 118000, check: () => 1e6 * 0.25 - 1e6 * 0.15 + 18000, unit: '$', places: 0, tol: 1,
     solution: 'The holding loses 250,000; the puts pay 15% × 1,000,000 = 150,000; plus the 18,000 premium: $118,000.',
+  },
+  {
+    id: 'f08-fn-26', lesson: 'value-at-risk-and-stress-tests', type: 'mc', kind: 'conceptual',
+    prompt: 'A bank scales its one-day 99% VaR by √10 to get a ten-day figure. In which situation is the ten-day figure most likely to understate the risk?',
+    options: ['When bad days tend to be followed by more bad days', 'When daily returns are independent and normally distributed', 'When the portfolio’s daily mean return is close to zero', 'When the confidence level is 99% rather than 95%'],
+    answer: 0,
+    feedback: { 1: 'That is exactly the case in which the √10 rule is right.', 2: 'A mean near zero is one of the rule’s assumptions, not a reason it fails.', 3: 'The rule scales any confidence level the same way; the issue is how days are linked.' },
+    solution: 'The √h rule assumes independent, identically distributed (normal) returns. When losses cluster, ten-day losses are larger than √10 times the one-day loss, so the scaled VaR is too low.',
   },
 ];

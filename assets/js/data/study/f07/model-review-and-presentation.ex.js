@@ -67,9 +67,10 @@ export const guided = [
 export const independent = [
   {
     id: 'f07-mr-i1', type: 'num', kind: 'numerical',
-    prompt: 'Total assets are $359,774, total liabilities $241,249 and equity $118,526. What does the balance check show?',
-    answer: -1, check: () => 359774 - 241249 - 118526, unit: '$', places: 0, tol: 0.5,
-    solution: '359,774 − 241,249 − 118,526 = −1: a rounding difference from figures shown to the dollar. In the model itself (unrounded) the check is exactly zero.',
+    prompt: 'At the end of 2028 Lantern’s model shows total assets of $359,774, total liabilities of $241,248 and equity of $118,526. What does the balance check show?',
+    answer: 0, check: () => 359774 - 241248 - 118526, unit: '$', places: 0, tol: 0.5,
+    wrong: [{ value: 118526, say: 'The check subtracts both liabilities and equity from assets.' }],
+    solution: '359,774 − 241,248 − 118,526 = 0: the statements tie. (Figures rounded to the dollar can occasionally leave a difference of $1; the unrounded model is exactly zero.)',
   },
   {
     id: 'f07-mr-i2', type: 'mc', kind: 'applied',

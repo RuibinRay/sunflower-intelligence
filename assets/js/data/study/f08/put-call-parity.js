@@ -5,7 +5,7 @@ import { OPT as O, QUOTES as Q } from './case.js?v=45';
 import { parityGap } from '../../../core/derivatives.js?v=45';
 
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const r4 = (x) => x.toFixed(4);
+const r4 = (x) => (x < 0 ? '−' : '') + Math.abs(x).toFixed(4);
 const disc = Math.exp(-O.r * O.T);                                   // = 1.045^−0.5
 const pv = (K) => K * disc;
 const S = O.S;
@@ -84,13 +84,14 @@ export default {
     { h: 'Why the at-the-money call costs more than the put' },
     { p: `With Brightcup at $42 and a strike of $42, it might seem that the call and the put should cost the same: the share is as likely to end a little above $42 as a little below. Parity says otherwise. The call is worth more by S<sub>0</sub> − Ke<sup>−rT</sup> = $${r4(S - pv(42))}, because the call’s holder pays the strike only at expiry and earns interest on it until then, while the put’s holder receives the strike only at expiry. The difference is the interest on $42 for six months. Equal prices come at the forward price, not the spot price.` },
     { h: 'A riskless loan built from options: the box spread' },
-    { p: `Combine a synthetic forward bought at one strike with one sold at another. Buying the $40 call and writing the $40 put is a long forward at $40; writing the $44 call and buying the $44 put is a short forward at $44. Together they pay $44 − $40 = $4 at expiry whatever Brightcup does: a <g>box spread</g>. With the case’s quotes it costs (${$2(Q[40].call)} − ${$2(Q[44].call)}) + (${$2(Q[44].put)} − ${$2(Q[40].put)}) = $${$2(box)}, against the present value of $4, which is $${r4(boxPV)}. The box is a zero-coupon bond made of options, and its price reveals the interest rate the options market is using. Traders use boxes to borrow and lend, and to check that a set of quotes is consistent across strikes.` },
+    { p: `Combine a synthetic forward bought at one strike with one sold at another. Buying the $40 call and writing the $40 put is a long forward at $40; writing the $44 call and buying the $44 put is a short forward at $44. Together they pay $44 − $40 = $4 at expiry whatever Brightcup does: a <g>box spread</g>. With the case’s quotes it costs (${$2(Q[40].call)} − ${$2(Q[44].call)}) + (${$2(Q[44].put)} − ${$2(Q[40].put)}) = $${$2(box)}, against the present value of $4, which is $${r4(boxPV)}: the difference of ${((box - boxPV) * 100).toFixed(1)}¢ is the quotes’ rounding to the cent. The box is a zero-coupon bond made of options, and its price reveals the interest rate the options market is using. Traders use boxes to borrow and lend, and to check that a set of quotes is consistent across strikes.` },
     { h: 'What parity cannot tell you' },
     { p: 'Parity links a call to a put, but it does not say what either should cost. If calls were quoted at twice their fair value and puts adjusted to match, parity would still hold. Pricing the option itself needs a view of how the share price can move, and that is what the next two lessons supply: a binomial tree of possible prices, and the Black–Scholes–Merton formula that comes from making the tree’s steps very small.' },
     { h: 'Bounds on option prices' },
-    { p: 'Arbitrage also sets limits that any option price must respect, whatever model is used. A call can never be worth more than the share, since it pays at most the share. A put can never be worth more than the present value of the strike. And because the call is worth at least what the call-plus-deposit portfolio must be worth, a European call on a share with no dividends is worth at least the share price less the present value of the strike:' },
+    { p: 'Arbitrage also sets limits that any option price must respect, whatever model is used. A call can never be worth more than the share, since it pays at most the share. A put can never be worth more than the present value of the strike. And because a call plus a deposit of Ke<sup>−rT</sup> pays max(S<sub>T</sub>, K), never less than the share, c + Ke<sup>−rT</sup> ≥ S<sub>0</sub>, so a European call on a share with no dividends is worth at least the share price less the present value of the strike:' },
     { math: String.raw`\max\!\big(S_0 - K e^{-rT},\ 0\big) \le c \le S_0 \qquad \max\!\big(K e^{-rT} - S_0,\ 0\big) \le p \le K e^{-rT}` },
     { p: `For the $42 Brightcup call the lower bound is 42.00 − ${r4(pv(42))} = $${r4(S - pv(42))}, well below its $${$2(Q[42].call)}. For the $38 put the lower bound is zero, since the present value of $38 is below $42. An option quoted outside these bounds offers an arbitrage as clear as the dealer’s put.` },
+    { p: 'The put’s lower bound, Ke<sup>−rT</sup> − S<sub>0</sub>, is below its intrinsic value, K − S<sub>0</sub>. So a deep in-the-money European put can trade below its intrinsic value, with negative time value, because its holder must wait until expiry for the strike. An American put cannot, since it can be exercised at once.' },
     { h: 'Early exercise' },
     { p: 'The lower bound for a call has a striking consequence. An American call can be exercised at any time for S − K. But it can always be sold for at least S − Ke<sup>−rT</sup>, which is more than S − K whenever interest rates are positive. Exercising early throws away both the time value and the interest on the strike. So an <b>American call on a share that pays no dividend before expiry should never be exercised early</b>, and is worth the same as a European call.' },
     { p: 'Puts are different. Exercising a deep in-the-money put early brings in the strike now, and the interest on it can be worth more than the small time value left. An American put is therefore sometimes exercised early and is worth more than the European put. Dividends change the call’s case too: just before a large dividend it can pay to exercise a call to collect the dividend. The binomial trees of the next lesson value these choices exactly.' },
@@ -145,7 +146,7 @@ export default {
   mistakes: [
     { title: 'Using the strike instead of its present value', html: 'The deposit in the call-plus-deposit portfolio must grow to K at expiry, so today it is Ke<sup>−rT</sup>, not K.' },
     { title: 'Applying parity to options with different strikes or expiries', html: 'Parity links a call and a put with the same strike, the same expiry and the same underlying. Different strikes or dates give no such identity.' },
-    { title: 'Applying it to American options as an equality', html: 'Early exercise breaks the exact equality for American options; for them parity gives only a range.' },
+    { title: 'Applying it to American options as an equality', html: 'Early exercise breaks the exact equality for American options; for them parity gives only a range: S<sub>0</sub> − K ≤ C − P ≤ S<sub>0</sub> − Ke<sup>−rT</sup> on a share with no dividends.' },
     { title: 'Forgetting dividends', html: 'A dividend before expiry goes to the shareholder, not the option holder. Subtract its present value from the share price.' },
     { title: 'Exercising an American call early to lock in a gain', html: 'On a share with no dividend, selling the call always beats exercising it, because the call is worth at least S − Ke<sup>−rT</sup>, more than S − K.' },
   ],
@@ -195,5 +196,6 @@ export default {
     { what: 'Borrow', value: 100 * pv(42), shown: 4108.57, tol: 0.005 },
     { what: 'Box cost', value: box, shown: 3.92, tol: 0.005 },
     { what: 'Box PV', value: boxPV, shown: 3.9129, tol: 0.00005 },
+    { what: 'Box rounding (cents)', value: (box - boxPV) * 100, shown: 0.7, tol: 0.05 },
   ],
 };

@@ -83,7 +83,7 @@ export const guided = [
   {
     id: 'f08-ff-g4', type: 'mc', kind: 'conceptual',
     prompt: 'Why can two strangers safely trade a futures contract with each other?',
-    options: ['The clearing house is each side’s counterparty and collects margin daily', 'Because the exchange checks the credit rating of every trader before each trade', 'Because the price is fixed and cannot move against either side', 'Because both sides must deliver the asset on the same day they trade'],
+    options: ['The clearing house is each side’s counterparty and collects margin daily', 'The exchange checks the credit rating of every trader before it accepts each trade', 'The price is fixed and cannot move against either side', 'Both sides must deliver the asset on the same day they trade'],
     answer: 0,
     feedback: { 1: 'Brokers check their own customers; the protection against a default is margin and the clearing house.', 2: 'Futures prices move every day; that is why gains and losses are settled daily.', 3: 'Delivery comes at maturity, if at all.' },
     hints: ['Who is the counterparty once a trade is made, and what stops losses building up?'],
@@ -102,7 +102,7 @@ export const independent = [
   {
     id: 'f08-ff-i2', type: 'num', kind: 'numerical',
     prompt: 'One futures contract covers $32,000 of coffee and needs $2,500 of initial margin. By what percentage must the price fall to wipe out the initial margin (%)?',
-    answer: 7.8125, check: () => 2500 / 32000 * 100, unit: '%', places: 2, tol: 0.01,
+    answer: 7.8125, check: () => 2500 / 32000 * 100, unit: '%', places: 2, tol: 0.02,
     solution: '2,500 ÷ 32,000 = 7.81%. The position is about 12.8 times the margin.',
   },
   {
@@ -154,7 +154,7 @@ export const check = [
   {
     id: 'f08-ff-k4', type: 'mc', kind: 'applied',
     prompt: 'A bakery needs 300 tonnes of a special flour blend in June. Wheat futures cover 136 tonnes of standard wheat. Why might it prefer a forward from its miller?',
-    options: ['The forward matches its exact quantity, product and date', 'Because forwards never carry any risk that the other side fails', 'Because futures cannot be closed before delivery', 'Because forwards must be marked to market every day'],
+    options: ['The forward matches its exact quantity, product and date', 'Forwards never carry any risk that the other side fails to pay or deliver', 'Futures cannot be closed out before the delivery month arrives', 'Forwards must be marked to market every day'],
     answer: 0,
     feedback: { 1: 'Forwards carry counterparty risk; futures nearly none.', 2: 'Futures are easy to close by an opposite trade.', 3: 'That describes futures, not forwards.' },
     solution: 'A forward can fit the quantity, grade and date exactly; futures come in fixed sizes of a standard grade.',

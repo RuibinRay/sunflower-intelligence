@@ -30,7 +30,7 @@ export const COFFEE = {
   // settlement prices ($ a kg) on the day a long position is opened and the six trading days after (fictional)
   settlements: [6.40, 6.32, 6.25, 6.35, 6.18, 6.26, 6.38],
   storagePV: 0.08,                          // warehouse and insurance for six months, a kg, present value
-  // quarterly changes: Kilnworth's roasted price and the futures price (fictional estimates from three years of data)
+  // quarterly changes: Brightcup's roasted-coffee purchase price and the futures price (fictional estimates from three years of data)
   sdRoasted: 0.06, sdFutures: 0.09, rho: 0.85,
 };
 

@@ -25,11 +25,13 @@ export const items = [
     solution: '64,000 + 11,000 = 75,000 dollars.',
   },
   {
-    id: 'f07-dg-4', lesson: 'revenue-and-cost-forecasts', type: 'num', kind: 'numerical',
-    prompt: 'Quayside plans 18 author events next year, each selling 40 tickets at $15. What is the forecast event revenue?',
-    answer: 10800, check: () => 18 * 40 * 15, unit: '$', places: 0, tol: 1,
-    solution: '18 × 40 × 15 = 10,800 dollars: price times volume.',
+    id: 'f07-dg-11', lesson: 'revenue-and-cost-forecasts', type: 'num', kind: 'numerical',
+    prompt: 'Quayside will open a café in its shop on 1 October. The café’s own first year, October to September, is forecast to sell $96,000. The model runs in calendar years. How much café revenue belongs in the opening calendar year?',
+    answer: 24000, check: () => 96000 * 3 / 12, unit: '$', places: 0, tol: 1,
+    wrong: [{ value: 96000, say: 'That is the café’s whole first year; only October to December fall in the opening calendar year.' }, { value: 72000, say: 'That is the nine months from January to September, which fall in the next calendar year.' }],
+    solution: 'October to December is 3 of the café’s first 12 months: 96,000 × 3 ÷ 12 = 24,000 dollars. The other 72,000 belongs to the next calendar year.',
   },
+
   {
     id: 'f07-dg-5', lesson: 'working-capital-and-capex', type: 'num', kind: 'numerical',
     prompt: 'Quayside’s cost of goods sold is $292,000 a year and it holds 75 days of stock. What inventory should the model show?',
@@ -45,34 +47,40 @@ export const items = [
     solution: 'The revolver absorbs whatever the other flows leave: it draws to keep cash at the minimum and repays when cash is spare, within its limit.',
   },
   {
-    id: 'f07-dg-7', lesson: 'linking-the-statements', type: 'num', kind: 'numerical',
-    prompt: 'Quayside’s forecast balance sheet shows assets of $410,000 and liabilities of $260,000. Equity was $120,000 at the start of the year; net income is $40,000 and dividends $10,000. What does the balance check (assets − liabilities − equity) show?',
-    answer: 0, check: () => 410000 - 260000 - (120000 + 40000 - 10000), unit: '$', places: 0, tol: 0.5,
-    wrong: [{ value: 10000, say: 'Equity at the year end is 120,000 + 40,000 − 10,000 = 150,000: dividends reduce it.' }],
-    solution: 'Closing equity 120,000 + 40,000 − 10,000 = 150,000; 410,000 − 260,000 − 150,000 = 0: the statements tie.',
+    id: 'f07-dg-12', lesson: 'linking-the-statements', type: 'mc', kind: 'applied',
+    prompt: 'Quayside’s forecast balance check (assets − liabilities − equity) reads +8,000 in the year its inventory rose by $4,000, and stays at +8,000 in every year after. What is the most likely error?',
+    options: ['The inventory increase was added, not subtracted, in operating cash flow', 'The inventory was left off the balance sheet altogether', 'Dividends were never deducted from retained earnings in the forecast years', 'Depreciation was added back twice in operating cash flow'],
+    answer: 0,
+    feedback: { 1: 'Leaving stock off the balance sheet would make assets too low: the check would be negative.', 2: 'That would make the check negative and grow with each year’s dividends.', 3: 'That would grow by each year’s depreciation, not stay the same.' },
+    solution: 'A difference of twice an item suggests a sign error. Adding the 4,000 increase instead of subtracting it overstates cash by 8,000; the cash carries forward, so the check stays at +8,000.',
   },
+
   {
-    id: 'f07-dg-8', lesson: 'dcf-model', type: 'num', kind: 'numerical',
-    prompt: 'A business’s EBIT is $80,000, its tax rate 25%, depreciation $12,000, capital spending $18,000 and the increase in working capital $4,000. What is its free cash flow to the firm?',
-    answer: 50000, check: () => 80000 * 0.75 + 12000 - 18000 - 4000, unit: '$', places: 0, tol: 1,
-    solution: '80,000 × 0.75 + 12,000 − 18,000 − 4,000 = 50,000 dollars.',
+    id: 'f07-dg-13', lesson: 'dcf-model', type: 'num', kind: 'numerical',
+    prompt: 'A DCF values Quayside’s operations at an enterprise value of $900,000. Its free cash flow is calculated after paying rent on its shop leases. At the valuation date it owes $150,000 on loans, holds $30,000 of cash and shows $200,000 of lease liabilities. What is its equity value?',
+    answer: 780000, check: () => 900000 - (150000 - 30000), unit: '$', places: 0, tol: 1,
+    wrong: [{ value: 580000, say: 'The rent is already deducted in the free cash flow; subtracting the lease liabilities too counts the leases twice.' }, { value: 750000, say: 'Cash belongs to the shareholders: subtract net debt (loans less cash), not the loans alone.' }],
+    solution: 'Net debt is 150,000 − 30,000 = 120,000; the leases stay out because their cost is already in the cash flows. 900,000 − 120,000 = 780,000 dollars.',
   },
+
   {
-    id: 'f07-dg-9', lesson: 'scenarios-and-sensitivity', type: 'mc', kind: 'applied',
-    prompt: 'A lender asks how much worse than plan Quayside’s sales could be before its loan covenant is breached. Which tool answers that?',
-    options: ['A two-way data table of value against the discount rate', 'A stress test that searches for the breaking point', 'A copy of the model with lower sales typed in', 'The base case, read more carefully'],
-    answer: 1,
-    feedback: { 0: 'That shows how value moves, not where a covenant breaks.', 2: 'A copy answers one guess, and drifts from the real model.', 3: 'The base case shows one outcome, not the limit.' },
-    solution: 'A stress test (or a Goal Seek on the covenant) finds the input at which the limit is reached.',
+    id: 'f07-dg-14', lesson: 'scenarios-and-sensitivity', type: 'mc', kind: 'applied',
+    prompt: 'Quayside’s lender wants the smallest loan for which the current-ratio covenant holds at every one of five year ends. Excel’s Goal Seek changes one input to make one cell equal one value. How should the modeller find the loan?',
+    options: ['Try the midpoint of a failing and a passing loan, keep the half that holds the answer, and repeat', 'Goal Seek the first year’s ratio to the limit, because the first year always binds', 'Goal Seek each year’s ratio separately and add the five loans together', 'Raise the loan in $10,000 steps and report the first amount that passes'],
+    answer: 0,
+    feedback: { 1: 'Not necessarily: a bigger loan also adds to next year’s principal, and a later year can be the one that binds.', 2: 'One loan must pass every year; adding five answers has no meaning.', 3: 'That brackets the answer but leaves it up to $10,000 too high; halving the bracket finishes the job.' },
+    solution: 'The target is a condition across all five years, not one cell reaching one value, so search: bracket the answer between a failing and a passing loan and halve the range until it is as narrow as needed.',
   },
+
   {
-    id: 'f07-dg-10', lesson: 'model-review-and-presentation', type: 'mc', kind: 'applied',
-    prompt: 'A model passes all its integrity checks. What should a reviewer do next?',
-    options: ['Approve it, because a model whose statements balance in every year must be correct', 'Test whether the forecast is reasonable against the history and the plan', 'Delete the check rows, which have done their job', 'Recalculate every formula by hand to be sure'],
-    answer: 1,
-    feedback: { 0: 'A model can balance on an impossible forecast.', 2: 'The checks protect every future change: keep them.', 3: 'Reading the symptoms and ratios is far more efficient.' },
-    solution: 'Integrity proves consistency; reasonableness tests whether the assumptions make sense.',
+    id: 'f07-dg-15', lesson: 'model-review-and-presentation', type: 'multi', kind: 'conceptual',
+    prompt: 'A model passes all of its integrity checks. Which of these does that establish? Select all that apply.',
+    options: ['Assets equal liabilities plus equity in every year', 'Closing cash in the cash flow statement equals cash on the balance sheet', 'Retained earnings roll forward with profit and dividends', 'No forecast row contains a typed-in number among its formulas', 'The growth and cost assumptions are reasonable'],
+    answer: [0, 1, 2],
+    feedback: { 3: 'A typed number can still balance; spotting it is the consistency layer’s job.', 4: 'A model can balance on an impossible forecast; that is the reasonableness layer’s job.' },
+    solution: 'Integrity checks prove the statements tie together: the balance check, the cash link and the retained earnings roll-forward. Typed numbers (consistency) and realistic assumptions (reasonableness) need their own layers of review.',
   },
+
 ];
 
 /** Start at module 2 or 3 when the items for the earlier modules are answered well. */

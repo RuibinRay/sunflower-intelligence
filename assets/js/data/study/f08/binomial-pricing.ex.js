@@ -93,16 +93,16 @@ export const independent = [
   {
     id: 'f08-bt-i2', type: 'num', kind: 'numerical',
     prompt: `Using the case’s two-step tree for Brightcup (σ = 30%, two steps of three months, continuous rate 4.402%), what is the $44 European call worth ($, 4 decimals)?`,
-    answer: Math.round(binomial({ S: O.S, K: 44, T: O.T, r: O.r, sigma: O.sigma, steps: 2, type: 'call' }).price * 1e4) / 1e4, check: () => binomial({ S: O.S, K: 44, T: O.T, r: O.r, sigma: O.sigma, steps: 2, type: 'call' }).price, unit: '$', places: 4, tol: 0.0001,
+    answer: Math.round(binomial({ S: O.S, K: 44, T: O.T, r: O.r, sigma: O.sigma, steps: 2, type: 'call' }).price * 1e4) / 1e4, check: () => binomial({ S: O.S, K: 44, T: O.T, r: O.r, sigma: O.sigma, steps: 2, type: 'call' }).price, unit: '$', places: 4, tol: 0.002,
     solution: 'Only the top node pays: 56.69 − 44 = 12.69. Discount it back two steps with p twice: p² × 12.69 ÷ e<sup>2rΔt</sup>.',
   },
   {
     id: 'f08-bt-i3', type: 'classify', kind: 'conceptual',
     prompt: 'At a node of an American option’s tree, which value is used?',
-    items: ['A deep in-the-money put whose exercise value exceeds its continuation value', 'An out-of-the-money put', 'A call on a share with no dividends', 'Any European option'],
+    items: ['A deep in-the-money put at a node where exercising is worth more than holding', 'An out-of-the-money put', 'A call on a share that pays no dividend', 'An in-the-money put at a node where holding is worth more than exercising'],
     categories: ['Exercise value', 'Continuation value'],
     answer: [0, 1, 1, 1],
-    solution: 'Each node takes the larger of the two. Out-of-the-money options have no exercise value; calls on non-dividend shares are always worth more alive; European options cannot be exercised early.',
+    solution: 'Each node takes the larger of the two. Out-of-the-money options have no exercise value; calls on shares that pay no dividend are always worth more alive; an in-the-money put is exercised only where exercise beats holding.',
   },
   {
     id: 'f08-bt-i4', type: 'num', kind: 'numerical',
@@ -115,7 +115,7 @@ export const independent = [
     prompt: 'A dealer has written calls. After the share rises, the calls’ delta has gone up. What must the dealer do to stay hedged?',
     options: ['Buy more shares', 'Sell some of the shares it holds', 'Do nothing until expiry', 'Buy puts with the same strike'],
     answer: 0,
-    feedback: { 1: 'Selling would reduce the hedge when the exposure has grown.', 2: 'A static hedge drifts away from the option as delta changes.', 3: 'That changes the position but is not the delta adjustment.' },
+    feedback: { 1: 'Selling would reduce the hedge when the exposure has grown.', 2: 'A static hedge drifts away from the option as delta changes.', 3: 'Bought puts add negative delta, so the dealer, already short delta, would be further from neutral.' },
     solution: 'The written calls now lose more for each $1 rise, so the hedge needs more shares: buy the difference in delta.',
   },
 ];
@@ -124,7 +124,7 @@ export const check = [
   {
     id: 'f08-bt-k1', type: 'mc', kind: 'conceptual',
     prompt: 'Why must an option cost the same as its replicating portfolio?',
-    options: ['Otherwise buying the cheaper and selling the dearer is an arbitrage', 'Because exchanges set option prices from replicating portfolios', 'Because both have the same expected return as the share', 'Because the portfolio is always cheaper to trade than the option'],
+    options: ['Because otherwise buying the cheaper and selling the dearer is an arbitrage', 'Because exchanges set option prices from replicating portfolios', 'Because both have the same expected return as the share', 'Because the portfolio is always cheaper to trade than the option'],
     answer: 0,
     feedback: { 1: 'Prices come from trading; arbitrage keeps them in line.', 2: 'The option and the share have different expected returns; what matters is identical payoffs.', 3: 'Trading costs vary; the argument rests on identical payoffs.' },
     solution: 'They pay the same in every state, so any price difference is a riskless profit.',
@@ -138,8 +138,8 @@ export const check = [
   {
     id: 'f08-bt-k3', type: 'num', kind: 'numerical',
     prompt: 'In that tree, what is a one-year $40 call worth ($, 4 decimals)?',
-    answer: 4.1758, check: () => oneStep({ S: 40, u: 1.2, d: 0.85, K: 40, r: 0.04 }).price, unit: '$', places: 4, tol: 0.0001,
-    solution: '0.5429 × 8 ÷ 1.04 = $4.1758.',
+    answer: 4.1758, check: () => oneStep({ S: 40, u: 1.2, d: 0.85, K: 40, r: 0.04 }).price, unit: '$', places: 4, tol: 0.0006,
+    solution: '0.542857 × 8 ÷ 1.04 = $4.1758 (with p rounded to 0.5429, $4.1762).',
   },
   {
     id: 'f08-bt-k4', type: 'mc', kind: 'applied',

@@ -5,7 +5,7 @@ import { OPT as O, bs, QUOTES as Q } from './case.js?v=45';
 import { binomial, oneStep } from '../../../core/derivatives.js?v=45';
 
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const r4 = (x) => x.toFixed(4);
+const r4 = (x) => (x < 0 ? '−' : '') + Math.abs(x).toFixed(4);
 const S = O.S, K = 42;
 // one step of six months, u = 1.2, d = 0.85, with the six-month rate 1.045^0.5 − 1
 const rh = 1.045 ** 0.5 - 1;
@@ -57,8 +57,8 @@ export default {
     { h: 'More steps, from a volatility' },
     { p: 'Two outcomes in six months is too crude. A better tree divides the time into many short steps, each with an up and a down move, so that the share can end at many prices. The usual choice, from Cox, Ross and Rubinstein, sets the moves from the share’s volatility σ and the length of a step Δt, with rates compounded continuously:' },
     { math: String.raw`u = e^{\sigma\sqrt{\Delta t}},\quad d = \frac{1}{u},\quad p = \frac{e^{r\Delta t} - d}{u - d}` },
-    { p: `With σ = ${(O.sigma * 100).toFixed(0)}% and two steps of three months, u = e<sup>0.30 × 0.5</sup> = ${r4(u)} and d = ${r4(d)}. Brightcup can be at $${$2(Su)} or $${$2(Sd)} after three months, and at $${$2(Suu)}, $${$2(S)} or $${$2(Sdd)} at expiry. The risk-neutral probability of an up move is (e<sup>${O.r.toFixed(5)} × 0.25</sup> − ${r4(d)}) ÷ (${r4(u)} − ${r4(d)}) = ${r4(p)}.` },
-    { p: 'Why these factors? Over a short step the share’s return should have a standard deviation of σ√Δt, the volatility scaled to the step, and choosing u = e<sup>σ√Δt</sup> with d = 1/u gives exactly that spread of log returns. The tree does not try to match the share’s expected return: the risk-neutral probability takes care of the drift, which is why the share’s real-world growth rate never appears in option prices. Only its volatility does.' },
+    { p: `With σ = ${(O.sigma * 100).toFixed(0)}% and two steps of three months, u = e<sup>0.30 × √0.25</sup> = ${r4(u)} and d = ${r4(d)}. Brightcup can be at $${$2(Su)} or $${$2(Sd)} after three months, and at $${$2(Suu)}, $${$2(S)} or $${$2(Sdd)} at expiry. The risk-neutral probability of an up move is (e<sup>${O.r.toFixed(5)} × 0.25</sup> − ${r4(d)}) ÷ (${r4(u)} − ${r4(d)}) = ${r4(p)}.` },
+    { p: 'Why these factors? Over a short step the share’s return should have a standard deviation of σ√Δt, the volatility scaled to the step, and choosing u = e<sup>σ√Δt</sup> with d = 1/u gives that spread of log returns, to a close approximation that becomes exact as the steps shrink. The tree does not try to match the share’s expected return: the risk-neutral probability takes care of the drift, which is why the share’s real-world growth rate never appears in option prices. Only its volatility does.' },
     { h: 'Working backwards' },
     { p: `The tree is valued from the end. At expiry each node’s value is the payoff. One step earlier, each node is worth its risk-neutral expected value one step on, discounted for one step. For the $42 call, only the top node pays: $${$2(Suu - K)}. At the up node after three months the call is worth ${r4(p)} × ${$2(Suu - K)} ÷ ${r4(g)} = $${$2(cu)}; at the down node, nothing. Today it is ${r4(p)} × ${$2(cu)} ÷ ${r4(g)} = $${$2(c0)}.` },
     { table: {
@@ -87,11 +87,11 @@ export default {
       ],
       align: ['l', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r'],
     } },
-    { p: `With 500 steps the call is $${$2(tree(500, 'call'))}, within a cent of the $${$2(bsCall)} given by the Black–Scholes–Merton formula, which is what the tree becomes as the steps become infinitely small. The American put stays above the European by about $${$2(amPremium)}, the early-exercise premium, which no simple formula gives: for American puts, and for options with unusual features, trees are still the practical tool.` },
+    { p: `With 500 steps the call is $${$2(tree(500, 'call'))}, within a cent of the $${$2(bsCall)} given by the Black–Scholes–Merton formula, which is what the tree becomes as the steps become infinitely small. The American put stays above the European by about $${$2(amPremium)}, the early-exercise premium, for which there is no exact closed-form formula: for American puts, and for options with unusual features, trees are still the practical tool.` },
     { h: 'Dividends in a tree' },
     { p: 'A share that pays a dividend drops by about the dividend on the day it goes ex-dividend. A tree handles this by marking the drop at the nodes on that date, or, for a continuous dividend yield q, by using e<sup>(r − q)Δt</sup> in place of e<sup>rΔt</sup> in the risk-neutral probability. Just before a large dividend, an American call can be worth more exercised than held, because exercising captures the dividend; the tree’s check at each node finds those nodes automatically. Brightcup’s dividend falls in June, after the case’s options expire, so its trees need neither adjustment.' },
     { h: 'Delta and dynamic hedging' },
-    { p: `The replicating portfolio changes as the tree moves. At the start of the two-step tree the call’s delta is (${$2(cu)} − 0) ÷ (${$2(Su)} − ${$2(Sd)}) = ${r4(cu / (Su - Sd))}; after an up move it rises to 1, since the call is then sure to end in the money; after a down move it falls to 0. Someone who has written the call can hedge it by holding delta shares and adjusting the holding at each step, <g>delta hedging</g>. If the tree is right, the adjustments cost exactly what the call was sold for. This is how option dealers manage the options they write: not by betting on the share, but by rebalancing a hedge.` },
+    { p: `The replicating portfolio changes as the tree moves. At the start of the two-step tree the call’s delta is (${$2(cu)} − 0) ÷ (${$2(Su)} − ${$2(Sd)}) = ${r4(cu / (Su - Sd))}; after an up move it rises to 1, since the call then pays S<sub>T</sub> − 42 at both of the next nodes (it cannot end below the strike); after a down move it falls to 0. Someone who has written the call can hedge it by holding delta shares and adjusting the holding at each step, <g>delta hedging</g>. If the tree is right, the adjustments cost exactly what the call was sold for. This is how option dealers manage the options they write: not by betting on the share, but by rebalancing a hedge.` },
   ],
   formulas: [
     { id: 'bt-delta', name: 'Replicating an option in one step',
@@ -128,13 +128,13 @@ export default {
       answer: `European $${$2(p0E)}, American $${$2(p0A)}.`,
       interpretation: 'Early exercise is worth taking when the put is deep in the money: the interest on the strike outweighs the little time value left.' },
     { level: 'applied', title: 'How many steps are enough?', fictional: true,
-      setup: `A dealer prices the Brightcup $42 call with a binomial tree and wants an answer within a cent of the Black–Scholes value of $${$2(bsCall)}. Using the convergence table, how many steps would do?`,
+      setup: `A dealer prices the Brightcup $42 call with a binomial tree and wants an answer within a cent of the Black–Scholes value of $${r4(bsCall)}. Using the tree’s prices, how many steps would do?`,
       steps: [
-        `10 steps: ${$2(tree(10, 'call'))}, off by ${$2(Math.abs(tree(10, 'call') - bsCall))}.`,
-        `100 steps: ${$2(tree(100, 'call'))}, off by ${$2(Math.abs(tree(100, 'call') - bsCall))}.`,
-        `500 steps: ${$2(tree(500, 'call'))}, within a cent.`,
+        `10 steps: ${r4(tree(10, 'call'))}, off by ${r4(Math.abs(tree(10, 'call') - bsCall))}.`,
+        `100 steps: ${r4(tree(100, 'call'))}, off by ${r4(Math.abs(tree(100, 'call') - bsCall))}: inside a cent.`,
+        `500 steps: ${r4(tree(500, 'call'))}, off by ${r4(Math.abs(tree(500, 'call') - bsCall))}.`,
       ],
-      answer: 'Several hundred steps; for a European call, the formula is simpler.',
+      answer: 'About 100 (from about 90 steps on, the tree stays within a cent); for a European call, the formula is simpler.',
       interpretation: 'Trees earn their keep for American options and unusual contracts, where no formula exists; then hundreds of steps take a computer a fraction of a second.' },
   ],
   demo: [
@@ -146,11 +146,11 @@ export default {
     { title: 'Discounting at the share’s expected return', html: 'Under the risk-neutral probability every asset earns the risk-free rate, so the expected payoff is discounted at that rate, not at a cost of equity.' },
     { title: 'Mixing per-step and annual rates', html: 'In each step, grow by the rate for the step: (1 + r)<sup>Δt</sup> with annual compounding, e<sup>rΔt</sup> with continuous.' },
     { title: 'Forgetting the early-exercise check', html: 'An American option is worth the larger of its continuation value and its exercise value at every node, not only at expiry.' },
-    { title: 'A tree that allows arbitrage', html: 'If d ≥ 1 + r, the share beats the risk-free rate in every state; if u ≤ 1 + r, it never does. Either way, p falls outside 0 to 1 and the tree is unusable.' },
+    { title: 'A tree that allows arbitrage', html: 'If d ≥ 1 + r, the share never does worse than the risk-free rate and in the up state does better; if u ≤ 1 + r, it never does better. Either way, p is not strictly between 0 and 1, there is an arbitrage, and the tree is unusable.' },
   ],
   application: [
-    { p: 'Binomial trees are taught first because they show the logic of option pricing with nothing but arithmetic, but they are also a working tool. Exchanges and dealers use them, and their cousins, finite-difference methods, to value American options on shares and futures, options on shares that pay dividends at known dates, and contracts whose payoff depends on the path the price takes. Convertible bonds, employee share options with vesting periods and real options in capital budgeting are often valued on trees, because each node can carry the decision that a holder would take there.' },
-    { p: 'Companies meet trees when they account for the share options they give employees. Accounting standards (ASC 718 in the United States, IFRS 2 elsewhere) require the options to be expensed at their fair value when granted, and allow either a closed-form model or a lattice model such as a binomial tree. Lattice models are often preferred for employee options because they can include features a formula cannot: vesting periods during which the options cannot be exercised, and employees’ habit of exercising early once the share price has risen well above the strike.' },
+    { p: 'Binomial trees are taught first because they show the logic of option pricing with nothing but arithmetic, but they are also a working tool. Dealers and risk managers use them, and their cousins, finite-difference methods, to value American options on shares and futures, options on shares that pay dividends at known dates, and contracts whose payoff depends on the path the price takes. Convertible bonds, employee share options with vesting periods and real options in capital budgeting are often valued on trees, because each node can carry the decision that a holder would take there.' },
+    { p: 'Companies meet trees when they account for the share options they give employees. Accounting standards (FASB ASC Topic 718 in the United States, IFRS 2 elsewhere) require the options to be expensed at their fair value when granted, and allow either a closed-form model or a lattice model such as a binomial tree. Lattice models are often preferred for employee options because they can include features a formula cannot: vesting periods during which the options cannot be exercised, and employees’ habit of exercising early once the share price has risen well above the strike.' },
     { p: 'The same backward induction appears wherever a decision can be revisited. F05’s real options to expand or abandon a project are American options on the project’s value; a tree of the project’s value, with the decision checked at each node, prices them exactly as this lesson prices the American put.' },
     { case: `Ana shows Hollis the convergence table. With 500 steps, the tree prices the $42 call at $${$2(tree(500, 'call'))} using only Brightcup’s price, a 30% volatility and the interest rate. The exchange’s $${$2(Q[42].call)} is consistent with that volatility. The next lesson gives the formula the tree converges to, and the sensitivities a hedger needs.` },
   ],
@@ -173,6 +173,8 @@ export default {
   references: [
     { text: 'Cox, J. C., Ross, S. A. &amp; Rubinstein, M. (1979). Option pricing: a simplified approach. <i>Journal of Financial Economics</i>, 7(3), 229–263.', url: 'https://doi.org/10.1016/0304-405X(79)90015-1' },
     { text: 'Hull, J. C. (2022). <i>Options, Futures, and Other Derivatives</i> (11th ed.), chapter 13. Pearson.' },
+    { text: 'Financial Accounting Standards Board. <i>Accounting Standards Codification Topic 718, Compensation—Stock Compensation</i>.' },
+    { text: 'International Accounting Standards Board. <i>IFRS 2 Share-based Payment</i>.' },
   ],
   checks: [
     { what: 'Six-month rate', value: rh * 100, shown: 2.2252, tol: 0.00005 },
@@ -209,13 +211,17 @@ export default {
     { what: 'Tree 500 call', value: tree(500, 'call'), shown: 3.98, tol: 0.005 },
     { what: 'Am premium', value: amPremium, shown: 0.08, tol: 0.005 },
     { what: 'Delta two-step', value: cu / (Su - Sd), shown: 0.5738, tol: 0.00005 },
-    { what: 'Tree 10', value: tree(10, 'call'), shown: 3.90, tol: 0.005 },
-    { what: 'Tree 10 error', value: Math.abs(tree(10, 'call') - bsCall), shown: 0.09, tol: 0.005 },
-    { what: 'Tree 100', value: tree(100, 'call'), shown: 3.98, tol: 0.005 },
+    { what: 'Tree 10', value: tree(10, 'call'), shown: 3.8981, tol: 0.00005 },
+    { what: 'Tree 10 error', value: Math.abs(tree(10, 'call') - bsCall), shown: 0.0870, tol: 0.00005 },
+    { what: 'Tree 100', value: tree(100, 'call'), shown: 3.9762, tol: 0.00005 },
+    { what: 'Tree 500 4dp', value: tree(500, 'call'), shown: 3.9833, tol: 0.00005 },
+    { what: 'Tree 500 error', value: Math.abs(tree(500, 'call') - bsCall), shown: 0.0018, tol: 0.00005 },
+    { what: 'BS call 4dp', value: bsCall, shown: 3.9851, tol: 0.00005 },
+    { what: 'Within a cent from 90 steps (worst error, 90–500)', value: Math.max(...Array.from({ length: 411 }, (_, i) => Math.abs(tree(90 + i, 'call') - bsCall))) < 0.01 ? 1 : 0, shown: 1 },
     { what: 'Shares up', value: c1.delta * c1.Su, shown: 28.8, tol: 0.005 },
     { what: 'Hedged up', value: c1.delta * c1.Su - c1.Cu, shown: 20.4, tol: 0.005 },
     { what: 'Shares down', value: c1.delta * c1.Sd, shown: 20.4, tol: 0.005 },
     { what: 'Shares cost', value: c1.delta * S, shown: 24, tol: 0.005 },
-    { what: 'Tree 100 error', value: Math.abs(tree(100, 'call') - bsCall), shown: 0.01, tol: 0.005 },
+    { what: 'Tree 100 error', value: Math.abs(tree(100, 'call') - bsCall), shown: 0.0088, tol: 0.00005 },
   ],
 };
