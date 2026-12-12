@@ -2,10 +2,10 @@
 // Lantern’s figures come from case.js (COMPARATIVE, PERIODS, FACTS) and F02’s case (the 2026 shop’s order values);
 // checks recompute every printed number with core/ratios.js. Real figures (Starbucks FY2022–FY2024) are from its FY2024
 // Form 10-K. Other businesses are fictional: Fernhill Books (simple example), Voltreach Storage (challenging example).
-import { COMPARATIVE, PERIODS, FACTS as F } from './case.js?v=44';
-import { FACTS as F26 } from '../f02/case.js?v=44';
-import { DERIVED as B01 } from '../b01/case.js?v=44';
-import * as R from '../../../core/ratios.js?v=44';
+import { COMPARATIVE, PERIODS, FACTS as F } from './case.js?v=45';
+import { FACTS as F26 } from '../f02/case.js?v=45';
+import { DERIVED as B01 } from '../b01/case.js?v=45';
+import * as R from '../../../core/ratios.js?v=45';
 
 const P26 = PERIODS[2026], P27 = PERIODS[2027];
 const IS = Object.fromEntries(COMPARATIVE.income.map(([n, a, b]) => [n, [a, b]]));
@@ -103,7 +103,7 @@ export default {
     { lesson: 'f02/income-statement', why: 'You prepared Lantern’s multi-step income statement; this lesson compares two of them line by line.' },
     { lesson: 'f02/balance-sheet-and-equity', why: 'The classified balance sheet is the second statement you compare, and its totals are the bases you divide by.' },
     { lesson: 'f00/capital-and-liquidity', why: 'F00 introduced working capital and the current ratio; this course starts by watching them change.' },
-    { text: 'Percentages and compound growth: (end ÷ start)^(1/years) − 1, from F04’s first lesson.' },
+    { text: 'Percentages. Compound growth, (end ÷ start)^(1/years) − 1, is explained here and taught in full in F04’s first lesson.' },
   ],
   case: 'lantern',
 
@@ -155,7 +155,7 @@ export default {
     } },
     { p: `The index shows what year-on-year changes hide. Revenue rose ${(sbIdx.rev[1] - 100).toFixed(1)}% in fiscal 2023 and then almost stopped (${pc(R.growth(SB.rev[2], SB.rev[1]))}). Operating income rose faster than revenue in 2023 and then fell back to ${sbIdx.oi[2].toFixed(1)}, so the 2023 margin gain was partly lost. Part of the 2023 peak is not operating performance: fiscal 2023’s operating income includes a $91.3 million gain on the sale of assets, which flatters that year’s index. Meanwhile the number of stores grew from ${SB.stores[0].toLocaleString('en-US')} to ${SB.stores[1].toLocaleString('en-US')} (${pc(R.growth(SB.stores[1], SB.stores[0]))}) during fiscal 2024. That count includes licensed stores, which bring Starbucks only licensed-store revenue, so it is not a like-for-like base for total revenue; still, revenue grew far more slowly than the store estate, which tells an analyst to look at sales per store before celebrating the new openings.` },
     { h: 'Growth rates and the compound annual growth rate' },
-    { p: `Over several years, the single growth figure analysts quote is the <g>compound annual growth rate</g> (CAGR) you met in F04: the constant yearly rate that takes the first year’s amount to the last year’s. Starbucks’ revenue grew at a CAGR of ${pc(sbCagrRev)} from fiscal 2022 to fiscal 2024: (36,176.2 ÷ 32,250.3)^(1/2) − 1. The number of years is the number of gaps between the first and last year (two), not the number of years in the table (three).` },
+    { p: `Over several years, the single growth figure analysts quote is the <g>compound annual growth rate</g> (CAGR), which F04 covers in full: the constant yearly rate that takes the first year’s amount to the last year’s. Starbucks’ revenue grew at a CAGR of ${pc(sbCagrRev)} from fiscal 2022 to fiscal 2024: (36,176.2 ÷ 32,250.3)^(1/2) − 1. The number of years is the number of gaps between the first and last year (two), not the number of years in the table (three).` },
     { p: `A CAGR describes only the two ends. Starbucks’ operating income has a CAGR of ${pc(sbCagrOi)} over the same two years, which sounds like steady growth, but it rose 27.1% and then fell 7.9%. Always look at the path as well; a simple average of the yearly growth rates is not the same thing either, and overstates the compound rate whenever growth varies.` },
     { h: 'Part-year periods: Lantern’s ten-month first year' },
     { p: `Lantern’s 2026 runs from 1 March to 31 December. Comparing ten months of revenue with twelve flatters 2027: part of the ${pc(g(rev))} growth is two extra months. The usual correction is to <g>annualise</g> the part-year flows, multiplying them by 12 ÷ 10. Annualised 2026 revenue is ${usd(rev26a)}, and growth on that base is ${pc(ga(rev))} instead of ${pc(g(rev))}. Only flows (revenue, expenses, cash flows) are annualised. Stocks (balance sheet amounts at a date) are never annualised: Lantern’s cash at 31 December 2026 is ${usd(cash[0])}, whatever the length of the year before it.` },

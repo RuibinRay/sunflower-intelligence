@@ -1,16 +1,16 @@
 // analytics-supervised.js — supervised learning: model comparison by cross-validation, a decision tree you can read,
 // feature importance, and logistic regression in depth. One outcome and one set of predictors drive every section.
-import { initSite, syncRanges } from '../core/site.js?v=44';
-import { $, $$, h, download, toCSV, onResize, debounce } from '../core/dom.js?v=44';
-import * as F from '../core/format.js?v=44';
-import { isNumeric } from '../core/csv.js?v=44';
-import { lineChart, barChart, tableTwin } from '../core/charts.js?v=44';
-import { fillSelect, chips, checkedIn, splitRows, verdict } from '../core/ui.js?v=44';
-import { dataSource } from '../core/datasource.js?v=44';
-import { subscriberChurn, cafeWeeks } from '../core/rng.js?v=44';
-import { logit, confusion, roc } from '../core/classify.js?v=44';
-import { cart, leafRules, compareModels, sampleIndices } from '../core/ml.js?v=44';
-import { foldPlot, rocOverlay, treeDiagram, tprAt } from '../core/ml-charts.js?v=44';
+import { initSite, syncRanges } from '../core/site.js?v=45';
+import { $, $$, h, download, toCSV, onResize, debounce } from '../core/dom.js?v=45';
+import * as F from '../core/format.js?v=45';
+import { isNumeric } from '../core/csv.js?v=45';
+import { lineChart, barChart, tableTwin } from '../core/charts.js?v=45';
+import { fillSelect, chips, checkedIn, splitRows, verdict } from '../core/ui.js?v=45';
+import { dataSource } from '../core/datasource.js?v=45';
+import { subscriberChurn, cafeWeeks } from '../core/rng.js?v=45';
+import { logit, confusion, roc } from '../core/classify.js?v=45';
+import { cart, leafRules, compareModels, sampleIndices } from '../core/ml.js?v=45';
+import { foldPlot, rocOverlay, treeDiagram, tprAt } from '../core/ml-charts.js?v=45';
 
 initSite();
 
@@ -85,7 +85,7 @@ function showError(prefix, msg) {
 let worker = null, reqId = 0, lastReq = null, statusTimer = 0;
 const localCache = {};
 try {
-  worker = new Worker(new URL('../core/ml-worker.js?v=44', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('../core/ml-worker.js?v=45', import.meta.url), { type: 'module' });
   worker.onmessage = (e) => onResults(e.data);
   worker.onerror = (e) => { e.preventDefault?.(); worker = null; if (lastReq) runHere(lastReq); };
 } catch { worker = null; }

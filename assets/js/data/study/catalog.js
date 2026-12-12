@@ -85,7 +85,7 @@ const ALL = [
     topics: ['Income statements: gross profit, EBIT, EBITDA and net income', 'Balance sheets', 'Cash flow statements (direct and indirect methods)', 'Statements of changes in equity', 'Revenue recognition basics', 'Cost of goods sold', 'Operating expenses', 'Depreciation and amortisation', 'Inventory accounting', 'Accounts receivable and payable', 'Working capital', 'Retained earnings', 'How the four statements connect', 'US GAAP versus IFRS'],
   }),
   C({
-    id: 'f03', school: 'finance', code: 'F03', level: 'intermediate', status: 'complete', requires: ['f02'], recommends: ['f04'],
+    id: 'f03', school: 'finance', code: 'F03', level: 'intermediate', status: 'complete', requires: ['f02'],
     title: 'Financial Statement Analysis',
     blurb: 'Read a company through its statements: trends, common-size statements, ratios, DuPont analysis and distress scores.',
     topics: ['Horizontal analysis and trends', 'Vertical analysis', 'Common-size statements', 'Growth and margin ratios', 'Liquidity ratios: current and quick', 'Solvency and leverage ratios', 'Efficiency ratios: asset and inventory turnover', 'Return on assets and return on equity', 'DuPont analysis', 'Financial health analysis', 'Altman Z-score and its limits', 'Industry benchmarking', 'Reading footnotes and MD&A', 'Cases: growth with cash burn, reinvestment over reported profit, aggressive accounting'],
@@ -630,18 +630,19 @@ const ALL = [
 /**
  * The suggested study order in each school, written for someone starting out: general before specialised,
  * and every course after the courses it requires (tools/study-check.mjs checks this). School pages, the
- * curriculum and the prerequisite maps list courses in this order; the codes are labels, not the order.
- *   Finance:   what finance is → recording (F01) → full statements (F02) → the maths of money over time (F04)
- *              → reading statements (F03) → corporate decisions (F05) → investments (F06) → modelling → advanced.
- *   Analytics: what analytics is → clean data → the spreadsheet → databases → statistics → charts
- *              → correlation → regression → machine learning, forecasting, optimisation → experiments (capstone).
- *   Marketing: fundamentals → the 4Ps → research → segmentation and positioning → brand and product → pricing
- *              → services → digital → customer analytics → strategy → marketing analytics → integrated plan (capstone).
+ * curriculum and the prerequisite maps list courses in this order, which is the order of their codes, so a
+ * student sees F00, F01, F02 … counting up. A course with no prerequisite later in the list may be taken earlier.
+ *   Finance:   what finance is → recording (F01) → full statements (F02) → reading statements (F03) → the maths
+ *              of money over time (F04) → corporate decisions (F05) → investments (F06) → modelling (F07)
+ *              → derivatives (F08) → fixed income, valuation, alternatives (F09–F11) → managerial accounting,
+ *              markets and ethics (F12, F13).
+ *   Analytics: B01 to B12; every course comes after the ones it requires.
+ *   Marketing: M01 to M12; every course comes after the ones it requires.
  */
 export const ORDER = [
-  'f00', 'f01', 'f02', 'f04', 'f03', 'f05', 'f12', 'f06', 'f13', 'f07', 'f08', 'f09', 'f10', 'f11',
-  'b01', 'b02', 'b03', 'b07', 'b04', 'b10', 'b05', 'b06', 'b08', 'b09', 'b11', 'b12',
-  'm01', 'm02', 'm04', 'm05', 'm10', 'm09', 'm03', 'm07', 'm06', 'm11', 'm08', 'm12',
+  'f00', 'f01', 'f02', 'f03', 'f04', 'f05', 'f06', 'f07', 'f08', 'f09', 'f10', 'f11', 'f12', 'f13',
+  'b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b11', 'b12',
+  'm01', 'm02', 'm03', 'm04', 'm05', 'm06', 'm07', 'm08', 'm09', 'm10', 'm11', 'm12',
 ];
 export const COURSES = ORDER.map((id) => ALL.find((c) => c.id === id));
 if (COURSES.some((c) => !c) || COURSES.length !== ALL.length) throw new Error('catalog: ORDER must list every course exactly once');
@@ -659,7 +660,7 @@ export const PATHS = [
   },
   {
     id: 'intermediate', name: 'Intermediate', blurb: 'You know the basics of accounting, spreadsheets and marketing. Build analysis and decision skills.',
-    courses: ['f02', 'f04', 'f03', 'b02', 'b04', 'b05', 'b06', 'm02', 'm04', 'm05', 'm06', 'f05'],
+    courses: ['f02', 'f03', 'f04', 'b02', 'b04', 'b05', 'b06', 'm02', 'm04', 'm05', 'm06', 'f05'],
   },
   {
     id: 'advanced', name: 'Advanced', blurb: 'Comfortable with statistics and corporate finance. Go on to investments, modelling, machine learning and strategy.',

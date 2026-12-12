@@ -6,12 +6,12 @@
 // planted kinds Ana can never see, appears only in the "What Ana couldn't see" callout. The segments are lettered by
 // size (as the widget letters them); profiling-segments names them. Pellmark Cycles and Tollwick Software (with
 // Teodora Rafferty) are fictional. Every printed figure is recomputed in `checks`.
-import { NEEDS, RESPONDENTS, STUDY, TRUE_TYPE, DERIVED as D } from './case.js?v=44';
-import { standardise, kmeans, silhouette } from '../../../core/classify.js?v=44';
-import { ward, cutTree, adjustedRand, leafOrder } from '../../../core/ml.js?v=44';
-import { indexVsAverage } from '../../../core/market.js?v=44';
-import { nearestCentroid, agreement } from '../../../core/percmap.js?v=44';
-import { mulberry32, normalGen } from '../../../core/rng.js?v=44';
+import { NEEDS, RESPONDENTS, STUDY, TRUE_TYPE, DERIVED as D } from './case.js?v=45';
+import { standardise, kmeans, silhouette } from '../../../core/classify.js?v=45';
+import { ward, cutTree, adjustedRand, leafOrder } from '../../../core/ml.js?v=45';
+import { indexVsAverage } from '../../../core/market.js?v=45';
+import { nearestCentroid, agreement } from '../../../core/percmap.js?v=45';
+import { mulberry32, normalGen } from '../../../core/rng.js?v=45';
 
 // ---------------------------------------------------------------- the study
 const RS = RESPONDENTS, N = RS.length, P = NEEDS.length;

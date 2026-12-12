@@ -1,6 +1,6 @@
 // ui.js — small pieces of interface shared by the tool pages: verdict boxes and column pickers.
-import { $$, h, s } from './dom.js?v=44';
-import { mulberry32 } from './rng.js?v=44';
+import { $$, h, s } from './dom.js?v=45';
+import { mulberry32 } from './rng.js?v=45';
 
 /** A verdict box: kind is good | warn | bad; the icon repeats the meaning so colour is never alone. */
 export function verdict(kind, title, text) {

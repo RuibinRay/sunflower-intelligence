@@ -1,9 +1,9 @@
 // ui.js (valuation) — small controls the studio's panels share: number inputs, sliders, fields, blocks, help links.
-import { h, $$ } from '../core/dom.js?v=44';
-import * as F from '../core/format.js?v=44';
-import { fillRange } from '../core/site.js?v=44';
-import { LEARN_LINKS } from '../data/valuation-tutorials.js?v=44';
-import { inline } from './inline.js?v=44';
+import { h, $$ } from '../core/dom.js?v=45';
+import * as F from '../core/format.js?v=45';
+import { fillRange } from '../core/site.js?v=45';
+import { LEARN_LINKS } from '../data/valuation-tutorials.js?v=45';
+import { inline } from './inline.js?v=45';
 
 const fin = Number.isFinite;
 export const ROOT = '../../';
