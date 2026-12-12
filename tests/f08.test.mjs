@@ -3,6 +3,7 @@
 // lessons' figures at their defaults.
 // Run: node tests/f08.test.mjs
 import * as C from '../assets/js/data/study/f08/case.js';
+import { MODEL as F07M } from '../assets/js/data/study/f07/case.js';
 import * as DV from '../assets/js/core/derivatives.js';
 import { widgets as WH } from '../assets/js/data/study/f08/why-firms-hedge.ex.js';
 import { widgets as FF } from '../assets/js/data/study/f08/forwards-and-futures.ex.js';
@@ -34,7 +35,12 @@ for (const p of [24, 30, 36, 43.2, 54, 60]) {
   ok(near(C.ebitda2029(p, 0.5), (C.ebitda2029(p, 0) + C.ebitda2029(p, 1)) / 2), `a half hedge is halfway at $${p}`);
 }
 const wh = WH['wh-coffee'].compute({ p: 43.2, h: 0 });
-ok(wh.headline.value === `$${Math.round(D.ebitda2029Up20).toLocaleString('en-US')}`, 'coffee widget at its defaults shows the lesson’s $67,413');
+ok(wh.headline.value === `$${Math.round(D.ebitda2029Up20).toLocaleString('en-US')}`, `coffee widget at its defaults shows the lesson’s $${Math.round(D.ebitda2029Up20).toLocaleString('en-US')}`);
+// The distress story names Coastline's current-ratio covenant: debt service is still covered at $54 coffee, but the
+// after-tax profit lost (all of it cash) takes the 2029 current ratio below 1.2. A rough check, before any line drawing.
+const r29 = F07M.rows[1], lostCash = (D.ebitda2029 - C.ebitda2029(54, 0)) * (1 - C.TAX_RATE);
+ok(r29.currentRatio >= 1.2 && (r29.currentAssets - lostCash) / r29.currentLiabsCovenant < 1.2, 'story: coffee at $54 takes the 2029 current ratio below Coastline’s 1.2');
+ok(C.ebitda2029(54, 0) / C.DEBT_SERVICE_2029 > 1.2, 'story: at $54 debt service is still covered more than 1.2 times; the strain shows in the current ratio');
 
 // ---------------------------------------------------------------- lesson 2: forwards and the margin account
 ok(near(D.euroBank, 1.092) && near(D.euroBankCost, 41_496), 'Coastline’s quote: $1.0920, $41,496 for €38,000');

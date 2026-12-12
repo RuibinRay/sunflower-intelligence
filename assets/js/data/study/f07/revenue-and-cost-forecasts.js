@@ -11,6 +11,7 @@ const cbContribution = F.coldBrew.map((r, t) => r - cbCogs[t] - F.coldBrewFixed[
 const kVariable = F.kitchen.map((r) => r * A.kitchen.variableShare);
 const kContribution = F.kitchen.map((r, t) => r - kVariable[t] - F.kitchenFixed[t] - F.kitchenRent[t]);
 const fixedWages = (t) => A.fixedWages2027 * (1 + A.wageInflation) ** (t + 1);
+const opsWages = (t) => A.opsManager * (1 + A.wageInflation) ** t;           // the operations manager hired in January 2028
 const Y = F.years;
 
 export default {
@@ -66,17 +67,17 @@ export default {
     { h: 'Costs that behave like costs' },
     { p: 'A cost forecast is right when each cost moves with what really drives it. Three kinds of behaviour cover most of Lantern’s costs.' },
     { list: [
-      `<b>Variable costs</b> move in proportion to a revenue line: café goods at ${pc(A.cafes.cogsShare, 0)} of café sales, online goods at ${pc(A.online.cogsShare, 0)}, Cold Brew at $${A.coldBrew.costPerCan.toFixed(2)} a can, cost of services at ${pc(A.servicesCostShare)} of catering and training revenue, the kitchen’s ingredients and event staff at ${pc(A.kitchen.variableShare, 0)} of its sales, and event wages at ${pc(A.catering.eventWagesShare)} of catering revenue. Each share is measured against its own line, so the total cost of sales follows the mix.`,
-      `<b>Fixed costs</b> do not change with sales in the short run, but they do change over time. Lantern’s fixed wages (the cafés’ staff on a twelve-month basis, the shop and office, and Ana’s salary) were $${$(A.fixedWages2027)} in 2027; Ana assumes pay rises of ${pc(A.wageInflation, 0)} a year, so they are $${$(fixedWages(0))} in 2028 and $${$(fixedWages(4))} by 2032. The café leases ($${$(A.occupancy.cafeLeases)}) and the first kitchen’s rent ($${$(A.occupancy.kitchenRent)}) are fixed by contract.`,
+      `<b>Variable costs</b> move in proportion to a revenue line: café goods at ${pc(A.cafes.cogsShare, 0)} of café sales, online goods at ${pc(A.online.cogsShare, 0)}, Cold Brew at $${A.coldBrew.costPerCan.toFixed(2)} a can, cost of services at ${pc(A.servicesCostShare)} of catering and training revenue (it includes the event staff, whom F03 books there rather than in wages), and the kitchen’s ingredients and event staff at ${pc(A.kitchen.variableShare, 0)} of its sales. Each share is measured against its own line, so the total cost of sales follows the mix.`,
+      `<b>Fixed costs</b> do not change with sales in the short run, but they do change over time. Lantern’s fixed wages (the cafés’ staff on a twelve-month basis, the shop and office, and Ana’s salary) were $${$(A.fixedWages2027)} in 2027; Ana assumes pay rises of ${pc(A.wageInflation, 0)} a year, so they are $${$(fixedWages(0))} in 2028 and $${$(fixedWages(4))} by 2032. On top of them comes one new salary. With a second kitchen opening in April, Cold Brew launching, two cafés and the online shop, Ana can no longer run operations and the books alone, and Coastline and Hollis both want monthly accounts, so from January 2028 she employs an operations manager at $${$(A.opsManager)} a year (salary and payroll taxes), rising with pay. The wages line is the two together: $${$(F.wages[0])} in 2028. The café leases ($${$(A.occupancy.cafeLeases)}) and the first kitchen’s rent ($${$(A.occupancy.kitchenRent)}) are fixed by contract.`,
       '<b>Step costs</b> are fixed until the business reaches a limit, then jump. A second kitchen is the clearest example: Lantern’s catering could not grow past what one kitchen can produce, so growth required a new block of fixed costs (rent, a supervisor, utilities) at once. A forecast that grows sales past a capacity limit without the step in costs is too optimistic.',
     ] },
     { p: `A few costs are forecast as a share of total revenue because they have many small drivers: card and platform fees, shipping, utilities and sundries together, at ${pc(A.otherShare)} of revenue, and advertising at ${pc(A.advertisingShare, 0)}. This <g>percent-of-sales</g> shortcut, from F05, is fine for small, mixed costs. It is wrong for fixed costs: rent does not rise because sales do, and forecasting it as a share of sales makes the margin look stable when it would really improve with growth (or worsen in a downturn).` },
     { h: 'Nominal forecasts, and keeping inflation consistent' },
-    { p: 'Lantern’s model is in nominal dollars: the dollars that will actually be paid and received in each year, including price rises. Its growth rates therefore include inflation. Ana’s 4% a year for the cafés is meant to cover menu prices rising with costs, a little under 3%, and slightly more trade. Its fixed costs rise with inflation too: wages by 3% a year. The café leases are the exception, because their payments are fixed by contract for five years, so they stay at $48,000 a year.' },
+    { p: 'Lantern’s model is in nominal dollars: the dollars that will actually be paid and received in each year, including price rises. Its growth rates therefore include inflation. Ana’s 4% a year for the cafés is meant to cover menu prices rising with costs, a little under 3%, and slightly more trade. Its fixed costs rise with inflation too: wages by 3% a year. The café leases are the exception, because their payments are fixed by contract for five years, so they stay at $48,000 a year. F05’s figures for the kitchen and Cold Brew are used as F05 set them, flat in nominal terms; a fuller model would inflate their fixed costs and prices too.' },
     { p: 'The rule is consistency. A model that grows revenue at nominal rates must grow its costs at nominal rates as well, or the margin will widen year after year for no reason except inflation. The opposite error is as common: costs grown with inflation and revenue held flat at today’s prices, which squeezes the margin just as artificially. F04’s lesson on real and nominal returns made the same point about rates; in a forecast it applies line by line. If a model is built in real terms (today’s prices) for a good reason, every line, and the discount rate used to value it later, must be real too.' },
     { h: 'Capacity as a ceiling' },
     { p: `Growth forecasts should be checked against what the business can physically do. Lantern’s two cafés sold $${$(A.cafes.annualised2027 / 2)} each on a twelve-month basis in 2027. The forecast has them selling $${$(F.cafes[4] / 2)} each by 2032, ${pc(F.cafes[4] / A.cafes.annualised2027 - 1)} more. Is that possible with the same seats, opening hours and staff? Roughly a fifth more sales could come from higher prices, longer hours or quicker service, but if the cafés were already full at peak times in 2027, part of it may need another barista or longer hours, both of which cost money. A capacity check does not need precise numbers: it asks whether the forecast implies something the business cannot do without spending more than the model shows.` },
-    { p: 'The same check applies to the online shop (can Lantern pack and ship 48% more orders by 2032 with the people it has?) and to catering. The second kitchen is itself a capacity decision: F05 justified it by the extra catering and wholesale bakery sales it makes possible, and the model gives those sales their own line rather than stretching the first kitchen’s.' },
+    { p: 'The same check applies to the online shop (can Lantern handle 48% more online sales by 2032 with the people it has?) and to catering. The second kitchen is itself a capacity decision: F05 justified it by the extra catering and wholesale bakery sales it makes possible, and the model gives those sales their own line rather than stretching the first kitchen’s.' },
     { h: 'Writing the assumptions down' },
     { p: 'Every input in the forecast should carry three things beside it: its source (“F05 project forecast”, “2027 accounts”, “Ana’s estimate”), the reason for it in a few words, and, in a model several people use, who owns it and when it was last reviewed. Lantern’s inputs block lists each growth rate with a sentence of reasoning. It takes a few minutes and repays them many times: when Coastline asks why online sales grow 12% in 2028, the answer is already in the model, and when an assumption turns out wrong, Ana can see which other numbers rested on the same thinking.' },
     { h: 'Contribution: what each new activity adds' },
@@ -96,7 +97,7 @@ export default {
       ],
       align: ['l', 'r', 'r', 'r', 'r', 'r'],
     } },
-    { p: `Cold Brew loses $${$(-cbContribution[0])} in 2028: its launch year carries $30,000 of promotion, the $6,000 launch and a full year of the brand manager against only 30,000 cans. From 2029 it contributes $${$(cbContribution[1])} and more. The kitchen contributes from its first nine months, because its sales ramp up faster than its costs. This is why the total forecast has a dip in 2028, and the table shows exactly where it comes from.` },
+    { p: `Cold Brew loses $${$(-cbContribution[0])} in 2028: its launch year carries $30,000 of promotion, the $6,000 launch and a full year of the brand manager against only 30,000 cans. From 2029 it contributes $${$(cbContribution[1])} and more. The kitchen contributes from its first nine months, because its sales ramp up faster than its costs. Add the operations manager’s $${$(opsWages(0))}, a new fixed cost from the first month of 2028, and that is why the total forecast dips in 2028: the table and the new salary show exactly where the dip comes from.` },
     { h: 'The forecast to EBITDA, and what it says' },
     { table: {
       caption: 'Lantern’s forecast income statement to EBITDA (dollars)',
@@ -126,7 +127,7 @@ export default {
     { id: 'rc-fixed', name: 'A fixed cost rising with inflation',
       tex: String.raw`F_t = F_0\,(1 + i)^t`,
       where: [[String.raw`F_t`, 'The fixed cost in forecast year t (t = 1 for 2028)', '$'], [String.raw`F_0`, 'The cost in the base year, on a full-year basis', '$'], [String.raw`i`, 'The assumed annual rate of increase (pay rises, price inflation)', '']],
-      assumptions: 'No step changes; a new block of fixed costs is added as its own line.' },
+      assumptions: 'No step changes; a new block of fixed costs (the second kitchen, a new salary) is added as its own line.' },
     { id: 'rc-contribution', name: 'Contribution of an activity',
       tex: String.raw`\text{Contribution} = \text{Revenue} - \text{Variable costs} - \text{Its own fixed costs}`,
       where: [[String.raw`\text{Its own fixed costs}`, 'Fixed costs that exist only because of the activity (its rent, its staff, its promotion)', '$']],
@@ -158,10 +159,10 @@ export default {
       steps: [
         `Cold Brew’s launch: revenue ${$(F.coldBrew[0])}, cost of goods ${$(cbCogs[0])}, promotion, listing, brand manager and launch ${$(F.coldBrewFixed[0])}: a contribution of −${$(-cbContribution[0])}. In 2029, with promotion down to $18,000 and 45,000 cans, it is +${$(cbContribution[1])}.`,
         `The kitchen contributes ${$(kContribution[0])} in its nine months of 2028, rising to ${$(kContribution[1])} in 2029.`,
-        `Fixed wages rise to ${$(fixedWages(0))} with the cafés’ full year and 3% pay rises, and the cafés’ full-year leases add ${$(A.occupancy.cafeLeases - 40000)} to occupancy against 2027.`,
+        `Fixed wages rise to ${$(fixedWages(0))} with the cafés’ full year and 3% pay rises, the new operations manager adds ${$(opsWages(0))}, and the cafés’ full-year leases add ${$(A.occupancy.cafeLeases - 40000)} to occupancy against 2027.`,
         `Together these take EBITDA from the normalised ${$(DERIVED.normalisedEbitda2027)} down to ${$(F.ebitda[0])} in 2028; as Cold Brew turns positive and the kitchen ramps up, it reaches ${$(F.ebitda[1])} in 2029 and ${$(F.ebitda[4])} by 2032.`,
       ],
-      answer: `The 2028 dip is planned: Cold Brew’s launch costs (−$${$(-cbContribution[0])} contribution) and a year of higher fixed costs, partly offset by the kitchen’s +$${$(kContribution[0])}.`,
+      answer: `The 2028 dip is planned: Cold Brew’s launch costs (−$${$(-cbContribution[0])} contribution) and a year of higher fixed costs, including the new operations manager ($${$(opsWages(0))}), partly offset by the kitchen’s +$${$(kContribution[0])}.`,
       interpretation: 'A lender is not alarmed by a planned dip; it is alarmed by one nobody can explain. The question that follows is about cash, not profit: can Lantern pay its loan and keep its current ratio above 1.2 through 2028? Module 2 builds the cash flow to answer it.' },
   ],
   demo: [{ widget: 'rc-model', intro: 'The whole forecast to EBITDA on one sheet. The inputs are rows 3–11 and column B; everything below row 26 is formulas. Try cutting online growth to 5% a year, or Cold Brew to 20,000 cans in 2028, and watch the EBITDA margin in row 45. Show formulas to see one formula per row.' }],
@@ -234,13 +235,15 @@ export default {
     { what: 'Fixed wages 2032', value: fixedWages(4), shown: 208437, tol: 0.5 },
     { what: 'Extra lease cost vs 2027', value: A.occupancy.cafeLeases - 40000, shown: 8000 },
     { what: 'EBITDA margin 2028 (%)', value: F.ebitdaMargin[0] * 100, shown: 2.7, tol: 0.05 },
-    { what: 'EBITDA margin 2032 (%)', value: F.ebitdaMargin[4] * 100, shown: 13.0, tol: 0.05 },
+    { what: 'EBITDA margin 2032 (%)', value: F.ebitdaMargin[4] * 100, shown: 13.3, tol: 0.05 },
     { what: 'Revenue growth 2028 (%)', value: (F.revenue[0] / H7.revenue - 1) * 100, shown: 48, tol: 0.5 },
     { what: 'Revenue growth 2032 (%)', value: (F.revenue[4] / F.revenue[3] - 1) * 100, shown: 3.4, tol: 0.05 },
     { what: 'Gross margin 2028 (%)', value: F.grossProfit[0] / F.revenue[0] * 100, shown: 61.4, tol: 0.05 },
     { what: 'Gross margin 2032 (%)', value: F.grossProfit[4] / F.revenue[4] * 100, shown: 61.0, tol: 0.05 },
     { what: 'Other share (%)', value: A.otherShare * 100, shown: 9.1, tol: 0.05 },
-    { what: 'Event wages share (%)', value: A.catering.eventWagesShare * 100, shown: 35.1, tol: 0.05 },
+    { what: 'Operations manager 2028', value: opsWages(0), shown: 44000 },
+    { what: 'Wages 2028', value: F.wages[0], shown: Math.round(F.wages[0]), tol: 0.5 },
+    { what: 'No event-wage term in wages', value: F.wages[0] - fixedWages(0) - opsWages(0), shown: 0, tol: 1e-6 },
     { what: 'Services share (%)', value: A.servicesCostShare * 100, shown: 39.6, tol: 0.05 },
     { what: 'Normalised margin (%)', value: DERIVED.normalisedEbitda2027 / H7.revenue * 100, shown: 12.7, tol: 0.05 },
     { what: 'Café leases a year', value: A.occupancy.cafeLeases, shown: 48000 },

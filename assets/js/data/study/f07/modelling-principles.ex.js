@@ -65,7 +65,7 @@ export const guided = [
   {
     id: 'f07-mp-g3', type: 'classify', kind: 'conceptual',
     prompt: 'Sort each cell of Lantern’s model into input, calculation or output.',
-    items: ['Online sales growth for 2029 (Ana’s estimate)', 'The 2027 actual cost of goods sold, from the F03 accounts', 'Online sales for 2030', 'The current ratio at 31 December 2029, on the summary for Coastline', 'Coastline’s interest rate on the term loan, from the term sheet', 'Interest on the term loan for 2029'],
+    items: ['Online sales growth for 2029 (Ana’s estimate)', 'The 2027 actual cost of goods sold, from the F03 accounts', 'Online sales for 2030, in the revenue build-up', 'The current ratio at 31 December 2029, on the summary for Coastline', 'Coastline’s interest rate on the term loan, from the term sheet', 'Interest on the term loan for 2029, in the debt schedule'],
     categories: ['Input', 'Calculation', 'Output'],
     answer: [0, 0, 1, 2, 0, 1],
     feedback: { 1: 'Historical figures are typed in (or linked from the accounts), not calculated by the model, so they are inputs.', 3: 'The covenant test is what Coastline reads: an output. It is calculated, but it belongs on the summary the decision-maker sees.', 5: 'Interest is worked out from the balance and the rate, so it is a calculation. The rate itself is the input.' },
@@ -76,31 +76,31 @@ export const guided = [
     id: 'f07-mp-g4', type: 'mc', kind: 'conceptual',
     prompt: 'Coastline’s credit officer changes the 2029 online growth input from 10% to 5%, and the 2029 online sales figure does not change. Which explanation is most likely?',
     options: [
-      'The 2029 cell is hard-coded: a typed number, or the rate typed into its formula.',
+      'The 2029 cell does not refer to the input: a typed number, or a formula pointing elsewhere.',
       'The spreadsheet has to be saved and reopened before any formula picks up a changed input.',
       'Growth rates only affect the years after the one they are entered for, so 2029 should not move.',
       'The input cell is formatted as a percentage, and formulas cannot read values formatted that way.',
     ],
     answer: 0,
-    feedback: { 1: 'Spreadsheets recalculate when an input changes; saving makes no difference.', 2: 'The 2029 rate is exactly what drives 2029 (2028 × (1 + rate)). It should change.', 3: 'A percentage format only changes how 0.05 is displayed; formulas read the value.' },
+    feedback: { 1: 'A spreadsheet set to calculate automatically (the default) recalculates when an input changes; saving makes no difference.', 2: 'The 2029 rate is exactly what drives 2029 (2028 × (1 + rate)). It should change.', 3: 'A percentage format only changes how 0.05 is displayed; formulas read the value.' },
     hints: ['What would the 2029 cell have to contain for the input to have no effect?'],
-    solution: 'If the cell were <x>=D9*(1+E$3)</x> it would move. It does not, so it is hard-coded: a typed 231,000, or <x>=D9*1.10</x>. Find it with Show Formulas, where it looks different from its neighbours.',
+    solution: 'If the cell were <x>=D9*(1+E$3)</x> it would move. It does not, so it is either hard-coded (a typed 231,000, or <x>=D9*1.10</x>) or points at the wrong input (<x>=D9*(1+D$3)</x>). Show Formulas finds both: the cell looks different from its neighbours.',
   },
 ];
 
 export const independent = [
   {
     id: 'f07-mp-i1', type: 'formula', kind: 'applied',
-    prompt: 'Online cost of goods is 48% of online sales in every year (B12, Ana’s estimate from the 2027 accounts). In D12, write the 2028 cost of goods so that it is right when filled right to H12.',
-    sheet: { cells: { ...modelCells({ total: false }), A11: 'Online cost of goods, share of online sales', B11: '', A12: 'Online cost of goods', B12: ASSUME.online.cogsShare } }, cell: 'D12', fill: 'D12:H12', view: 'A1:H12', widths: WIDTHS, formats: { ...FORMATS, B12: P },
-    answer: '=D9*$B$12',
-    alt: ['=$B$12*D9', '=D9*$B12'],
+    prompt: 'Online cost of goods is 48% of online sales in every year (B11, Ana’s estimate from the 2027 accounts). In D12, write the 2028 cost of goods so that it is right when filled right to H12.',
+    sheet: { cells: { ...modelCells({ total: false }), A11: 'Online cost of goods, share of online sales', B11: ASSUME.online.cogsShare, A12: 'Online cost of goods' } }, cell: 'D12', fill: 'D12:H12', view: 'A1:H12', widths: WIDTHS, formats: { ...FORMATS, B11: P },
+    answer: '=D9*$B$11',
+    alt: ['=$B$11*D9', '=D9*$B11'],
     wrong: [
-      { formula: '=D9*B12', say: 'B12 is relative, so filled right it becomes C12, D12 … and the share is lost after 2028. Every year shares the one input: anchor it, $B$12.' },
-      { formula: '=D9*0.48', say: 'The 48% is typed in. If Ana changes B12, this row will not follow. Refer to $B$12.' },
-      { formula: '=C9*$B$12', say: 'That is last year’s sales. Cost of goods belongs to the sales of the same year: D9.' },
+      { formula: '=D9*B11', say: 'B11 is relative, so filled right it becomes C11, D11 … and the share is lost after 2028. Every year shares the one input: anchor it, $B$11.' },
+      { formula: '=D9*0.48', say: 'The 48% is typed in. If Ana changes B11, this row will not follow. Refer to $B$11.' },
+      { formula: '=C9*$B$11', say: 'That is last year’s sales. Cost of goods belongs to the sales of the same year: D9.' },
     ],
-    solution: `<x>=D9*$B$12</x>: ${onlineYear(0).toLocaleString('en-US')} × 0.48 = ${(onlineYear(0) * 0.48).toLocaleString('en-US')} for 2028. D9 moves with the year; the one share that every year uses is absolute.`,
+    solution: `<x>=D9*$B$11</x>: ${onlineYear(0).toLocaleString('en-US')} × 0.48 = ${(onlineYear(0) * 0.48).toLocaleString('en-US')} for 2028. D9 moves with the year; the one share that every year uses is absolute.`,
   },
   {
     id: 'f07-mp-i2', type: 'num', kind: 'numerical',
@@ -130,9 +130,9 @@ export const independent = [
   {
     id: 'f07-mp-i5', type: 'multi', kind: 'conceptual',
     prompt: 'Which of these formulas, found in a forecast row, contain a hard-coded assumption? Select all that apply.',
-    options: ['<x>=D9*1.05</x>', '<x>=D9*(1+E$3)</x>', '<x>=D9*12/10</x>, with a label saying the ten months are annualised', '<x>=D9+4000</x>', '<x>=SUM(D8:D9)</x>'],
+    options: ['<x>=D9*1.05</x>', '<x>=D9*(1+E$3)</x>', '<x>=D9*$B$11</x>, where B11 is the cost share input', '<x>=D9+4000</x>', '<x>=SUM(D8:D9)</x>'],
     answer: [0, 3],
-    feedback: { 2: 'The 12 and the 10 are facts about calendars and the history, explained by the label, not assumptions anyone will change. Even so, many modellers put the months in an input cell too.', 4: 'A total of rows above contains no assumption.' },
+    feedback: { 2: 'It refers to an input cell: the assumption sits in B11, where it can be seen and changed.', 4: 'A total of rows above contains no assumption.' },
     solution: 'The 1.05 (5% growth) and the 4,000 (an addition from somewhere) are assumptions hidden in formulas: each should be an input cell. Referring to E$3 is the right way.',
   },
 ];
@@ -178,7 +178,7 @@ export const check = [
     options: [
       'A months-open row (9 in 2028, then 12) multiplied into every kitchen line.',
       'Typing the kitchen’s 2028 revenue and costs again for each opening date Coastline asks about.',
-      'A second copy of the model',
+      'A second copy of the model, with the kitchen’s dates changed in it.',
       'A note on the summary page warning Coastline that the kitchen might open late.',
     ],
     answer: 0,

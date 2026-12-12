@@ -124,7 +124,7 @@ export const MARGIN_RULES = { initial: 0.50, maintenance: 0.25, shortMaintenance
 export const IDENTITIES = [
   ['F05: 2,400 kg of roasted coffee a year from Kilnworth at $36.00 a kg', COFFEE.kgRoasted === 2_400 && COFFEE.spotPerKg === 36],
   ['F05: specialty green beans cost $9.80 a kg, more than the standard grade on the (fictional) exchange', COFFEE.specialtyGreen === 9.8 && COFFEE.futures.price < COFFEE.specialtyGreen],
-  ['F07: 2029 interest $4,525 and scheduled principal $20,027 (DSCR 3.45)', Math.abs(DEBT_SERVICE_2029 - 24_552) < 1 && Math.abs(F07_2029.ebitda / DEBT_SERVICE_2029 - 3.45) < 0.005],
+  ['F07: 2029 interest $4,558 and scheduled principal $20,027 (DSCR 3.46)', Math.abs(F07_2029.interest - 4_558) < 1 && Math.abs(DEBT_SERVICE_2029 - 24_586) < 1 && Math.abs(F07_2029.ebitda / DEBT_SERVICE_2029 - 3.46) < 0.005],
   ['the fixed price fully hedged gives the same EBITDA at any price', Math.abs(ebitda2029(30, 1) - ebitda2029(50, 1)) < 1e-9],
   ['F06: Brightcup has $630 million of debt, more than the $200 million swapped', SWAP.debt === 630e6 && SWAP.notional < SWAP.debt],
   ['F07: 2029 base-case EBITDA is the model’s', Math.abs(DERIVED.ebitda2029 - F07_2029.ebitda) < 1e-9],

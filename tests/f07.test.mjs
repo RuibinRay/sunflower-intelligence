@@ -88,7 +88,27 @@ ok(near(C.VALUATION.hollisPre, 175_000) && near(C.VALUATION.hollisPost, 250_000)
 const sb = C.scenario({});
 ok(sb.model.rows.every((r, t) => near(r.cash, MM.rows[t].cash) && near(r.currentRatio, MM.rows[t].currentRatio)) && near(sb.equity, D.equity), 'scenario({}) reproduces the base model and DCF');
 for (const [k, v] of Object.entries(C.SCENARIO_RESULTS)) ok(v.model.rows.every((r) => Math.abs(r.check) < 1e-6), `scenario ${k}: balances every year`);
-ok(!C.scenario({ termAmount: 76_000 }).passes && C.scenario({ termAmount: 77_000 }).passes, 'the base case needs a loan between $76,000 and $77,000 to pass every year');
+ok(!C.scenario({ termAmount: 77_000 }).passes && C.scenario({ termAmount: 78_000 }).passes, 'the base case needs a loan between $77,000 and $78,000 to pass every year');
+
+// ---------------------------------------------------------------- the story the lessons tell
+// These claims hold only within a narrow band of the inputs (the operations manager's salary within about ±$1,000),
+// so each is asserted here: a change to case.js that breaks the arc fails a test, not just a stale number.
+const SR = C.SCENARIO_RESULTS;
+const minLoan = (set) => { let lo = 60_000, hi = 400_000; for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (C.scenario({ ...set, termAmount: mid }).passes) hi = mid; else lo = mid; } return hi; };
+const stepped = (x) => x.ratios[0] >= 0.9 && x.ratios[1] >= 1.0 && x.ratios.slice(2).every((v) => v >= 1.2);
+ok(!SR.base.passes && Math.min(...SR.base.ratios) < 1.2 && SR.base.ratios[0] < 1.2 && SR.base.ratios.slice(1).every((v) => v >= 1.2), 'story: the base case at $60,000 fails the covenant in 2028 only');
+ok(SR.base.ratios[0] >= 1.0, 'story: the base 2028 current ratio is still at least 1 (lesson: a breach, not a collapse)');
+ok(!SR.loan75.passes && SR.loan75.ratios[0] > 1.1, 'story: a $75,000 loan comes close in 2028 but still fails');
+ok(C.scenario({ termAmount: 80_000 }).passes && C.scenario({ termAmount: 80_000 }).ratios[0] < 1.3, 'story: the base case passes every year at $80,000, with little headroom in 2028');
+ok(!SR.slow.passes && SR.slow.ratios[0] < 1.2 && SR.slow.ratios[1] < 1.2, 'story: slow growth fails in 2028 and 2029');
+ok(!C.scenario({ ...C.SCENARIOS.slow.set, termAmount: 80_000 }).passes, 'story: slow growth at $80,000 still fails the flat 1.2 covenant (hence the stepped one)');
+ok(Math.abs(SR.late.ratios[0] - SR.base.ratios[0]) < 0.02, 'story: a late kitchen hardly changes the 2028 ratio');
+const COMMITTEE = { online: 0.65, cafeGrowth: 0.03, cans: 0.9 };
+const cNeed = minLoan(COMMITTEE), c80 = C.scenario({ ...COMMITTEE, termAmount: 80_000 });
+ok(cNeed > 90_000 && cNeed < 92_000, `story: the committee case needs a loan of $90,000–92,000 (${Math.round(cNeed)})`);
+ok(!C.scenario(COMMITTEE).passes && !c80.passes && stepped(c80), 'story: the committee case fails at $60,000 and the flat covenant at $80,000, but meets the stepped covenant at $80,000');
+const bNeed = minLoan({});
+ok(bNeed < 80_000 && minLoan(C.SCENARIOS.slow.set) > 100_000, 'story: $80,000 covers the base case but not slow growth on the flat covenant');
 ok(C.scenario({ termAmount: 80_000 }).passes, 'an $80,000 loan passes the base case');
 const s80 = C.scenario({ online: 0.5, cafeGrowth: 0.02, cans: 0.75, termAmount: 80_000 });
 ok(s80.ratios[0] >= 0.9 && s80.ratios[1] >= 1.0 && s80.ratios.slice(2).every((x) => x >= 1.2), 'slow growth with $80,000 passes the stepped covenant (0.9, 1.0, 1.2)');

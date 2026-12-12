@@ -6,15 +6,19 @@
 // Agrees with earlier courses (checked in IDENTITIES):
 // - f02 and f03: the 2026 and 2027 statements are condensed here line for line (revenue $193,320 and $577,860; net
 //   income $27,387 and $22,431), so the model's history columns are the audited-style accounts students prepared.
+// - f02: Lantern started trading on 1 March 2026, so the 2026 column covers ten months, not a year.
 // - f03: the two cafés opened on 1 March 2027 and traded ten months; café cost of goods is 31% of café sales; café wages
-//   were $92,000 for the ten months; the market research ($21,000, including F05's May 2027 needs study) is treated by Ana as
+//   were $92,000 for the ten months; event staff ($41,600) are booked to cost of services, so the services share
+//   covers them and the wages line does not; the market research ($21,000, including F05's May 2027 needs study) is treated by Ana as
 //   a one-off; café leases are $2,000 a
 //   month each; the existing kitchen's rent is $14,400 a year.
 // - f05: the second kitchen opens on 1 April 2028 with KITCHEN's revenue, variable share, fixed costs and rent by
 //   project year (April to March); Cold Brew's cans, net price, cost per can, promotion, listing and brand manager by
 //   year, launched in 2028; the 25% tax rate.
+// Ana's one new cost beyond F05's projects: an operations manager from January 2028 ($44,000 a year, rising with pay).
 // The model is annual, calendar years; project years are spread over calendar years by months (calendarised).
 import { RESULTS as F03R, PRIOR as F03P, FACTS as F03F } from '../f03/case.js?v=45';
+import { FACTS as F02F } from '../f02/case.js?v=45';
 import { KITCHEN, COLD_BREW, TAX as F05_TAX } from '../f05/case.js?v=45';
 
 export const TODAY = 'February 2028';
@@ -53,7 +57,7 @@ const r3 = (x) => Math.round(x * 1000) / 1000;
 export const ASSUME = {
   cafes: { annualised2027: F03F.cafes.sales / cafeMonths * 12, growth: [0.04, 0.04, 0.035, 0.03, 0.03], cogsShare: F03F.cafes.cogsShare },
   online: { growth: [0.12, 0.10, 0.08, 0.06, 0.05], cogsShare: r3((HISTORY[2027].costOfGoods - cafeCogs2027) / HISTORY[2027].online) },
-  catering: { growth: [0.05, 0.05, 0.05, 0.05, 0.05], eventWagesShare: r3(F03F.wages.events / HISTORY[2027].catering) },
+  catering: { growth: [0.05, 0.05, 0.05, 0.05, 0.05] },                // event staff are in cost of services (F03), not wages
   training: { workshops: [30, 32, 34, 36, 36], participants: 12, price: [130, 135, 140, 145, 150] },
   servicesCostShare: r3(HISTORY[2027].costOfServices / (HISTORY[2027].catering + HISTORY[2027].training)),   // catering and training
   kitchen: { opensMonth: 4, revenue: KITCHEN.revenue, variableShare: KITCHEN.variableShare, fixed: KITCHEN.fixed, rent: KITCHEN.rent },
@@ -61,6 +65,9 @@ export const ASSUME = {
   // fixed wages: the cafés' ten months annualised, the shop and office, and Ana's salary, growing with pay inflation
   fixedWages2027: F03F.wages.cafes / cafeMonths * 12 + F03F.wages.shopAndOffice + F03F.wages.ana,
   wageInflation: 0.03,
+  // the new hire: with two kitchens, two cafés, the online shop and Cold Brew, Ana can no longer run operations and the
+  // books alone, and Coastline and Hollis both want monthly accounts; salary and payroll taxes, from January 2028
+  opsManager: 44_000,
   occupancy: { kitchenRent: F03F.kitchenRent, cafeLeases: 2 * F03F.cafes.lease.monthlyEach * 12 },
   advertisingShare: 0.02,
   researchNormal: 0,                                                     // the 2027 market research was a one-off
@@ -88,7 +95,7 @@ export function forecast(A = ASSUME) {
   const costOfGoods = cafes.map((_, t) => cafes[t] * A.cafes.cogsShare + online[t] * A.online.cogsShare + A.coldBrew.cans[t] * A.coldBrew.costPerCan);
   const costOfServices = cafes.map((_, t) => (catering[t] + training[t]) * A.servicesCostShare + kitchen[t] * A.kitchen.variableShare);
   const grossProfit = revenue.map((r, t) => r - costOfGoods[t] - costOfServices[t]);
-  const wages = cafes.map((_, t) => A.fixedWages2027 * (1 + A.wageInflation) ** (t + 1) + catering[t] * A.catering.eventWagesShare);
+  const wages = cafes.map((_, t) => A.fixedWages2027 * (1 + A.wageInflation) ** (t + 1) + A.opsManager * (1 + A.wageInflation) ** t);
   const kitchenFixed = calendarise(Array(KITCHEN.years).fill(A.kitchen.fixed), A.kitchen.opensMonth);
   const kitchenRent = calendarise(Array(KITCHEN.years).fill(A.kitchen.rent), A.kitchen.opensMonth);
   const occupancy = cafes.map((_, t) => A.occupancy.kitchenRent + A.occupancy.cafeLeases + kitchenRent[t]);
@@ -105,7 +112,8 @@ export const FORECAST = forecast();
 // ================================================================ derived figures the lessons quote
 const H26 = HISTORY[2026], H27 = HISTORY[2027];
 export const DERIVED = {
-  growth2027: H27.revenue / H26.revenue - 1,
+  growth2027: H27.revenue / H26.revenue - 1,                                      // reported: 2026 is only ten months (F02)
+  growth2027Annualised: H27.revenue / (H26.revenue * 12 / F02F.period.months) - 1,  // against 2026 scaled to a year
   ebitdaMargin: { 2026: H26.ebitda / H26.revenue, 2027: H27.ebitda / H27.revenue },
   normalisedEbitda2027: H27.ebitda + H27.research,                                  // the one-off research added back
   cafeCogs2027,
@@ -117,6 +125,8 @@ export const IDENTITIES = [
   ['F02/F03 revenue: $193,320 in 2026 and $577,860 in 2027', H26.revenue === 193_320 && H27.revenue === 577_860],
   ['condensed lines rebuild F03’s 2027 EBITDA ($52,587) and EBIT ($32,787)', Math.abs(H27.ebitda - F03R.incomeStatement.ebitda) < 1e-9 && Math.abs(H27.ebit - F03R.incomeStatement.ebit) < 1e-9],
   ['condensed lines rebuild net income: $27,387 in 2026 and $22,431 in 2027', Math.abs(H26.netIncome - 27_387) < 1e-9 && Math.abs(H27.netIncome - 22_431) < 1e-9],
+  ['F02: Lantern started trading on 1 March 2026, so 2026 is a ten-month period', F02F.period.months === 10 && F02F.period.start === '2026-03-01'],
+  ['F03: event staff ($41,600) are booked to cost of services, not wages: the services share covers them', Math.abs(HISTORY[2027].wages - (F03F.wages.cafes + F03F.wages.shopAndOffice + F03F.wages.ana)) < 1e-9],
   ['the cafés traded ten months of 2027', F03F.cafes.months === 10 && F03F.cafes.opened === '2027-03-01'],
   ['café leases: two at $2,000 a month', F03F.cafes.lease.monthlyEach === 2_000],
   ['F03 2027 occupancy = kitchen rent $14,400 + ten months of café lease cost $40,000', H27.occupancy === 14_400 + 40_000],

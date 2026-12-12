@@ -1,9 +1,13 @@
 // revenue-and-cost-forecasts.ex.js — F07 · Revenue and cost forecasts: widgets, practice and the knowledge check
 // (answer keys live here). The sheet rebuilds case.js's FORECAST with formulas (tests/f07.test.mjs checks they agree).
 // Every num item's `check` recomputes its answer.
-import { HISTORY, ASSUME as A, FORECAST as F } from './case.js?v=45';
+import { HISTORY, ASSUME as A, FORECAST as F, DERIVED } from './case.js?v=45';
 
 const H7 = HISTORY[2027];
+const $ = (x) => Math.round(x).toLocaleString('en-US');
+const pc = (x, d = 1) => `${(x * 100).toFixed(d)}%`;
+const cbContribution0 = F.coldBrew[0] - A.coldBrew.cans[0] * A.coldBrew.costPerCan - F.coldBrewFixed[0];
+const kContribution0 = F.kitchen[0] * (1 - A.kitchen.variableShare) - F.kitchenFixed[0] - F.kitchenRent[0];
 const COLS = ['D', 'E', 'F', 'G', 'H'];
 const M = '$#,##0', P = '0.0%';
 const prev = (t) => (t ? COLS[t - 1] : 'C');
@@ -23,7 +27,7 @@ export function forecastCells({ upTo = 45, omit = [] } = {}) {
     A18: 'Cold Brew cost per can', B18: A.coldBrew.costPerCan,
     A19: 'Fixed wages 2027, 12-month basis', B19: A.fixedWages2027,
     A20: 'Pay rise a year', B20: A.wageInflation,
-    A21: 'Event wages, share of catering', B21: A.catering.eventWagesShare,
+    A21: 'Operations manager from January 2028, a year', B21: A.opsManager,
     A22: 'Café leases and first kitchen rent', B22: A.occupancy.cafeLeases + A.occupancy.kitchenRent,
     A23: 'Advertising, share of revenue', B23: A.advertisingShare,
     A24: 'Other operating costs, share of revenue', B24: A.otherShare,
@@ -48,7 +52,7 @@ export function forecastCells({ upTo = 45, omit = [] } = {}) {
     35: ['Cost of goods sold', null, (k) => `=${k}28*$B$13+${k}29*$B$14+${k}$9*$B$18`],
     36: ['Cost of services', null, (k) => `=(${k}30+${k}31)*$B$15+${k}32*$B$16`],
     37: ['Gross profit', null, (k) => `=${k}34-${k}35-${k}36`],
-    38: ['Wages', null, (k) => `=$B$19*(1+$B$20)^(${k}$26-$C$26)+${k}30*$B$21`],
+    38: ['Wages', null, (k) => `=$B$19*(1+$B$20)^(${k}$26-$C$26)+$B$21*(1+$B$20)^(${k}$26-$D$26)`],
     39: ['Café leases and first kitchen rent', null, () => '=$B$22'],
     40: ['Second kitchen fixed costs and rent', null, (k) => `=${k}$11`],
     41: ['Cold Brew promotion and fixed costs', null, (k) => `=${k}$10`],
@@ -69,10 +73,10 @@ const FORMATS = {
   ...Object.fromEntries(COLS.flatMap((k) => [[`${k}3`, P], [`${k}4`, P], [`${k}5`, P], [`${k}7`, '$#,##0'], [`${k}8`, M], [`${k}9`, '#,##0'], [`${k}10`, M], [`${k}11`, M], [`${k}26`, '0'], [`${k}45`, P],
     ...[28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44].map((r) => [`${k}${r}`, M])])),
   C26: '0', C28: M, C29: M, C30: M, C31: M,
-  B13: P, B14: P, B15: P, B16: P, B17: '$0.0000', B18: '$0.00', B19: M, B20: P, B21: P, B22: M, B23: P, B24: P,
+  B13: P, B14: P, B15: P, B16: P, B17: '$0.0000', B18: '$0.00', B19: M, B20: P, B21: M, B22: M, B23: P, B24: P,
 };
 const WIDTHS = { A: 40, B: 10, C: 11, D: 11, E: 11, F: 11, G: 11, H: 11 };
-const FIXED = ['B19', 'B22', 'E9', 'F9', 'D10', 'E10', 'F10', 'G10', 'H10', 'D11', 'E11', 'F11', 'G11', 'H11', 'C26', 'D26', 'E26', 'F26', 'G26', 'H26'];
+const FIXED = ['B19', 'B21', 'B22', 'E9', 'F9', 'D10', 'E10', 'F10', 'G10', 'H10', 'D11', 'E11', 'F11', 'G11', 'H11', 'C26', 'D26', 'E26', 'F26', 'G26', 'H26'];
 
 export const widgets = {
   'rc-model': {
@@ -123,7 +127,7 @@ export const guided = [
     id: 'f07-rc-g4', type: 'classify', kind: 'conceptual',
     prompt: 'How should each of Lantern’s costs be forecast?',
     items: ['Café coffee, milk and food', 'Café lease payments', 'Ana’s salary', 'Card and platform fees', 'Rent and a supervisor for a third kitchen, needed once catering outgrows two', 'Cold Brew cans from the co-packer'],
-    categories: ['Variable: a share of its revenue line', 'Fixed: an amount, rising with inflation or by contract', 'Step: a new block of fixed cost at a capacity limit', 'Percent of total revenue (small, mixed)'],
+    categories: ['Variable: moves with its own revenue line (a share or a cost per unit)', 'Fixed: an amount, rising with inflation or by contract', 'Step: a new block of fixed cost at a capacity limit', 'Percent of total revenue (small, mixed)'],
     answer: [0, 1, 1, 3, 2, 0],
     feedback: { 3: 'Fees move with sales in many small ways; a share of total revenue is a fair shortcut.', 4: 'Nothing changes until the second kitchen is full; then a whole new block of cost arrives.' },
     hints: ['Does the cost move with a particular revenue line, stay the same, or jump when a limit is reached?'],
@@ -173,9 +177,9 @@ export const independent = [
   },
   {
     id: 'f07-rc-i5', type: 'num', kind: 'numerical',
-    prompt: 'The model forecasts 2032 EBITDA of $153,477 on revenue of $1,178,447. What is the EBITDA margin, as a percentage?',
-    answer: 13.02, check: () => F.ebitda[4] / F.revenue[4] * 100, unit: '%', places: 2, tol: 0.02,
-    solution: '153,477 ÷ 1,178,447 = 13.02%, against 12.73% normalised in 2027.',
+    prompt: `The model forecasts 2032 EBITDA of $${$(F.ebitda[4])} on revenue of $${$(F.revenue[4])}. What is the EBITDA margin, as a percentage to two decimal places?`,
+    answer: Math.round(F.ebitda[4] / F.revenue[4] * 1e4) / 100, check: () => F.ebitda[4] / F.revenue[4] * 100, unit: '%', places: 2, tol: 0.02,
+    solution: `${$(F.ebitda[4])} ÷ ${$(F.revenue[4])} = ${(F.ebitda[4] / F.revenue[4] * 100).toFixed(2)}%, against ${(DERIVED.normalisedEbitda2027 / H7.revenue * 100).toFixed(2)}% normalised in 2027.`,
   },
 ];
 
@@ -208,7 +212,7 @@ export const check = [
   },
   {
     id: 'f07-rc-k4', type: 'mc', kind: 'applied',
-    prompt: 'Lantern’s forecast EBITDA margin falls from 12.7% (2027, normalised) to 2.7% in 2028, then rises to 13.0% by 2032. What is the best explanation to give Coastline?',
+    prompt: `Lantern’s forecast EBITDA margin falls from ${pc(DERIVED.normalisedEbitda2027 / H7.revenue)} (2027, normalised) to ${pc(F.ebitdaMargin[0])} in 2028, then rises to ${pc(F.ebitdaMargin[4])} by 2032. What is the best explanation to give Coastline?`,
     options: [
       'A planned dip: Cold Brew’s launch loses money and fixed costs rise, then both new lines add margin.',
       'Revenue falls in 2028 because the cafés lose customers to the new Cold Brew cans in shops.',
@@ -216,8 +220,8 @@ export const check = [
       'The model has an error in its 2028 column that should be found and fixed before sending.',
     ],
     answer: 0,
-    feedback: { 1: 'Revenue rises 48% in 2028.', 2: 'Gross margin barely moves: 61.4% in 2028 against 61.2% in 2027.', 3: 'The dip has a clear cause in the assumptions; it is not an error.' },
-    solution: 'Show the contributions: Cold Brew −$19,286 in 2028, the kitchen +$12,750, higher fixed wages and full-year leases; then the recovery as both new activities grow.',
+    feedback: { 1: `Revenue rises ${pc(F.revenue[0] / H7.revenue - 1, 0)} in 2028.`, 2: `Gross margin barely moves: ${pc(F.grossProfit[0] / F.revenue[0])} in 2028 against ${pc(H7.grossProfit / H7.revenue)} in 2027.`, 3: 'The dip has a clear cause in the assumptions; it is not an error.' },
+    solution: `Show the contributions: Cold Brew −$${$(-cbContribution0)} in 2028, the kitchen +$${$(kContribution0)}, higher fixed wages, the new operations manager ($${$(A.opsManager)}) and full-year leases; then the recovery as both new activities grow.`,
   },
   {
     id: 'f07-rc-k5', type: 'classify', kind: 'conceptual',
