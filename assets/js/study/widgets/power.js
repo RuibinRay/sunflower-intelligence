@@ -5,10 +5,10 @@
 //   { type: 'power', title, sigma, delta, n, alpha: 0.05, alternative: 'two-sided' | 'greater' | 'less',
 //     twoSample: false, vary: ['n', 'delta', 'sigma', 'alpha'], units: 'g', null: 250 (the null value, for labels),
 //     xLabel, note }
-import { h, onResize } from '../../core/dom.js?v=45';
-import { xl } from '../xl.js?v=45';
-import * as I from '../../core/inference.js?v=45';
-import { makeDist, drawDist, fmtX, numberField, segmented } from '../dist-draw.js?v=45';
+import { h, onResize } from '../../core/dom.js?v=46';
+import { xl } from '../xl.js?v=46';
+import * as I from '../../core/inference.js?v=46';
+import { makeDist, drawDist, fmtX, numberField, segmented } from '../dist-draw.js?v=46';
 
 export function mount(el, cfg, ctx) {
   const base = `pw-${ctx.id}`;

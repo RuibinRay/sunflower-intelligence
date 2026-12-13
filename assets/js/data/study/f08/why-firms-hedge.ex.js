@@ -1,6 +1,6 @@
 // why-firms-hedge.ex.js — F08 · Why firms hedge: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (COFFEE, ebitda2029, DEBT_SERVICE_2029); every num item's `check` recomputes its answer.
-import { COFFEE as K, DERIVED as D, ebitda2029, DEBT_SERVICE_2029 as DS } from './case.js?v=45';
+import { COFFEE as K, DERIVED as D, ebitda2029, DEBT_SERVICE_2029 as DS } from './case.js?v=46';
 
 const $ = (x) => `$${Math.round(x).toLocaleString('en-US')}`;
 
@@ -153,6 +153,7 @@ export const check = [
     id: 'f08-wh-k6', type: 'num', kind: 'applied',
     prompt: `With all 2,400 kg fixed at $37.50, what is Lantern’s 2029 debt-service cover (EBITDA ÷ debt service of ${$(DS)})? Give two decimals.`,
     answer: Math.round(ebitda2029(36, 1) / DS * 100) / 100, check: () => (D.ebitda2029 - 3600) / DS, unit: '×', places: 2, tol: 0.01,
+    wrong: [{ value: Math.round(D.ebitda2029 / DS * 100) / 100, say: 'That is cover at the plan’s $36.00. The fixed price adds 2,400 × $1.50 = $3,600 to the bill: take it off EBITDA first.' }],
     solution: `EBITDA ${$(ebitda2029(36, 1))} ÷ ${$(DS)} = ${(ebitda2029(36, 1) / DS).toFixed(2)} times, at any coffee price.`,
   },
 ];

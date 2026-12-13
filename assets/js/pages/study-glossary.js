@@ -1,6 +1,6 @@
 // study-glossary.js — filter the glossary by words and by course; ?course=f01 preselects a course.
-import { initSite } from '../core/site.js?v=45';
-import { $, $$, debounce } from '../core/dom.js?v=45';
+import { initSite } from '../core/site.js?v=46';
+import { $, $$, debounce } from '../core/dom.js?v=46';
 
 initSite();
 const q = $('#g-search'), sel = $('#g-course'), count = $('#g-count'), empty = $('#g-empty');

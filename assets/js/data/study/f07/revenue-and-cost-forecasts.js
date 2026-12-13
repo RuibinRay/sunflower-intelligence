@@ -1,7 +1,8 @@
 // revenue-and-cost-forecasts.js — F07 · Revenue and cost forecasts. Content only; exercises are in
 // revenue-and-cost-forecasts.ex.js. Every figure comes from case.js: HISTORY (F02/F03), ASSUME (F05's kitchen and Cold
 // Brew, Ana's growth and cost estimates) and FORECAST (the model's 2028–2032 income statement to EBITDA).
-import { HISTORY, ASSUME, FORECAST as F, DERIVED, calendarise } from './case.js?v=45';
+import { HISTORY, ASSUME, FORECAST as F, DERIVED, calendarise } from './case.js?v=46';
+import { COLD_BREW as F05CB } from '../f05/case.js?v=46';
 
 const H7 = HISTORY[2027], A = ASSUME;
 const $ = (x) => Math.round(x).toLocaleString('en-US');
@@ -13,12 +14,24 @@ const kContribution = F.kitchen.map((r, t) => r - kVariable[t] - F.kitchenFixed[
 const fixedWages = (t) => A.fixedWages2027 * (1 + A.wageInflation) ** (t + 1);
 const opsWages = (t) => A.opsManager * (1 + A.wageInflation) ** t;           // the operations manager hired in January 2028
 const Y = F.years;
+// Cold Brew calendarised (F05's April–March years spread like the kitchen's), for comparison with the model's simplification
+const cbCalCans = calendarise(A.coldBrew.cans, A.kitchen.opensMonth);
+const cbCalFixed = calendarise(A.coldBrew.promotion.map((p) => p + A.coldBrew.listing + A.coldBrew.brandManager), A.kitchen.opensMonth);
+const cbCalContribution = cbCalCans.map((c, t) => c * (A.coldBrew.netPrice - A.coldBrew.costPerCan) - cbCalFixed[t] - (t === 0 ? A.coldBrew.launch : 0));
+// the percent-of-sales costs the model also charges on the projects' revenue (other expenses and advertising)
+const shareOnRev = A.otherShare + A.advertisingShare;
+const overlap = F.kitchen.map((k, t) => (k + F.coldBrew[t]) * shareOnRev);
+const kAfter = kContribution.map((c, t) => c - F.kitchen[t] * shareOnRev), cbAfter = cbContribution.map((c, t) => c - F.coldBrew[t] * shareOnRev);
+// the 2028 EBITDA bridge from the normalised 2027 base
+const wageRise = fixedWages(0) - H7.wages, leaseRise = A.occupancy.cafeLeases - 40000;
+const bridgeTotal = F.ebitda[0] - DERIVED.normalisedEbitda2027;
+const established = bridgeTotal - (cbContribution[0] + kContribution[0] - wageRise - opsWages(0) - leaseRise - overlap[0]);
 
 export default {
   slug: 'revenue-and-cost-forecasts',
   title: 'Revenue and cost forecasts',
   blurb: 'Forecast each revenue line from what really drives it, spread a project’s years over calendar years, and build costs that behave as costs do: some with sales, some fixed and rising with inflation, some arriving in steps. Then read the forecast for what it says about the business.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Choose a forecasting method for each revenue line (growth on a sound base, price times volume, a project schedule) and justify it.',
     'Convert a project’s own years into the model’s calendar years.',
@@ -42,7 +55,7 @@ export default {
       ['Capacity', 'What the business can serve at most (seats × hours × turns, kitchen hours × covers) times a utilisation rate. Useful for cafés, hotels and factories, and a ceiling on any other method.'],
       ['Market and share', 'The size of the market times the share the business expects to win. Common for new products; a check on optimism, since a forecast that implies an implausible market share is wrong.'],
     ] },
-    { p: 'Lantern’s six revenue lines use three of these. The cafés, the online shop and catering are established, so they grow on their bases: the cafés from their twelve-month figure of $283,200 (not the ten-month $236,000), online and catering from 2027’s actuals. Training is forecast as price times volume, because Ana plans the number of workshops and sets the fee. The second kitchen and Cold Brew are new: their revenue comes from the project forecasts F05 used to decide on them, Cold Brew as cans times the net price per can.' },
+    { p: 'Lantern’s six revenue lines use two of these, growth and price × volume, and the two new projects take F05’s own schedules. The cafés, the online shop and catering are established, so they grow on their bases: the cafés from their twelve-month figure of $283,200 (not the ten-month $236,000), online and catering from 2027’s actuals. Training is forecast as price times volume, because Ana plans the number of workshops and sets the fee. The second kitchen and Cold Brew are new: their revenue comes from the project forecasts F05 used to decide on them, Cold Brew as cans times the net price per can.' },
     { table: {
       caption: 'Lantern’s revenue forecast, 2028–2032 (dollars)',
       head: ['Line', 'Method', ...Y.map((y) => `${y}E`)],
@@ -61,7 +74,7 @@ export default {
     { h: 'Calendarising a project' },
     { p: 'The second kitchen opens on 1 April 2028, and F05 forecast it in project years that run from April to March: $150,000 of revenue in its first year, $185,000 in its second, and so on. The model’s years run January to December. <g>Calendarising</g> converts one to the other: each calendar year takes the months of each project year that fall inside it.' },
     { math: String.raw`\text{Calendar } 2029 = \tfrac{3}{12} \times 150{,}000 + \tfrac{9}{12} \times 185{,}000 = 37{,}500 + 138{,}750 = 176{,}250` },
-    { p: 'January to March 2029 belong to the kitchen’s first project year; April to December to its second. 2028 takes only nine months of the first year, $112,500, with nothing before it. The kitchen’s fixed costs ($40,000 a year) and rent ($30,000) are calendarised the same way, so 2028 carries $30,000 and $22,500 of them. Cold Brew is simpler: Ana counts its launch year as calendar 2028, so its project years and the model’s years coincide.' },
+    { p: `January to March 2029 belong to the kitchen’s first project year; April to December to its second. 2028 takes only nine months of the first year, $112,500, with nothing before it. The kitchen’s fixed costs ($40,000 a year) and rent ($30,000) are calendarised the same way, so 2028 carries $30,000 and $22,500 of them. Cold Brew also launches on 1 April 2028, and F05 forecast it in April–March years too. Here the model takes a stated shortcut: Ana books F05’s first Cold Brew year (April 2028 to March 2029) as calendar 2028, the second as 2029, and so on, without calendarising. That brings three months of launch costs and sales forward. Calendarised like the kitchen, 2028 would have ${$(cbCalCans[0])} cans, not ${$(A.coldBrew.cans[0])}, and a contribution of −$${$(-cbCalContribution[0])}, not −$${$(-cbContribution[0])}; 2029 would contribute $${$(cbCalContribution[1])}, not $${$(cbContribution[1])}. The shortcut makes 2028 look slightly worse and the next years better, so a reviewer should know it is there. F05 also counted $${$(F05CB.cannibalised)} a year of café margin lost to Cold Brew; the café forecast here does not deduct it, so Cold Brew’s effect is slightly flattered.` },
   ],
   theory: [
     { h: 'Costs that behave like costs' },
@@ -81,7 +94,7 @@ export default {
     { h: 'Writing the assumptions down' },
     { p: 'Every input in the forecast should carry three things beside it: its source (“F05 project forecast”, “2027 accounts”, “Ana’s estimate”), the reason for it in a few words, and, in a model several people use, who owns it and when it was last reviewed. Lantern’s inputs block lists each growth rate with a sentence of reasoning. It takes a few minutes and repays them many times: when Coastline asks why online sales grow 12% in 2028, the answer is already in the model, and when an assumption turns out wrong, Ana can see which other numbers rested on the same thinking.' },
     { h: 'Contribution: what each new activity adds' },
-    { p: 'For a new activity, the useful measure is its <g>contribution</g>: the revenue it brings in less the costs it causes, both variable and its own fixed costs, before the business’s shared overheads. It answers “is the business better or worse off for doing this?” year by year.' },
+    { p: `For a new activity, the useful measure is its <g>contribution</g>: the revenue it brings in less the costs it causes, both variable and its own fixed costs, before the business’s shared overheads. It answers “is the business better or worse off for doing this?” year by year. The table below uses F05’s own costs for each project. The model also charges other expenses (${pc(A.otherShare)}) and advertising (${pc(A.advertisingShare, 0)}) at their shares of the projects’ revenue, as on every line, so the projects’ effect on the model’s EBITDA is lower than the table shows; the paragraph after the table says by how much.` },
     { table: {
       caption: 'Contribution of the two new activities (dollars)',
       head: ['', ...Y.map((y) => `${y}E`)],
@@ -96,8 +109,9 @@ export default {
         ['<b>Kitchen contribution</b>', ...kContribution.map((x) => `<b>${$(x)}</b>`)],
       ],
       align: ['l', 'r', 'r', 'r', 'r', 'r'],
+      note: `F05’s costs only. The model also charges other expenses and advertising at ${pc(shareOnRev)} of each project’s revenue: $${$(overlap[0])} in 2028 for the two together.`,
     } },
-    { p: `Cold Brew loses $${$(-cbContribution[0])} in 2028: its launch year carries $30,000 of promotion, the $6,000 launch and a full year of the brand manager against only 30,000 cans. From 2029 it contributes $${$(cbContribution[1])} and more. The kitchen contributes from its first nine months, because its sales ramp up faster than its costs. Add the operations manager’s $${$(opsWages(0))}, a new fixed cost from the first month of 2028, and that is why the total forecast dips in 2028: the table and the new salary show exactly where the dip comes from.` },
+    { p: `Cold Brew loses $${$(-cbContribution[0])} in 2028: its launch year carries $30,000 of promotion, the $6,000 launch and a full year of the brand manager against only 30,000 cans. From 2029 it contributes $${$(cbContribution[1])} and more. The kitchen contributes from its first nine months, because its sales already cover its variable costs and its calendarised fixed costs and rent. Add the operations manager’s $${$(opsWages(0))}, a new fixed cost from the first month of 2028, and that is most of why the total forecast dips in 2028. The table is not the projects’ whole effect on the model, though. The model also charges other expenses and advertising at their revenue shares on the projects’ revenue, and that overlaps costs F05 already counts: the kitchen’s utilities and insurance are in its $${$(A.kitchen.fixed)} of fixed costs, and Cold Brew’s freight is in its $${A.coldBrew.costPerCan.toFixed(2)} a can and its promotion in its own budget. It is a cautious choice, and it lowers 2028 EBITDA by about $${$(Math.round(overlap[0] / 100) * 100)}. After those charges the kitchen adds only $${$(kAfter[0])} to 2028 EBITDA and Cold Brew takes away $${$(-cbAfter[0])}; without the overlap their effects would be the table’s +$${$(kContribution[0])} and −$${$(-cbContribution[0])}.` },
     { h: 'The forecast to EBITDA, and what it says' },
     { table: {
       caption: 'Lantern’s forecast income statement to EBITDA (dollars)',
@@ -159,8 +173,9 @@ export default {
       steps: [
         `Cold Brew’s launch: revenue ${$(F.coldBrew[0])}, cost of goods ${$(cbCogs[0])}, promotion, listing, brand manager and launch ${$(F.coldBrewFixed[0])}: a contribution of −${$(-cbContribution[0])}. In 2029, with promotion down to $18,000 and 45,000 cans, it is +${$(cbContribution[1])}.`,
         `The kitchen contributes ${$(kContribution[0])} in its nine months of 2028, rising to ${$(kContribution[1])} in 2029.`,
-        `Fixed wages rise to ${$(fixedWages(0))} with the cafés’ full year and 3% pay rises, the new operations manager adds ${$(opsWages(0))}, and the cafés’ full-year leases add ${$(A.occupancy.cafeLeases - 40000)} to occupancy against 2027.`,
-        `Together these take EBITDA from the normalised ${$(DERIVED.normalisedEbitda2027)} down to ${$(F.ebitda[0])} in 2028; as Cold Brew turns positive and the kitchen ramps up, it reaches ${$(F.ebitda[1])} in 2029 and ${$(F.ebitda[4])} by 2032.`,
+        `Fixed wages rise by ${$(wageRise)}, to ${$(fixedWages(0))}, with the cafés’ full year and 3% pay rises; the new operations manager adds ${$(opsWages(0))}; and the cafés’ full-year leases add ${$(leaseRise)} to occupancy against 2027.`,
+        `The established lines (cafés, online, catering and training) grow: their gross profit, less other expenses and advertising at their shares of that revenue, adds ${$(established)} against 2027. The same shares charged on the two projects’ revenue take away ${$(overlap[0])}.`,
+        `Together: ${$(DERIVED.normalisedEbitda2027)} − ${$(-cbContribution[0])} + ${$(kContribution[0])} − ${$(wageRise)} − ${$(opsWages(0))} − ${$(leaseRise)} + ${$(established)} − ${$(overlap[0])} = ${$(F.ebitda[0])} in 2028; as Cold Brew turns positive and the kitchen ramps up, it reaches ${$(F.ebitda[1])} in 2029 and ${$(F.ebitda[4])} by 2032.`,
       ],
       answer: `The 2028 dip is planned: Cold Brew’s launch costs (−$${$(-cbContribution[0])} contribution) and a year of higher fixed costs, including the new operations manager ($${$(opsWages(0))}), partly offset by the kitchen’s +$${$(kContribution[0])}.`,
       interpretation: 'A lender is not alarmed by a planned dip; it is alarmed by one nobody can explain. The question that follows is about cash, not profit: can Lantern pay its loan and keep its current ratio above 1.2 through 2028? Module 2 builds the cash flow to answer it.' },
@@ -177,7 +192,7 @@ export default {
   application: [
     { p: 'In a company, the revenue forecast is usually built bottom-up by the people closest to each line (store managers, the head of online, the sales team) and then challenged top-down by finance, which compares the total with the market’s growth and the company’s history. Where the two disagree, the gap is the most useful part of the exercise: it shows which assumptions someone is optimistic about.' },
     { p: 'Lenders and investors read the cost side as closely as the revenue side. A forecast whose margins rise every year needs a reason: fixed costs spread over growing sales, as in Lantern’s case, or a cheaper supplier, or a price rise. A credit committee will ask what happens to the margin if revenue grows half as fast, and a model whose fixed costs are genuinely fixed will show the margin falling, which is the honest answer.' },
-    { case: `Ana’s forecast to EBITDA is done: six revenue lines from their drivers, costs that behave as they do, and the second kitchen and Cold Brew calendarised and visible. EBITDA dips to $${$(F.ebitda[0])} in 2028 and recovers to $${$(F.ebitda[4])} by 2032. Below EBITDA she still needs depreciation, interest and tax, and to know whether 2028’s cash is enough. Module 2 builds the schedules for working capital, capital spending and debt, and links the three statements.` },
+    { case: `Ana’s forecast to EBITDA is done: six revenue lines from their drivers, costs that behave as they do, and the second kitchen calendarised, Cold Brew’s shortcut stated, and both visible. EBITDA dips to $${$(F.ebitda[0])} in 2028 and recovers to $${$(F.ebitda[4])} by 2032. Below EBITDA she still needs depreciation, interest and tax, and to know whether 2028’s cash is enough. Module 2 builds the schedules for working capital, capital spending and debt, and links the three statements.` },
   ],
   summary: [
     'Forecast each revenue line from the driver that explains it: growth on a sound base, price times volume, capacity, or market size and share.',
@@ -230,6 +245,18 @@ export default {
     { what: 'Cold Brew fixed 2028', value: F.coldBrewFixed[0], shown: 62000 },
     { what: 'Cold Brew contribution 2028', value: cbContribution[0], shown: -19286 },
     { what: 'Cold Brew contribution 2029', value: cbContribution[1], shown: 20071 },
+    { what: 'Cold Brew cans 2028, calendarised', value: 30000 * 9 / 12, shown: Math.round(cbCalCans[0]) },
+    { what: 'Cold Brew contribution 2028, calendarised', value: cbCalContribution[0], shown: -15964, tol: 0.5 },
+    { what: 'Cold Brew contribution 2029, calendarised', value: cbCalContribution[1], shown: 11732, tol: 0.5 },
+    { what: 'Café margin lost to Cold Brew (F05)', value: F05CB.cannibalised, shown: 8000 },
+    { what: 'Percent-of-sales shares on project revenue (%)', value: (A.otherShare + A.advertisingShare) * 100, shown: 11.1, tol: 0.05 },
+    { what: 'Overlap charged on project revenue 2028', value: (F.kitchen[0] + F.coldBrew[0]) * 0.111, shown: Math.round(overlap[0]), tol: 0.5 },
+    { what: 'Overlap 2028, rounded', value: overlap[0], shown: 19700, tol: 50 },
+    { what: 'Kitchen effect 2028 after shares', value: kContribution[0] - F.kitchen[0] * 0.111, shown: 263, tol: 0.5 },
+    { what: 'Cold Brew effect 2028 after shares', value: cbContribution[0] - F.coldBrew[0] * 0.111, shown: -26491, tol: 0.5 },
+    { what: 'Wage rise 2028 vs 2027', value: A.fixedWages2027 * 1.03 - H7.wages, shown: 23794 },
+    { what: 'Established lines 2028 vs 2027', value: established, shown: 51376, tol: 0.5 },
+    { what: 'Bridge adds up', value: 73587 - 19286 + 12750 - 23794 - 44000 - 8000 + 51376 - 19693, shown: Math.round(F.ebitda[0]), tol: 1.5 },
     { what: 'Fixed wages 2027 base', value: A.fixedWages2027, shown: 179800 },
     { what: 'Fixed wages 2028', value: fixedWages(0), shown: 185194 },
     { what: 'Fixed wages 2032', value: fixedWages(4), shown: 208437, tol: 0.5 },

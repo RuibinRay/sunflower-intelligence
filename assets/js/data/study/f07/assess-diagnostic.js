@@ -19,24 +19,25 @@ export const items = [
   },
   {
     id: 'f07-dg-3', lesson: 'setting-up-the-history', type: 'num', kind: 'numerical',
-    prompt: 'Quayside’s reported EBITDA last year was $64,000, after a one-off $11,000 cost of moving premises. What is its normalised EBITDA?',
-    answer: 75000, check: () => 64000 + 11000, unit: '$', places: 0, tol: 1,
-    wrong: [{ value: 53000, say: 'A one-off cost is added back to normalise, not subtracted again.' }],
-    solution: '64,000 + 11,000 = 75,000 dollars.',
+    prompt: 'Quayside’s reported EBITDA last year was $64,000. It was reduced by an $11,000 one-off cost of moving premises and increased by a $9,000 gain on selling its old delivery van. What is its normalised EBITDA, the base a forecast should grow from?',
+    answer: 66000, check: () => 64000 + 11000 - 9000, unit: '$', places: 0, tol: 1,
+    wrong: [{ value: 75000, say: 'The van sale is a one-off too: a gain that will not recur comes out of the base, just as the one-off cost goes back in.' }, { value: 84000, say: 'A one-off gain flattered the year, so it is taken out, not added again.' }, { value: 44000, say: 'A one-off cost is added back to normalise, not subtracted again.' }],
+    solution: 'Add back the one-off cost and take out the one-off gain: 64,000 + 11,000 − 9,000 = 66,000 dollars.',
   },
   {
     id: 'f07-dg-11', lesson: 'revenue-and-cost-forecasts', type: 'num', kind: 'numerical',
-    prompt: 'Quayside will open a café in its shop on 1 October. The café’s own first year, October to September, is forecast to sell $96,000. The model runs in calendar years. How much café revenue belongs in the opening calendar year?',
-    answer: 24000, check: () => 96000 * 3 / 12, unit: '$', places: 0, tol: 1,
-    wrong: [{ value: 96000, say: 'That is the café’s whole first year; only October to December fall in the opening calendar year.' }, { value: 72000, say: 'That is the nine months from January to September, which fall in the next calendar year.' }],
-    solution: 'October to December is 3 of the café’s first 12 months: 96,000 × 3 ÷ 12 = 24,000 dollars. The other 72,000 belongs to the next calendar year.',
+    prompt: 'Last year Quayside sold $400,000 of books. The books it sold cost $240,000 (a steady 60% of sales), and rent and salaries came to $90,000. Next year sales grow 10%; rent and salaries are fixed apart from a 3% rise. What operating profit should the forecast show?',
+    answer: 83300, check: () => 400000 * 1.1 * (1 - 0.6) - 90000 * 1.03, unit: '$', places: 0, tol: 1,
+    wrong: [{ value: 77000, say: 'Rent and salaries do not grow with sales: they rise by their own 3%, so the margin improves as sales grow.' }, { value: 107300, say: 'The cost of books follows sales: 60% of next year’s $440,000, not last year’s $240,000.' }],
+    solution: 'Sales 440,000; cost of books 60% × 440,000 = 264,000; rent and salaries 90,000 × 1.03 = 92,700; operating profit 440,000 − 264,000 − 92,700 = 83,300 dollars.',
   },
 
   {
-    id: 'f07-dg-5', lesson: 'working-capital-and-capex', type: 'num', kind: 'numerical',
-    prompt: 'Quayside’s cost of goods sold is $292,000 a year and it holds 75 days of stock. What inventory should the model show?',
-    answer: 60000, check: () => 292000 * 75 / 365, unit: '$', places: 0, tol: 1,
-    solution: '292,000 × 75 ÷ 365 = 60,000 dollars.',
+    id: 'f07-dg-5', lesson: 'working-capital-and-capex', type: 'num', kind: 'applied',
+    prompt: 'Quayside holds 75 days of stock. Its cost of goods sold, $292,000 last year, will be $365,000 next year as a new shop opens. How much extra cash will the larger stock tie up next year?',
+    answer: 15000, check: () => (365000 - 292000) * 75 / 365, unit: '$', places: 0, tol: 1,
+    wrong: [{ value: 75000, say: 'That is next year’s whole stock. Most of it is already held: the cash needed is the increase.' }, { value: 60000, say: 'That is this year’s stock. The cash needed next year is the increase from 60,000 to 75,000.' }],
+    solution: 'Stock rises from 292,000 × 75 ÷ 365 = 60,000 to 365,000 × 75 ÷ 365 = 75,000: 15,000 dollars more is tied up, a deduction from next year’s operating cash flow.',
   },
   {
     id: 'f07-dg-6', lesson: 'debt-schedules', type: 'mc', kind: 'conceptual',
@@ -48,11 +49,11 @@ export const items = [
   },
   {
     id: 'f07-dg-12', lesson: 'linking-the-statements', type: 'mc', kind: 'applied',
-    prompt: 'Quayside’s forecast balance check (assets − liabilities − equity) reads +8,000 in the year its inventory rose by $4,000, and stays at +8,000 in every year after. What is the most likely error?',
-    options: ['The inventory increase was added, not subtracted, in operating cash flow', 'The inventory was left off the balance sheet altogether', 'Dividends were never deducted from retained earnings in the forecast years', 'Depreciation was added back twice in operating cash flow'],
+    prompt: 'Quayside’s model adds $10,000 a year of depreciation on a new shop fit-out (the fit-out itself was paid for last year). Quayside pays tax at 25% and its tax deduction follows the depreciation. What does the extra depreciation do to this year’s cash?',
+    options: ['Cash rises by $2,500, the tax it saves', 'Cash falls by $10,000, the depreciation charged', 'Cash falls by $7,500, the after-tax cost', 'Nothing, because depreciation is not paid in cash'],
     answer: 0,
-    feedback: { 1: 'Leaving stock off the balance sheet would make assets too low: the check would be negative.', 2: 'That would make the check negative and grow with each year’s dividends.', 3: 'That would grow by each year’s depreciation, not stay the same.' },
-    solution: 'A difference of twice an item suggests a sign error. Adding the 4,000 increase instead of subtracting it overstates cash by 8,000; the cash carries forward, so the check stays at +8,000.',
+    feedback: { 1: 'No cash leaves for depreciation: the fit-out was paid for last year.', 2: 'That is the fall in net income. Operating cash flow adds the $10,000 back, leaving the tax saved.', 3: 'Depreciation is not a payment, but it lowers taxable profit, and the tax saved is real cash.' },
+    solution: 'Net income falls by 10,000 × (1 − 0.25) = 7,500, and operating cash flow adds the 10,000 back: cash rises by 2,500, the tax saved.',
   },
 
   {

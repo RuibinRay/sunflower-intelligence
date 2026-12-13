@@ -1,6 +1,6 @@
 // scenarios-and-sensitivity.ex.js — F07 · Scenarios and sensitivity: widgets, practice and the knowledge check (answer
 // keys live here). The explorer runs case.js's whole linked model through scenario(); every num item's `check` recomputes.
-import { scenario, SCENARIO_RESULTS as S } from './case.js?v=45';
+import { scenario, SCENARIO_RESULTS as S, dcf, MODEL as M, VALUATION as V } from './case.js?v=46';
 
 const f0 = (x) => (Math.round(x) + 0).toLocaleString('en-US');
 const r2 = (x) => x.toFixed(2);
@@ -9,6 +9,8 @@ const r2 = (x) => x.toFixed(2);
 const cansLo = scenario({ cans: 0.75 }).ratios[0], cansHi = scenario({ cans: 1.25 }).ratios[0];
 const onlLo = scenario({ online: 0.5 }).ratios[0], onlHi = scenario({ online: 1.5 }).ratios[0];
 const slow80 = scenario({ online: 0.5, cafeGrowth: 0.02, cans: 0.75, termAmount: 80000 });
+// the two-way table's centre row (WACC 11.16%) at 1.5% and 3.5% long-run growth, as the lesson's table shows them
+const gLo = Math.round(dcf(M, { ...V, terminalGrowth: 0.015 }).equity), gHi = Math.round(dcf(M, { ...V, terminalGrowth: 0.035 }).equity);
 const needBase = (() => { let lo = 60000, hi = 400000; for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (scenario({ termAmount: mid }).passes) hi = mid; else lo = mid; } return Math.round(hi); })();
 
 export const widgets = {
@@ -135,9 +137,9 @@ export const check = [
   },
   {
     id: 'f07-sc-k4', type: 'num', kind: 'numerical',
-    prompt: 'In a two-way table, Lantern’s equity value is $557,475 at an 11.16% WACC with 1.5% growth and $695,855 with 3.5% growth. How much does the two-point change in long-run growth add?',
-    answer: 138380, check: () => 695855 - 557475, unit: '$', places: 0, tol: 1,
-    solution: '695,855 − 557,475 = 138,380 dollars.',
+    prompt: `In a two-way table, Lantern’s equity value is $${f0(gLo)} at an 11.16% WACC with 1.5% growth and $${f0(gHi)} with 3.5% growth. How much does the two-point change in long-run growth add?`,
+    answer: gHi - gLo, check: () => gHi - gLo, unit: '$', places: 0, tol: 1,
+    solution: `${f0(gHi)} − ${f0(gLo)} = ${f0(gHi - gLo)} dollars.`,
   },
   {
     id: 'f07-sc-k5', type: 'mc', kind: 'conceptual',

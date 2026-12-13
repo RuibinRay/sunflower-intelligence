@@ -1,7 +1,7 @@
 // hedging-with-derivatives.js — F08 · Hedging with derivatives. Content only; exercises are in hedging-with-derivatives.ex.js.
 // Figures from case.js: COFFEE (the fictional futures and the volatility and correlation estimates), DERIVED.hedge and
 // brightcupContracts, BRIGHTCUP_COFFEE, BASIS, BOOK, BOOK_BETA and INDEX_FUTURES (Hollis's investments), QUOTES.
-import { COFFEE as K, DERIVED as D, BRIGHTCUP_COFFEE as BC, BASIS as B, BOOK, BOOK_VALUE, BOOK_BETA, BOOK_BETAS, INDEX_FUTURES as IF, QUOTES as Q, OPT as O } from './case.js?v=45';
+import { COFFEE as K, DERIVED as D, BRIGHTCUP_COFFEE as BC, BASIS as B, BOOK, BOOK_VALUE, BOOK_BETA, BOOK_BETAS, INDEX_FUTURES as IF, QUOTES as Q, OPT as O } from './case.js?v=46';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -19,7 +19,7 @@ export default {
   slug: 'hedging-with-derivatives',
   title: 'Hedging with derivatives',
   blurb: 'A hedge rarely matches the exposure perfectly. Work out how many futures contracts minimise the risk when the futures track a related price, measure what the hedge leaves behind, follow basis risk through a grower’s hedge, change a portfolio’s market exposure with index futures, and choose between futures and options.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate the minimum-variance hedge ratio and the number of futures contracts for a hedge, and the share of risk the hedge removes.',
     'Explain basis risk, and calculate the effective price a hedger locks in when the basis changes.',

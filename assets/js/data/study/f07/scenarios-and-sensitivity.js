@@ -1,7 +1,7 @@
 // scenarios-and-sensitivity.js — F07 · Scenarios and sensitivity. Content only; exercises are in
 // scenarios-and-sensitivity.ex.js. Every figure comes from case.js: scenario() runs the whole linked model (and its DCF)
 // on changed assumptions; SCENARIO_RESULTS holds the scenarios the lesson compares; MODEL and VALUATION the base case.
-import { scenario, SCENARIO_RESULTS as S, SCENARIOS, MODEL as M, VALUATION as V, dcf, FINANCE } from './case.js?v=45';
+import { scenario, SCENARIO_RESULTS as S, SCENARIOS, MODEL as M, VALUATION as V, dcf, FINANCE } from './case.js?v=46';
 
 const n = (x) => (Math.round(x) + 0).toLocaleString('en-US');
 const pc = (x, d = 1) => `${(x * 100).toFixed(d)}%`;
@@ -23,12 +23,17 @@ const [tCans, tOnline, tCafe] = TORNADO;
 const waccSwing = grid[0][2] - grid[4][2];
 const headroom80 = (b80.ratios[0] - 1.2) / 1.2;
 const rat = (x) => x.toFixed(2);
+const rat3 = (x) => x.toFixed(3);
+const ceilLoan = Math.ceil(needBase / 1000) * 1000, floorLoan = Math.floor(needBase / 1000) * 1000;
+const ceilRatio = scenario({ termAmount: ceilLoan }).ratios[0], floorRatio = scenario({ termAmount: floorLoan }).ratios[0];
+const need6 = 1.2 * M.rows[0].currentLiabsCovenant - M.rows[0].currentAssets;   // lesson 6's first-order estimate
+const e20 = dcf(M, { ...V, wacc: 0.20 }).equity;                                   // Hollis's 20%
 
 export default {
   slug: 'scenarios-and-sensitivity',
   title: 'Scenarios and sensitivity',
   blurb: 'A forecast is one possible future. Build scenarios into the model so that a lender can see what happens when growth is slower or a kitchen opens late, find the input that just meets a covenant, rank which assumptions matter most, and use the answers to choose a financing plan that survives a bad year.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Design scenarios as consistent sets of assumptions that run through the whole model, without copying the model.',
     'Calculate the value of an input that just meets a target, such as the smallest loan that keeps a covenant, with Goal Seek or a search.',
@@ -55,7 +60,7 @@ export default {
       align: ['l', 'r', 'r', 'r', 'r', 'r', 'r'],
       note: `Slow growth: ${SCENARIOS.slow.why}. Late kitchen: ${SCENARIOS.late.why}. The $75,000 loan has F05’s terms (7.5%, five years). Equity values are DCFs at the WACC.`,
     } },
-    { p: `Three things stand out. Slow growth is serious: the ratio falls to ${rat(S.slow.ratios[0])} in 2028 and ${rat(S.slow.ratios[1])} in 2029, and the line of credit is drawn to $${n(S.slow.model.rows[1].loc)} by the end of 2029. A late kitchen hardly matters, because its costs and its sales move back together. And a $15,000 larger loan nearly fixes the base case (${rat(S.loan75.ratios[0])} in 2028) but not the slow one.` },
+    { p: `Three things stand out. Slow growth is serious: the ratio falls to ${rat(S.slow.ratios[0])} in 2028 and ${rat(S.slow.ratios[1])} in 2029, and the line of credit is drawn to $${n(S.slow.model.rows[1].loc)} by the end of 2029. A late kitchen hardly matters, because its costs and its sales move back together. And a $15,000 larger loan nearly fixes the base case (${rat(S.loan75.ratios[0])} in 2028) but not the slow one, while leaving the equity value where it was, $${n(S.loan75.equity)}: the DCF values the operations, however they are financed.` },
   ],
   theory: [
     { h: 'Choosing the scenarios' },
@@ -85,7 +90,7 @@ export default {
       align: ['l', 'r', 'r', 'r', 'r', 'r'],
       note: 'The centre cell is the base case. Each point of WACC moves the value far more than half a point of growth does.',
     } },
-    { p: `The table makes the earlier argument with Hollis concrete: across reasonable WACCs and growth rates the equity value runs from $${n(grid[4][0])} to $${n(grid[0][4])}, never near his implied $${n(V.hollisPre)}. Only a much higher discount rate, his 20%, gets there.` },
+    { p: `The table makes the earlier argument with Hollis concrete: across reasonable WACCs and growth rates the equity value runs from $${n(grid[4][0])} to $${n(grid[0][4])}, never near his implied $${n(V.hollisPre)}. Only a much higher discount rate, his 20%, comes close: $${n(e20)}.` },
     { h: 'Weighting scenarios' },
     { p: 'Some analysts go one step further and weight each scenario by a probability, to give an expected value: if Ana thought the base case 60% likely, slow growth 30% and an upside 10%, the probability-weighted equity value would be the sum of each value times its weight. Expected values are useful for an investor comparing opportunities, because they put upside and downside on one scale. They are much less useful for a lender, whose concern is the downside alone, and they hide the fact that the probabilities are guesses. A covenant either holds or it does not; an average of a pass and a breach is not a meaningful number. That is why Lantern’s proposal to Coastline shows the scenarios side by side instead of averaging them, and why the stress test, which asks how bad things can get before the plan breaks, is the more useful tool for the bank.' },
     { h: 'From stress test to recommendation' },
@@ -124,10 +129,10 @@ export default {
         `Bracket the answer: $60,000 fails (2028: ${rat(base.ratios[0])}); $120,000 passes in both cases.`,
         'Halve the range: try the midpoint, keep the half in which the answer lies (the lower half if the midpoint passes, the upper if it fails), and repeat.',
         `After about sixteen halvings the range is under a dollar: $${n(needBase)} for the base case and $${n(needSlow)} under slow growth.`,
-        `Check: $${n(Math.ceil(needBase / 1000) * 1000)} gives ${rat(scenario({ termAmount: Math.ceil(needBase / 1000) * 1000 }).ratios[0])} in 2028; $${n(Math.floor(needBase / 1000) * 1000)} gives ${rat(scenario({ termAmount: Math.floor(needBase / 1000) * 1000 }).ratios[0])}.`,
+        `Check: $${n(ceilLoan)} gives ${rat3(ceilRatio)} in 2028; $${n(floorLoan)} gives ${rat3(floorRatio)}, just under 1.2.`,
       ],
       answer: `At least $${n(needBase)} in the base case, $${n(needSlow)} under slow growth.`,
-      interpretation: 'The first-order estimate in lesson 6 (about $11,000 more cash) was too low, because a bigger loan also adds to next year’s principal, a current liability, and part of it is repaid within 2028. The full model gives the right answer.' },
+      interpretation: `The first-order estimate in lesson 6 (about $${n(Math.round(need6 / 500) * 500)} more cash) was too low, because a bigger loan also adds to next year’s principal, a current liability, and part of it is repaid within 2028. The full model gives the right answer.` },
     { level: 'applied', title: 'Ana’s proposal to Coastline', fictional: true,
       setup: 'Draft the financing proposal the model supports: the loan amount and covenant terms, with the scenario evidence for each.',
       steps: [
@@ -191,11 +196,16 @@ export default {
     { what: 'Base EBITDA 2028', value: base.ebitda2028, shown: Math.round(base.ebitda2028), tol: 0.5 },
     { what: 'Bracket fails at 60k', value: scenario({ termAmount: 60000 }).passes ? 1 : 0, shown: 0 },
     { what: 'Bracket passes at 120k', value: scenario({ termAmount: 120000 }).passes && scenario({ ...SCENARIOS.slow.set, termAmount: 120000 }).passes ? 1 : 0, shown: 1 },
-    { what: 'Ceil check', value: scenario({ termAmount: Math.ceil(needBase / 1000) * 1000 }).ratios[0], shown: Math.round(scenario({ termAmount: Math.ceil(needBase / 1000) * 1000 }).ratios[0] * 100) / 100, tol: 0.005 },
-    { what: 'Floor check', value: scenario({ termAmount: Math.floor(needBase / 1000) * 1000 }).ratios[0], shown: Math.round(scenario({ termAmount: Math.floor(needBase / 1000) * 1000 }).ratios[0] * 100) / 100, tol: 0.005 },
+    { what: 'Ceil check', value: ceilRatio, shown: 1.210, tol: 0.0005 },
+    { what: 'Floor check (just under 1.2)', value: floorRatio, shown: 1.199, tol: 0.0005 },
+    { what: 'Floor fails, ceil passes', value: floorRatio < 1.2 && ceilRatio >= 1.2 ? 1 : 0, shown: 1 },
+    { what: 'Lesson 6 estimate', value: need6, shown: 11500, tol: 250 },
+    { what: 'Equity at 20%', value: e20, shown: 218570, tol: 0.5 },
+    { what: 'Equity at 20% above Hollis', value: e20 > V.hollisPre ? 1 : 0, shown: 1 },
     { what: 'Stepped covenant passes both', value: (b80.ratios[0] >= 0.9 && b80.ratios[1] >= 1.0 && b80.ratios.slice(2).every((r) => r >= 1.2) && s80.ratios[0] >= 0.9 && s80.ratios[1] >= 1.0 && s80.ratios.slice(2).every((r) => r >= 1.2)) ? 1 : 0, shown: 1 },
     { what: 'Hollis pre', value: V.hollisPre, shown: 175000 },
     { what: 'Extra loan', value: 75000 - 60000, shown: 15000 },
+    { what: 'Loan leaves equity unchanged', value: S.loan75.equity - base.equity, shown: 0, tol: 1e-6 },
     { what: 'Min cash', value: FINANCE.minCash, shown: 15000 },
   ],
 };

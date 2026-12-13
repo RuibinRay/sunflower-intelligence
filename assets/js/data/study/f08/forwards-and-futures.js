@@ -1,8 +1,8 @@
 // forwards-and-futures.js — F08 · Forwards and futures. Content only; exercises are in forwards-and-futures.ex.js. Figures
 // from case.js: EURO and DERIVED.euroBank (Coastline's six-month euro forward), COFFEE.futures and DERIVED.margin (the
 // fictional green-coffee futures contract and a week of settlement prices), DERIVED.greenEquivalent.
-import { EURO as E, COFFEE as K, DERIVED as D } from './case.js?v=45';
-import { marginAccount } from '../../../core/derivatives.js?v=45';
+import { EURO as E, COFFEE as K, DERIVED as D } from './case.js?v=46';
+import { marginAccount } from '../../../core/derivatives.js?v=46';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -21,7 +21,7 @@ export default {
   slug: 'forwards-and-futures',
   title: 'Forwards and futures',
   blurb: 'A forward fixes a price privately between two parties; a futures contract does the same on an exchange, with the gains and losses settled every day through a margin account. Fix the dollar cost of Lantern’s euro bill with a forward, follow a week of a coffee futures position through its margin account, and compare the two.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Describe a forward contract’s terms and calculate the payoff at maturity of a long and a short position.',
     'Explain how a futures contract differs from a forward: standard terms, an exchange, a clearing house and daily settlement.',

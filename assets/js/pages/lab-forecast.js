@@ -2,13 +2,13 @@
 // only what was known at the end of a year, forecast the next year's return; the page scores them against what
 // happened, lets the visitor tune them on one stretch of years, and keeps a second stretch shut until asked for.
 // Every sentence that states a result is built from the numbers on the page. Nothing is sent anywhere.
-import { initSite } from '../core/site.js?v=45';
-import { $, h } from '../core/dom.js?v=45';
-import * as F from '../core/format.js?v=45';
-import * as S from '../core/stats.js?v=45';
-import { lineChart, histogramChart, tableTwin } from '../core/charts.js?v=45';
-import { verdict } from '../core/ui.js?v=45';
-import * as L from '../core/forecast-lab.js?v=45';
+import { initSite } from '../core/site.js?v=46';
+import { $, h } from '../core/dom.js?v=46';
+import * as F from '../core/format.js?v=46';
+import * as S from '../core/stats.js?v=46';
+import { lineChart, histogramChart, tableTwin } from '../core/charts.js?v=46';
+import { verdict } from '../core/ui.js?v=46';
+import * as L from '../core/forecast-lab.js?v=46';
 
 initSite();
 

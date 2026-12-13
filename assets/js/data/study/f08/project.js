@@ -2,11 +2,11 @@
 // policy before Lantern signs its 2029 contracts. The student measures the exposures, prices a second euro forward,
 // designs a coffee hedge that mixes Kilnworth's fixed price and its cap, stress-tests 2029 EBITDA and debt-service cover,
 // and writes the policy. Every figure is computed below from case.js and checked by `verify`.
-import { COFFEE as K, EURO as E, CAP, capPerKg, DERIVED as D, ebitda2029, DEBT_SERVICE_2029 as DS } from './case.js?v=45';
-import { fxForward } from '../../../core/derivatives.js?v=45';
-import { widgets as WH } from './why-firms-hedge.ex.js?v=45';
-import { widgets as NA } from './pricing-by-no-arbitrage.ex.js?v=45';
-import { widgets as OP } from './options-payoffs.ex.js?v=45';
+import { COFFEE as K, EURO as E, CAP, capPerKg, DERIVED as D, ebitda2029, DEBT_SERVICE_2029 as DS, f07With2029Hit, COVENANT_2029 as CV } from './case.js?v=46';
+import { fxForward } from '../../../core/derivatives.js?v=46';
+import { widgets as WH } from './why-firms-hedge.ex.js?v=46';
+import { widgets as NA } from './pricing-by-no-arbitrage.ex.js?v=46';
+import { widgets as OP } from './options-payoffs.ex.js?v=46';
 
 const GRINDERS = { amount: 24_000, due: '30 June 2029', T: 0.75 };
 const euroTotal = E.amount + GRINDERS.amount, perCent = euroTotal * 0.01;
@@ -18,6 +18,10 @@ const policyBill = (p) => kgFixed * K.forwardPerKg + kgCapped * capPerKg(p);
 const billStress = policyBill(stress), billLow = policyBill(30);
 const ebitdaPolicy = D.ebitda2029 - (billStress - D.coffeeCost), dscrPolicy = ebitdaPolicy / DS;
 const capFee = kgCapped * CAP.fee;
+// the most the policy's bill can be (every capped kg at the cap plus its fee), and the end-2029 current ratio it leaves
+const billMax = kgFixed * K.forwardPerKg + kgCapped * (CAP.strike + CAP.fee);
+const ratioPolicyWorst = f07With2029Hit(billMax - D.coffeeCost).rows[1].currentRatio;
+const locEnd2028 = f07With2029Hit(0).rows[0].loc;                 // the $80,000 loan cleared the line of credit in 2028
 // cash flow at risk: the list price exceeded one year in twenty, if Kilnworth's price has the 6% quarterly SD that
 // Brightcup's analysts measured for roasted coffee (lesson 9), scaled to a year by √4, around Ana's $37.00 forecast
 const sdYear = K.sdRoasted * Math.sqrt(4), p95 = K.expected2029 * (1 + 1.645 * sdYear), p95r = Math.round(p95 * 100) / 100;
@@ -136,7 +140,7 @@ export default {
             'Shows the effect: debt-service cover in the $54 stress with and without the policy, and the cost of the cap’s fee.',
             'Names what remains (Kilnworth’s counterparty risk, coffee needs beyond 2029) and how hedges will be reported to Hollis.',
           ],
-          model: `<b>Purpose.</b> Lantern hedges to protect its 2029 debt-service cover and its plan, not to profit from price moves. <b>Coffee.</b> Each $1 a kg on Kilnworth’s price moves EBITDA by $2,400. Lantern fixes 75% of 2029’s coffee (${n(kgFixed)} kg) at $37.50 and caps the other ${n(kgCapped)} kg at $40.00 for $${n(capFee)} up front. In a stress with coffee at $54, cover would be ${r2(dscrPolicy)} with the policy against ${r2(dscrUnhedged)} without it; if coffee falls to $30, the bill is $${n(billLow)}. At the one-year-in-twenty price of $${p95r.toFixed(2)}, cover would be ${r2(dscrP95)} unhedged and ${r2(dscrP95Policy)} with the policy. <b>Euros.</b> Lantern owes €${n(euroTotal)} ($${n(perCent)} for each cent on the euro). Both bills are bought forward from Coastline: €${n(E.amount)} at $${D.euroBank.toFixed(4)} and €${n(GRINDERS.amount)} at $${quote9.toFixed(4)}, each within 0.2 cents of interest-rate parity. <b>Interest.</b> The Coastline term loan is fixed; the line of credit is to be repaid in 2029; no swap is needed. <b>Limits.</b> Only forwards with Coastline and fixed-price or capped contracts with suppliers; no futures; no hedge larger than a contracted or budgeted need; hedges for 2030 not more than 50% of the forecast need. Ana approves each hedge; Hollis is told of any above $20,000. <b>What remains.</b> Kilnworth’s ability to deliver; coffee needs after 2029; quantities above forecast. <b>Reporting.</b> Each quarter Lantern reports its hedges, their value at market prices and the exposure left, alongside the actual-versus-forecast report Coastline receives.` },
+          model: `<b>Purpose.</b> Lantern hedges to protect its 2029 debt-service cover and its plan, not to profit from price moves. <b>Coffee.</b> Each $1 a kg on Kilnworth’s price moves EBITDA by $2,400. Lantern fixes 75% of 2029’s coffee (${n(kgFixed)} kg) at $37.50 and caps the other ${n(kgCapped)} kg at $40.00 for $${n(capFee)} up front. In a stress with coffee at $54, cover would be ${r2(dscrPolicy)} with the policy against ${r2(dscrUnhedged)} without it; if coffee falls to $30, the bill is $${n(billLow)}. The bill can be no more than $${n(billMax)}, so the 2029 current ratio stays at ${r2(ratioPolicyWorst)} or more, well above the covenant’s ${CV.step.toFixed(1)} step, whatever coffee costs. At the one-year-in-twenty price of $${p95r.toFixed(2)}, cover would be ${r2(dscrP95)} unhedged and ${r2(dscrP95Policy)} with the policy. <b>Euros.</b> Lantern owes €${n(euroTotal)} ($${n(perCent)} for each cent on the euro). Both bills are bought forward from Coastline: €${n(E.amount)} at $${D.euroBank.toFixed(4)} and €${n(GRINDERS.amount)} at $${quote9.toFixed(4)}, each within 0.2 cents of interest-rate parity. <b>Interest.</b> The Coastline term loan is fixed and the line of credit was repaid in 2028; no swap is needed. <b>Limits.</b> Only forwards with Coastline and fixed-price or capped contracts with suppliers; no futures; no hedge larger than a contracted or budgeted need; hedges for 2030 not more than 50% of the forecast need. Ana approves each hedge; Hollis is told of any above $20,000. <b>What remains.</b> Kilnworth’s ability to deliver; coffee needs after 2029; quantities above forecast. <b>Reporting.</b> Each quarter Lantern reports its hedges, their value at market prices and the exposure left, alongside the actual-versus-forecast report Coastline receives.` },
       ],
     },
   ],
@@ -151,17 +155,21 @@ export default {
     return [
       ['euro exposure a cent', perCent, 620, 1e-9],
       ['unhedged EBITDA at $54', unhedged, 41975.86, 0.05],
-      ['unhedged DSCR at $54', dscrUnhedged, 1.71, 0.005],
+      ['unhedged DSCR at $54', dscrUnhedged, 1.46, 0.005],
       ['nine-month forward', F9, 1.0958, 0.00005],
       ['grinders at quote', cost9, 26335.2, 0.05],
       ['policy bill at $54', billStress, 92220, 1e-9],
       ['policy bill at $30', billLow, 86220, 1e-9],
       ['policy EBITDA at $54', ebitdaPolicy, 79355.86, 0.05],
-      ['policy DSCR at $54', dscrPolicy, 3.23, 0.005],
+      ['policy DSCR at $54', dscrPolicy, 2.75, 0.005],
+      ['policy bill at most', billMax, 92220, 1e-9],
+      ['2029 current ratio at the policy’s worst', ratioPolicyWorst, 1.67, 0.005],
+      ['line of credit at end-2028', locEnd2028, 0, 0.5],
+      ['2029 debt service on the $80,000 loan', DS, 28845, 0.5],
       ['cap fee', capFee, 720, 1e-9],
       ['one-in-twenty list price', p95, 44.3038, 1e-9],
-      ['unhedged DSCR at the one-in-twenty price', dscrP95, 2.65, 0.005],
-      ['policy DSCR at the one-in-twenty price', dscrP95Policy, 3.23, 0.005],
+      ['unhedged DSCR at the one-in-twenty price', dscrP95, 2.26, 0.005],
+      ['policy DSCR at the one-in-twenty price', dscrP95Policy, 2.75, 0.005],
       ['green coffee behind 2,400 kg roasted', D.greenEquivalent, 2857, 0.5],
     ];
   },

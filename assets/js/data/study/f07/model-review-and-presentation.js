@@ -1,7 +1,7 @@
 // model-review-and-presentation.js — F07 · Model review and presentation. Content only; exercises are in
 // model-review-and-presentation.ex.js. Every figure comes from case.js: MODEL (the linked forecast and its checks),
 // DCF, SCENARIO_RESULTS and HISTORY. Spreadsheet-error research is cited in `references`.
-import { MODEL as M, OPENING as O, DCF as D, SCENARIO_RESULTS as S, HISTORY, DERIVED, scenario } from './case.js?v=45';
+import { MODEL as M, OPENING as O, DCF as D, SCENARIO_RESULTS as S, HISTORY, DERIVED, scenario, forecast, ASSUME } from './case.js?v=46';
 
 const n = (x) => (Math.round(x) + 0).toLocaleString('en-US');
 const pc = (x, d = 1) => `${(x * 100).toFixed(d)}%`;
@@ -15,12 +15,18 @@ const b80 = scenario({ termAmount: 80000 }), s80 = scenario({ online: 0.5, cafeG
 const dscr = (rows) => rows.map((x) => x.ebitda / (x.interest + x.debtPrincipal));
 const Y = M.years.map((y) => `${y}E`);
 const zero = (arr) => arr.every((v) => Math.abs(v) < 0.005);
+// the zero-growth test: the established lines' growth rates set to zero; the new activities keep their own schedules
+const A0 = structuredClone(ASSUME);
+for (const k of ['cafes', 'online', 'catering']) A0[k].growth = A0[k].growth.map(() => 0);
+const F0 = forecast(A0);
+const established0 = F0.revenue.map((r, t) => r - F0.kitchen[t] - F0.coldBrew[t] - F0.training[t]);
+const firstTax = R.findIndex((r) => r.tax > 0);                       // 2029: the 2028 loss is carried forward
 
 export default {
   slug: 'model-review-and-presentation',
   title: 'Model review and presentation',
   blurb: 'A model is only useful if someone else can trust it and understand what it says. Review Lantern’s model the way a lender’s analyst would, with integrity checks, formula consistency and reasonableness tests, find errors from their symptoms, and present the result on one page that leads with the answer.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Apply a review checklist to a financial model: structure, integrity checks, formula consistency, reasonableness and documentation.',
     'Diagnose common model errors from their symptoms in the check rows.',
@@ -78,13 +84,13 @@ export default {
       align: ['l', 'r', 'r', 'r', 'r', 'r', 'r'],
       note: 'Receivables days rise from 25 to about 32 because Cold Brew’s grocers pay in 60 days; the blended figure moves with the mix, as it should. 2027’s capital spending ($78,000) includes the $24,000 brewer bought on the supplier’s plan, whose depreciation is in the $19,800.',
     } },
-    { p: `The reviewer’s notes on Lantern would read something like this. Revenue growth of ${pc(F.revenue[0] / H7.revenue - 1, 0)} in 2028 is explained by three new activities, then slows sensibly. Gross margin is stable because each line keeps its cost share. The EBITDA margin’s dip and recovery is explained by Cold Brew’s launch. Capital spending is below depreciation from 2029 to 2031 (${Math.min(...capexDep.slice(1, 4)).toFixed(2)} to ${Math.max(...capexDep.slice(1, 4)).toFixed(2)} times): defensible because the 2028 investment is new and will not need replacing for years, but worth a sentence in the notes, and it explains why the 2032 refit is large. No measure moves without a reason.` },
+    { p: `The reviewer’s notes on Lantern would read something like this. Revenue growth of ${pc(F.revenue[0] / H7.revenue - 1, 0)} in 2028 is explained by three new sources (the second kitchen, Cold Brew and a full year of the cafés), then slows sensibly. Gross margin is stable because each line keeps its cost share. The EBITDA margin’s dip in 2028 is explained by Cold Brew’s launch costs and the new operations manager’s salary, and its recovery by Cold Brew and the second kitchen reaching full volume. Capital spending is below depreciation from 2029 to 2031 (${Math.min(...capexDep.slice(1, 4)).toFixed(2)} to ${Math.max(...capexDep.slice(1, 4)).toFixed(2)} times): defensible because the 2028 investment is new and will not need replacing for years, but worth a sentence in the notes, and it explains why the 2032 refit is large. No measure moves without a reason.` },
     { h: 'Reading errors from their symptoms' },
     { p: 'When a check row is not zero, its pattern points to the cause. A difference equal to one item that appears in one year and then stays the same in every later year suggests a one-off item is missing from one statement. A difference that grows by a similar amount each year suggests a recurring flow is mishandled, and a cumulative pattern (the difference equals the running total of something) points straight at it: if the balance check equals minus the running total of dividends, dividends were paid in cash but never deducted from retained earnings. A difference of twice an item suggests a sign error. A reviewer forms a hypothesis from the pattern, then checks the formula, which is far faster than reading every cell.' },
     { callout: 'note', title: 'Formula consistency at a glance', html: 'Excel’s Show Formulas view, or a row of formulas compared with the row’s first forecast cell, reveals a different formula in a row in seconds. Many reviewers also colour-test: copy the model, delete every input, and see which cells still show numbers. Any that do were typed in.' },
     { h: 'Testing with extreme inputs' },
-    { p: 'A quick way to find logic errors is to give the model inputs whose answer is obvious and see whether it agrees. Set every growth rate to zero: revenue should stay flat at its base, and nothing should jump. Set the term loan to zero: the line of credit should carry the strain, and if it cannot, the funding gap row should say so rather than the cash going negative. Set the tax rate to zero: tax should vanish and, in the first forecast year, net income should rise by exactly the tax it no longer pays (later years also move through interest and dividends). Set the interest rate to zero: interest should disappear without anything else changing except profit, tax and cash. Each test takes seconds, and a model that gives a surprising answer to an obvious question has a broken formula somewhere in the chain the test exercised.' },
-    { p: 'The scenario explorer in the previous lesson is also a test harness: pushing each slider to its limits and watching for impossible results (negative inventory, a line of credit above its limit, a current ratio that rises when sales fall) is part of reviewing the logic, not only the numbers.' },
+    { p: `A quick way to find logic errors is to give the model inputs whose answer is obvious and see whether it agrees. Set every growth rate to zero: the established lines (the cafés, online and catering) should stay flat at their base, $${n(established0[0])} in every year, and revenue should then move only by what the new activities’ own schedules add. In Lantern’s model it still rises, from $${n(F0.revenue[0])} in 2028 to $${n(F0.revenue[4])} in 2032, because the second kitchen, Cold Brew and the workshops are planned volume by volume, not grown at a rate. A reviewer checks that the rise is exactly those schedules and that nothing else jumps. Set the term loan to zero: the line of credit should carry the strain, and if it cannot, the funding gap row should say so rather than the cash going negative. Set the tax rate to zero: tax should vanish and, in the first year Lantern pays tax (${M.years[firstTax]}, once the 2028 loss carried forward is used), net income should rise by exactly that year’s tax, $${n(R[firstTax].tax)}; 2028 should not change at all, and later years also move through interest and dividends. Set the interest rate to zero: interest should disappear without anything else changing except profit, tax and cash. Each test takes seconds, and a model that gives a surprising answer to an obvious question has a broken formula somewhere in the chain the test exercised.` },
+    { p: 'The scenario explorer in the previous lesson is also a test harness: pushing each slider to its limits and watching for impossible results (negative inventory, a line of credit above its limit, a balance check that is not zero) is part of reviewing the logic, not only the numbers.' },
     { h: 'Comparing the model with what happens' },
     { p: 'Once the year starts, the model has a new job. Each quarter Ana types the actual results into the history columns and compares them with the forecast, line by line. The differences are variances: revenue lines ahead or behind, costs over or under, working capital days drifting. Large or persistent variances are evidence about the assumptions, and the forecast for the remaining years should be updated with what they teach, not left as it was in February. Lenders often require exactly this: a quarterly comparison of actual results with the forecast that supported the loan, with an explanation of any large differences.' },
     { h: 'Presenting the model' },
@@ -135,7 +141,7 @@ export default {
       setup: 'Write the headline and the evidence of Lantern’s summary from the model, in the order a credit committee reads them.',
       steps: [
         'Headline: “Lantern requests an $80,000 five-year term loan at 7.5%, with a current-ratio covenant of 0.9 (2028), 1.0 (2029) and 1.2 from 2030.”',
-        `Base case: revenue $${n(F.revenue[0])} in 2028, rising to $${n(F.revenue[4])} by 2032; EBITDA margin ${pc(F.ebitdaMargin[0])} in 2028 (the Cold Brew launch) recovering to ${pc(F.ebitdaMargin[4])}; current ratio ${b80.ratios.map((x) => x.toFixed(2)).join(', ')}.`,
+        `Base case: revenue $${n(F.revenue[0])} in 2028, rising to $${n(F.revenue[4])} by 2032; EBITDA margin ${pc(F.ebitdaMargin[0])} in 2028 (Cold Brew’s launch and the new operations manager) recovering to ${pc(F.ebitdaMargin[4])}; current ratio ${b80.ratios.map((x) => x.toFixed(2)).join(', ')}.`,
         `Downside (slower growth across the lines): current ratio ${s80.ratios.slice(0, 2).map((x) => x.toFixed(2)).join(' and ')} in 2028–2029, inside the stepped covenant; line of credit repaid by 2030.`,
         'Checks and simplifications: balances and ties in every year; annual model, quarterly cash forecast for 2028 to follow; assumptions and sources on page 2.',
       ],
@@ -198,5 +204,14 @@ export default {
     ...b80.ratios.map((x, t) => ({ what: `b80 ${t}`, value: x, shown: Math.round(x * 100) / 100, tol: 0.005 })),
     ...s80.ratios.slice(0, 2).map((x, t) => ({ what: `s80 ${t}`, value: x, shown: Math.round(x * 100) / 100, tol: 0.005 })),
     { what: 'DSO 2027', value: 10698 / 154360 * 365, shown: 25.3, tol: 0.05 },
+    { what: 'Zero growth: established lines flat', value: Math.max(...established0) - Math.min(...established0), shown: 0, tol: 0.005 },
+    { what: 'Zero growth: established lines', value: established0[0], shown: 589060, tol: 0.5 },
+    { what: 'Zero-growth revenue 2028', value: F0.revenue[0], shown: 813274, tol: 0.5 },
+    { what: 'Zero-growth revenue 2032', value: F0.revenue[4], shown: 1002438, tol: 0.5 },
+    { what: 'Zero-growth revenue rises', value: F0.revenue[4] > F0.revenue[0] ? 1 : 0, shown: 1 },
+    { what: 'No tax in 2028', value: R[0].tax, shown: 0, tol: 0.005 },
+    { what: 'First tax year', value: M.years[firstTax], shown: 2029 },
+    { what: 'Tax 2029', value: R[firstTax].tax, shown: 4519, tol: 0.5 },
+    { what: 'Ops manager in 2028 opex', value: ASSUME.opsManager, shown: 44000 },
   ],
 };

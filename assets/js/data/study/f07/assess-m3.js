@@ -1,7 +1,7 @@
 // assess-m3.js — F07 module 3 test: Valuation and review (dcf-model, scenarios-and-sensitivity,
 // model-review-and-presentation). No hints; full solutions shown on review. Tidewater Kayaks and its figures are
 // fictional and introduced here; the Lantern items ask new questions of case.js's model and scenarios.
-import { SCENARIO_RESULTS as S, MODEL as M } from './case.js?v=45';
+import { SCENARIO_RESULTS as S, MODEL as M } from './case.js?v=46';
 
 const TW = { ebit: 60000, tax: 0.25, dep: 14000, capex: 22000, dNwc: 3000 };
 const twFcff = TW.ebit * (1 - TW.tax) + TW.dep - TW.capex - TW.dNwc;
@@ -48,10 +48,10 @@ export const items = [
   },
   {
     id: 'f07-m3-14', lesson: 'scenarios-and-sensitivity', type: 'num', kind: 'numerical',
-    prompt: 'A hotel’s modeller searches for the smallest equity injection that keeps cash above its minimum at every year end. $200,000 fails and $400,000 passes. She then finds that $300,000 passes and $250,000 fails. Halving the range, which amount should she try next ($)?',
-    answer: 275000, check: () => (250000 + 300000) / 2, unit: '$', places: 0, tol: 1,
-    wrong: [{ value: 350000, say: '$300,000 already passes, so the answer lies below it: between the last failure ($250,000) and the last pass ($300,000).' }, { value: 225000, say: '$250,000 fails, so the answer lies above it.' }],
-    solution: 'The answer lies between the highest failure (250,000) and the lowest pass (300,000): try (250,000 + 300,000) ÷ 2 = 275,000 dollars. Each try halves the range.',
+    prompt: 'A hotel’s modeller searches for the smallest equity injection that keeps cash above its minimum at every year end. $200,000 fails and $400,000 passes. Halving the range each time, how many more tries does she need before the range between the highest failure and the lowest pass is under $1,000?',
+    answer: 8, check: () => Math.ceil(Math.log2(200000 / 1000)), unit: '', places: 0, tol: 0,
+    wrong: [{ value: 200, say: 'That is stepping through the range $1,000 at a time. Halving shrinks it far faster: 200,000 ÷ 2 ÷ 2 …' }, { value: 7, say: 'After seven halvings the range is 200,000 ÷ 128 = 1,563, still over $1,000.' }],
+    solution: 'Each try halves the $200,000 range: after n tries it is 200,000 ÷ 2ⁿ. 2⁷ = 128 leaves 1,563; 2⁸ = 256 leaves 781. Eight tries.',
   },
   {
     id: 'f07-m3-7', lesson: 'scenarios-and-sensitivity', type: 'multi', kind: 'conceptual',
@@ -81,7 +81,7 @@ export const items = [
     options: ['Something besides the growth inputs drives 2030 revenue: find it', 'The model is working correctly, because inflation always raises revenue whatever the growth inputs say', 'The growth inputs need to be set to a negative value instead', 'Nothing, because extreme-input tests are not meaningful'],
     answer: 0,
     feedback: { 1: 'A forecast with no growth should be flat unless another input says otherwise; find which one.', 2: 'Negative growth would hide the problem, not explain it.', 3: 'Obvious inputs with obvious answers are exactly how logic errors surface.' },
-    solution: 'With growth at zero, revenue should be flat. A rise means a typed number, a wrong reference or an input you did not know about: trace the 2030 cell.',
+    solution: 'With growth at zero, revenue should be flat unless another input drives it, such as a new line planned volume by volume. Trace the 2030 cell: a driver you can name is fine; a typed number or a wrong reference is an error.',
   },  {
     id: 'f07-m3-16', lesson: 'model-review-and-presentation', type: 'mc', kind: 'applied',
     prompt: 'After an edit to Lantern’s model, the balance check (assets − liabilities − equity) reads as in the table. What is the most likely error?',
@@ -93,10 +93,10 @@ export const items = [
   },
   {
     id: 'f07-m3-17', lesson: 'model-review-and-presentation', type: 'mc', kind: 'applied',
-    prompt: 'Ana’s draft summary for Coastline opens with Lantern’s history since 2026, then lists every assumption, then the base case, and states the loan request in its last paragraph. What should a reviewer ask her to change first?',
-    options: ['Lead with the request and its terms, then the evidence, then the risks', 'Add a chart for every assumption so that nothing is left out of it', 'Drop the downside case so that the summary fits on one page', 'Nothing: a credit committee reads every page in order anyway'],
+    prompt: 'Ana’s draft for Coastline has one chart with revenue, every cost line, EBITDA, cash and the current ratio for five years on the same axes, drawn from figures she typed in from the model. What should a reviewer ask her to change?',
+    options: ['One point per chart, such as the current ratio against the covenant, linked to the model', 'A larger chart with every line in its own colour, so that nothing at all is left out of it', 'A table of every figure instead, because credit committees prefer not to read charts', 'Nothing, provided the typed figures match the model on the day that she sends it'],
     answer: 0,
-    feedback: { 1: 'One message per chart; a chart for everything buries the answer.', 2: 'The downside is what a lender most needs to see.', 3: 'Decision-makers read the first lines; the answer belongs there.' },
-    solution: 'A summary answers the reader’s question first (the loan and covenant asked for), then gives the evidence from the base case, then the downside and risks; history and assumptions support it later.',
+    feedback: { 1: 'Colour does not fix a chart with ten messages; the reader still cannot see the one that matters.', 2: 'A chart of the covenant against its limit makes the point faster than any table.', 3: 'Typed figures stop matching as soon as the model changes; link them.' },
+    solution: 'Each chart should make one point: for Coastline, the current ratio against the covenant line by scenario, and cash by year. Drawn from a dashboard linked to the model, the summary can never disagree with it.',
   },
 ];

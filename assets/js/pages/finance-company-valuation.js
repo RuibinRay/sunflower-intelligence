@@ -1,6 +1,6 @@
 // finance-company-valuation.js — the Company Valuation Studio page: site chrome, then the studio.
-import { initSite } from '../core/site.js?v=45';
-import { $ } from '../core/dom.js?v=45';
-import { initStudio } from '../valuation/studio.js?v=45';
+import { initSite } from '../core/site.js?v=46';
+import { $ } from '../core/dom.js?v=46';
+import { initStudio } from '../valuation/studio.js?v=46';
 initSite();
 initStudio($('#cv-root'));

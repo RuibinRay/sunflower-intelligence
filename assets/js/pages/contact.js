@@ -1,6 +1,6 @@
 // contact.js — the letter: composes an email in the visitor's own mail app. Nothing is sent from the page.
-import { initSite } from '../core/site.js?v=45';
-import { $, copyText } from '../core/dom.js?v=45';
+import { initSite } from '../core/site.js?v=46';
+import { $, copyText } from '../core/dom.js?v=46';
 
 initSite();
 

@@ -1,7 +1,7 @@
 // debt-schedules.js — F07 · Debt schedules. Content only; exercises are in debt-schedules.ex.js. Every figure comes from
 // case.js: OPENING (F03's balance sheet), TERM_LOAN (F05's $60,000 Coastline loan), MODEL.loans (each loan's year),
 // FINANCE (the line of credit's limit and rate, the minimum cash balance), MODEL.rows (the linked forecast).
-import { OPENING as O, TERM_LOAN as T, FINANCE as FIN, MODEL as M, YEARS } from './case.js?v=45';
+import { OPENING as O, TERM_LOAN as T, FINANCE as FIN, MODEL as M, YEARS } from './case.js?v=46';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -14,7 +14,7 @@ export default {
   slug: 'debt-schedules',
   title: 'Debt schedules',
   blurb: 'Every loan has its own timetable of interest and repayments, and a line of credit fills whatever gap is left. Build Lantern’s debt schedule loan by loan, let the line of credit balance the cash, keep the model free of circular references, and measure whether the business can carry its debt.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Build a debt schedule for each loan: opening balance, drawings, repayments, closing balance and interest for each year.',
     'Calculate the interest and principal of an amortising loan for part of a year from its payment schedule.',

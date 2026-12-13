@@ -1,7 +1,7 @@
 // swaps.js — F08 · Swaps. Content only; exercises are in swaps.ex.js. Figures from case.js: SWAP (Brightcup's $200 million
 // floating-rate loan and the fictional zero curves now and a year later), DERIVED.df, swapRate, dfLater, swapValueLater.
-import { SWAP as W, DERIVED as D } from './case.js?v=45';
-import { swapRate, swapValue } from '../../../core/derivatives.js?v=45';
+import { SWAP as W, DERIVED as D } from './case.js?v=46';
+import { swapRate, swapValue } from '../../../core/derivatives.js?v=46';
 
 const m = (x, d = 2) => (x / 1e6).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const $ = (x) => Math.round(x).toLocaleString('en-US');
@@ -17,7 +17,7 @@ export default {
   slug: 'swaps',
   title: 'Swaps',
   blurb: 'A swap exchanges one stream of payments for another: most often a floating interest rate for a fixed one. Follow Brightcup Coffee as it fixes the rate on $200 million of floating-rate debt, work out the fixed rate that makes a new swap fair from the yield curve, and value the swap a year later when rates have risen.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Describe a plain-vanilla interest-rate swap and calculate the net payment on each date from the fixed and floating rates.',
     'Explain how a swap changes a borrower’s floating-rate debt into fixed-rate debt, and calculate the all-in fixed rate.',

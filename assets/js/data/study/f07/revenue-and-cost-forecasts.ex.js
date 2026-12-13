@@ -1,7 +1,7 @@
 // revenue-and-cost-forecasts.ex.js — F07 · Revenue and cost forecasts: widgets, practice and the knowledge check
 // (answer keys live here). The sheet rebuilds case.js's FORECAST with formulas (tests/f07.test.mjs checks they agree).
 // Every num item's `check` recomputes its answer.
-import { HISTORY, ASSUME as A, FORECAST as F, DERIVED } from './case.js?v=45';
+import { HISTORY, ASSUME as A, FORECAST as F, DERIVED } from './case.js?v=46';
 
 const H7 = HISTORY[2027];
 const $ = (x) => Math.round(x).toLocaleString('en-US');
@@ -166,7 +166,7 @@ export const independent = [
     id: 'f07-rc-i4', type: 'mc', kind: 'conceptual',
     prompt: 'A model forecasts every operating cost, including rent and salaries, as a fixed percentage of revenue. What does that do to the forecast?',
     options: [
-      'Margins stay flat whatever revenue does, hiding the operating leverage of fixed costs.',
+      'Margins stay flat whatever revenue does, hiding the operating leverage of the fixed costs.',
       'Costs grow faster than revenue every year, so the margin shrinks steadily over the forecast.',
       'Nothing changes: a share of revenue and a fixed amount give the same answer every year.',
       'The model becomes circular, because the costs and the revenue then depend on each other.',
@@ -188,7 +188,7 @@ export const check = [
     id: 'f07-rc-k1', type: 'mc', kind: 'conceptual',
     prompt: 'Why does Ana forecast training revenue as workshops × participants × fee rather than as a growth rate on 2027?',
     options: [
-      'She sets workshops and fees, so each can be tested: clearer than one rate.',
+      'She sets workshops and fees, so each can be tested separately: clearer than one rate.',
       'Because a growth rate for any revenue line cannot exceed 25% in a lender’s model.',
       'Because training revenue is not recorded separately in Lantern’s accounts for 2027.',
       'Because price times volume always gives a lower, and therefore more prudent, forecast.',

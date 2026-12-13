@@ -6,12 +6,12 @@
 //     choose: true (let the student pick which needs to use), raw: true (offer clustering without standardising),
 //     spend: [per respondent] (adds spend per head and share of spend), seed: 1888,
 //     noun: ['variable', 'variables'] (what the columns are called when they aren't all needs; default need/needs), note }
-import { h, s, onResize } from '../../core/dom.js?v=45';
-import { xl } from '../xl.js?v=45';
-import { frame, lin, niceTicks, axisX, axisY, tableTwin } from '../../core/charts.js?v=45';
-import { standardise, kmeans, silhouette } from '../../core/classify.js?v=45';
-import { pca } from '../../core/ml.js?v=45';
-import { segmented } from '../dist-draw.js?v=45';
+import { h, s, onResize } from '../../core/dom.js?v=46';
+import { xl } from '../xl.js?v=46';
+import { frame, lin, niceTicks, axisX, axisY, tableTwin } from '../../core/charts.js?v=46';
+import { standardise, kmeans, silhouette } from '../../core/classify.js?v=46';
+import { pca } from '../../core/ml.js?v=46';
+import { segmented } from '../dist-draw.js?v=46';
 
 const LETTERS = 'ABCDEFGH';
 const fmt = (v, d = 0) => (Number.isFinite(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—');

@@ -1,9 +1,9 @@
 // black-scholes-and-greeks.js — F08 · Black–Scholes–Merton and the Greeks. Content only; exercises are in
 // black-scholes-and-greeks.ex.js. Figures from case.js: OPT (Brightcup at $42.00, 30% volatility, six months, continuous
 // rate ln 1.045) and bs (core/fin.js's Black–Scholes with the case's inputs); impliedVol from core/fin.js.
-import { OPT as O, bs, QUOTES as Q } from './case.js?v=45';
-import { impliedVol } from '../../../core/fin.js?v=45';
-import { binomial } from '../../../core/derivatives.js?v=45';
+import { OPT as O, bs, QUOTES as Q } from './case.js?v=46';
+import { impliedVol } from '../../../core/fin.js?v=46';
+import { binomial } from '../../../core/derivatives.js?v=46';
 
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const $ = (x) => Math.round(x).toLocaleString('en-US');
@@ -24,7 +24,7 @@ export default {
   slug: 'black-scholes-and-greeks',
   title: 'Black–Scholes–Merton and the Greeks',
   blurb: 'As a binomial tree’s steps shrink, its price becomes a formula: Black–Scholes–Merton. Price Brightcup’s options with it, read what each term means, measure how the price responds to the share, time, volatility and interest rates (the Greeks), hedge a written option with delta, and find the volatility the market’s price implies.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate European call and put prices with the Black–Scholes–Merton formula, and interpret N(d₁) and N(d₂).',
     'State the model’s assumptions and explain which matter most in practice.',

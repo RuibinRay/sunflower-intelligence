@@ -1,6 +1,6 @@
 // classify.js — logistic regression (with odds ratios and diagnostics) and k-means clustering.
-import { normCdf, normQuantile, invert, mean, sd } from './stats.js?v=45';
-import { mulberry32 } from './rng.js?v=45';
+import { normCdf, normQuantile, invert, mean, sd } from './stats.js?v=46';
+import { mulberry32 } from './rng.js?v=46';
 
 // ================================================================ logistic regression
 /**

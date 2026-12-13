@@ -2,9 +2,9 @@
 // value-at-risk-and-stress-tests.ex.js. Figures from case.js: BOOK, BOOK_VALUE and BOOK_RETURNS (Hollis Avery's
 // $500,000 of investments, with F06's SIMULATED monthly returns, January 2013 – December 2027), VAR (core/risk.js:
 // historical and normal VaR and expected shortfall, a rolling backtest and Kupiec's test), QUOTES and INDEX_FUTURES.
-import { BOOK, BOOK_VALUE as V, BOOK_RETURNS as R, BOOK_MONTHS as M, VAR, OPT as O, INDEX_FUTURES as IF, QUOTES as Q } from './case.js?v=45';
-import { historical, parametric, christoffersen } from '../../../core/risk.js?v=45';
-import { mean, sd } from '../../../core/stats.js?v=45';
+import { BOOK, BOOK_VALUE as V, BOOK_RETURNS as R, BOOK_MONTHS as M, VAR, OPT as O, INDEX_FUTURES as IF, QUOTES as Q } from './case.js?v=46';
+import { historical, parametric, christoffersen } from '../../../core/risk.js?v=46';
+import { mean, sd } from '../../../core/stats.js?v=46';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const pc = (x, d = 2) => `${(x * 100).toFixed(d)}%`;
@@ -24,7 +24,7 @@ export default {
   slug: 'value-at-risk-and-stress-tests',
   title: 'Value at Risk and stress tests',
   blurb: 'How much could still be lost? Measure the risk in Hollis Avery’s investments (before his hedges) with Value at Risk and expected shortfall, by history and by the normal distribution, test whether the measure would have worked, and ask what the numbers miss with stress tests.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Define Value at Risk and expected shortfall, and calculate them from historical returns and from a normal distribution.',
     'Explain how the confidence level and horizon change VaR, and the square-root-of-time rule.',

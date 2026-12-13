@@ -4,10 +4,10 @@
 // (the opening build-up in time order). Tidemark Ferry Kiosk and its residuals are fictional. Transformations and
 // influence are the next lesson's; the conditions were named in inference-for-coefficients. Every figure printed is
 // recomputed in `checks`.
-import { column } from './case.js?v=45';
-import * as R from '../../../core/regression.js?v=45';
-import { mean, sd } from '../../../core/stats.js?v=45';
-import { pearson } from '../../../core/correlation.js?v=45';
+import { column } from './case.js?v=46';
+import * as R from '../../../core/regression.js?v=46';
+import { mean, sd } from '../../../core/stats.js?v=46';
+import { pearson } from '../../../core/correlation.js?v=46';
 
 // ---------------------------------------------------------------- Harbourside footfall on the weather and calendar
 const H = { cafe: 'Harbourside' }, M = { cafe: 'Millbrook' };

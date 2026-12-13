@@ -181,7 +181,7 @@ const ALL = [
     related: [{ plate: 'stocks' }, { plate: 'bonds' }, { tool: 'finance/stocks/', label: 'Stock analysis' }, { tool: 'finance/markets/', label: 'Bonds and options' }],
   }),
   C({
-    id: 'f07', school: 'finance', code: 'F07', level: 'advanced', status: 'in-progress', requires: ['f02', 'f05'], recommends: ['f03', 'b03'],
+    id: 'f07', school: 'finance', code: 'F07', level: 'advanced', status: 'reviewed', requires: ['f02', 'f05'], recommends: ['f03', 'b03'],
     title: 'Financial Modelling',
     blurb: 'Build, check and use a three-statement model: history set up from the accounts, forecasts from drivers, working capital, capital spending and debt schedules, a balance sheet that balances, a DCF valuation, scenarios and a model another person can trust.',
     topics: ['Spreadsheet modelling principles: inputs, formulas, colour conventions', 'Setting up the history: condensing, normalising and drivers', 'Reading an annual report (Form 10-K) for a model', 'Revenue forecasting', 'Expense forecasting', 'Working capital schedules', 'Capital spending and depreciation schedules', 'Debt schedules', 'Three-statement models', 'DCF valuation models', 'Scenario modelling', 'Sensitivity analysis', 'Financial dashboards', 'Model validation and error checking'],
@@ -199,11 +199,11 @@ const ALL = [
       { n: 2, title: 'The three statements', lessons: ['working-capital-and-capex', 'debt-schedules', 'linking-the-statements'] },
       { n: 3, title: 'Valuation and review', lessons: ['dcf-model', 'scenarios-and-sensitivity', 'model-review-and-presentation'] },
     ],
-    project: { title: 'Lantern’s five-year model for Coastline Bank', blurb: 'Build the model Coastline asks for before lending Lantern $60,000: five years of linked statements from the 2026–2027 accounts, the second kitchen and Cold Brew, the loan and its covenant, a valuation, and the scenarios a credit committee will ask about.' },
+    project: { title: 'Lantern’s five-year model for Coastline Bank', blurb: 'Run Coastline Bank’s own cautious case through Lantern’s five-year model before it lends: check the history and the run rate, set the committee case in the forecast, test the $60,000 and $80,000 loans against the covenant and find the smallest loan that passes, compare the value with the base case, and write the credit committee a one-page recommendation.' },
     related: [{ tool: 'finance/valuation/', label: 'Valuation' }, { tool: 'finance/company-valuation/', label: 'Company Valuation Studio' }, { tool: 'finance/company-intelligence/', label: 'Company Intelligence' }],
   }),
   C({
-    id: 'f08', school: 'finance', code: 'F08', level: 'advanced', status: 'in-progress', requires: ['f05', 'f06'], recommends: ['f04', 'f07'],
+    id: 'f08', school: 'finance', code: 'F08', level: 'advanced', status: 'reviewed', requires: ['f05', 'f06'], recommends: ['f04', 'f07'],
     title: 'Derivatives and Risk Management',
     blurb: 'Forwards, futures, swaps and options: how they are priced by no arbitrage, and how a business or a portfolio uses them to hedge and to measure risk.',
     topics: ['Why firms manage risk', 'Forwards and futures: payoffs, margin and marking to market', 'Pricing forwards by no arbitrage: cost of carry', 'Interest-rate and currency swaps', 'Options: calls, puts, payoffs and profits', 'Put–call parity', 'Binomial option pricing', 'Black–Scholes–Merton and the Greeks', 'Hedging with futures and options: hedge ratios and basis risk', 'Margin, leverage and short selling', 'Value at Risk and expected shortfall', 'Stress testing and backtesting'],

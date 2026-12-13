@@ -2,7 +2,7 @@
 // Lantern's figures come from case.js (HISTORY from F02/F03, ASSUME from F05 and Ana's estimates). The faulty model in
 // the challenging example is invented for teaching and labelled. Real-world claims (the ICAEW Financial Modelling
 // Code, the FAST Standard's four letters, Excel's reference behaviour) are cited in `references`.
-import { HISTORY, ASSUME } from './case.js?v=45';
+import { HISTORY, ASSUME } from './case.js?v=46';
 
 const H = HISTORY[2027];
 const g = ASSUME.online.growth;
@@ -13,7 +13,7 @@ export default {
   slug: 'modelling-principles',
   title: 'Modelling principles',
   blurb: 'A financial model is a machine for answering one question about the future, and someone else has to trust its answers. Learn how to lay out inputs, calculations and outputs, build the timeline, write one formula per row, and follow the conventions that let a lender check your work.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain what a financial model is, and define the decision and the outputs it must serve before building anything.',
     'Design a model with inputs, calculations and outputs kept apart, and each assumption in one labelled cell.',
@@ -28,7 +28,7 @@ export default {
   ],
   case: 'lantern',
   concept: [
-    { case: `It is February 2028. Lantern Coffee Co. has two years of accounts behind it, revenue of $${H.revenue.toLocaleString('en-US')} in 2027, and three things starting this spring: a second kitchen on 1 April, the canned Cold Brew, and a new $60,000 term loan from Coastline Bank to pay for the kitchen. Coastline’s credit officer has one more request before the loan is signed. She wants a five-year forecast, 2028 to 2032, showing that Lantern can make the monthly payments and keep its current ratio at 1.2 or more, the condition written into the loan. Ana has a spreadsheet of the 2027 figures and a head full of plans. This course turns them into a model the bank can rely on.` },
+    { case: `It is February 2028. Lantern Coffee Co. has two years of accounts behind it, revenue of $${H.revenue.toLocaleString('en-US')} in 2027, and three things starting this spring: a second kitchen on 1 April, the canned Cold Brew, and a new $60,000 term loan from Coastline Bank to help pay for the kitchen. Coastline’s credit officer has one more request before the loan is signed. She wants a five-year forecast, 2028 to 2032, showing that Lantern can make the monthly payments and keep its current ratio at 1.2 or more, the condition written into the loan. Ana has a spreadsheet of the 2027 figures and a head full of plans. This course turns them into a model the bank can rely on.` },
     { p: 'This first lesson is about how a model is built, before any forecasting. A model that gives the right answer once but cannot be checked, changed or explained is of little use to Coastline, because the credit officer’s job is to ask “what if?” and see what happens.' },
     { h: 'What a financial model is' },
     { p: 'A <g>financial model</g> is a set of linked calculations that represents a business’s finances and answers questions about its future. Its parts are assumptions about the future (how fast sales grow, what things cost, what the loan’s interest rate is), the arithmetic that turns those assumptions into forecast statements, and the results someone will act on. A <g>three-statement model</g>, the kind this course builds, forecasts the income statement, the balance sheet and the cash flow statement together, linked so that a change in one assumption flows through all three.' },
@@ -130,7 +130,7 @@ export default {
     { level: 'applied', title: 'Designing the model Coastline asked for', fictional: false,
       setup: 'Coastline wants to know whether Lantern can pay the $60,000 loan and keep its current ratio at 1.2 or more at every year end from 2028 to 2032. Plan the model before building it: the outputs, the calculations they need, the inputs, and the timeline.',
       steps: [
-        'Outputs, from the question: the loan’s balance and payments each year; cash at each year end; the current ratio at each year end (Coastline tests it every quarter end; an annual model shows the year ends, and module 2 looks at the quarters between); the forecast income statement, balance sheet and cash flow statement that produce them; and a check that the balance sheet balances.',
+        'Outputs, from the question: the loan’s balance and payments each year; cash at each year end; the current ratio at each year end (Coastline tests it every quarter end; an annual model shows the year ends only, so the quarters between need a separate check); the forecast income statement, balance sheet and cash flow statement that produce them; and a check that the balance sheet balances.',
         'Calculations, working back: the current ratio needs current assets and current liabilities, so the model needs a working capital schedule and the current portion of each loan; cash needs a cash flow statement; the loan needs a debt schedule; profit needs revenue and cost forecasts; depreciation needs a capital spending schedule.',
         'Inputs: the 2026 and 2027 accounts (history); for each revenue line, a driver and a growth or price assumption; cost shares and fixed costs; days of receivables, inventory and payables; capital spending and asset lives; the loan’s amount, rate and term (Coastline’s term sheet); the tax rate; and Ana’s pay and dividend plans.',
         'Timeline: seven yearly columns, 2026A and 2027A then 2028E to 2032E, years ending 31 December. A months-open row for the second kitchen holds 9 in 2028 and 12 after, so the kitchen’s first-year revenue is $150,000 × 9 ÷ 12 = $112,500 in 2028.',

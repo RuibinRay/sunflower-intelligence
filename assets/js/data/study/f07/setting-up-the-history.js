@@ -2,9 +2,9 @@
 // Lantern's 2026 and 2027 figures come from case.js (HISTORY, condensed from F02/F03's statements; ASSUME, DERIVED).
 // Brightcup Coffee's 2027 figures are F06's fictional listed company (f06/case.js COMPANIES). The structure of Form
 // 10-K and its filing deadlines are from the SEC's form, cited in `references`.
-import { HISTORY, ASSUME, DERIVED } from './case.js?v=45';
-import { COMPANIES } from '../f06/case.js?v=45';
-import { RESULTS as F03R } from '../f03/case.js?v=45';
+import { HISTORY, ASSUME, DERIVED } from './case.js?v=46';
+import { COMPANIES } from '../f06/case.js?v=46';
+import { RESULTS as F03R, FACTS as F03F } from '../f03/case.js?v=46';
 
 const H6 = HISTORY[2026], H7 = HISTORY[2027], B = COMPANIES.brightcup;
 const BS = F03R.balanceSheet;
@@ -13,6 +13,8 @@ const leaseLiab = bs('liabilities', 'current', 'Current Portion of Operating Lea
 const rou = bs('assets', 'noncurrent', 'Operating Lease Right-of-Use Assets');
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const pc = (x, d = 1) => `${(x * 100).toFixed(d)}%`;
+const ana = F03F.wages.ana;                                         // Ana's salary: paid from 2027, none in 2026 (F02)
+const svc26 = H6.costOfServices / (H6.catering + H6.training), svc27 = H7.costOfServices / (H7.catering + H7.training);
 const cafeCogs = DERIVED.cafeCogs2027, onlineCogs = H7.costOfGoods - cafeCogs;
 const servicesShare = H7.costOfServices / (H7.catering + H7.training);
 const rows = [
@@ -23,7 +25,7 @@ export default {
   slug: 'setting-up-the-history',
   title: 'Setting up the history',
   blurb: 'A forecast is only as good as the history it starts from. Learn how to condense a set of accounts into the lines a model needs, find the ratios that will drive the forecast, adjust for one-off items and part years, and know where in an annual report each figure comes from.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Prepare a condensed set of financial statements in the lines a model needs, and check that the condensed figures add back to the reported totals.',
     'Calculate the historical ratios that become a forecast’s drivers: cost shares, margins and growth rates.',
@@ -71,7 +73,7 @@ export default {
     { p: `The totals must agree with the reported statements to the dollar: revenue of $${$(H7.revenue)}, EBIT of $${$(H7.ebit)} and net income of $${$(H7.netIncome)} in 2027. If they do not, a line has been dropped or counted twice. This check takes a minute and catches the commonest error in setting up a model.` },
     { h: 'Ratios that become drivers' },
     { p: `With the history in model lines, each cost can be measured against whatever drives it. A <g>driver</g> is the quantity a line is forecast from, and the ratio between them is the assumption. Café cost of goods was ${pc(ASSUME.cafes.cogsShare, 0)} of café sales in 2027 (a figure from F03’s records). Taking café cost of goods out of the total leaves online cost of goods: <m>163{,}125 - 0.31 \\times 236{,}000 = 89{,}965</m> dollars, or ${pc(onlineCogs / H7.online)} of online sales. Cost of services was ${pc(servicesShare)} of catering and training revenue together. Other operating costs were ${pc(H7.other / H7.revenue)} of revenue, and advertising ${pc(H7.advertising / H7.revenue)}.` },
-    { p: 'Gross margin rose from 54.0% in 2026 to 61.2% in 2027. That is not because each product became more profitable; it is because the mix changed. The cafés, whose goods cost only 31% of sales, did not exist in 2026. A ratio for the whole business is an average of its parts, and it moves whenever the weights of the parts move. That is why the model forecasts each revenue line with its own cost share and lets the total margin follow.' },
+    { p: `Gross margin rose from 54.0% in 2026 to 61.2% in 2027. That is mainly because the mix changed, not because each product became more profitable, though services did improve: their cost fell from ${pc(svc26, 0)} to ${pc(svc27, 0)} of catering and training revenue. The cafés, whose goods cost only 31% of sales, did not exist in 2026. A ratio for the whole business is an average of its parts, and it moves whenever the weights of the parts move. That is why the model forecasts each revenue line with its own cost share and lets the total margin follow.` },
   ],
   theory: [
     { h: 'The opening balance sheet' },
@@ -86,7 +88,7 @@ export default {
     { p: 'The same check applies: the condensed lines must add up to the reported totals, and assets must equal liabilities plus equity. A model whose opening balance sheet does not balance can never balance in any forecast year, however carefully the forecasts are built.' },
     { h: 'When reported growth misleads' },
     { p: `Lantern’s revenue grew from $${$(H6.revenue)} to $${$(H7.revenue)}: ${pc(DERIVED.growth2027)} as reported. Part of that is the calendar: 2026 covers only the ten months from 1 March, when Lantern started trading, so even with 2026 scaled to a year the growth is ${pc(DERIVED.growth2027Annualised)}. No forecast should extrapolate either figure, because most of it came from opening two cafés, a one-time change in the shape of the business. Growth rates in the history are useful only for lines whose business did not change. Online sales grew ${pc(H7.online / H6.online - 1)} and catering ${pc(H7.catering / H6.catering - 1)} as reported: closer to an ongoing trend, though flattered by the short 2026 and still from a very young business, which is why Ana’s forecast assumes much slower growth.` },
-    { p: `The same caution applies to margins. EBITDA was ${pc(H6.ebitda / H6.revenue)} of revenue in 2026, Lantern’s ten-month first year, and ${pc(H7.ebitda / H7.revenue)} in 2027. A reader who sees only those two numbers concludes the business got worse. In fact 2027 carried a one-off market research project, and a new mix: two cafés, which earn a lower EBITDA margin than catering and the online shop.` },
+    { p: `The same caution applies to margins. EBITDA was ${pc(H6.ebitda / H6.revenue)} of revenue in 2026, Lantern’s ten-month first year, and ${pc(H7.ebitda / H7.revenue)} in 2027. A reader who sees only those two numbers concludes the business got worse. In fact 2027 carried a one-off market research project, Ana’s first year of salary, and a new mix: two cafés, which earn a lower EBITDA margin than catering and the online shop.` },
     { h: 'Normalising the history' },
     { p: '<g>Normalising</g> means adjusting the history to show what a typical year would look like, by removing items that will not recur and restating part periods as full ones. It produces the base a forecast should grow from. It does not change the reported accounts, which stay in the history columns as reported; the adjustments sit in their own rows, labelled, so that a reader can see and challenge each one.' },
     { list: [
@@ -149,7 +151,7 @@ export default {
         'Keep the reported figures in the history columns and put each adjustment on its own labelled row below them, so the reader sees reported, adjustment and normalised side by side.',
       ],
       answer: `Normalised 2027 EBITDA $${$(DERIVED.normalisedEbitda2027)}, a margin of ${pc(DERIVED.normalisedEbitda2027 / H7.revenue)}; café sales of $283,200, wages of $110,400 and lease cost of $48,000 on a twelve-month basis.`,
-      interpretation: `Part of the fall from ${pc(H6.ebitda / H6.revenue)} to ${pc(H7.ebitda / H7.revenue)} is the one-off research (normalised: ${pc(DERIVED.normalisedEbitda2027 / H7.revenue)}). The rest is mix, not a part year: the cafés earn a lower EBITDA margin than catering and online, and annualising them leaves that margin unchanged. The normalised figures are what the forecast should grow from; the reported ones stay in the model for the record.` },
+      interpretation: `Part of the fall from ${pc(H6.ebitda / H6.revenue)} to ${pc(H7.ebitda / H7.revenue)} is the one-off research (normalised: ${pc(DERIVED.normalisedEbitda2027 / H7.revenue)}). Most of the rest is Ana’s salary: she drew none in 2026 and $${$(ana)} in 2027, ${pc(ana / H7.revenue)} of 2027 revenue. Adding both back gives about ${pc((DERIVED.normalisedEbitda2027 + ana) / H7.revenue)}, against ${pc(H6.ebitda / H6.revenue)} in 2026; the last point is mix, not a part year: the cafés earn a lower EBITDA margin than catering and online, and annualising them leaves that margin unchanged. The salary is not added back to the base, because it will be paid every year. The normalised figures are what the forecast should grow from; the reported ones stay in the model for the record.` },
     { level: 'applied', title: 'Reading Brightcup’s 10-K for a model', fictional: true,
       setup: `Brightcup Coffee, the listed chain from F06, reported 2027 revenue of $${$(B.revenue)} million from ${B.blurb.match(/\d+/)[0]} coffee shops, EBITDA of $${B.ebitda} million, depreciation and amortisation of $${B.da} million, capital spending of $${B.capex} million, debt of $${B.debt} million and cash of $${B.cash} million (all fictional). An analyst building a model needs drivers and the information behind them. Work out the drivers, and say where in the 10-K each piece of information would be.`,
       steps: [
@@ -195,6 +197,12 @@ export default {
     { text: 'Dahlquist, J. &amp; Knight, R. (2022). <i>Principles of Finance</i>, section 18.3, “Pro Forma Financials”. OpenStax.', url: 'https://openstax.org/books/principles-finance/pages/18-3-pro-forma-financials', checked: '2026-11-05' },
   ],
   checks: [
+    { what: 'Ana’s salary 2027', value: F03F.wages.ana, shown: 48000 },
+    { what: 'Salary share of 2027 revenue (%)', value: 48000 / H7.revenue * 100, shown: 8.3, tol: 0.05 },
+    { what: 'Normalised margin with salary added back (%)', value: (H7.ebitda + 21000 + 48000) / H7.revenue * 100, shown: 21.0, tol: 0.05 },
+    { what: 'EBITDA margin 2026 (%)', value: H6.ebitda / H6.revenue * 100, shown: 22.0, tol: 0.05 },
+    { what: 'Services cost share 2026 (%)', value: H6.costOfServices / (H6.catering + H6.training) * 100, shown: 43, tol: 0.5 },
+    { what: 'Services cost share 2027 (%)', value: H7.costOfServices / (H7.catering + H7.training) * 100, shown: 40, tol: 0.5 },
     { what: '2026 revenue', value: H6.revenue, shown: 193320 },
     { what: '2027 revenue', value: H7.revenue, shown: 577860 },
     { what: '2027 EBIT', value: H7.ebit, shown: 32787 },

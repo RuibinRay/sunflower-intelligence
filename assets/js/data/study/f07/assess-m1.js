@@ -1,7 +1,7 @@
 // assess-m1.js — F07 module 1 test: Foundations of a model (modelling-principles, setting-up-the-history,
 // revenue-and-cost-forecasts). No hints; full solutions shown on review. New scenarios: Fernhill Bakery and its figures
 // are fictional and introduced here; the Lantern items ask new questions of case.js's figures.
-import { HISTORY, ASSUME } from './case.js?v=45';
+import { HISTORY, ASSUME } from './case.js?v=46';
 
 const H7 = HISTORY[2027];
 const FERN = { y2027: 312_000, months: 8, growth: [0.06, 0.05], ingredients: 0.34, rent: 26_400, inflation: 0.03 };
@@ -28,17 +28,18 @@ export const items = [
   },
   {
     id: 'f07-m1-3', lesson: 'modelling-principles', type: 'num', kind: 'numerical',
-    prompt: 'A new shop opens on 1 August. A full year of its rent would be $42,000. With a months-open row multiplying an annual amount, what rent does the model charge in the opening year?',
-    answer: 17500, check: () => 42000 * 5 / 12, unit: '$', places: 0, tol: 1,
-    wrong: [{ value: 42000 * 4 / 12, say: 'August to December is five months, not four.' }],
-    solution: 'August–December = 5 months; 42,000 × 5 ÷ 12 = 17,500 dollars.',
+    prompt: 'A new shop opens on 1 August. Its lease costs $42,000 a year and rises 4% on each anniversary of the opening, every 1 August. The model runs in calendar years. What rent does it charge in the shop’s second calendar year?',
+    answer: 42700, check: () => 42000 * 7 / 12 + 42000 * 1.04 * 5 / 12, unit: '$', places: 0, tol: 1,
+    wrong: [{ value: 43680, say: 'The rise starts on 1 August: January to July are still at $42,000 a year.' }, { value: 42000, say: 'From 1 August the rent is 4% higher, so the last five months cost more.' }, { value: 17500, say: 'That is the opening year, August to December. The question asks for the second calendar year.' }],
+    solution: 'January–July at the first year’s rent: 42,000 × 7 ÷ 12 = 24,500. August–December at the raised rent: 43,680 × 5 ÷ 12 = 18,200. Total 42,700 dollars.',
   },
   {
-    id: 'f07-m1-4', lesson: 'setting-up-the-history', type: 'num', kind: 'numerical',
-    prompt: 'Fernhill Bakery’s café opened on 1 May and sold $312,000 in its eight months to 31 December. What is the twelve-month figure its forecast should grow from?',
-    answer: fernBase, check: () => 312000 * 12 / 8, unit: '$', places: 0, tol: 1,
-    wrong: [{ value: 312000 * 8 / 12, say: 'Eight months is less than a year, so the full year is larger: × 12 ÷ 8.' }],
-    solution: '312,000 × 12 ÷ 8 = 468,000 dollars.',
+    id: 'f07-m1-4', lesson: 'setting-up-the-history', type: 'mc', kind: 'conceptual',
+    prompt: 'Fernhill Bakery’s café opened on 1 May and sold $312,000 in its eight months to 31 December, a period that includes the busy weeks before Christmas. Its modeller annualises the figure as 312,000 × 12 ÷ 8 = $468,000. What is the risk in that base?',
+    options: ['Probably too high: the eight months include the peak and miss the quiet ones', 'Too low, because eight months of trading is less than a full year of twelve months', 'None: scaling by 12 ÷ 8 removes any effect of the month the café opened in', 'It counts December twice, once in this year and again in the next year'],
+    answer: 0,
+    feedback: { 1: 'Scaling by 12 ÷ 8 already corrects for the length of the period; the question is which months were in it.', 2: 'Scaling assumes every month is alike. A seasonal business breaks that assumption.', 3: 'Nothing is counted twice; the issue is which months the eight are.' },
+    solution: 'Scaling assumes the missing months would sell at the same rate as the ones observed. For a bakery whose best weeks fall in December, January to April are likely to be quieter, so 468,000 is probably too high: check it against monthly sales or a similar shop before growing from it.',
   },
   {
     id: 'f07-m1-5', lesson: 'setting-up-the-history', type: 'classify', kind: 'applied',
@@ -70,10 +71,12 @@ export const items = [
     solution: '26,400 × 1.03 = 27,192 dollars. A fixed cost rises with its own driver, not with sales.',
   },
   {
-    id: 'f07-m1-9', lesson: 'revenue-and-cost-forecasts', type: 'num', kind: 'numerical',
-    prompt: 'A franchise’s project years run July to June. Its first project year brings $240,000 of revenue and its second $300,000. How much revenue falls in its second calendar year?',
-    answer: 270000, check: () => 240000 * 6 / 12 + 300000 * 6 / 12, unit: '$', places: 0, tol: 1,
-    solution: 'January–June of the second calendar year belong to project year 1 (6/12 × 240,000 = 120,000) and July–December to project year 2 (6/12 × 300,000 = 150,000): 270,000 dollars.',
+    id: 'f07-m1-9', lesson: 'revenue-and-cost-forecasts', type: 'mc', kind: 'conceptual',
+    prompt: 'A franchise’s own forecast runs in project years from July to June, but the lender’s model runs in calendar years. How should the model bring the franchise’s revenue in?',
+    options: ['Split each by month: six months to each of the two calendar years it spans', 'Put each whole project year into the calendar year in which it starts trading', 'Put each whole project year into the calendar year in which that year ends', 'Use the average of all the project years in every calendar year of the model'],
+    answer: 0,
+    feedback: { 1: 'Then the opening calendar year gets twelve months of revenue for six months of trading.', 2: 'Then every year’s revenue arrives six months late, and the opening year has none.', 3: 'An average hides the ramp-up the project years describe.' },
+    solution: 'July–December of each project year falls in one calendar year and January–June in the next, so each calendar year takes six months from two project years.',
   },
   {
     id: 'f07-m1-10', lesson: 'revenue-and-cost-forecasts', type: 'mc', kind: 'applied',

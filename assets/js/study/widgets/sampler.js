@@ -9,12 +9,12 @@
 //     nonresponse: false (start state of the toggle; omit `propensity` to hide it), weight: false, seed: 1, note }
 //   n is the number of completed responses wanted. With non-response on, the design invites n ÷ (the list's average
 //   propensity) people and keeps those who respond; 'optin' always keeps whoever chooses to answer an open link.
-import { h, s, onResize } from '../../core/dom.js?v=45';
-import { xl } from '../xl.js?v=45';
-import { frame, lin, niceTicks, axisX } from '../../core/charts.js?v=45';
-import { mulberry32 } from '../../core/rng.js?v=45';
-import { proportionalAllocation } from '../../core/survey.js?v=45';
-import { segmented } from '../dist-draw.js?v=45';
+import { h, s, onResize } from '../../core/dom.js?v=46';
+import { xl } from '../xl.js?v=46';
+import { frame, lin, niceTicks, axisX } from '../../core/charts.js?v=46';
+import { mulberry32 } from '../../core/rng.js?v=46';
+import { proportionalAllocation } from '../../core/survey.js?v=46';
+import { segmented } from '../dist-draw.js?v=46';
 
 const NAMES = {
   srs: 'Simple random sample', stratified: 'Stratified (proportional)', cluster: 'Cluster sample', optin: 'Open link (opt-in)',

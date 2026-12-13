@@ -87,6 +87,13 @@ ok(near(D.equity, D.ev - C.NET_DEBT_2027) && near(C.NET_DEBT_2027, 58_719), 'equ
 ok(near(C.VALUATION.hollisPre, 175_000) && near(C.VALUATION.hollisPost, 250_000), 'Hollis: $175,000 pre-money, $250,000 post-money (F05)');
 const sb = C.scenario({});
 ok(sb.model.rows.every((r, t) => near(r.cash, MM.rows[t].cash) && near(r.currentRatio, MM.rows[t].currentRatio)) && near(sb.equity, D.equity), 'scenario({}) reproduces the base model and DCF');
+// the DCF values the operations: the loan's size changes the balance sheet and the covenant, never the equity value
+{
+  const eq = [60_000, 75_000, 80_000].map((L) => C.scenario({ termAmount: L }).equity);
+  ok(eq.every((e) => e === eq[0]), `equity is identical for $60,000, $75,000 and $80,000 loans (${eq.map((e) => Math.round(e)).join(', ')})`);
+  const tax = [60_000, 80_000].map((L) => C.scenario({ termAmount: L }).model.rows.map((r) => r.taxPayable));
+  ok(tax[0].some((x, t) => Math.abs(x - tax[1][t]) > 1), 'the loan does change taxes payable, which the DCF leaves out of working capital');
+}
 for (const [k, v] of Object.entries(C.SCENARIO_RESULTS)) ok(v.model.rows.every((r) => Math.abs(r.check) < 1e-6), `scenario ${k}: balances every year`);
 ok(!C.scenario({ termAmount: 77_000 }).passes && C.scenario({ termAmount: 78_000 }).passes, 'the base case needs a loan between $77,000 and $78,000 to pass every year');
 

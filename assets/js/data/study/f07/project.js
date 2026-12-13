@@ -2,13 +2,13 @@
 // stage by stage on the lessons' worksheets and explorers, then answers Coastline's credit committee, which asks for
 // its own "committee case" (online growth at 65% of plan, cafés at 3% a year, Cold Brew 10% fewer cans). Every figure
 // is computed below from case.js (scenario(), MODEL, DERIVED) and checked by `verify`.
-import { scenario, MODEL as M, DERIVED, HISTORY, VALUATION as V } from './case.js?v=45';
-import { historyCells } from './setting-up-the-history.ex.js?v=45';
-import { forecastCells } from './revenue-and-cost-forecasts.ex.js?v=45';
-import { widgets as SCW } from './scenarios-and-sensitivity.ex.js?v=45';
+import { scenario, MODEL as M, DERIVED, HISTORY, VALUATION as V } from './case.js?v=46';
+import { historyCells } from './setting-up-the-history.ex.js?v=46';
+import { forecastCells } from './revenue-and-cost-forecasts.ex.js?v=46';
+import { widgets as SCW } from './scenarios-and-sensitivity.ex.js?v=46';
 
 const COMMITTEE = { online: 0.65, cafeGrowth: 0.03, cans: 0.9 };
-const C60 = scenario(COMMITTEE), C80 = scenario({ ...COMMITTEE, termAmount: 80000 });
+const C60 = scenario(COMMITTEE), C80 = scenario({ ...COMMITTEE, termAmount: 80000 }), B80 = scenario({ termAmount: 80000 });
 const CF = C60.model.F;
 let lo = 60000, hi = 400000; for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (scenario({ ...COMMITTEE, termAmount: mid }).passes) hi = mid; else lo = mid; }
 const NEED = hi;
@@ -111,14 +111,14 @@ export default {
             'Names the main risks (Cold Brew’s launch, slower growth) and the controls: a quarterly cash forecast for 2028, and reporting actual results against the model.',
             'States the model’s simplifications and that it balances in every year and scenario.',
           ],
-          model: `<b>Recommendation.</b> Lend Lantern $80,000 over five years at 7.5%, with a current-ratio covenant of at least 0.9 at 31 December 2028, 1.0 in 2029 and 1.2 from 2030. <b>Evidence.</b> In Ana’s base case the ratio is ${scenario({ termAmount: 80000 }).ratios.map(r2).join(', ')} at the year ends 2028–2032, above a flat 1.2 throughout. In the committee’s more cautious case (online growth at 65% of plan, cafés at 3%, 10% fewer Cold Brew cans) it is ${C80.ratios.map(r2).join(', ')}: inside the stepped covenant every year, with the line of credit repaid during 2028. Meeting a flat 1.2 in the committee case would need a loan of about $${n(Math.ceil(NEED / 1000) * 1000)}; the stepped covenant protects the bank at lower debt. <b>Risks.</b> 2028 is the investment year: Cold Brew’s launch costs are fixed while its volume is not, and in the committee case EBITDA covers only about a third of 2028’s debt service (${dscr28(C80).toFixed(2)} times); the rest comes from the new loan and Hollis’s equity. Lantern will send a quarterly cash forecast for 2028 and quarterly actual-versus-forecast reports. <b>Model.</b> Three linked statements, 2028–2032, balancing in every year and scenario; annual, so quarter ends are covered by the quarterly forecast; the second kitchen’s rent expensed and book depreciation used for tax, both stated.` },
+          model: `<b>Recommendation.</b> Lend Lantern $80,000 over five years at 7.5%, with a current-ratio covenant of at least 0.9 at 31 December 2028, 1.0 in 2029 and 1.2 from 2030. <b>Evidence.</b> In Ana’s base case the ratio is ${B80.ratios.map(r2).join(', ')} at the year ends 2028–2032, above a flat 1.2 throughout, with nothing drawn on the line of credit at any year end. In the committee’s more cautious case (online growth at 65% of plan, cafés at 3%, 10% fewer Cold Brew cans) it is ${C80.ratios.map(r2).join(', ')}: inside the stepped covenant every year, with the line of credit repaid during 2028. Meeting a flat 1.2 in the committee case would need a loan of about $${n(Math.ceil(NEED / 1000) * 1000)}; the stepped covenant protects the bank at lower debt. <b>Risks.</b> 2028 is the investment year: Cold Brew’s launch costs are fixed while its volume is not, and in the committee case EBITDA covers only about a third of 2028’s debt service (${dscr28(C80).toFixed(2)} times); the rest comes from the new loan and Hollis’s equity. Lantern will send a quarterly cash forecast for 2028 and quarterly actual-versus-forecast reports. <b>Model.</b> Three linked statements, 2028–2032, balancing in every year and scenario; annual, so quarter ends are covered by the quarterly forecast; the second kitchen’s rent expensed and book depreciation used for tax, both stated.` },
       ],
     },
   ],
   rubric: [
     'The history ties to the accounts, and every adjustment to it is labelled and explained.',
     'The committee case was run through the model by changing inputs only, never by typing over results.',
-    'The covenant was tested at every year end for both loan sizes, and the break-even loan found by search, with headroom added.',
+    'The covenant was tested at every year end for both loan sizes, and the break-even loan found by search and compared with the loan requested.',
     'The memo leads with a recommendation the committee can act on, and shows both cases and their risks honestly.',
     'The model’s simplifications are stated where they matter to the decision.',
   ],
@@ -131,8 +131,11 @@ export default {
       ['break-even loan', NEED, 90856, 1],
       ['stepped covenant met at 80k', stepped(C80) ? 1 : 0, 1, 0],
       ['committee line of credit end 2028 at 80k', C80.model.rows[0].loc, 0, 0.5],
+      ['base line of credit, largest year end at 80k', Math.max(...B80.model.rows.map((r) => r.loc)), 0, 0.5],
+      ['base passes a flat 1.2 at 80k', B80.passes ? 1 : 0, 1, 0],
       ['committee DSCR 2028 at 80k', dscr28(C80), 0.32, 0.005],
-      ['committee case equity', C60.equity, 452826, 1],
+      ['committee case equity', C60.equity, 448379, 1],
+      ['committee equity does not depend on the loan', Math.abs(C80.equity - C60.equity), 0, 1e-6],
       ['base equity', scenario({}).equity, Math.round(scenario({}).equity), 0.5],
       ['history EBITDA 2027', HISTORY[2027].ebitda, 52587, 0.5],
     ];

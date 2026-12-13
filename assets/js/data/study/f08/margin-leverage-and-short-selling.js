@@ -1,7 +1,7 @@
 // margin-leverage-and-short-selling.js — F08 · Margin, leverage and short selling. Content only; exercises are in
 // margin-leverage-and-short-selling.ex.js. Figures from case.js: OPT (Brightcup at $42.00), MARGIN_RULES (Regulation T's
 // 50% initial margin and FINRA's minimum maintenance margins; an 8% broker loan rate, fictional), COFFEE.futures and QUOTES.
-import { OPT as O, MARGIN_RULES as MR, COFFEE as K, QUOTES as Q, bs } from './case.js?v=45';
+import { OPT as O, MARGIN_RULES as MR, COFFEE as K, QUOTES as Q, bs } from './case.js?v=46';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -21,7 +21,7 @@ export default {
   slug: 'margin-leverage-and-short-selling',
   title: 'Margin, leverage and short selling',
   blurb: 'Borrowing to invest magnifies gains and losses, and a broker that lends will demand more cash when prices move the wrong way. Buy Brightcup shares on margin, find the price that brings a margin call, sell short and see why the loss has no limit, and compare the leverage in margin accounts, futures and options.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate the equity, margin ratio and return of a position bought on margin, and the price at which a margin call comes.',
     'Explain how leverage magnifies returns, and calculate the return on equity from the return on the asset and the cost of borrowing.',

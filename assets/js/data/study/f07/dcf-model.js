@@ -1,9 +1,9 @@
 // dcf-model.js — F07 · A DCF model from the forecast. Content only; exercises are in dcf-model.ex.js. Every figure comes
 // from case.js: MODEL (the linked forecast), DCF (free cash flow to the firm and its value), VALUATION (F05's WACC,
 // Ana's long-run growth, Hollis's price), NET_DEBT_2027, and F06's fictional listed peer Brightcup for comparison.
-import { MODEL as M, DCF as D, VALUATION as V, NET_DEBT_2027, OPENING as O, dcf } from './case.js?v=45';
-import { COMPANIES } from '../f06/case.js?v=45';
-import { HOLLIS } from '../f05/case.js?v=45';
+import { MODEL as M, DCF as D, VALUATION as V, NET_DEBT_2027, OPENING as O, dcf } from './case.js?v=46';
+import { COMPANIES } from '../f06/case.js?v=46';
+import { HOLLIS } from '../f05/case.js?v=46';
 
 const $ = (x) => (Math.round(x) < 0 ? `(${Math.round(-x).toLocaleString('en-US')})` : (Math.round(x) + 0).toLocaleString('en-US'));
 const n = (x) => (Math.round(x) + 0).toLocaleString('en-US');
@@ -11,14 +11,16 @@ const pc = (x, d = 1) => `${(x * 100).toFixed(d)}%`;
 const R = D.rows, last = R[R.length - 1], E32 = M.rows[4].ebitda;
 const B = COMPANIES.brightcup, bEv = B.price * B.shares + B.debt - B.cash;
 const at = (w) => dcf(M, { ...V, wacc: w }).equity;
-const nwc32 = M.rows[4].receivables + M.rows[4].contractAsset + M.rows[4].inventory + M.rows[4].prepaid - M.rows[4].payables - M.rows[4].wagesPayable - M.rows[4].unearned - M.rows[4].taxPayable;
+// operating working capital as the DCF measures it: income taxes payable left out (that tax depends on interest)
+const nwc32 = M.rows[4].receivables + M.rows[4].contractAsset + M.rows[4].inventory + M.rows[4].prepaid - M.rows[4].payables - M.rows[4].wagesPayable - M.rows[4].unearned;
+const releases = R.filter((r) => r.dNwc < 0).map((r) => r.year);
 const Y = R.map((r) => `${r.year}E`);
 
 export default {
   slug: 'dcf-model',
   title: 'A DCF model from the forecast',
   blurb: 'The forecast that convinces a lender can also value the business. Turn Lantern’s model into free cash flow to the firm, discount it at the cost of capital, add a terminal value built on a normalised year, bridge from enterprise value to equity, and test the answer against what Hollis Avery actually paid.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate free cash flow to the firm from a three-statement model’s operating profit, depreciation, capital spending and working capital.',
     'Calculate the present value of the forecast at the weighted average cost of capital, and a terminal value from a normalised final year.',
@@ -51,7 +53,7 @@ export default {
       ],
       foot: [['<b>Free cash flow to the firm</b>', ...R.map((r) => `<b>${$(r.fcff)}</b>`)]],
       align: ['l', 'r', 'r', 'r', 'r', 'r'],
-      note: 'NOPAT is net operating profit after tax. A negative change in working capital (2028, 2030, 2032) is a release of cash and adds to FCFF.',
+      note: `NOPAT is net operating profit after tax. A negative change in working capital (${releases.join(', ')}) is a release of cash and adds to FCFF. Working capital here leaves out income taxes payable: that tax is on profit after interest, and FCFF already charges tax on EBIT, so including it would make the value depend on how Lantern is financed.`,
     } },
     { p: `FCFF is negative in 2028 because of the $${n(R[0].capex)} invested in the second kitchen and Cold Brew, positive and growing from 2029, and dips in 2032 when the cafés are refitted. A valuation that discounted only the first year, or only the best year, would get Lantern badly wrong; the model’s five years show the whole pattern.` },
     { h: 'Discounting at the cost of capital' },
@@ -65,7 +67,7 @@ export default {
     { math: String.raw`\text{FCFF}_{2033} = \text{NOPAT}_{2032}(1+g) - g \times \text{NWC}_{2032}` },
     { p: `That gives $${n(last.nopat)} × 1.025 − 0.025 × ${n(nwc32)} = $${n(D.fcffNext)}. The terminal value at the end of 2032 is <m>${n(D.fcffNext).replace(',', '{,}')} \\div (0.1116 - 0.025) = ${n(D.tv).replace(/,/g, '{,}')}</m> dollars, worth $${n(D.pvTv)} today after five years of discounting.` },
     { h: 'Timing: the valuation date and mid-year flows' },
-    { p: 'A DCF values cash flows at one date, here 31 December 2027, the day the history ends. Each forecast year’s FCFF is treated as arriving on the last day of the year, so 2028’s is discounted for one full year and 2032’s for five. In reality cash arrives through the year, and many practitioners use the <i>mid-year convention</i>, discounting each year’s cash for half a year less (t − 0.5 instead of t). Applied consistently, with the growing-perpetuity terminal value moved half a year as well, that raises Lantern’s value by about 5%, roughly half a year of the discount rate; moving only the five forecast years adds about 1%. Neither convention is wrong; the model must say which it uses, and Lantern’s uses year-end flows, the more conservative of the two.' },
+    { p: 'A DCF values cash flows at one date, here 31 December 2027, the day the history ends. Each forecast year’s FCFF is treated as arriving on the last day of the year, so 2028’s is discounted for one full year and 2032’s for five. In reality cash arrives through the year, and many practitioners use the <i>mid-year convention</i>, discounting each year’s cash for half a year less (t − 0.5 instead of t). Applied consistently, with the growing-perpetuity terminal value moved half a year as well, that raises Lantern’s enterprise value by about 5% (its equity value by about 6%), roughly half a year of the discount rate; moving only the five forecast years adds about 1%. Neither convention is wrong; the model must say which it uses, and Lantern’s uses year-end flows, the more conservative of the two.' },
     { p: 'The valuation date also decides which balances count as net debt. The model subtracts the debt and cash of 31 December 2027, before the term loan is drawn and before Hollis pays. The forecast’s cash flows already include the second kitchen’s cost, so the value is that of Lantern with its plan, financed in whatever way it is. The new loan does not change the enterprise value: it is a way of paying for investments the FCFF already deducts.' },
     { h: 'Pre-money and post-money' },
     { p: `Investors quote two values. The <i>pre-money</i> value is the business before the new investment; the <i>post-money</i> value adds the cash invested. Hollis’s $${n(HOLLIS.cash)} for 30% means a post-money value of $${n(HOLLIS.cash)} ÷ 0.30 = $${n(V.hollisPost)}, and a pre-money value of $${n(V.hollisPost)} − $${n(HOLLIS.cash)} = $${n(V.hollisPre)}. The model’s equity value at the end of 2027 is a pre-money figure, because the forecast deducts the investment his money pays for without counting his money as the company’s. That is the like-for-like comparison: $${n(D.equity)} from the model against $${n(V.hollisPre)} from the deal.` },
@@ -157,7 +159,7 @@ export default {
   ],
   references: [
     { text: 'Dahlquist, J. &amp; Knight, R. (2022). <i>Principles of Finance</i>, section 18.4, “Generating the Complete Forecast”. OpenStax.', url: 'https://openstax.org/books/principles-finance/pages/18-4-generating-the-complete-forecast', checked: '2026-11-05' },
-    { text: 'Damodaran, A. <i>Valuation</i> (free online class and lecture notes), NYU Stern School of Business.', url: 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/equityUG.html' },
+    { text: 'Damodaran, A. <i>Valuation</i> (free online class and lecture notes), NYU Stern School of Business.', url: 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/equityUG.html', checked: '2026-12-12' },
   ],
   checks: [
     ...R.flatMap((r, t) => [
@@ -170,15 +172,16 @@ export default {
     { what: 'Post-money', value: V.hollisPost, shown: 250000 },
     { what: 'Pre-money', value: V.hollisPre, shown: 175000 },
     { what: 'WACC (%)', value: V.wacc * 100, shown: 11.16, tol: 0.005 },
-    { what: 'Sum of PVs', value: D.sumPv, shown: 127303, tol: 0.5 },
-    { what: 'NWC 2032', value: nwc32, shown: 15839, tol: 0.5 },
-    { what: 'FCFF 2033', value: D.fcffNext, shown: 84094, tol: 0.5 },
-    { what: 'TV', value: D.tv, shown: 970968, tol: 0.5 },
-    { what: 'PV of TV', value: D.pvTv, shown: 572066, tol: 0.5 },
-    { what: 'EV', value: D.ev, shown: 699369, tol: 0.5 },
+    { what: 'Sum of PVs', value: D.sumPv, shown: 122243, tol: 0.5 },
+    { what: 'NWC 2032', value: nwc32, shown: 26747, tol: 0.5 },
+    { what: 'FCFF 2033', value: D.fcffNext, shown: 83821, tol: 0.5 },
+    { what: 'TV', value: D.tv, shown: 967820, tol: 0.5 },
+    { what: 'PV of TV', value: D.pvTv, shown: 570211, tol: 0.5 },
+    { what: 'EV', value: D.ev, shown: 692454, tol: 0.5 },
     { what: 'Net debt 2027', value: NET_DEBT_2027, shown: 58719 },
     { what: 'Loans 2027', value: O.currentDebt + O.longDebt, shown: 41250 },
-    { what: 'Equity', value: D.equity, shown: 640650, tol: 0.5 },
+    { what: 'Equity', value: D.equity, shown: 633735, tol: 0.5 },
+    { what: 'Only 2028 releases working capital', value: releases.length === 1 && releases[0] === 2028 ? 1 : 0, shown: 1 },
     { what: 'TV share (%)', value: D.tvShare * 100, shown: 82, tol: 0.5 },
     { what: 'EBITDA 2032', value: E32, shown: 156977, tol: 0.5 },
     { what: 'Implied multiple', value: D.tv / E32, shown: 6.2, tol: 0.05 },
@@ -186,7 +189,7 @@ export default {
     { what: 'Equity at 9%', value: at(0.09), shown: Math.round(at(0.09)), tol: 0.5 },
     { what: 'Equity at 15%', value: at(0.15), shown: Math.round(at(0.15)), tol: 0.5 },
     { what: 'Equity at 20%', value: at(0.20), shown: Math.round(at(0.20)), tol: 0.5 },
-    { what: 'Times Hollis', value: D.equity / V.hollisPre, shown: 3.7, tol: 0.05 },
+    { what: 'Times Hollis', value: D.equity / V.hollisPre, shown: 3.6, tol: 0.05 },
     { what: 'Discount factor 2029', value: R[1].df, shown: 0.8093, tol: 0.00005 },
     { what: 'Discount factor 2032', value: last.df, shown: 0.5892, tol: 0.00005 },
     { what: 'Refit', value: 54000, shown: 54000 },
@@ -197,5 +200,6 @@ export default {
     { what: 'Mid-year uplift, forecast years only (%)', value: ((D.rows.reduce((q, r, t) => q + r.fcff / (1 + V.wacc) ** (t + 0.5), 0) + D.pvTv) / D.ev - 1) * 100, shown: 1, tol: 0.5 },
     { what: 'Mid-year uplift (%)', value: ((D.rows.reduce((q, r, t) => q + r.fcff / (1 + V.wacc) ** (t + 0.5), 0) + D.pvTv * (1 + V.wacc) ** 0.5) / D.ev - 1) * 100, shown: 5, tol: 0.5 },
     { what: 'Stake', value: 0.30, shown: 0.30 },
+    { what: 'Mid-year uplift to equity (%)', value: ((D.rows.reduce((q, r, t) => q + r.fcff / (1 + V.wacc) ** (t + 0.5), 0) + D.pvTv * (1 + V.wacc) ** 0.5) - D.ev) / D.equity * 100, shown: 6, tol: 0.5 },
   ],
 };

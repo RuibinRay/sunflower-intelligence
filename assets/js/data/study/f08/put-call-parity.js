@@ -1,8 +1,8 @@
 // put-call-parity.js — F08 · Put–call parity. Content only; exercises are in put-call-parity.ex.js. Figures from case.js:
 // OPT (Brightcup at $42.00, options expiring 31 March 2029, the continuously compounded rate equal to 4.5% a year)
 // and QUOTES (the case's fictional option prices).
-import { OPT as O, QUOTES as Q } from './case.js?v=45';
-import { parityGap } from '../../../core/derivatives.js?v=45';
+import { OPT as O, QUOTES as Q } from './case.js?v=46';
+import { parityGap } from '../../../core/derivatives.js?v=46';
 
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const r4 = (x) => (x < 0 ? '−' : '') + Math.abs(x).toFixed(4);
@@ -19,7 +19,7 @@ export default {
   slug: 'put-call-parity',
   title: 'Put–call parity',
   blurb: 'A call and a put on the same share, with the same strike and expiry, are tied together: owning a call and a bond pays exactly the same as owning the share and a put. Use the relation to check Brightcup’s option quotes, build one option from the other, spot an arbitrage in a dealer’s price, and find the limits any option price must respect.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain put–call parity by comparing two portfolios with the same payoff at expiry.',
     'Calculate a put’s price from the call’s (or the reverse) by put–call parity, and check quoted prices against it.',

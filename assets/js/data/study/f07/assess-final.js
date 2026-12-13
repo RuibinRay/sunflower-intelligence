@@ -1,21 +1,28 @@
-// assess-final.js — F07 final: all three modules, 22 items; 70% passes. No hints; solutions on review. Marlow Garden
+// assess-final.js — F07 final: all three modules, 22 items (six, eight and eight); 70% passes. No hints; solutions on review. Marlow Garden
 // Centre and its figures are fictional and introduced here; the Lantern items ask new questions of case.js's model.
-import { MODEL as M, scenario, FORECAST as F, ASSUME as A } from './case.js?v=45';
+import { MODEL as M, scenario, FORECAST as F, ASSUME as A } from './case.js?v=46';
 
 const R = M.rows;
 const s70 = scenario({ termAmount: 70000 });
 const MG = '$#,##0';
+const f0 = (x) => Math.round(x).toLocaleString('en-US');
+// Cold Brew's 2030 break-even volume: fixed costs over the margin on a can
+const cbMargin = A.coldBrew.netPrice - A.coldBrew.costPerCan, cbBreakEven = Math.ceil(F.coldBrewFixed[2] / cbMargin);
+// Marlow's third-year cash flow, year-end and mid-year
+const pvEnd = 60000 / 1.12 ** 3, pvMid = 60000 / 1.12 ** 2.5;
+// Marlow's terminal value: the normalised year, and the raw last year grown (with the one-off rebuild in it)
+const mgTv = (150000 * 1.02 - 0.02 * 40000) / (0.10 - 0.02), mgRawTv = (150000 + 30000 - 90000 - 1000) * 1.02 / (0.10 - 0.02);
 
 export const items = [
   // ---------------------------------------------------------------- module 1
   {
     id: 'f07-fn-1', lesson: 'modelling-principles', type: 'formula', kind: 'applied',
-    prompt: 'Marlow Garden Centre (fictional) grows plant sales by a different rate each year (C3:F3). 2027’s actual sales are in B5. In C5, write the 2028 forecast so that it fills right to F5.',
-    sheet: { cells: { A1: 'Marlow Garden Centre ($)', A2: 'Year', B2: '2027A', C2: '2028E', D2: '2029E', E2: '2030E', F2: '2031E', A3: 'Plant sales growth', C3: 0.04, D3: 0.06, E3: 0.05, F3: 0.03, A5: 'Plant sales', B5: 640_000 } },
-    cell: 'C5', fill: 'C5:F5', view: 'A1:F5', widths: { A: 22, B: 11, C: 11, D: 11, E: 11, F: 11 }, formats: { C3: '0.0%', D3: '0.0%', E3: '0.0%', F3: '0.0%', B5: MG, C5: MG, D5: MG, E5: MG, F5: MG },
-    answer: '=B5*(1+C$3)', alt: ['=B5*(1+C3)', '=B5+B5*C$3', '=B5+B5*C3', '=(1+C$3)*B5'],
-    wrong: [{ formula: '=B5*(1+$C$3)', say: 'Filled right, every year would use 2028’s 4%. Let the column move: C$3.' }, { formula: '=$B$5*(1+C$3)', say: 'Each year must grow the year before, not 2027 every time.' }],
-    solution: '<x>=B5*(1+C$3)</x>: 640,000 × 1.04 = 665,600 in 2028, then each year grows the last by its own rate.',
+    prompt: 'Marlow Garden Centre (fictional) will lease a second glasshouse at the yearly rent in B5, starting in the year in B4. Row 2 holds the years as numbers. In C6, write the 2028 glasshouse rent so that, filled right to F6, it is zero in the years before the lease starts and the full rent from then on.',
+    sheet: { cells: { A1: 'Marlow Garden Centre ($)', A2: 'Year', C2: 2028, D2: 2029, E2: 2030, F2: 2031, A4: 'Lease starts (year)', B4: 2030, A5: 'Glasshouse rent a year', B5: 30_000, A6: 'Glasshouse rent' } },
+    cell: 'C6', fill: 'C6:F6', view: 'A1:F6', widths: { A: 24, B: 11, C: 11, D: 11, E: 11, F: 11 }, formats: { B5: MG, C6: MG, D6: MG, E6: MG, F6: MG },
+    answer: '=IF(C$2>=$B$4,$B$5,0)',
+    wrong: [{ formula: '=IF(C2>=B4,B5,0)', say: 'Filled right, B4 and B5 become C4 and C5, which are empty. Anchor the inputs: $B$4 and $B$5.' }, { formula: '=IF(C$2>=2030,30000,0)', say: 'The start year and the rent are typed into the formula, so a change in B4 or B5 never reaches it.' }, { formula: '=IF(C$2>$B$4,$B$5,0)', say: 'The lease starts in 2030, so 2030 must carry the rent: use >=, not >.' }],
+    solution: '<x>=IF(C$2>=$B$4,$B$5,0)</x>: 0 in 2028 and 2029, then 30,000 from 2030. Change the start year in B4 and the rent moves with it, without editing a formula.',
   },
   {
     id: 'f07-fn-2', lesson: 'modelling-principles', type: 'mc', kind: 'applied',
@@ -33,16 +40,8 @@ export const items = [
     solution: 'Café cost 0.30 × 90,000 = 27,000; plants 410,000 − 27,000 = 383,000; 383,000 ÷ 640,000 = 59.84%.',
   },
   {
-    id: 'f07-fn-4', lesson: 'setting-up-the-history', type: 'mc', kind: 'conceptual',
-    prompt: 'Why does a model keep the reported history beside the normalised figures instead of replacing it?',
-    options: ['So that readers can see each adjustment and judge it', 'Because spreadsheets cannot overwrite historical numbers', 'Because normalised figures are always lower than reported ones', 'So that the forecast can be grown from either figure at random'],
-    answer: 0,
-    feedback: { 1: 'They can; the issue is transparency.', 2: 'Adding back a one-off cost makes the normalised figure higher.', 3: 'The forecast grows from the normalised base, deliberately.' },
-    solution: 'Visible adjustments can be challenged; hidden ones cannot. The reported figures stay as the record.',
-  },
-  {
     id: 'f07-fn-5', lesson: 'revenue-and-cost-forecasts', type: 'num', kind: 'numerical',
-    prompt: 'Marlow’s staff cost $210,000 last year. Pay rises 2.5% a year, and from the second forecast year it adds a greenhouse manager, a step cost of $38,000 a year (not yet subject to rises). What are staff costs in the third forecast year?',
+    prompt: 'Marlow’s staff cost $210,000 last year, and pay rises 2.5% a year. From the second forecast year it also employs a greenhouse manager at a fixed $38,000 a year, with no pay rise during the forecast. What are staff costs in the third forecast year?',
     answer: Math.round(210000 * 1.025 ** 3 + 38000), check: () => 210000 * 1.025 ** 3 + 38000, unit: '$', places: 0, tol: 1,
     wrong: [{ value: Math.round(210000 * 1.025 ** 3), say: 'The manager joins from the second year: add the step cost.' }],
     solution: `210,000 × 1.025³ = ${Math.round(210000 * 1.025 ** 3).toLocaleString('en-US')}; plus the manager’s 38,000 = ${Math.round(210000 * 1.025 ** 3 + 38000).toLocaleString('en-US')} dollars.`,
@@ -57,9 +56,10 @@ export const items = [
   },
   {
     id: 'f07-fn-7', lesson: 'revenue-and-cost-forecasts', type: 'num', kind: 'numerical',
-    prompt: `In 2030 Lantern sells ${A.coldBrew.cans[2].toLocaleString('en-US')} cans of Cold Brew at $2.1638, each costing $0.74, with promotion, listing and the brand manager costing $41,000. What is Cold Brew’s contribution?`,
-    answer: Math.round(A.coldBrew.cans[2] * (2.1638 - 0.74) - 41000), check: () => A.coldBrew.cans[2] * (A.coldBrew.netPrice - A.coldBrew.costPerCan) - F.coldBrewFixed[2], unit: '$', places: 0, tol: 1,
-    solution: `${A.coldBrew.cans[2].toLocaleString('en-US')} × (2.1638 − 0.74) − 41,000 = ${Math.round(A.coldBrew.cans[2] * (2.1638 - 0.74) - 41000).toLocaleString('en-US')} dollars.`,
+    prompt: `In 2030 Lantern’s Cold Brew sells at a net $${A.coldBrew.netPrice} a can and each can costs $${A.coldBrew.costPerCan.toFixed(2)} to make. Promotion, the grocers’ listing fee and the brand manager cost $${f0(F.coldBrewFixed[2])} whatever the volume. How many cans must Cold Brew sell in 2030 to cover those fixed costs?`,
+    answer: cbBreakEven, check: () => F.coldBrewFixed[2] / (A.coldBrew.netPrice - A.coldBrew.costPerCan), unit: '', places: 0, tol: 1,
+    wrong: [{ value: Math.ceil(F.coldBrewFixed[2] / A.coldBrew.netPrice), say: 'Each can brings in its price but also costs money to make: divide the fixed costs by the margin on a can, not by the price.' }],
+    solution: `Margin on a can ${A.coldBrew.netPrice} − ${A.coldBrew.costPerCan.toFixed(2)} = ${cbMargin.toFixed(4)}; ${f0(F.coldBrewFixed[2])} ÷ ${cbMargin.toFixed(4)} = ${(F.coldBrewFixed[2] / cbMargin).toFixed(1)}, so ${f0(cbBreakEven)} cans. The plan’s ${f0(A.coldBrew.cans[2])} cans are ${(A.coldBrew.cans[2] / cbBreakEven).toFixed(1)} times that.`,
   },
   // ---------------------------------------------------------------- module 2
   {
@@ -78,14 +78,6 @@ export const items = [
     solution: 'Glasshouse depreciation 48,000 ÷ 240 × 9 = 1,800; total 16,800; 180,000 + 48,000 − 16,800 = 211,200 dollars.',
   },
   {
-    id: 'f07-fn-10', lesson: 'working-capital-and-capex', type: 'mc', kind: 'conceptual',
-    prompt: 'Which of these is a use of cash in the year it happens?',
-    options: ['An increase in payables', 'An increase in inventory', 'An increase in unearned revenue from customers paying ahead', 'Depreciation charged on equipment bought in earlier years'],
-    answer: 1,
-    feedback: { 0: 'More credit from suppliers provides cash.', 2: 'Customers paying in advance provide cash.', 3: 'Depreciation is not a cash payment.' },
-    solution: 'More stock means cash spent before it is recovered from customers.',
-  },
-  {
     id: 'f07-fn-24', lesson: 'debt-schedules', type: 'mc', kind: 'conceptual',
     prompt: 'Lantern’s debt schedule splits each loan’s year-end balance into the principal due within the next year and the rest. Why does the split matter to Coastline’s current-ratio covenant?',
     options: ['The principal due within a year is a current liability, so it lowers the current ratio', 'The split changes the interest the model charges in the next year', 'Only the long-term part counts as debt when the bank tests the covenant', 'The split matters only for the tax deduction on the interest'],
@@ -95,34 +87,37 @@ export const items = [
   },
 
   {
-    id: 'f07-fn-12', lesson: 'debt-schedules', type: 'num', kind: 'numerical',
-    prompt: `At 31 December 2029 Lantern owes $${Math.round(R[1].debtEnd).toLocaleString('en-US')} on its van note and term loan, of which $${Math.round(R[1].currentDebt).toLocaleString('en-US')} is due during 2030. How much should the balance sheet show as long-term debt?`,
-    answer: Math.round(R[1].longDebt), check: () => R[1].debtEnd - R[1].currentDebt, unit: '$', places: 0, tol: 1,
-    solution: `${Math.round(R[1].debtEnd).toLocaleString('en-US')} − ${Math.round(R[1].currentDebt).toLocaleString('en-US')} = ${Math.round(R[1].longDebt).toLocaleString('en-US')} dollars; the rest is the current portion, a current liability.`,
+    id: 'f07-fn-12', lesson: 'debt-schedules', type: 'mc', kind: 'conceptual',
+    prompt: 'Marlow’s glasshouse loan charges interest for the twelve months to each 1 July and is paid on that date. Why does Marlow’s model show interest payable at 31 December?',
+    options: ['Interest for July to December has been charged as an expense but not yet paid', 'The bank requires the coming year’s interest to be paid in advance each December', 'Interest is always settled at the calendar year end, whatever the loan says', 'The model brings July’s payment forward into this year to be prudent'],
+    answer: 0,
+    feedback: { 1: 'Paying in advance would create a prepayment, an asset, not a liability.', 2: 'The loan agreement sets the payment dates; the model follows them.', 3: 'The payment stays in July; what the model records is the cost already incurred.' },
+    solution: 'Interest builds up with time. By 31 December six months have been charged as an expense but will be paid only on 1 July, so they sit in current liabilities as interest payable.',
   },
   {
-    id: 'f07-fn-13', lesson: 'debt-schedules', type: 'mc', kind: 'applied',
-    prompt: 'Marlow’s revolver formula asks for $70,000 on a $50,000 line of credit. What should the model show?',
-    options: ['$70,000 drawn, because the bank will probably agree to extend the line when asked', 'The line at $50,000 and a $20,000 funding gap shown in its own row', 'The minimum cash balance lowered by $20,000 to make it fit', 'Cash at minus $20,000 at the year end, with no further comment'],
-    answer: 1,
-    feedback: { 0: 'Assuming more credit than agreed hides the problem.', 2: 'Changing an assumption to make a problem disappear is worse than showing it.', 3: 'A negative cash balance without explanation is a broken model.' },
-    solution: 'Cap the line at its limit and show the gap, so the business sees it needs more financing or less spending.',
+    id: 'f07-fn-13', lesson: 'debt-schedules', type: 'num', kind: 'applied',
+    prompt: 'Marlow starts the year with $20,000 drawn on a $50,000 line of credit and keeps at least $15,000 of cash. Before the line moves, its year-end cash would be −$22,000. What funding gap should the model show?',
+    answer: 7000, check: () => Math.max(0, 20000 + 15000 + 22000 - 50000), unit: '$', places: 0, tol: 1,
+    wrong: [{ value: 0, say: 'The $20,000 already drawn counts against the limit: the line would have to reach 20,000 + 15,000 + 22,000 = 57,000.' }, { value: 57000, say: 'That is what the line would need to be. It stops at its $50,000 limit; the gap is the rest.' }, { value: 37000, say: 'That is the extra the year needs. Add the $20,000 already drawn and compare the total with the limit.' }],
+    solution: 'The line would need to reach 20,000 + 15,000 − (−22,000) = 57,000. It is capped at 50,000, so the model shows a 7,000 funding gap in its own row: Marlow needs more financing or less spending.',
   },
   {
     id: 'f07-fn-14', lesson: 'linking-the-statements', type: 'num', kind: 'numerical',
-    prompt: 'A business made a tax loss of $24,000 last year and a pre-tax profit of $60,000 this year. At 25%, with the loss carried forward in full, what is this year’s tax?',
-    answer: 9000, check: () => 0.25 * (60000 - 24000), unit: '$', places: 0, tol: 1,
-    solution: '25% × (60,000 − 24,000) = 9,000 dollars.',
+    prompt: 'Marlow made a tax loss of $50,000 in 2028, then pre-tax profits of $30,000 in 2029 and $45,000 in 2030. Losses are carried forward in full and the tax rate is 25%. What is Marlow’s tax for 2030?',
+    answer: 6250, check: () => 0.25 * Math.max(0, 45000 - Math.max(0, 50000 - 30000)), unit: '$', places: 0, tol: 1,
+    wrong: [{ value: 11250, say: 'Only $30,000 of the loss was used in 2029; the other $20,000 is carried into 2030.' }, { value: 0, say: 'The loss is used up in order: $30,000 of it against 2029’s profit leaves $20,000 for 2030, less than 2030’s profit.' }],
+    solution: '2029: the loss covers all 30,000 of profit, so no tax, and 20,000 of loss is left. 2030: 25% × (45,000 − 20,000) = 6,250 dollars.',
   },
   {
     id: 'f07-fn-15', lesson: 'linking-the-statements', type: 'num', kind: 'numerical',
-    prompt: `Lantern ends 2029 with $${Math.round(R[1].cash).toLocaleString('en-US')} of cash. In 2030 its operating cash flow is $${Math.round(R[2].cfo).toLocaleString('en-US')}, capital spending $25,000 and financing cash flow −$${Math.round(-R[2].cff).toLocaleString('en-US')}. What is cash at the end of 2030?`,
-    answer: Math.round(R[2].cash), check: () => Math.round(R[1].cash) + Math.round(R[2].cfo) - 25000 - Math.round(-R[2].cff), unit: '$', places: 0, tol: 2,
-    solution: `${Math.round(R[1].cash).toLocaleString('en-US')} + ${Math.round(R[2].cfo).toLocaleString('en-US')} − 25,000 − ${Math.round(-R[2].cff).toLocaleString('en-US')} = ${Math.round(R[2].cash).toLocaleString('en-US')} dollars.`,
+    prompt: `Lantern’s model shows cash of $${f0(R[1].cash)} at the end of 2029 and $${f0(R[2].cash)} at the end of 2030. In 2030 operating cash flow is $${f0(R[2].cfo)} and investing cash flow −$${f0(-R[2].cfi)}. What is 2030’s financing cash flow? Give a net outflow as a negative number.`,
+    answer: Math.round(R[2].cff), check: () => Math.round(R[2].cash) - Math.round(R[1].cash) - Math.round(R[2].cfo) + Math.round(-R[2].cfi), unit: '$', places: 0, tol: 2,
+    wrong: [{ value: -Math.round(R[2].cff), say: 'Cash rose by less than operating and investing cash flow together would add, so financing took money out: the answer is negative.' }],
+    solution: `Change in cash ${f0(R[2].cash)} − ${f0(R[1].cash)} = ${f0(R[2].cash - R[1].cash)}; financing = ${f0(R[2].cash - R[1].cash)} − ${f0(R[2].cfo)} + ${f0(-R[2].cfi)} = ${f0(R[2].cff)} dollars: repayments and the dividend.`,
   },
   {
     id: 'f07-fn-16', lesson: 'linking-the-statements', type: 'mc', kind: 'applied',
-    prompt: 'To lift its current ratio at the year end, Marlow considers delaying a $15,000 glasshouse repair into the next year. Why can that help where drawing on its line of credit cannot?',
+    prompt: 'Marlow’s current ratio is about 1.1, against a covenant of 1.2. To lift it at the year end, Marlow considers delaying a $15,000 glasshouse repair into the next year. Why can that help where drawing on its line of credit cannot?',
     options: ['Cash stays higher with no new current liability', 'Repairs are not counted in any financial statement', 'Delaying spending always raises next year’s profit by the same amount', 'The line of credit is not allowed to be drawn at a year end'],
     answer: 0,
     feedback: { 1: 'A repair is an expense or capital spending; it appears.', 2: 'It moves the cost, it does not remove it.', 3: 'Lines can be drawn at any time; drawn amounts are current liabilities.' },
@@ -131,9 +126,10 @@ export const items = [
   // ---------------------------------------------------------------- module 3
   {
     id: 'f07-fn-17', lesson: 'dcf-model', type: 'num', kind: 'numerical',
-    prompt: 'A business’s enterprise value is $820,000. At the valuation date it owes $140,000, has $35,000 of cash, and its lease cost is already deducted in its free cash flow. What is its equity value?',
-    answer: 715000, check: () => 820000 - 140000 + 35000, unit: '$', places: 0, tol: 1,
-    solution: '820,000 − (140,000 − 35,000) = 715,000 dollars; leases stay out of net debt because their cost is already in the cash flows.',
+    prompt: 'Marlow’s forecast free cash flow in its third year is $60,000 and its WACC is 12%. By how much does the present value of that cash flow rise if it is treated as arriving in the middle of the year rather than at the end?',
+    answer: Math.round(pvMid - pvEnd), check: () => 60000 / 1.12 ** 2.5 - 60000 / 1.12 ** 3, unit: '$', places: 0, tol: 1,
+    wrong: [{ value: Math.round(60000 / 1.12 ** 2 - pvEnd), say: 'The mid-year convention moves the cash half a year earlier, to 2.5 years, not a whole year.' }],
+    solution: `60,000 ÷ 1.12^2.5 = ${f0(pvMid)} and 60,000 ÷ 1.12³ = ${f0(pvEnd)}: ${f0(pvMid - pvEnd)} dollars more, about ${((pvMid / pvEnd - 1) * 100).toFixed(1)}%, half a year at 12%.`,
   },
   {
     id: 'f07-fn-25', lesson: 'dcf-model', type: 'mc', kind: 'conceptual',
@@ -151,6 +147,20 @@ export const items = [
     answer: 0,
     feedback: { 1: 'A small private business would normally be valued below listed chains; a higher multiple is a warning, not a finding.', 2: 'The multiple is the terminal value divided by EBITDA: 2,400,000 ÷ 200,000 = 12.', 3: 'That comparison is exactly what the implied multiple is for: a sense check.' },
     solution: '2,400,000 ÷ 200,000 = 12 times EBITDA, above the 9 times listed chains fetch and well above what a small private business would. The long-run growth or the discount rate behind the terminal value is probably too generous.',
+  },
+  {
+    id: 'f07-fn-28', lesson: 'dcf-model', type: 'num', kind: 'numerical',
+    prompt: 'In the last year of Marlow’s forecast, NOPAT is $150,000, depreciation $30,000 and capital spending $90,000, including a one-off $60,000 rebuild of its oldest glasshouse. Operating working capital rose by $1,000 in the year, to $40,000. Long-run growth is 2% and the WACC 10%. Using a normalised first year after the forecast, what is the terminal value at the end of the forecast?',
+    answer: Math.round(mgTv), check: () => (150000 * 1.02 - 0.02 * 40000) / (0.10 - 0.02), unit: '$', places: 0, tol: 1,
+    wrong: [{ value: Math.round(mgRawTv), say: 'That grows the last year’s free cash flow, one-off rebuild and all. Normalise first: capital spending equal to depreciation, NOPAT grown 2%, working capital growing 2%.' }, { value: Math.round(150000 * 1.02 / 0.08), say: 'Growing sales need more working capital too: take 2% of the $40,000, $800, off the normalised cash flow.' }, { value: Math.round((150000 - 800) / 0.08), say: 'The normalised year is the year after the forecast: grow NOPAT by 2% first.' }],
+    solution: `Normalised year: capital spending equals depreciation, so FCFF = 150,000 × 1.02 − 0.02 × 40,000 = 152,200. Terminal value = 152,200 ÷ (0.10 − 0.02) = ${f0(mgTv)} dollars.`,
+  },
+  {
+    id: 'f07-fn-29', lesson: 'dcf-model', type: 'num', kind: 'applied',
+    prompt: 'An investor offers Marlow’s owners $150,000 for 30% of the company, paid in as new shares. Marlow’s DCF values its equity, before any new money, at $600,000. If the owners hold out for a deal priced at their DCF value, what stake should the $150,000 buy, as a percentage?',
+    answer: 20, check: () => 150000 / (600000 + 150000) * 100, unit: '%', places: 1, tol: 0.05,
+    wrong: [{ value: 25, say: 'The investor’s stake is a share of the post-money value, which includes its own $150,000: divide by 600,000 + 150,000.' }, { value: 30, say: 'That is the offer. At 30% the pre-money value is only 500,000 − 150,000 = 350,000, well below the DCF.' }],
+    solution: 'The offer implies a post-money value of 150,000 ÷ 0.30 = 500,000 and a pre-money value of 350,000, well below the DCF’s 600,000. Priced at the DCF value, post-money would be 600,000 + 150,000 = 750,000, so $150,000 buys 150,000 ÷ 750,000 = 20%.',
   },
 
   {

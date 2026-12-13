@@ -1,8 +1,8 @@
 // binomial-pricing.js — F08 · Binomial pricing. Content only; exercises are in binomial-pricing.ex.js. Figures from case.js:
 // OPT (Brightcup at $42.00, 30% volatility, six months to expiry, 4.5% a year = ln 1.045 continuously) and bs (the
 // Black–Scholes values the trees converge to); trees from core/derivatives.js.
-import { OPT as O, bs, QUOTES as Q } from './case.js?v=45';
-import { binomial, oneStep } from '../../../core/derivatives.js?v=45';
+import { OPT as O, bs, QUOTES as Q } from './case.js?v=46';
+import { binomial, oneStep } from '../../../core/derivatives.js?v=46';
 
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const r4 = (x) => (x < 0 ? '−' : '') + Math.abs(x).toFixed(4);
@@ -24,7 +24,7 @@ export default {
   slug: 'binomial-pricing',
   title: 'Binomial pricing',
   blurb: 'Price an option by building it from the share and a loan. In a world where the share can only go up or down, a mix of shares and borrowing can copy the option exactly, so the option must cost what the mix costs. Price Brightcup’s options in one step and two, value early exercise of a put, and watch the tree converge as the steps shrink.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Construct a portfolio of shares and borrowing that replicates an option in a one-step binomial model, and price the option from it.',
     'Explain risk-neutral valuation, and calculate the risk-neutral probability and an option’s price from it.',

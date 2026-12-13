@@ -1,7 +1,7 @@
 // options-payoffs.js — F08 · Calls, puts, payoffs and profits. Content only; exercises are in options-payoffs.ex.js.
 // Figures from case.js: OPT and QUOTES (fictional Brightcup options expiring 31 March 2029, priced at 30% volatility),
 // CAP and capPerKg (Kilnworth's price cap on 2029 coffee), COFFEE and ebitda2029.
-import { OPT as O, QUOTES as Q, CAP, capPerKg, COFFEE as K, DERIVED as D } from './case.js?v=45';
+import { OPT as O, QUOTES as Q, CAP, capPerKg, COFFEE as K, DERIVED as D } from './case.js?v=46';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => (x < 0 ? '−' : '') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -22,7 +22,7 @@ export default {
   slug: 'options-payoffs',
   title: 'Calls, puts, payoffs and profits',
   blurb: 'An option gives the right, not the obligation, to buy or sell at a fixed price. Draw the payoffs and profits of calls and puts, see how Hollis Avery could protect his Brightcup shares or earn income from them, and compare a price cap on Lantern’s coffee with Kilnworth’s fixed price.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Define calls and puts, strike price, expiry, premium, and European and American exercise.',
     'Calculate the payoff and profit at expiry of long and short positions in calls and puts, and draw their diagrams.',

@@ -1,7 +1,7 @@
 // linking-the-statements.js — F07 · Linking the statements. Content only; exercises are in linking-the-statements.ex.js.
 // Every figure comes from case.js: OPENING (F03's 31 December 2027 balance sheet) and MODEL (the linked forecast built
 // from FORECAST, the working capital and fixed asset schedules, and the debt schedule).
-import { OPENING as O, MODEL as M, YEARS, TAX, FINANCE as FIN } from './case.js?v=45';
+import { OPENING as O, MODEL as M, YEARS, TAX, FINANCE as FIN } from './case.js?v=46';
 
 const $ = (x) => (Math.round(x) < 0 ? `(${Math.round(-x).toLocaleString('en-US')})` : (Math.round(x) + 0).toLocaleString('en-US'));
 const n = (x) => Math.round(x).toLocaleString('en-US');
@@ -16,7 +16,7 @@ export default {
   slug: 'linking-the-statements',
   title: 'Linking the statements',
   blurb: 'The income statement, balance sheet and cash flow statement are three views of one set of events, so a model must tie them together: profit to equity, schedules to the balance sheet, and every balance sheet change to cash. Link Lantern’s three statements, make them balance, find out why a model does not, and test Coastline’s covenant.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Construct a forecast income statement below EBITDA: depreciation, interest, tax with losses carried forward, and net income.',
     'Build the balance sheet from the schedules and roll equity forward with profit, dividends and new shares.',
@@ -113,7 +113,7 @@ export default {
     { p: 'Inside each forecast year the model calculates in a fixed order, and seeing it makes the links easier to follow and to check. First the operations: revenue, costs and EBITDA (lesson 3), then the working capital balances and the fixed asset schedule (lesson 4). Then the loans whose terms are fixed: their interest and repayments for the year (lesson 5). With depreciation and interest known, the income statement can be finished down to net income, with tax after any loss carried forward. Next comes cash before the line of credit: last year’s cash, plus operating cash flow, less capital spending, plus new loans and shares, less repayments and dividends. Only then does the revolver decide how much to draw or repay, and only then is cash final. Last of all, the balance sheet is assembled and checked.' },
     { p: 'The order matters because each step uses only results from the steps before it, or from the year before. That is what keeps the model free of loops. The line of credit’s interest is the one place a loop could form, and charging it on the opening balance puts it in the first group of calculations instead of the last.' },
     { h: 'Reading the linked forecast' },
-    { p: `Once the statements link, the forecast can be read as one story. In 2028 Lantern loses money, builds the second kitchen and launches Cold Brew, and finances it with the term loan and Hollis’s equity, ending the year with cash at the $${n(FIN.minCash)} minimum. From 2029 profit returns, the line of credit is repaid, and cash builds: $${n(R[1].cash)} at the end of 2029 and $${n(R[4].cash)} by 2032, after dividends of ${Math.round(FIN.payout * 100)}% of the previous year’s profit, paid from 2030. Debt falls from $${n(R0.debtEnd + R0.loc)} at the end of 2028 to $${n(R[4].debtEnd)} by 2032. Property and equipment fall as the 2028 investment is depreciated, until the café refit in 2032.` },
+    { p: `Once the statements link, the forecast can be read as one story. In 2028 Lantern loses money, builds the second kitchen and launches Cold Brew, and finances it with the term loan and Hollis’s equity, ending the year with cash at the $${n(FIN.minCash)} minimum. From 2029 profit returns, the line of credit is repaid, and cash builds: $${n(R[1].cash)} at the end of 2029 and $${n(R[4].cash)} by 2032, after dividends of ${Math.round(FIN.payout * 100)}% of the previous year’s profit, paid from 2030: none in 2028, when Ana keeps 2027’s profit in the business while the kitchen is built and Coastline first tests the covenant, and none in 2029, because 2028 is a loss. Debt falls from $${n(R0.debtEnd + R0.loc)} at the end of 2028 to $${n(R[4].debtEnd)} by 2032. Property and equipment fall as the 2028 investment is depreciated, until the café refit in 2032.` },
     { p: 'Two features deserve a comment in the model’s notes. The large cash balance from 2030 is a question for Ana and Hollis: hold it for a third kitchen or another café, pay more out, or repay the term loan early? A model does not decide that, but it makes the question visible. And total assets jump in 2032 because the cafés’ leases are renewed: the right-of-use asset and the lease liability both return to their original size, which changes the balance sheet but not cash or profit.' },
     { h: 'When the balance sheet does not balance' },
     { p: 'Every modeller builds a model that does not balance at some point. The difference itself is the best clue to the cause, and a few checks find most errors.' },
@@ -152,7 +152,7 @@ export default {
   ],
   examples: [
     { level: 'simple', title: 'Rolling retained earnings forward', fictional: true,
-      setup: `Lantern’s retained earnings were $${n(O.retained)} at the end of 2027. The model forecasts net income of $${$(R0.netIncome)} in 2028 and $${n(R[1].netIncome)} in 2029, with no dividends in either year (2028 is a loss, and 2029’s dividend is 30% of 2028’s profit, which is nil). Find retained earnings at the end of 2028 and 2029, and total equity, given common stock of $${n(R0.commonStock)} after Hollis’s investment.`,
+      setup: `Lantern’s retained earnings were $${n(O.retained)} at the end of 2027. The model forecasts net income of $${$(R0.netIncome)} in 2028 and $${n(R[1].netIncome)} in 2029, with no dividends in either year (Ana pays none in 2028, while the kitchen is built and the covenant is first tested, although 2027 made a profit; 2029’s dividend is 30% of 2028’s profit, which is nil). Find retained earnings at the end of 2028 and 2029, and total equity, given common stock of $${n(R0.commonStock)} after Hollis’s investment.`,
       steps: [
         `2028: ${n(O.retained)} + (${n(-R0.netIncome)} loss) − 0 = ${n(O.retained)} − ${n(-R0.netIncome)} = ${n(R0.retained)}.`,
         `2029: ${n(R0.retained)} + ${n(R[1].netIncome)} − 0 = ${n(R[1].retained)}.`,

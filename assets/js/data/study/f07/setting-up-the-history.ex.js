@@ -1,8 +1,8 @@
 // setting-up-the-history.ex.js — F07 · Setting up the history: widgets, practice and the knowledge check (answer keys
 // live here). Lantern's figures come from case.js (HISTORY, condensed from F02/F03; DERIVED). Brightcup's are F06's
 // fictional listed company. Every num item's `check` recomputes its answer.
-import { HISTORY, DERIVED } from './case.js?v=45';
-import { COMPANIES } from '../f06/case.js?v=45';
+import { HISTORY, DERIVED } from './case.js?v=46';
+import { COMPANIES } from '../f06/case.js?v=46';
 
 const H6 = HISTORY[2026], H7 = HISTORY[2027], B = COMPANIES.brightcup;
 const M = '$#,##0', P = '0.0%';
@@ -165,7 +165,7 @@ export const check = [
     id: 'f07-hs-k3', type: 'mc', kind: 'applied',
     prompt: 'Lantern’s 2027 EBITDA margin (9.1%) is far below that of 2026, its ten-month first year (22.0%). What should Ana’s model show Coastline?',
     options: [
-      'The reported figures, labelled adjustment rows, and the normalised 12.7% beside them.',
+      'The reported figures, labelled adjustment rows, and the normalised 12.7% margin beside them.',
       'Only the normalised figures, because they represent a typical year better than reported ones.',
       'Only the reported figures, because adjusting the history is not allowed in a lender’s model.',
       'The 2026 margin of 22.0%, because it was the better year and shows what Lantern can earn.',

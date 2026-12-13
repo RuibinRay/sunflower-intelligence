@@ -2,9 +2,9 @@
 // Figures from case.js: EURO (spot, dollar and euro rates), DERIVED.euroForward and euroBank (Coastline's quote),
 // COFFEE.futures and storagePV (the fictional exchange coffee and its carrying costs); Brightcup's price and dividend
 // from F06's COMPANIES.
-import { EURO as E, COFFEE as K, DERIVED as D } from './case.js?v=45';
-import { COMPANIES } from '../f06/case.js?v=45';
-import { forwardPrice, fxForward, forwardValue } from '../../../core/derivatives.js?v=45';
+import { EURO as E, COFFEE as K, DERIVED as D } from './case.js?v=46';
+import { COMPANIES } from '../f06/case.js?v=46';
+import { forwardPrice, fxForward, forwardValue } from '../../../core/derivatives.js?v=46';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -27,7 +27,7 @@ export default {
   slug: 'pricing-by-no-arbitrage',
   title: 'Pricing by no arbitrage',
   blurb: 'A forward price is not a forecast. It is set by what it costs to buy the asset now and hold it until delivery, because any other price would let a trader make money with no risk. Price forwards on coffee, on a share and on the euro this way, check Coastline’s quote, and value a forward after the market has moved.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain the no-arbitrage argument that ties a forward price to the spot price, and the cash-and-carry trades that enforce it.',
     'Calculate forward prices from the cost of carry, allowing for income from the asset, storage costs and interest.',
