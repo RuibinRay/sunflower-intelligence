@@ -1,8 +1,8 @@
 // forwards-and-futures.js — F08 · Forwards and futures. Content only; exercises are in forwards-and-futures.ex.js. Figures
 // from case.js: EURO and DERIVED.euroBank (Coastline's six-month euro forward), COFFEE.futures and DERIVED.margin (the
 // fictional green-coffee futures contract and a week of settlement prices), DERIVED.greenEquivalent.
-import { EURO as E, COFFEE as K, DERIVED as D } from './case.js?v=44';
-import { marginAccount } from '../../../core/derivatives.js?v=44';
+import { EURO as E, COFFEE as K, DERIVED as D } from './case.js?v=47';
+import { marginAccount } from '../../../core/derivatives.js?v=47';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -21,7 +21,7 @@ export default {
   slug: 'forwards-and-futures',
   title: 'Forwards and futures',
   blurb: 'A forward fixes a price privately between two parties; a futures contract does the same on an exchange, with the gains and losses settled every day through a margin account. Fix the dollar cost of Lantern’s euro bill with a forward, follow a week of a coffee futures position through its margin account, and compare the two.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Describe a forward contract’s terms and calculate the payoff at maturity of a long and a short position.',
     'Explain how a futures contract differs from a forward: standard terms, an exchange, a clearing house and daily settlement.',
@@ -55,7 +55,7 @@ export default {
     { p: 'A <g>futures contract</g> is a forward with standard terms, traded on an exchange. The exchange sets the quantity in each contract, the grade of the asset, the delivery months and places, and the price steps. Because every contract for the same month is identical, buyers and sellers who have never met can trade with each other, and anyone can close a position later by making the opposite trade.' },
     { p: 'Two features make a futures contract safe to trade with strangers. First, the exchange’s <g>clearing house</g> stands between the two sides: once a trade is made, the clearing house becomes the buyer to every seller and the seller to every buyer, so each trader’s counterparty is the clearing house, not the stranger. Second, gains and losses are settled every day. At the end of each trading day the exchange sets a settlement price and revalues every position at it, which is called <g>marking to market</g>: the day’s change in price times the contract size is paid by the losing side and received by the winning side, through accounts that each trader keeps with a broker.' },
     { h: 'The margin account' },
-    { p: `To trade, a trader deposits an <g>initial margin</g> with the broker, an amount set by the exchange to cover a large one-day move. Each day’s gain or loss is added to or taken from the account. If the balance falls below the <g>maintenance margin</g>, the broker makes a <g>margin call</g>, and the trader must pay in enough to restore the initial margin (this top-up is the variation margin) or the position is closed. Money above the initial margin can be withdrawn.` },
+    { p: `To trade, a trader deposits an <g>initial margin</g> with the broker, an amount set by the exchange to cover a large one-day move. Each day’s gain or loss is added to or taken from the account. If the balance falls below the <g>maintenance margin</g>, the broker makes a <g>margin call</g>, and the trader must pay in enough to restore the initial margin (this top-up is often called the variation margin, a term clearing houses also use for the daily settlement payments themselves) or the position is closed. Money above the initial margin can be withdrawn.` },
     { p: `The case uses a fictional exchange contract on standard-grade green coffee: ${$(fut.size)} kg a contract, priced in dollars a kg, with an initial margin of $${$(fut.initial)} and a maintenance margin of $${$(fut.maintenance)}. Suppose Lantern bought one contract at $${$2(fut.price)} a kg, worth $${$(contractValue)} of coffee. Each cent the price moves is $${$(fut.size * 0.01)} in the account.` },
     { table: {
       caption: 'One long Green Coffee futures contract (fictional), bought at $6.40 a kg (dollars)',
@@ -71,7 +71,7 @@ export default {
     { p: 'Very few futures positions end in delivery. A trader who is long one March contract can leave the market at any time by selling one March contract: the two cancel at the clearing house, and the trader’s total gain or loss is the difference between the prices at which they bought and sold, times the size. Physical delivery is possible for most commodity contracts, but it happens at the exchange’s chosen places and grades, which rarely suit a particular business, so hedgers usually close out and buy what they need from their usual suppliers.' },
     { math: String.raw`\text{Total gain on a long futures position} = (F_{\text{close}} - F_{\text{open}}) \times \text{size} \times \text{contracts}` },
     { h: 'Convergence to the spot price' },
-    { p: 'As the delivery date approaches, the futures price moves towards the spot price, and in the delivery period the two must be almost equal. If the futures price were above the spot price then, a trader could buy the asset in the spot market, sell a futures contract and deliver at once for a profit; if it were below, buyers would take delivery through futures rather than buy spot. This <g>convergence</g> is what lets a futures position held to the end fix a price, as a forward does. The difference between the spot price and the futures price before then is called the <g>basis</g>; how it moves is the main risk left in a futures hedge, and is taken up in module 3.' },
+    { p: 'As the delivery date approaches, the futures price moves towards the spot price, and in the delivery period the two must be almost equal. If the futures price were above the spot price then, a trader could buy the asset in the spot market, sell a futures contract and deliver at once for a profit; if it were below, buyers would take delivery through futures rather than buy spot. This <g>convergence to the spot price</g> is what lets a futures position held to the end fix a price, as a forward does. The difference between the spot price and the futures price before then is called the <g>basis</g>; how it moves is the main risk left in a futures hedge, and is taken up in module 3.' },
     { h: 'Forwards and futures compared' },
     { table: {
       caption: 'Forwards and futures',
@@ -119,7 +119,7 @@ export default {
         `At $${down.toFixed(4)}: payoff (${down.toFixed(4)} − ${r4(Fq)}) × ${$(E.amount)} = −${$(-payDown)}. Euros at spot cost ${$(E.amount * down)}; net ${$(E.amount * down)} + ${$(-payDown)} = ${$(cost)}.`,
       ],
       answer: `A gain of $${$(payUp)} or a loss of $${$(-payDown)}; the net cost is $${$(cost)} either way.`,
-      interpretation: 'In practice Lantern simply pays Coastline $41,496 and receives €38,000: the payoff is the difference between that and buying at spot.' },
+      interpretation: 'In practice Lantern pays Coastline $41,496 and receives €38,000: the payoff is the difference between that and buying at spot.' },
     { level: 'challenging', title: 'A short position and a margin call', fictional: true,
       setup: `A growers’ cooperative sells 4 Green Coffee futures contracts (${$(fut.size)} kg each) at $${$2(coopPrices[0])} a kg to fix the price of its next crop. The initial margin is $${$(fut.initial)} and the maintenance margin $${$(fut.maintenance)} a contract. Settlement prices on the next three days are $${$2(coopPrices[1])}, $${$2(coopPrices[2])} and $${$2(coopPrices[3])}. Follow the margin account.`,
       steps: [
@@ -136,7 +136,7 @@ export default {
       steps: [
         `Size: ${$(D.greenEquivalent)} ÷ ${$(fut.size)} = ${(D.greenEquivalent / fut.size).toFixed(2)} contracts. Lantern must choose between none and one, hedging nothing or ${(fut.size / D.greenEquivalent).toFixed(2)} times its needs.`,
         'Grade: the contract is standard-grade green coffee; Lantern buys roasted specialty coffee, whose price includes roasting, packing and Kilnworth’s margin, and moves only partly with the exchange price.',
-        `Cash: one contract needs $${$(fut.initial)} of initial margin, and calls whenever the price falls more than $${$(fut.initial - fut.maintenance)} ÷ 5,000 = $${((fut.initial - fut.maintenance) / fut.size).toFixed(2)} a kg below the last top-up.`,
+        `Cash: one contract needs $${$(fut.initial)} of initial margin, and calls whenever the price falls more than $${$(fut.initial - fut.maintenance)} ÷ 5,000 = $${((fut.initial - fut.maintenance) / fut.size).toFixed(2)} a kg below the price at which the account last stood at the initial margin.`,
         'Kilnworth’s fixed price matches the quantity, grade and dates exactly, and needs no cash up front, but depends on Kilnworth being able to deliver.',
       ],
       answer: 'Kilnworth’s forward fits Lantern far better; a single futures contract would over-hedge and hedge the wrong grade.',
@@ -147,15 +147,15 @@ export default {
     { widget: 'ff-margin', intro: 'The week of settlement prices in the margin account table. Change the number of contracts, the margins and the side, and see the calls and the cash needed.' },
   ],
   mistakes: [
-    { title: 'Thinking a forward costs something to enter', html: 'No money changes hands when a forward is agreed; its delivery price is set so that the contract is worth nothing to either side at the start. The bank earns its margin in the price it quotes.' },
+    { title: 'Thinking a forward costs something to enter', html: 'No money changes hands when a forward is agreed; its delivery price is set so that the contract is worth nothing to either side at the start. The bank earns its margin in the price it quotes (so a forward at the bank’s quote is worth slightly less than zero to the customer: that is the margin).' },
     { title: 'Confusing the margin with the price', html: 'Initial margin is a deposit against losses, returned when the position is closed. It is not a payment for the coffee and not a fee.' },
     { title: 'Forgetting the cash needed for margin calls', html: 'A futures hedge’s losses are paid every day, while the offsetting gain on the business arrives later. A hedger without cash for margin calls may have to close the hedge at the worst time.' },
     { title: 'Getting the sign of a short position wrong', html: 'A short position gains when the price falls and loses when it rises: its daily gain is (yesterday’s price − today’s) × size.' },
     { title: 'Assuming every futures position ends in delivery', html: 'Most are closed out by an opposite trade. The total gain is the closing price less the opening price, times the size, whatever happened in between.' },
   ],
   application: [
-    { p: 'Futures exchanges list contracts on agricultural commodities (coffee, cocoa, sugar, grains), energy, metals, currencies, interest rates and share indexes. By value traded, financial futures on interest rates and share indexes far exceed commodity futures. The main arabica coffee futures contract is traded on an exchange in New York and covers many times Lantern’s annual needs in each contract, which is typical: futures are built for producers, large roasters and traders, and for investors who want exposure to a price without owning the goods.' },
-    { p: 'Margin calls are where futures hedges are tested. When prices move sharply, a hedger’s losses on futures must be paid at once, even though the offsetting gain in the business arrives months later. In 2022, when European gas and electricity prices rose to many times their usual levels, several energy companies with large hedges faced margin calls so big that governments arranged emergency credit for them. Their hedges were doing their job; what the companies lacked was cash to carry them.' },
+    { p: 'Futures exchanges list contracts on agricultural commodities (coffee, cocoa, sugar, grains), energy, metals, currencies, interest rates and share indexes. Futures on interest rates and share indexes are among the most heavily traded of all. The main exchange contracts on coffee are built for much larger users than Lantern: a single contract covers many times a café’s annual needs, which is typical: futures are built for producers, large roasters and traders, and for investors who want exposure to a price without owning the goods.' },
+    { p: 'Margin calls are where futures hedges are tested. When prices move sharply, a hedger’s losses on futures must be paid at once, even though the offsetting gain in the business arrives months later. When prices jump to several times their usual level, as European gas and electricity prices did in 2022, a business with large futures hedges can face margin calls far larger than its cash, even though its hedges are doing their job; what it lacks is the cash to carry them.' },
     { p: 'Businesses that need foreign currency usually buy it forward from their bank rather than through currency futures, because the bank will match the exact amount and date. The bank then manages its own position across all its customers, often hedging the net amount in the futures or interbank markets. A bank that sells a forward to a small business will also look at whether the business could pay if the contract moved against it, and may ask for security or set a limit.' },
     { case: `Ana books the forward with Coastline: on 31 March 2029 Lantern will pay $${$(cost)} for €${$(E.amount)}, whatever happens to the euro. She tells Hollis that coffee futures do not fit Lantern’s size or grade, and keeps Kilnworth’s fixed price. Before she signs, though, she wants to know whether Coastline’s $${r4(Fq)} is a fair rate, which the next lesson answers.` },
   ],
@@ -175,11 +175,11 @@ export default {
     { term: 'Futures contract', def: 'A standardised agreement, traded on an exchange, to buy or sell an asset at a set price on a future date, with gains and losses settled every day through a clearing house.' },
     { term: 'Clearing house', def: 'The body that becomes the buyer to every seller and the seller to every buyer of an exchange’s contracts, collecting margin so that each trade is honoured.' },
     { term: 'Marking to market', def: 'Revaluing a position at the current market price and settling the change, as a futures exchange does every day.' },
-    { term: 'Initial margin', def: 'The deposit a trader must make to open a futures position, set to cover a large one-day loss.' },
-    { term: 'Maintenance margin', def: 'The balance below which a futures margin account may not fall; below it, the trader receives a margin call.' },
+    { term: 'Initial margin', def: 'The cash or collateral a trader must deposit to open a leveraged position: a set amount a contract for futures, sized to cover a large one-day loss; a share of the value (50% under Regulation T) for shares bought on margin or sold short.' },
+    { term: 'Maintenance margin', def: 'The level below which the margin in an account may not fall before a margin call: a set balance a contract for futures; a share of market value for shares (FINRA’s minimum is 25% long, 30% for most short positions).' },
     { term: 'Margin call', def: 'A demand to pay money into a margin account, usually enough to restore the initial margin, after losses take the balance below the maintenance margin.' },
-    { term: 'Convergence', def: 'The movement of a futures price towards the spot price as the delivery date approaches.' },
-    { term: 'Basis', def: 'The spot price of an asset less the price of a futures contract on it. It falls to about zero at delivery.' },
+    { term: 'Convergence to the spot price', def: 'The movement of a futures price towards the spot price as the delivery date approaches.' },
+    { term: 'Basis', def: 'The spot price of an asset less the price of a futures contract on it. It moves to about zero at delivery.' },
     { term: 'Counterparty risk', def: 'The risk that the other party to a contract fails to do what it promised.' },
   ],
   references: [

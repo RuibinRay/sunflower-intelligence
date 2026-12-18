@@ -1,6 +1,6 @@
 // project.js — M01 applied project: Lantern's marketing foundations for 2027 (its catering business).
 // Every fact comes from case.js; every number is computed here and checked by `verify`.
-import { BUSINESS, CLIENT_INTERVIEWS as I, COMPETITOR as R, HARBOR_TECH as H, OUTLOOK_2027 as O, GOALS as G, DERIVED as D } from './case.js?v=44';
+import { BUSINESS, CLIENT_INTERVIEWS as I, COMPETITOR as R, HARBOR_TECH as H, OUTLOOK_2027 as O, GOALS as G, DERIVED as D } from './case.js?v=47';
 
 const c = BUSINESS.catering;
 const money = (x) => `$${x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -119,7 +119,7 @@ export default {
           feedback: { 1: 'Depending on one salesperson is an internal limit on growth: a weakness Lantern can fix.', 3: 'A competitor expanding is outside Lantern’s control: a threat.', 5: 'A trend among buyers is external: an opportunity Lantern can position itself for.' },
           solution: 'Quality and reliability are strengths (internal, valued by clients). Relying on Ana alone to sell is a weakness. New offices and clients’ interest in staff experience are opportunities. Brewline’s expansion is a threat. A SWOT is only a starting point: the plan must say what to do about each item.' },
         { id: 'm01-pj-9', type: 'mc', kind: 'applied',
-          prompt: 'The interviews reached only Lantern’s current clients, and Lantern lost ${I.lostBids} bids to Brewline on price. Which further evidence would best show how much price matters to the offices Lantern wants to win?',
+          prompt: `The interviews reached only Lantern’s current clients, and Lantern lost ${I.lostBids} bids to Brewline on price. Which further evidence would best show how much price matters to the offices Lantern wants to win?`,
           options: [
             'Short calls with the five firms that chose Brewline, asking what decided it and what would have changed their mind',
             'A second round of interviews with the same 12 clients, asking each in more detail how much price mattered to them when they chose',

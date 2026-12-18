@@ -1,8 +1,8 @@
 // value-at-risk-and-stress-tests.ex.js — F08 · Value at Risk and stress tests: widgets, practice and the knowledge check.
 // Figures from case.js (BOOK, BOOK_RETURNS — F06's SIMULATED monthly returns — OPT, INDEX_FUTURES); every num item's
 // `check` recomputes its answer with core/risk.js or by hand.
-import { BOOK, BOOK_VALUE as V, BOOK_RETURNS as R, OPT as O, INDEX_FUTURES as IF } from './case.js?v=44';
-import { historical, parametric, kupiec } from '../../../core/risk.js?v=44';
+import { BOOK, BOOK_VALUE as V, BOOK_RETURNS as R, OPT as O, INDEX_FUTURES as IF } from './case.js?v=47';
+import { historical, parametric, kupiec } from '../../../core/risk.js?v=47';
 
 const usd = (x) => `${x < 0 ? '−' : ''}$${Math.round(Math.abs(x)).toLocaleString('en-US')}`;
 
@@ -23,7 +23,7 @@ export const widgets = {
       return {
         headline: { label: `${v.h}-month ${v.c}% VaR (${v.hist ? 'historical' : 'normal'})`, value: usd(m.var * V) },
         rows: [['Expected shortfall', usd(m.es * V)], ['VaR as a share of the book', `${(m.var * 100).toFixed(2)}%`], ['Months in the sample worse than the one-month historical VaR', `${months} of 180`], ['Worst month in the sample', usd(Math.min(...R) * V)]],
-        note: v.h > 1 ? `Scaled by √${v.h} from one month${v.hist ? '' : ', with the mean scaled by the horizon'}: valid only if months are independent.` : c >= 0.99 && v.hist ? 'At this confidence the historical figure rests on very few months.' : 'One month in twenty (at 95%) should lose more than this.',
+        note: v.h > 1 ? `Scaled by √${v.h} from one month${v.hist ? '' : ', with the mean scaled by the horizon'}: valid only if months are independent and identically distributed, with roughly normal returns.` : c >= 0.99 && v.hist ? 'At this confidence the historical figure rests on very few months.' : 'One month in twenty (at 95%) should lose more than this.',
         chart: { kind: 'bar', x: { label: 'Monthly return (bin starting at, %)', values: edges.slice(0, -1).map((e) => Math.round(e * 100)) },
           series: [{ name: 'Months', values: counts }], y: { label: 'Number of months', format: 'num' } },
       };
@@ -44,7 +44,7 @@ export const widgets = {
       const puts = v.puts ? Math.max(40 - O.S * (1 + v.b / 100), 0) * O.holding : 0, fut = -v.fut * IF.level * IF.multiplier * v.m / 100;
       return {
         headline: { label: 'Change in value with the hedges chosen', value: usd(book + puts + fut) },
-        rows: [['Book alone', usd(book)], ['Puts', usd(puts)], ['Index futures', usd(fut)], ['As a multiple of the 95% one-month VaR', `${(-(book + puts + fut) / (historical(R, 0.95).var * V)).toFixed(1)}×`]],
+        rows: [['Book alone', usd(book)], ['Puts (value at expiry)', usd(puts)], ['Index futures', usd(fut)], ['As a multiple of the 95% one-month VaR', `${(-(book + puts + fut) / (historical(R, 0.95).var * V)).toFixed(1)}×`]],
         note: book + puts + fut > 0 ? 'The hedges more than offset the book in this scenario: over-hedged for a fall, they lose if markets rise instead.' : 'Stress tests show how hedges behave in the event they were bought for, which VaR cannot.',
       };
     },
@@ -74,7 +74,7 @@ export const guided = [
     answer: 60334, check: () => 24631 * Math.sqrt(6), unit: '$', places: 0, tol: 2,
     wrong: [{ value: 147786, say: 'VaR scales with the square root of time, not linearly: √6, not 6.' }],
     hints: ['Multiply by √6.'],
-    solution: '24,631 × √6 = 24,631 × 2.449 = $60,334, if months are independent.',
+    solution: '24,631 × √6 = 24,631 × 2.449 = $60,334, if months are independent and identically distributed and returns roughly normal.',
   },
   {
     id: 'f08-vr-g4', type: 'mc', kind: 'conceptual',

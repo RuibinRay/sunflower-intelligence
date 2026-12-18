@@ -1,8 +1,9 @@
 // debt-schedules.ex.js — F07 · Debt schedules: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (TERM_LOAN, MODEL, OPENING, FINANCE); every num item's `check` recomputes its answer.
-import { TERM_LOAN as T, MODEL as M, OPENING as O, FINANCE as FIN } from './case.js?v=44';
+import { TERM_LOAN as T, MODEL as M, OPENING as O, FINANCE as FIN } from './case.js?v=47';
 
 const R = M.rows, L = M.loans;
+const dscr = (r) => r.ebitda / (r.interest + r.debtPrincipal);
 const pmt = (P, r, n) => P * r / (1 - (1 + r) ** -n);
 const firstYear = (P, apr, years, firstMonth) => {
   const r = apr / 12, n = years * 12, pay = pmt(P, r, n), k = Math.min(n, 13 - firstMonth);
@@ -63,7 +64,7 @@ export const guided = [
   {
     id: 'f07-ds-g4', type: 'mc', kind: 'conceptual',
     prompt: 'Why does Lantern’s model charge the line of credit’s interest on its opening balance rather than its average balance?',
-    options: ['To avoid a circular reference in the model', 'Because banks always charge interest only on the balance at the start of the year', 'The opening balance is larger', 'Because the average of two balances cannot be calculated in a spreadsheet'],
+    options: ['To avoid a circular reference in the model', 'Because banks always charge interest only on the balance at the start of the year', 'Because the opening balance is always the larger of the two', 'Because the average of two balances cannot be calculated in a spreadsheet'],
     answer: 0,
     feedback: { 1: 'Banks charge on the daily balance; the opening-balance convention is a modelling choice.', 2: 'Not always: if the line grows, the closing balance is larger.', 3: 'It can be; the problem is that the closing balance itself depends on interest.' },
     hints: ['What does the closing balance of the line depend on?'],
@@ -132,7 +133,7 @@ export const check = [
   },
   {
     id: 'f07-ds-k4', type: 'mc', kind: 'applied',
-    prompt: 'Lantern’s DSCR is 0.56 in 2028 and 3.45 in 2029. What is the best reading for Coastline?',
+    prompt: `Lantern’s DSCR is ${dscr(R[0]).toFixed(2)} in 2028 and ${dscr(R[1]).toFixed(2)} in 2029. What is the best reading for Coastline?`,
     options: ['New financing covers 2028’s repayments; from 2029 cover is ample', 'Lantern cannot repay its debt and the new loan should be refused', 'The 2029 figure must be an error, because coverage cannot rise that fast', 'DSCR below 1 means the model is out of balance in 2028'],
     answer: 0,
     feedback: { 1: 'A weak launch year funded by new money is normal; the later years matter more.', 2: 'EBITDA nearly quadruples while debt service falls, so coverage jumps.', 3: 'DSCR is unrelated to whether the balance sheet balances.' },

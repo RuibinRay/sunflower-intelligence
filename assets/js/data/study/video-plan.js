@@ -129,6 +129,19 @@ export const PLAN = {
     'margin-leverage-and-short-selling': { moment: 'Brightcup falls month by month while Hollis’s margin shrinks twice as fast, until the $28 call.', visual: 'timeline' },
     'value-at-risk-and-stress-tests': { moment: 'Fifteen years of simulated months sorted into a histogram, the 5% tail shaded, then a stress scenario stepping past it.', visual: 'growth' },
   },
+  f09: {
+    'bond-features-and-covenants': { moment: 'Brightcup’s $250 million of notes raise net debt from $590 million to $740 million once the cash is spent: 2.90 times EBITDA, under the 3.5 times incurrence line with $152.5 million to spare.', visual: 'bridge' },
+    'yield-measures': { moment: 'The notes at 99.268 yield 6.35% to maturity and more to every call; yields fall to 5.25%, the price stops at $106.46 instead of $107.70, and the worst case becomes the 2037 par call.', visual: 'curve' },
+    'spot-and-forward-rates': { moment: 'Par yields of 4.00% to 4.83% bootstrapped one year at a time into spot rates up to 4.89% and forward rates up to 5.41%, then a bond quoted at $104.30 that its strips value at $104.78.', visual: 'curve' },
+    'term-structure-theories': { moment: 'The 4.31% forward rate for 2030 set against what the one-year rate turned out to be a year later, 4.40%, under each theory’s reading of the upward slope.', visual: 'curve' },
+    'duration-and-convexity': { moment: 'The 10-year 5.50% government bond at $105.27: the duration line (7.64) and the true price curve drawn together, the gap between them growing as yields move a point either way.', visual: 'curve' },
+    'immunisation': { moment: '$40,000 due in three years, worth $35,277 today, covered by $21,560 of the 2-year bond and $13,717 of the 5-year; rates jump and the surplus never goes below zero.', visual: 'timeline' },
+    'floating-and-inflation-linked': { moment: 'Brightcup’s FRN resets to 4.95% each quarter and stays near par at $99.17, while the linker’s index ratio climbs to 1.098 and breakeven inflation of 2.58% sits under Ana’s 2.8%.', visual: 'timeline' },
+    'bond-portfolio-strategies': { moment: 'Riding the curve: each government bond’s return over a year if the curve stays put (4.30% to 5.22%), then the bear flattener a year later pulls the long bonds down to about 3.6%.', visual: 'growth' },
+    'credit-risk': { moment: 'Coastline’s $168 million small-business book split into five segments, PD × LGD × exposure for each, adding up to $1.10 million of expected loss, with Lantern’s $69,821 loan contributing $503.', visual: 'bridge' },
+    'ratings-and-spreads': { moment: 'The notes’ 1.64% spread over the government curve split into the third of a point that BBB expected loss explains and the 1.3 points of premium left over.', visual: 'bridge' },
+    'securitisation': { moment: 'Coastline’s $120 million pool paid down at PSA 100 and at PSA 300: the average life falls from 11.35 to 5.62 years, tranche A’s from 4.90 to 2.42, then an 8% loss wipes out the $6 million equity tranche and reaches the mezzanine.', visual: 'growth' },
+  },
 };
 
 /** Proposed modules and lessons for the finance courses not yet written, from the benchmark review in FINANCE_PLAN.md. */

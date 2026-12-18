@@ -4,9 +4,9 @@
 // Harbourline Roasters is F00’s fictional roaster ($ millions). Pembury Bank (applied example) is fictional.
 // Lease-adjusted ratios are made consistent here by moving the lease cost’s interest part below EBIT and its
 // amortisation part into D&A, so that debt and EBITDA are adjusted together.
-import { PERIODS, COMPARATIVE, LEASE, BREWER, FACTS } from './case.js?v=44';
-import { HARBOURLINE as HB, HARBOURLINE_DETAIL as HBD } from '../f00/case.js?v=44';
-import * as R from '../../../core/ratios.js?v=44';
+import { PERIODS, COMPARATIVE, LEASE, BREWER, FACTS } from './case.js?v=47';
+import { HARBOURLINE as HB, HARBOURLINE_DETAIL as HBD } from '../f00/case.js?v=47';
+import * as R from '../../../core/ratios.js?v=47';
 
 const P26 = PERIODS[2026], P27 = PERIODS[2027];
 const S26 = R.solvency(P26), S27 = R.solvency(P27), SA = R.solvency(P27, { withLeases: true });   // SA: leases as debt, earnings adjusted
@@ -62,7 +62,7 @@ export default {
     { lesson: 'f03/liquidity', why: 'Liquidity looks at the coming year; solvency at the whole capital structure. Lantern’s 2027 balance sheet is the same.' },
     { lesson: 'f00/capital-and-liquidity', why: 'Debt, equity, leverage and the debt-to-equity ratio were introduced there.' },
     { lesson: 'f00/value-and-valuation-words', why: 'EBIT, EBITDA and net debt are defined there.' },
-    { text: 'The brewer’s instalment plan and its implied rate from F04 (annuities) help but are not essential.' },
+    { text: 'Nothing from F04 is needed. F04 (annuities) later works out the instalment plan’s implied rate; here it is enough to know the plan charges interest.' },
   ],
   case: 'lantern',
 
@@ -113,7 +113,7 @@ export default {
     } },
 
     { h: 'Vendor finance is debt' },
-    { p: 'Lantern bought its cold-brew brewer on the supplier’s plan: 24 monthly payments of $1,050, $25,200 in all, for a machine whose cash price is $24,000. It recorded the brewer and an instalment note at $24,000, and the $1,200 difference is interest, spread over the plan at its <g>implied interest rate</g> (F04 found it cheaper than Coastline’s 7.2% loan). The supplier is a lender in all but name, and the plan is interest-bearing debt with a repayment schedule. <g>Vendor financing</g> of this kind must be counted with the bank loans; had Lantern recorded it with its accounts payable, its debt ratios would look lower than its real borrowing.' },
+    { p: 'Lantern bought its cold-brew brewer on the supplier’s plan: 24 monthly payments of $1,050, $25,200 in all, for a machine whose cash price is $24,000. It recorded the brewer and an instalment note at $24,000, and the $1,200 difference is interest, spread over the plan at its <g>implied interest rate</g> (cheaper than Coastline’s 7.2% loan, as F04 works out). The supplier is a lender in all but name, and the plan is interest-bearing debt with a repayment schedule. <g>Vendor financing</g> of this kind must be counted with the bank loans; had Lantern recorded it with its accounts payable, its debt ratios would look lower than its real borrowing.' },
 
     { h: 'Coverage: can earnings carry the debt?' },
     { p: '<b>Interest coverage</b> (times interest earned) divides EBIT by interest expense. EBIT is used because interest is paid out of earnings before tax; for Lantern, which has no income outside its operations, EBIT is operating income. Lantern’s fell from <m>37{,}716 \\div 1{,}200 = 31.43</m> to <m>32{,}787 \\div 2{,}879 = 11.39</m>. <b>EBITDA coverage</b> adds back depreciation and amortisation, which use no cash in the year, and fell less steeply, from 35.43 to 18.27. Because both earnings and interest are flows over the same period, coverage ratios are not distorted by 2026’s ten months.' },

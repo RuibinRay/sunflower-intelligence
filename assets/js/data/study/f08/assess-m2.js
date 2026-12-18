@@ -1,8 +1,8 @@
 // assess-m2.js — F08 module 2 test: Options (options-payoffs, put-call-parity, binomial-pricing,
 // black-scholes-and-greeks). No hints; full solutions shown on review. Orchard Lane Foods and its options are fictional
 // and introduced here. Rates are continuously compounded unless a step rate is stated.
-import { oneStep, binomial, parityGap } from '../../../core/derivatives.js?v=44';
-import { blackScholes } from '../../../core/fin.js?v=44';
+import { oneStep, binomial, parityGap } from '../../../core/derivatives.js?v=47';
+import { blackScholes } from '../../../core/fin.js?v=47';
 
 const OL = { S: 60, r: 0.03 };
 const putFromCall = 5.2 - 60 + 60 * Math.exp(-0.03 * 0.5);
@@ -68,7 +68,7 @@ export const items = [
   {
     id: 'f08-m2-9', lesson: 'binomial-pricing', type: 'mc', kind: 'conceptual',
     prompt: `A 100-step tree values Orchard Lane’s one-year $66 American put at $${binomial({ S: 60, K: 66, T: 1, r: 0.03, sigma: 0.28, steps: 100, type: 'put', american: true }).price.toFixed(2)} and the European put at $${binomial({ S: 60, K: 66, T: 1, r: 0.03, sigma: 0.28, steps: 100, type: 'put' }).price.toFixed(2)}. Why is the American put worth more?`,
-    options: ['Its holder can take the strike early and earn interest', 'Because American options always have longer lives', 'Because American puts also pay the holder the share’s dividends', 'Because the tree adds a premium for every step'],
+    options: ['Its holder can take the strike early and earn interest', 'American options always have longer lives than European ones', 'American puts also pay the holder the share’s dividends', 'The tree adds an extra premium at every step it takes'],
     answer: 0,
     feedback: { 1: 'Both expire on the same date here.', 2: 'Options do not pay dividends.', 3: 'The tree only checks the exercise value at each node.' },
     solution: 'At nodes deep in the money, exercising now (and investing the strike) is worth more than holding: the early-exercise premium.',

@@ -1,11 +1,9 @@
 // assess-m2.js — F07 module 2 test: The three statements (working-capital-and-capex, debt-schedules,
 // linking-the-statements). No hints; full solutions shown on review. Larkspur Pottery Studio and its figures are
 // fictional and introduced here; the Lantern items ask new questions of case.js's model.
-import { MODEL as M, OPENING as O, TERM_LOAN as T } from './case.js?v=44';
+import { MODEL as M, OPENING as O, TERM_LOAN as T } from './case.js?v=47';
 
 const R = M.rows;
-const pmt = (P, r, n) => P * r / (1 - (1 + r) ** -n);
-const kilnPay = pmt(36000, 0.06 / 12, 36);
 
 export const items = [
   {
@@ -16,11 +14,12 @@ export const items = [
     solution: '146,000 × 40 ÷ 365 = 16,000 dollars.',
   },
   {
-    id: 'f07-m2-2', lesson: 'working-capital-and-capex', type: 'num', kind: 'numerical',
-    prompt: 'Larkspur buys a kiln for $18,000 that comes into use on 1 November and is depreciated straight line over six years with no residual value. How much depreciation falls in that calendar year?',
-    answer: 500, check: () => 18000 / 72 * 2, unit: '$', places: 0, tol: 1,
-    wrong: [{ value: 3000, say: 'That is a full year. November and December are two months.' }],
-    solution: '18,000 ÷ 72 months = 250 a month; two months = 500 dollars.',
+    id: 'f07-m2-2', lesson: 'working-capital-and-capex', type: 'mc', kind: 'conceptual',
+    prompt: 'On 1 December Larkspur pays $3,600 for twelve months of kiln servicing. What should its model show for the year ending 31 December?',
+    options: ['A $300 expense and a $3,300 prepaid expense, a current asset', 'A $3,600 expense, because the cash has already been paid', 'Capital spending of $3,600, depreciated over the next year', 'Nothing until the twelve months of servicing start in January'],
+    answer: 0,
+    feedback: { 1: 'Only December’s servicing has been used; the rest is paid for but not yet received.', 2: 'Servicing is an operating cost, not a long-lived asset.', 3: 'The cash left in December, and one month of servicing has been used.' },
+    solution: 'One month of the twelve is this year’s cost: 3,600 ÷ 12 = 300. The other 3,300 is paid ahead, an asset in operating working capital until it is used.',
   },
   {
     id: 'f07-m2-3', lesson: 'working-capital-and-capex', type: 'mc', kind: 'applied',
@@ -31,10 +30,12 @@ export const items = [
     solution: 'More receivables and stock than suppliers’ credit ties up cash: the increase is subtracted in operating cash flow.',
   },
   {
-    id: 'f07-m2-4', lesson: 'debt-schedules', type: 'num', kind: 'numerical',
-    prompt: 'Larkspur finances a $36,000 kiln with a loan at 6% a year, repaid in 36 equal monthly payments. What is the payment?',
-    answer: Math.round(kilnPay * 100) / 100, check: () => pmt(36000, 0.005, 36), unit: '$', places: 2, tol: 0.01,
-    solution: `36,000 × 0.005 ÷ (1 − 1.005⁻³⁶) = ${kilnPay.toFixed(2)} dollars.`,
+    id: 'f07-m2-4', lesson: 'debt-schedules', type: 'mc', kind: 'conceptual',
+    prompt: 'Larkspur repays a kiln loan in equal monthly payments over three years. Why does the principal due within the next year, the current portion, grow from one year end to the next?',
+    options: ['Interest falls with the balance, so more of each payment repays principal', 'The bank raises the monthly payment each year so that the loan is cleared on time', 'Interest is charged on the original amount, so payments grow over the loan', 'The current portion is the whole balance from the first year end onwards'],
+    answer: 0,
+    feedback: { 1: 'The payments are equal throughout; it is their split that changes.', 2: 'Interest is charged on the balance outstanding, which falls with each payment.', 3: 'Only the next twelve months’ principal is current; the rest is long-term.' },
+    solution: 'Each payment covers the month’s interest on what is still owed, and the rest repays principal. As the balance falls, interest falls and principal rises, so each year’s twelve payments repay more principal than the last.',
   },
   {
     id: 'f07-m2-5', lesson: 'debt-schedules', type: 'num', kind: 'numerical',
@@ -72,9 +73,11 @@ export const items = [
     solution: 'The deposit was added to assets, but the cash paid for it never left: there is no outflow in the cash flow statement, so cash is $4,000 too high and assets exceed liabilities and equity by $4,000. The difference appears in the year of the deposit and carries forward unchanged, the signature of a one-time item missing from one statement. Add the outflow and the check returns to zero.',
   },
   {
-    id: 'f07-m2-10', lesson: 'linking-the-statements', type: 'num', kind: 'numerical',
-    prompt: 'A covenant requires current assets of at least 1.3 times current liabilities. Current liabilities are $50,000 and current assets $59,000. How much more cash, from a long-term source, would the business need at the year end to pass?',
-    answer: 6000, check: () => 1.3 * 50000 - 59000, unit: '$', places: 0, tol: 1,
-    solution: '1.3 × 50,000 = 65,000 of current assets needed; 65,000 − 59,000 = 6,000 dollars, if it adds nothing to current liabilities.',
+    id: 'f07-m2-10', lesson: 'linking-the-statements', type: 'mc', kind: 'applied',
+    prompt: 'Larkspur’s covenant requires current assets of at least 1.3 times current liabilities. At the year end it expects current assets of $59,000 and current liabilities of $50,000. Which plan brings it to 1.3?',
+    options: ['Defer $6,000 of equipment purchases into the next year', 'Draw $6,000 on its line of credit and hold it as cash', 'Borrow $6,000 for three years, repaid $2,000 a year, and hold the cash', 'Pay $6,000 of supplier invoices before the year end'],
+    answer: 0,
+    feedback: { 1: 'The line is a current liability too: 65,000 ÷ 56,000 = 1.16.', 2: 'The first $2,000 repayment is due within a year, a current liability: 65,000 ÷ 52,000 = 1.25. A longer loan or a larger one would be needed.', 3: 'Paying suppliers lowers both sides by $6,000: 53,000 ÷ 44,000 = 1.20, lower than before.' },
+    solution: 'Keeping $6,000 of cash that would have gone on equipment raises current assets to 65,000 with current liabilities unchanged: 65,000 ÷ 50,000 = 1.30. Any borrowing adds its current portion to current liabilities, so it must be larger to do the same job.',
   },
 ];

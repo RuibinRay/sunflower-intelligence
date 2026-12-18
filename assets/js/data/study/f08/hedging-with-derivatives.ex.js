@@ -1,8 +1,8 @@
 // hedging-with-derivatives.ex.js — F08 · Hedging with derivatives: widgets, practice and the knowledge check.
 // Figures from case.js (COFFEE, DERIVED, BRIGHTCUP_COFFEE, BOOK, BOOK_BETA, INDEX_FUTURES); every num item's `check`
 // recomputes its answer.
-import { COFFEE as K, DERIVED as D, BRIGHTCUP_COFFEE as BC, BOOK_VALUE, BOOK_BETA, INDEX_FUTURES as IF } from './case.js?v=44';
-import { hedgeRatio, contractsNeeded } from '../../../core/derivatives.js?v=44';
+import { COFFEE as K, DERIVED as D, BRIGHTCUP_COFFEE as BC, BOOK_VALUE, BOOK_BETA, INDEX_FUTURES as IF } from './case.js?v=47';
+import { hedgeRatio, contractsNeeded } from '../../../core/derivatives.js?v=47';
 
 const usd = (x) => `${x < 0 ? '−' : ''}$${Math.round(Math.abs(x)).toLocaleString('en-US')}`;
 const fv = IF.level * IF.multiplier;
@@ -52,11 +52,11 @@ export const widgets = {
 export const guided = [
   {
     id: 'f08-hd-g1', type: 'num', kind: 'numerical',
-    prompt: 'An airline’s jet-fuel price changes have a standard deviation of 0.040 a month; heating-oil futures 0.050; correlation 0.80. What is the minimum-variance hedge ratio?',
+    prompt: 'An airline’s proportional (percentage) changes in the jet-fuel price have a standard deviation of 4.0% a month; those in heating-oil futures 5.0%; the correlation is 0.80. What is the minimum-variance hedge ratio?',
     answer: 0.64, check: () => hedgeRatio({ rho: 0.8, sdSpot: 0.04, sdFutures: 0.05 }).h, unit: '', places: 4, tol: 0.0001,
     wrong: [{ value: 1, say: 'One for one ignores the different volatilities and the imperfect correlation.' }, { value: 0.8, say: 'That is the correlation alone; multiply by σ<sub>S</sub> ÷ σ<sub>F</sub>.' }],
-    hints: ['h* = ρσ<sub>S</sub> ÷ σ<sub>F</sub>.', '0.80 × 0.040 ÷ 0.050.'],
-    solution: '0.80 × 0.040 ÷ 0.050 = 0.64.',
+    hints: ['h* = ρσ<sub>S</sub> ÷ σ<sub>F</sub>.', '0.80 × 4.0 ÷ 5.0.'],
+    solution: '0.80 × 4.0% ÷ 5.0% = 0.64. Because the changes are proportional, h* applies to values: the next step multiplies it by the value of the fuel over the value of a contract.',
   },
   {
     id: 'f08-hd-g2', type: 'steps', kind: 'numerical',
@@ -94,7 +94,7 @@ export const independent = [
     id: 'f08-hd-i2', type: 'num', kind: 'numerical',
     prompt: 'Hollis’s book is $500,000 with a beta of 0.7431. If he sold two index contracts ($250,000 each), what would its beta be (4 decimals)?',
     answer: Math.round((BOOK_BETA - 2 * fv / BOOK_VALUE) * 1e4) / 1e4, check: () => BOOK_BETA - 2 * fv / BOOK_VALUE, unit: '', places: 4, tol: 0.0001,
-    solution: `0.7431 − 2 × 250,000 ÷ 500,000 = ${(BOOK_BETA - 2 * fv / BOOK_VALUE).toFixed(4)}: slightly short the market.`,
+    solution: `0.7431 − 2 × 250,000 ÷ 500,000 = −${(-(BOOK_BETA - 2 * fv / BOOK_VALUE)).toFixed(4)}: short the market, by about as much as one contract leaves him long.`,
   },
   {
     id: 'f08-hd-i3', type: 'classify', kind: 'conceptual',

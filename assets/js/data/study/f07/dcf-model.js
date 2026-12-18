@@ -1,9 +1,9 @@
 // dcf-model.js — F07 · A DCF model from the forecast. Content only; exercises are in dcf-model.ex.js. Every figure comes
 // from case.js: MODEL (the linked forecast), DCF (free cash flow to the firm and its value), VALUATION (F05's WACC,
 // Ana's long-run growth, Hollis's price), NET_DEBT_2027, and F06's fictional listed peer Brightcup for comparison.
-import { MODEL as M, DCF as D, VALUATION as V, NET_DEBT_2027, OPENING as O, dcf } from './case.js?v=44';
-import { COMPANIES } from '../f06/case.js?v=44';
-import { HOLLIS } from '../f05/case.js?v=44';
+import { MODEL as M, DCF as D, VALUATION as V, NET_DEBT_2027, OPENING as O, dcf } from './case.js?v=47';
+import { COMPANIES } from '../f06/case.js?v=47';
+import { HOLLIS } from '../f05/case.js?v=47';
 
 const $ = (x) => (Math.round(x) < 0 ? `(${Math.round(-x).toLocaleString('en-US')})` : (Math.round(x) + 0).toLocaleString('en-US'));
 const n = (x) => (Math.round(x) + 0).toLocaleString('en-US');
@@ -11,14 +11,16 @@ const pc = (x, d = 1) => `${(x * 100).toFixed(d)}%`;
 const R = D.rows, last = R[R.length - 1], E32 = M.rows[4].ebitda;
 const B = COMPANIES.brightcup, bEv = B.price * B.shares + B.debt - B.cash;
 const at = (w) => dcf(M, { ...V, wacc: w }).equity;
-const nwc32 = M.rows[4].receivables + M.rows[4].contractAsset + M.rows[4].inventory + M.rows[4].prepaid - M.rows[4].payables - M.rows[4].wagesPayable - M.rows[4].unearned - M.rows[4].taxPayable;
+// operating working capital as the DCF measures it: income taxes payable left out (that tax depends on interest)
+const nwc32 = M.rows[4].receivables + M.rows[4].contractAsset + M.rows[4].inventory + M.rows[4].prepaid - M.rows[4].payables - M.rows[4].wagesPayable - M.rows[4].unearned;
+const releases = R.filter((r) => r.dNwc < 0).map((r) => r.year);
 const Y = R.map((r) => `${r.year}E`);
 
 export default {
   slug: 'dcf-model',
   title: 'A DCF model from the forecast',
   blurb: 'The forecast that convinces a lender can also value the business. Turn Lantern’s model into free cash flow to the firm, discount it at the cost of capital, add a terminal value built on a normalised year, bridge from enterprise value to equity, and test the answer against what Hollis Avery actually paid.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate free cash flow to the firm from a three-statement model’s operating profit, depreciation, capital spending and working capital.',
     'Calculate the present value of the forecast at the weighted average cost of capital, and a terminal value from a normalised final year.',
@@ -51,30 +53,31 @@ export default {
       ],
       foot: [['<b>Free cash flow to the firm</b>', ...R.map((r) => `<b>${$(r.fcff)}</b>`)]],
       align: ['l', 'r', 'r', 'r', 'r', 'r'],
-      note: 'NOPAT is net operating profit after tax. A negative change in working capital (2028, 2030, 2032) is a release of cash and adds to FCFF.',
+      note: `NOPAT is net operating profit after tax. A negative change in working capital (${releases.join(', ')}) is a release of cash and adds to FCFF. Working capital here leaves out income taxes payable: that tax is on profit after interest, and FCFF already charges tax on EBIT, so including it would make the value depend on how Lantern is financed.`,
     } },
     { p: `FCFF is negative in 2028 because of the $${n(R[0].capex)} invested in the second kitchen and Cold Brew, positive and growing from 2029, and dips in 2032 when the cafés are refitted. A valuation that discounted only the first year, or only the best year, would get Lantern badly wrong; the model’s five years show the whole pattern.` },
     { h: 'Discounting at the cost of capital' },
     { p: `F05 estimated Lantern’s <g>weighted average cost of capital</g> after the new financing at ${pc(V.wacc, 2)}: the return its providers of capital require, given the risk of its peers’ businesses, a premium for being small and private, and the mix of debt and equity it will have. Each year’s FCFF is multiplied by its discount factor, <m>1 \\div (1 + 0.1116)^t</m>, as if it arrived at the year end. The five present values add up to $${n(D.sumPv)}.` },
+    { p: 'One caution about the rate. F05’s weights value the equity at Hollis’s post-money price, which makes debt about a quarter of Lantern’s capital. At the value this model produces, the debt share would be smaller and the WACC a little higher. A careful valuation iterates until the weights and the value agree; this lesson keeps F05’s rate and says so.' },
   ],
   theory: [
     { h: 'The terminal value, from a normalised year' },
     { p: 'Lantern will not stop in 2032, so the valuation adds a <g>terminal value</g>: the value at the end of 2032 of all the free cash flow after it. The usual method assumes FCFF grows at a constant rate g for ever, and uses the growing perpetuity from F04. Ana assumes 2.5% a year, below the economy’s long-run nominal growth, because no business can outgrow the economy for ever.' },
-    { p: `The trap is the year the perpetuity grows from. Lantern’s 2032 FCFF is unusually low, because it includes the $54,000 café refit; growing it for ever would undervalue the business. The model therefore builds a <i>normalised</i> first year after the forecast: NOPAT grows by 2.5%, capital spending equals depreciation (assets are replaced as they wear out), and working capital grows with sales, using ${pc(V.terminalGrowth)} of 2032’s working capital of $${n(nwc32)}.` },
+    { p: `The trap is the year the perpetuity grows from. Lantern’s 2032 FCFF is unusually low, because it includes the $54,000 café refit; growing it for ever would undervalue the business. The model therefore builds a <i>normalised</i> first year after the forecast: NOPAT grows by 2.5%, capital spending equals depreciation (assets are replaced as they wear out), and working capital grows with sales, using ${pc(V.terminalGrowth)} of 2032’s working capital of $${n(nwc32)}. Setting capital spending equal to depreciation is a common simplification, but it leans slightly generous: even growth that is only inflation normally needs capital spending a little above depreciation, because replacements cost more than the assets they replace. A stricter version sets the year’s reinvestment equal to g divided by the return expected on new capital.` },
     { math: String.raw`\text{FCFF}_{2033} = \text{NOPAT}_{2032}(1+g) - g \times \text{NWC}_{2032}` },
     { p: `That gives $${n(last.nopat)} × 1.025 − 0.025 × ${n(nwc32)} = $${n(D.fcffNext)}. The terminal value at the end of 2032 is <m>${n(D.fcffNext).replace(',', '{,}')} \\div (0.1116 - 0.025) = ${n(D.tv).replace(/,/g, '{,}')}</m> dollars, worth $${n(D.pvTv)} today after five years of discounting.` },
     { h: 'Timing: the valuation date and mid-year flows' },
-    { p: 'A DCF values cash flows at one date, here 31 December 2027, the day the history ends. Each forecast year’s FCFF is treated as arriving on the last day of the year, so 2028’s is discounted for one full year and 2032’s for five. In reality cash arrives through the year, and many practitioners use the <i>mid-year convention</i>, discounting each year’s cash for half a year less (t − 0.5 instead of t). That raises the value by roughly half a year of the discount rate, about 5% for Lantern. Neither convention is wrong; the model must say which it uses, and Lantern’s uses year-end flows, the more conservative of the two.' },
+    { p: 'A DCF values cash flows at one date, here 31 December 2027, the day the history ends. Each forecast year’s FCFF is treated as arriving on the last day of the year, so 2028’s is discounted for one full year and 2032’s for five. In reality cash arrives through the year, and many practitioners use the <i>mid-year convention</i>, discounting each year’s cash for half a year less (t − 0.5 instead of t). Applied consistently, with the growing-perpetuity terminal value moved half a year as well, that raises Lantern’s enterprise value by about 5% (its equity value by about 6%), roughly half a year of the discount rate; moving only the five forecast years adds about 1%. Neither convention is wrong; the model must say which it uses, and Lantern’s uses year-end flows, the more conservative of the two.' },
     { p: 'The valuation date also decides which balances count as net debt. The model subtracts the debt and cash of 31 December 2027, before the term loan is drawn and before Hollis pays. The forecast’s cash flows already include the second kitchen’s cost, so the value is that of Lantern with its plan, financed in whatever way it is. The new loan does not change the enterprise value: it is a way of paying for investments the FCFF already deducts.' },
     { h: 'Pre-money and post-money' },
     { p: `Investors quote two values. The <i>pre-money</i> value is the business before the new investment; the <i>post-money</i> value adds the cash invested. Hollis’s $${n(HOLLIS.cash)} for 30% means a post-money value of $${n(HOLLIS.cash)} ÷ 0.30 = $${n(V.hollisPost)}, and a pre-money value of $${n(V.hollisPost)} − $${n(HOLLIS.cash)} = $${n(V.hollisPre)}. The model’s equity value at the end of 2027 is a pre-money figure, because the forecast deducts the investment his money pays for without counting his money as the company’s. That is the like-for-like comparison: $${n(D.equity)} from the model against $${n(V.hollisPre)} from the deal.` },
     { h: 'From enterprise value to equity value' },
     { p: `Adding the two parts gives the <g>enterprise value</g>, the value of the business’s operations to all its providers of capital: $${n(D.sumPv)} + $${n(D.pvTv)} = $${n(D.ev)}. Equity is what is left after the lenders: subtract the debt and add the cash at the valuation date, 31 December 2027. Lantern owed $${n(O.currentDebt + O.longDebt)} on its loans and $${n(O.loc)} on the line of credit, and had $${n(O.cash)} of cash, so its net debt was $${n(NET_DEBT_2027)}. Equity value: $${n(D.ev)} − $${n(NET_DEBT_2027)} = $${n(D.equity)}.` },
-    { callout: 'key', title: 'Leases: be consistent', html: 'Lantern’s café leases are not subtracted as debt here, because their cost (the $48,000 a year in occupancy) is already deducted before EBITDA, so the free cash flow is after paying them. A valuation can instead treat leases as debt, but then it must add the lease cost back to the cash flows and use a cost of capital that includes leases. Doing one without the other counts the leases twice.' },
+    { callout: 'key', title: 'Leases: be consistent', html: 'Lantern’s café leases are not subtracted as debt here, because their cost (the cafés’ $48,000 a year of lease cost, inside occupancy) is already deducted before EBITDA, so the free cash flow is after paying them. A valuation can instead treat leases as debt, but then it must add the lease cost back to the cash flows and use a cost of capital that includes leases. Doing one without the other counts the leases twice.' },
     { h: 'Testing the answer' },
-    { p: `The terminal value is ${pc(D.tvShare, 0)} of Lantern’s enterprise value. That is common for a young business whose cash flows come later, and it is a warning: most of the value rests on what happens after 2032, through two assumptions, the discount rate and the growth rate. Two checks help. The <g>implied exit multiple</g> divides the terminal value by the final year’s EBITDA: $${n(D.tv)} ÷ $${n(E32)} = ${(D.tv / E32).toFixed(1)} times. Brightcup, the listed chain in F06, trades at about ${(bEv / B.ebitda).toFixed(1)} times its EBITDA; a small private business would normally be valued well below a listed chain, so ${(D.tv / E32).toFixed(1)} times is not obviously aggressive. The second check is a range of discount rates: at 9% the equity is worth $${n(at(0.09))}; at 15%, $${n(at(0.15))}.` },
+    { p: `The terminal value is ${pc(D.tvShare, 0)} of Lantern’s enterprise value. That is common for a young business whose cash flows come later, and it is a warning: most of the value rests on what happens after 2032, through two assumptions, the discount rate and the growth rate. Two checks help. The <g>implied exit multiple</g> divides the terminal value by the final year’s EBITDA: $${n(D.tv)} ÷ $${n(E32)} = ${(D.tv / E32).toFixed(1)} times. Brightcup, the listed chain in F06, trades at about ${(bEv / B.ebitda).toFixed(1)} times its EBITDA; a small private business would normally be valued well below a listed chain, so ${(D.tv / E32).toFixed(1)} times does not look aggressive. The second check is a range of discount rates: at 9% the equity is worth $${n(at(0.09))}; at 15%, $${n(at(0.15))}.` },
     { h: 'What Hollis paid, and why' },
-    { p: `The model values Lantern’s equity at $${n(D.equity)} before Hollis’s money, against the $${n(V.hollisPre)} his price implies. Either Ana sold too cheaply, or the model and the investor are answering different questions. Both are partly true. Hollis requires ${pc(HOLLIS.required, 0)} a year on his investment (F05), far above the WACC, because he holds a large share of one small, illiquid business whose plan may not happen, and because he will help run it. Discounted at 20%, the same forecast gives an equity value of $${n(at(0.20))}, close to what he paid. The CAPM-based WACC assumes a diversified investor who can sell at any time; Hollis is neither. And the forecast is Ana’s, made by the person who most wants it to come true.` },
+    { p: `The model values Lantern’s equity at $${n(D.equity)} before Hollis’s money, against the $${n(V.hollisPre)} his price implies. Either Ana sold too cheaply, or the model and the investor are answering different questions. Both are partly true. Hollis requires ${pc(HOLLIS.required, 0)} a year on his investment (F05), far above the WACC, because he holds a large share of one small, illiquid business whose plan may not happen, and because he will help run it. Discounted at 20%, the same forecast gives an equity value of $${n(at(0.20))}, much nearer what he paid. (Discounting free cash flow to the firm at one investor’s required return on equity is a practitioner’s shortcut, not a WACC, but it shows how far the rate alone moves the answer.) The CAPM-based WACC assumes a diversified investor who can sell at any time; Hollis is neither. And the forecast is Ana’s, made by the person who most wants it to come true.` },
     { p: 'The lesson is not that the DCF is wrong, but that a value is a conclusion from assumptions. A model lets each side see exactly which assumption separates their numbers, here mostly the discount rate, and argue about that instead of about the answer.' },
   ],
   formulas: [
@@ -120,7 +123,7 @@ export default {
       setup: `The model values Lantern’s enterprise at $${n(D.ev)}; net debt at the end of 2027 was $${n(NET_DEBT_2027)}. Hollis pays $${n(HOLLIS.cash)} for 30%, implying $${n(V.hollisPre)} before his money. He requires 20% a year. Compare.`,
       steps: [
         `Equity value at the WACC: ${n(D.ev)} − ${n(NET_DEBT_2027)} = ${n(D.equity)}.`,
-        `Hollis’s price implies ${n(V.hollisPre)}: ${(D.equity / V.hollisPre).toFixed(1)} times less.`,
+        `Hollis’s price implies ${n(V.hollisPre)}: the model’s value is ${(D.equity / V.hollisPre).toFixed(1)} times his.`,
         `Re-run the valuation at Hollis’s 20%: equity value ${n(at(0.20))}.`,
         `At 15%, between the two: ${n(at(0.15))}.`,
       ],
@@ -137,7 +140,7 @@ export default {
     { title: 'Reporting one number', html: 'A DCF is a range. Show how the value moves with the discount rate and long-run growth, and the terminal value’s share.' },
   ],
   application: [
-    { p: 'Private-company valuations are usually negotiated, not calculated. Founders, investors and their advisers each build or adjust a model like Lantern’s, and the discussion focuses on the few assumptions that move the value most: growth, margins, the discount rate and the terminal value. Venture and growth investors often skip the WACC and discount the founder’s plan at a high target return, 20% to 40% or more, precisely because they expect plans to be optimistic.' },
+    { p: 'Private-company valuations are usually negotiated, not calculated. Founders, investors and their advisers each build or adjust a model like Lantern’s, and the discussion focuses on the few assumptions that move the value most: growth, margins, the discount rate and the terminal value. Venture and growth investors often skip the WACC and discount the founder’s plan at a high target return, well above any WACC, partly because they expect plans to be optimistic.' },
     { p: 'In the 10-K-based valuations analysts publish for listed companies, the same structure appears with more detail: segment forecasts, a sensitivity table of value against WACC and growth, and a comparison with trading multiples. The method is identical; only the scale differs.' },
     { case: `Ana now knows that, on her own forecast and F05’s cost of capital, Lantern is worth far more than Hollis’s price implies, and that the gap is mostly Hollis’s 20% required return. She decides the deal is still worth taking for his money and experience, and keeps the model to argue her case if the terms are ever revisited. The next lesson asks how much of the forecast survives when things go worse than planned.` },
   ],
@@ -156,7 +159,7 @@ export default {
   ],
   references: [
     { text: 'Dahlquist, J. &amp; Knight, R. (2022). <i>Principles of Finance</i>, section 18.4, “Generating the Complete Forecast”. OpenStax.', url: 'https://openstax.org/books/principles-finance/pages/18-4-generating-the-complete-forecast', checked: '2026-11-05' },
-    { text: 'Damodaran, A. <i>Valuation</i> (free online class and lecture notes), NYU Stern School of Business.', url: 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/equityUG.html' },
+    { text: 'Damodaran, A. <i>Valuation</i> (free online class and lecture notes), NYU Stern School of Business.', url: 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/equityUG.html', checked: '2026-12-12' },
   ],
   checks: [
     ...R.flatMap((r, t) => [
@@ -169,23 +172,24 @@ export default {
     { what: 'Post-money', value: V.hollisPost, shown: 250000 },
     { what: 'Pre-money', value: V.hollisPre, shown: 175000 },
     { what: 'WACC (%)', value: V.wacc * 100, shown: 11.16, tol: 0.005 },
-    { what: 'Sum of PVs', value: D.sumPv, shown: 123675, tol: 0.5 },
-    { what: 'NWC 2032', value: nwc32, shown: 16093, tol: 0.5 },
-    { what: 'FCFF 2033', value: D.fcffNext, shown: 81397, tol: 0.5 },
-    { what: 'TV', value: D.tv, shown: 939829, tol: 0.5 },
-    { what: 'PV of TV', value: D.pvTv, shown: 553720, tol: 0.5 },
-    { what: 'EV', value: D.ev, shown: 677395, tol: 0.5 },
+    { what: 'Sum of PVs', value: D.sumPv, shown: 122243, tol: 0.5 },
+    { what: 'NWC 2032', value: nwc32, shown: 26747, tol: 0.5 },
+    { what: 'FCFF 2033', value: D.fcffNext, shown: 83821, tol: 0.5 },
+    { what: 'TV', value: D.tv, shown: 967820, tol: 0.5 },
+    { what: 'PV of TV', value: D.pvTv, shown: 570211, tol: 0.5 },
+    { what: 'EV', value: D.ev, shown: 692454, tol: 0.5 },
     { what: 'Net debt 2027', value: NET_DEBT_2027, shown: 58719 },
     { what: 'Loans 2027', value: O.currentDebt + O.longDebt, shown: 41250 },
-    { what: 'Equity', value: D.equity, shown: 618676, tol: 0.5 },
+    { what: 'Equity', value: D.equity, shown: 633735, tol: 0.5 },
+    { what: 'Only 2028 releases working capital', value: releases.length === 1 && releases[0] === 2028 ? 1 : 0, shown: 1 },
     { what: 'TV share (%)', value: D.tvShare * 100, shown: 82, tol: 0.5 },
-    { what: 'EBITDA 2032', value: E32, shown: 153477, tol: 0.5 },
-    { what: 'Implied multiple', value: D.tv / E32, shown: 6.1, tol: 0.05 },
+    { what: 'EBITDA 2032', value: E32, shown: 156977, tol: 0.5 },
+    { what: 'Implied multiple', value: D.tv / E32, shown: 6.2, tol: 0.05 },
     { what: 'Brightcup EV/EBITDA', value: bEv / B.ebitda, shown: 11.6, tol: 0.05 },
     { what: 'Equity at 9%', value: at(0.09), shown: Math.round(at(0.09)), tol: 0.5 },
     { what: 'Equity at 15%', value: at(0.15), shown: Math.round(at(0.15)), tol: 0.5 },
     { what: 'Equity at 20%', value: at(0.20), shown: Math.round(at(0.20)), tol: 0.5 },
-    { what: 'Times Hollis', value: D.equity / V.hollisPre, shown: 3.5, tol: 0.05 },
+    { what: 'Times Hollis', value: D.equity / V.hollisPre, shown: 3.6, tol: 0.05 },
     { what: 'Discount factor 2029', value: R[1].df, shown: 0.8093, tol: 0.00005 },
     { what: 'Discount factor 2032', value: last.df, shown: 0.5892, tol: 0.00005 },
     { what: 'Refit', value: 54000, shown: 54000 },
@@ -193,7 +197,9 @@ export default {
     { what: 'Hollis required (%)', value: HOLLIS.required * 100, shown: 20 },
     { what: 'g (%)', value: V.terminalGrowth * 100, shown: 2.5 },
     { what: 'Occupancy leases', value: 48000, shown: 48000 },
+    { what: 'Mid-year uplift, forecast years only (%)', value: ((D.rows.reduce((q, r, t) => q + r.fcff / (1 + V.wacc) ** (t + 0.5), 0) + D.pvTv) / D.ev - 1) * 100, shown: 1, tol: 0.5 },
     { what: 'Mid-year uplift (%)', value: ((D.rows.reduce((q, r, t) => q + r.fcff / (1 + V.wacc) ** (t + 0.5), 0) + D.pvTv * (1 + V.wacc) ** 0.5) / D.ev - 1) * 100, shown: 5, tol: 0.5 },
     { what: 'Stake', value: 0.30, shown: 0.30 },
+    { what: 'Mid-year uplift to equity (%)', value: ((D.rows.reduce((q, r, t) => q + r.fcff / (1 + V.wacc) ** (t + 0.5), 0) + D.pvTv * (1 + V.wacc) ** 0.5) - D.ev) / D.equity * 100, shown: 6, tol: 0.5 },
   ],
 };

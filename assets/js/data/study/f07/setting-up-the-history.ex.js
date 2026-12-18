@@ -1,8 +1,8 @@
 // setting-up-the-history.ex.js — F07 · Setting up the history: widgets, practice and the knowledge check (answer keys
 // live here). Lantern's figures come from case.js (HISTORY, condensed from F02/F03; DERIVED). Brightcup's are F06's
 // fictional listed company. Every num item's `check` recomputes its answer.
-import { HISTORY, DERIVED } from './case.js?v=44';
-import { COMPANIES } from '../f06/case.js?v=44';
+import { HISTORY, DERIVED } from './case.js?v=47';
+import { COMPANIES } from '../f06/case.js?v=47';
 
 const H6 = HISTORY[2026], H7 = HISTORY[2027], B = COMPANIES.brightcup;
 const M = '$#,##0', P = '0.0%';
@@ -43,7 +43,7 @@ export const widgets = {
     type: 'sheet', title: 'Lantern’s condensed history and its drivers (fictional case figures)',
     sheet: { cells: historyCells() }, view: 'A1:C24', widths: WIDTHS, formats: FORMATS, editable: true, mark: ['C22:C23'],
     tools: ['formulas', 'reset'],
-    note: 'Totals and the driver rows are formulas. The gross margin rises from 2026 to 2027 although no product changed price: the cafés changed the mix. Set C21 to 0 to see the reported margin again.',
+    note: 'Totals and the driver rows are formulas. 2026A covers ten months (Lantern started trading on 1 March 2026). The gross margin rises from 2026 to 2027 mainly because the cafés changed the mix. Set C21 to 0 to see the reported margin again.',
   },
 };
 
@@ -85,7 +85,7 @@ export const guided = [
   },
   {
     id: 'f07-hs-g4', type: 'num', kind: 'numerical',
-    prompt: 'Lantern’s reported 2027 EBITDA was $52,587 on revenue of $577,860. Ana adds back the $21,000 of market research as a one-off. What is the normalised EBITDA margin, as a percentage?',
+    prompt: 'Lantern’s reported 2027 EBITDA was $52,587 on revenue of $577,860. Ana adds back the $21,000 of market research as a one-off. What is the normalised EBITDA margin, as a percentage to two decimal places?',
     answer: 12.73, check: () => (H7.ebitda + H7.research) / H7.revenue * 100, unit: '%', places: 2, tol: 0.02,
     wrong: [
       { value: H7.ebitda / H7.revenue * 100, say: 'That is the reported margin, before the add-back.' },
@@ -113,7 +113,7 @@ export const independent = [
   },
   {
     id: 'f07-hs-i3', type: 'mc', kind: 'conceptual',
-    prompt: 'Lantern’s revenue grew 199% in 2027. Why would it be wrong to forecast 2028 by growing 2027 revenue at a similar rate?',
+    prompt: 'Lantern’s reported revenue grew 199% in 2027, against a 2026 that covered only ten months. Why would it be wrong to forecast 2028 by growing 2027 revenue at a similar rate?',
     options: [
       'Most of it came from opening two cafés: a one-time change, not a trend.',
       'Growth rates above 100% cannot be entered into a spreadsheet model without causing an error.',
@@ -122,7 +122,7 @@ export const independent = [
     ],
     answer: 0,
     feedback: { 1: 'Spreadsheets handle any rate; the problem is economic, not technical.', 2: 'Growth rates are fine for lines whose business is stable.', 3: 'The research was in 2027, and it is a cost: it does not affect revenue growth.' },
-    solution: 'The 2027 jump reflects a change in what Lantern is (two cafés opened), not how fast its existing lines grow. Forecast each line from its own driver.',
+    solution: 'The 2027 jump reflects a change in what Lantern is (two cafés opened), and partly a ten-month 2026, not how fast its existing lines grow. Forecast each line from its own driver.',
   },
   {
     id: 'f07-hs-i4', type: 'multi', kind: 'applied',
@@ -163,9 +163,9 @@ export const check = [
   },
   {
     id: 'f07-hs-k3', type: 'mc', kind: 'applied',
-    prompt: 'Lantern’s 2027 EBITDA margin (9.1%) is far below 2026’s (22.0%). What should Ana’s model show Coastline?',
+    prompt: 'Lantern’s 2027 EBITDA margin (9.1%) is far below that of 2026, its ten-month first year (22.0%). What should Ana’s model show Coastline?',
     options: [
-      'The reported figures, labelled adjustment rows, and the normalised 12.7% beside them.',
+      'The reported figures, labelled adjustment rows, and the normalised 12.7% margin beside them.',
       'Only the normalised figures, because they represent a typical year better than reported ones.',
       'Only the reported figures, because adjusting the history is not allowed in a lender’s model.',
       'The 2026 margin of 22.0%, because it was the better year and shows what Lantern can earn.',

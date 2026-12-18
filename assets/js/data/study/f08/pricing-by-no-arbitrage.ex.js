@@ -1,7 +1,7 @@
 // pricing-by-no-arbitrage.ex.js — F08 · Pricing by no arbitrage: widgets, practice and the knowledge check.
 // Figures from case.js (EURO, COFFEE, DERIVED); every num item's `check` recomputes its answer.
-import { EURO as E, COFFEE as K, DERIVED as D } from './case.js?v=44';
-import { forwardPrice, fxForward, forwardValue } from '../../../core/derivatives.js?v=44';
+import { EURO as E, COFFEE as K, DERIVED as D } from './case.js?v=47';
+import { forwardPrice, fxForward, forwardValue } from '../../../core/derivatives.js?v=47';
 
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
 
@@ -68,7 +68,7 @@ export const guided = [
   },
   {
     id: 'f08-na-g3', type: 'num', kind: 'numerical',
-    prompt: 'Gold trades at $2,400 an ounce. Storage and insurance for a year cost $12 an ounce in present value. The rate is 4% a year. What is the one-year forward price ($)?',
+    prompt: 'Gold trades at $2,400 an ounce. Storage and insurance for a year cost $12 an ounce in present value. The rate is 4% a year (annual compounding). What is the one-year forward price ($)?',
     answer: 2508.48, check: () => forwardPrice({ S: 2400, r: 0.04, T: 1, storage: 12 }), unit: '$', places: 2, tol: 0.01,
     wrong: [{ value: 2496, say: 'Storage is a cost of carry: add its present value to the spot price before growing it.' }],
     hints: ['F = (S + U)(1 + r)<sup>T</sup>.', '(2,400 + 12) × 1.04.'],
@@ -88,15 +88,16 @@ export const guided = [
 export const independent = [
   {
     id: 'f08-na-i1', type: 'num', kind: 'numerical',
-    prompt: 'A share trades at $60 and will pay a $1.50 dividend in six months. The rate is 4% a year. What is its one-year forward price ($)?',
+    prompt: 'A share trades at $60 and will pay a $1.50 dividend in six months. The rate is 4% a year (annual compounding). What is its one-year forward price ($)?',
     answer: 60.87, check: () => forwardPrice({ S: 60, r: 0.04, T: 1, income: 1.5 / 1.04 ** 0.5 }), unit: '$', places: 2, tol: 0.01,
     wrong: [{ value: 62.4, say: 'The dividend goes to whoever holds the share, so subtract its present value before growing.' }],
     solution: 'PV of dividend: 1.50 ÷ 1.04<sup>0.5</sup> = 1.4709. (60 − 1.4709) × 1.04 = $60.87.',
   },
   {
     id: 'f08-na-i2', type: 'num', kind: 'numerical',
-    prompt: 'Spot is ¥150 a dollar (yen a dollar). The yen rate is 0.5% and the dollar rate 4.5% a year. Quoting yen a dollar, what is the six-month forward rate (¥, 2 decimals)?',
+    prompt: 'Spot is ¥150 a dollar (yen a dollar). The yen rate is 0.5% and the dollar rate 4.5% a year (annual compounding). Quoting yen a dollar, what is the six-month forward rate (¥, 2 decimals)?',
     answer: 147.10, check: () => fxForward({ spot: 150, rDomestic: 0.005, rForeign: 0.045, T: 0.5 }), unit: '¥', places: 2, tol: 0.01,
+    wrong: [{ value: 152.96, say: 'Yen is the pricing (domestic) currency here: multiply by (1 + yen rate)<sup>T</sup> and divide by (1 + dollar rate)<sup>T</sup>.' }],
     solution: 'With yen as the pricing currency: 150 × 1.005<sup>0.5</sup> ÷ 1.045<sup>0.5</sup> = ¥147.10. The dollar, with the higher rate, trades at a forward discount.',
   },
   {
@@ -118,7 +119,7 @@ export const independent = [
     prompt: 'Oil for delivery in six months trades well below today’s spot price, though storage and interest are positive. What best explains it?',
     options: ['A high convenience yield when stocks are short (backwardation)', 'An arbitrage opportunity that traders have somehow not noticed for months', 'A forecast by the market that oil prices will fall', 'Storage costs that are negative for oil producers'],
     answer: 0,
-    feedback: { 1: 'Reverse cash-and-carry would need holders of oil to sell it, which users who need oil will not do.', 2: 'Forward prices are set by carry, not forecasts; a shortage gives physical oil a convenience yield.', 3: 'Storage costs are positive.' },
+    feedback: { 1: 'Reverse cash-and-carry would need holders of oil to sell it, which users who need oil will not do.', 2: 'A shortage that is expected to ease does go with backwardation, but the mechanism is the convenience yield: holders of physical oil will not sell it to arbitrage the gap.', 3: 'Storage costs are positive.' },
     solution: 'When stocks are short, physical oil is worth more now (convenience yield), so forward prices can sit below spot.',
   },
 ];
@@ -154,13 +155,13 @@ export const check = [
   },
   {
     id: 'f08-na-k5', type: 'num', kind: 'numerical',
-    prompt: 'A trader is short a forward to deliver 1,000 barrels at $78 in four months. Today the four-month forward is $74 and the rate is 5% a year. What is the trader’s position worth ($)?',
+    prompt: 'A trader is short a forward to deliver 1,000 barrels at $78 in four months. Today the four-month forward is $74 and the rate is 5% a year (annual compounding). What is the trader’s position worth ($)?',
     answer: 3935.47, check: () => forwardValue({ F: 74, K: 78, r: 0.05, T: 4 / 12, long: false }) * 1000, unit: '$', places: 2, tol: 0.05,
     solution: 'Short value = (K − F<sub>t</sub>) ÷ (1 + r)<sup>T − t</sup> × 1,000 = 4,000 ÷ 1.05<sup>1/3</sup> = $3,935.47.',
   },
   {
     id: 'f08-na-k6', type: 'num', kind: 'numerical',
-    prompt: 'A company must pay £100,000 in one year. Pound rate 5%, dollar rate 4.5%, spot $1.27. Using a money-market hedge, how many dollars does it borrow today ($)?',
+    prompt: 'A company must pay £100,000 in one year. Pound rate 5%, dollar rate 4.5% (both a year, annual compounding), spot $1.27. Using a money-market hedge, how many dollars does it borrow today ($)?',
     answer: 120952.38, check: () => 100000 / 1.05 * 1.27, unit: '$', places: 2, tol: 0.05,
     solution: 'Deposit £100,000 ÷ 1.05 = £95,238.10 today; buying it costs 95,238.10 × 1.27 = $120,952.38, which it borrows (repaying $126,395.24, the same as a forward at $1.2640).',
   },

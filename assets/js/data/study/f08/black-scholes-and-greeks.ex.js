@@ -1,7 +1,7 @@
 // black-scholes-and-greeks.ex.js — F08 · Black–Scholes–Merton and the Greeks: widgets, practice and the knowledge check.
 // Figures from case.js (OPT, bs); every num item's `check` recomputes its answer with core/fin.js.
-import { OPT as O, bs } from './case.js?v=44';
-import { blackScholes, impliedVol } from '../../../core/fin.js?v=44';
+import { OPT as O, bs } from './case.js?v=47';
+import { blackScholes, impliedVol } from '../../../core/fin.js?v=47';
 
 const usd = (x, d = 2) => `${x < 0 ? '−' : ''}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
 const f4 = (x) => (x < 0 ? '−' : '') + Math.abs(x).toFixed(4);
@@ -23,7 +23,7 @@ export const widgets = {
       return {
         headline: { label: 'Call / put', value: `${usd(c.price)} / ${usd(p.price)}` },
         rows: [['d₁ / d₂', `${f4(c.d1)} / ${f4(c.d2)}`], ['Delta (call / put)', `${f4(c.delta)} / ${f4(p.delta)}`], ['Gamma', f4(c.gamma)], ['Vega (a volatility point)', f4(c.vega / 100)], ['Theta a day (call / put)', `${f4(c.theta / 365)} / ${f4(p.theta / 365)}`], ['Rho (a rate point, call / put)', `${f4(c.rho / 100)} / ${f4(p.rho / 100)}`], ['Risk-neutral chance the call ends in the money, N(d₂)', `${(c.probITM * 100).toFixed(1)}%`]],
-        note: `The call’s time value is ${usd(c.timeValue)} of its ${usd(c.price)}. ${Math.abs(v.S - v.K) <= 1 ? 'Near the money, gamma and vega are at their largest.' : v.S > v.K ? 'In the money, the call behaves more like the share (delta near 1).' : 'Out of the money, the call is a cheap bet on a large rise (delta near 0).'}`,
+        note: `The call’s time value is ${usd(c.timeValue)} of its ${usd(c.price)}. ${Math.abs(v.S - v.K) <= 1 ? 'Near the money, gamma and vega are at their largest.' : v.S > v.K ? 'In the money, the call behaves more like the share (delta near 1).' : 'Out of the money, the call is a cheaper bet on a rise; its delta falls towards 0 the further out of the money it is.'}`,
         chart: { kind: 'line', x: { label: 'Share price ($)', values: xs },
           series: [{ name: 'Call value now', values: xs.map((s) => Math.round(blackScholes({ S: s, ...sp, type: 'call' }).price * 100) / 100) }, { name: 'Call value at expiry', values: xs.map((s) => Math.max(s - v.K, 0)) }],
           y: { label: 'Call value ($)', format: 'money' } },
@@ -76,7 +76,7 @@ export const guided = [
   {
     id: 'f08-bs-g4', type: 'mc', kind: 'conceptual',
     prompt: 'Why is vega positive for both calls and puts?',
-    options: ['Higher volatility raises the chance of a large payoff while losses stay capped', 'Because a rise in volatility always raises the share price as well', 'Because volatility lowers the present value of the strike price paid', 'Because calls and puts have the same delta at every share price'],
+    options: ['Because higher volatility raises the chance of a large payoff while losses stay capped', 'Because a rise in volatility always raises the share price as well', 'Because volatility lowers the present value of the strike price paid', 'Because calls and puts have the same delta at every share price'],
     answer: 0,
     feedback: { 1: 'Volatility is about the spread of outcomes, not their level.', 2: 'That is the interest rate’s effect (rho).', 3: 'Their deltas differ by 1.' },
     hints: ['What can the holder of an option lose at worst?'],
@@ -87,7 +87,7 @@ export const guided = [
 export const independent = [
   {
     id: 'f08-bs-i1', type: 'num', kind: 'numerical',
-    prompt: 'Price the six-month $44 Brightcup put with Black–Scholes–Merton (S = $42.00, σ = 30%, r = 4.402% continuous) ($, 2 decimals).',
+    prompt: 'Price the six-month $44 Brightcup put with Black–Scholes–Merton (S = $42.00, σ = 30%, r = 4.402% continuous) ($, 2 decimals; use exact values of N(·), e.g. Excel’s NORM.S.DIST).',
     answer: Math.round(bs(44, 'put').price * 100) / 100, check: () => bs(44, 'put').price, unit: '$', places: 2, tol: 0.005,
     solution: `d₁ = [ln(42/44) + (0.04402 + 0.045) × 0.5] ÷ 0.2121 = ${bs(44, 'put').d1.toFixed(4)}; d₂ = ${bs(44, 'put').d2.toFixed(4)}; p = 44e<sup>−rT</sup>N(−d₂) − 42N(−d₁) = $${bs(44, 'put').price.toFixed(2)}.`,
   },
@@ -132,7 +132,7 @@ export const check = [
   },
   {
     id: 'f08-bs-k2', type: 'num', kind: 'numerical',
-    prompt: 'A share is at $50; a three-month call has strike $52; r = 4% (continuous); σ = 25%. What is the call worth ($, 2 decimals)?',
+    prompt: 'A share is at $50; a three-month call has strike $52; r = 4% (continuous); σ = 25%. What is the call worth ($, 2 decimals; use exact values of N(·), e.g. Excel’s NORM.S.DIST)?',
     answer: Math.round(blackScholes({ S: 50, K: 52, T: 0.25, r: 0.04, sigma: 0.25, type: 'call' }).price * 100) / 100, check: () => blackScholes({ S: 50, K: 52, T: 0.25, r: 0.04, sigma: 0.25, type: 'call' }).price, unit: '$', places: 2, tol: 0.005,
     solution: `d₁ = [ln(50/52) + (0.04 + 0.03125) × 0.25] ÷ 0.125 = ${blackScholes({ S: 50, K: 52, T: 0.25, r: 0.04, sigma: 0.25, type: 'call' }).d1.toFixed(4)}; c = $${blackScholes({ S: 50, K: 52, T: 0.25, r: 0.04, sigma: 0.25, type: 'call' }).price.toFixed(2)}.`,
   },
@@ -145,7 +145,7 @@ export const check = [
   {
     id: 'f08-bs-k4', type: 'mc', kind: 'applied',
     prompt: 'A dealer is delta-hedged on written at-the-money calls with a week to expiry. Why is it exposed?',
-    options: ['Gamma is large, so delta and the hedge change fast', 'Because theta is zero in the last week', 'Because vega is largest just before expiry', 'Because the calls’ delta is exactly zero at the money'],
+    options: ['Because gamma is large and delta swings fast', 'Because theta is zero in the last week', 'Because vega is largest just before expiry', 'Because the calls’ delta is exactly zero at the money'],
     answer: 0,
     feedback: { 1: 'Theta is largest in magnitude near expiry for at-the-money options.', 2: 'Vega falls as expiry approaches.', 3: 'At the money, delta is about 0.5.' },
     solution: 'Near expiry an at-the-money option’s delta can swing from near 0 to near 1 on a small move, so the hedge needs constant, costly rebalancing.',
