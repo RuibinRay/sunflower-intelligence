@@ -98,7 +98,8 @@ export function forecastRows(F, rev0, { tax = TAX } = {}) {
 const MF = forecastRows(MORROW_FORECAST, MORROW.fy2028.revenue);
 
 /** A moderate recapitalisation (the FCFF/FCFE lesson): Morrow & Pike borrows $300 million more at the start of 2029 to
- *  buy back shares, repays $40 million a year for five years and then keeps its debt at $300 million (fictional). Its
+ *  buy back shares, repays $40 million a year for five years, leaving $100 million of it ($260 million of debt in all,
+ *  from $460 million), and keeps its debt at $260 million for good: the permanent tax shield is on $260 million (fictional). Its
  *  new debt costs the ten-year yield plus a BBB− spread of 1.70 points (one notch lower). */
 export const RECAP = { borrow: 300, repay: 40, years: 5, spread: 0.0170, fictional: true };
 
@@ -384,7 +385,7 @@ export const DERIVED = {
     forecast: MF, fcff: MF.map((r) => r.fcff), nwc2028: MORROW_FORECAST.nwcShare * MORROW.fy2028.revenue,
     tv: tvGordon, dcf: dcfJune, ev: dcfJune.value, evJan: dcfJan.value, tvShare: dcfJune.tvShare,
     bridge, equity: bridge.equity, perShare: perShare.perShare, basicPerShare: perShare.basic, diluted: perShare.diluted, claims,
-    leasesIfDeducted: (bridge.equity - B.leases) / MORROW.shares,
+    leasesIfDeducted: DL.perShareValue({ equity: bridge.equity - B.leases, shares: MORROW.shares, options: MORROW.options }).perShare,   // diluted, like perShare
     vsUndisturbed: perShare.perShare / MORROW.undisturbed.price - 1,
     market: {
       undisturbed: { equity: mktEquity(MORROW.undisturbed.price), ev: mktEquity(MORROW.undisturbed.price) + claims, evEbitda: undisturbedMultiple, pe: MORROW.undisturbed.price / MORROW.fy2028.eps, diluted: DL.dilutedShares({ price: MORROW.undisturbed.price, shares: MORROW.shares, options: MORROW.options }) },

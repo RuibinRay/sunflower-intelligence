@@ -26,7 +26,7 @@ ok(M.forecast.every((r) => near(r.fcff, DL.fcff({ ebit: r.ebit, tax: 0.25, da: r
 ok(fix(M.tv) === '1487.9' && fix(M.ev) === '1322.9' && pct(M.tvShare) === '76.0', 'terminal value $1,487.9m; EV $1,322.9m at 30 June 2029; 76% from the terminal value');
 ok(fix(M.equity) === '1193.9' && fix(M.perShare, 2) === '29.43' && fix(M.diluted, 3) === '40.571', 'equity $1,193.9m; $29.43 a share on 40.571m diluted shares');
 ok(near(M.bridge.equity, M.ev - 160 + 36 - 16 - 0.75 * 12 + 20, 1e-9), 'the bridge by hand');
-ok(fix(M.leasesIfDeducted, 2) === '28.72', 'deducting the leases as well would double count them: $28.72 (basic)');
+ok(fix(M.leasesIfDeducted, 2) === '28.36', 'deducting the leases as well would double count them: $28.36 (diluted)');
 ok(fix(M.market.undisturbed.pe) === '17.1' && fix(M.market.undisturbed.evEbitda, 2) === '10.26', 'undisturbed: P/E 17.1, EV/EBITDA 10.26');
 ok(fix(M.eps2028, 3) === '1.693', 'FY2028 EPS $1.693');
 ok(fix(M.terminal.impliedMultiple, 2) === '8.74' && pct(M.terminal.impliedGrowthExit, 2) === '3.86', 'Gordon TV is 8.74× 2033 EBITDA; the 10.26× exit multiple implies 3.86% growth');
