@@ -100,7 +100,7 @@ export const independent = [
     options: ['Nothing has changed, because rates are the same as a year ago and the conditions still hold', 'The bonds’ duration fell by less than the liability’s; shift to the shorter bond', 'The bonds’ duration fell by more than the liability’s, so buy more of the longer bond to restore the match', 'The surplus is now negative, so the portfolio must be sold and the payment funded from elsewhere'],
     answer: 1,
     feedback: { 0: 'Time alone changes durations: a single payment’s duration falls one-for-one with time, a coupon bond’s more slowly.', 2: 'It is the other way round: coupon bonds’ durations fall by less than a year in a year.', 3: 'With no change in rates the surplus need not be negative; the problem is that the durations no longer match.' },
-    solution: 'A single payment’s duration falls about one-for-one with time; a coupon bond’s falls more slowly. The portfolio becomes too long and must be shortened, by moving from the longer bond to the shorter one.',
+    solution: 'A single payment’s duration falls about one-for-one with time; a coupon bond’s falls more slowly. The bonds become too long and must be shortened, by moving from the longer bond to the shorter one; the year’s coupons, held as cash, shorten the portfolio too, so they are reinvested as part of the rebalance.',
   },
   {
     id: 'f09-im-i4', type: 'num', kind: 'numerical',

@@ -139,7 +139,7 @@ export const check = [
   {
     id: 'f09-se-k1', type: 'mc', kind: 'conceptual',
     prompt: 'Why are securitised loans sold to a separate special purpose vehicle rather than kept by the lender with securities issued against them?',
-    options: ['So the loans’ payments go to investors even if the lender itself fails', 'So the lender can keep the loans on its balance sheet and its capital', 'So borrowers’ interest rates can be lowered to the investors’ coupon once the deal closes', 'So the loans no longer need to be collected or serviced'],
+    options: ['So the loans’ payments go to investors even if the lender itself fails', 'So the lender can keep the loans, and the capital held against them, on its own balance sheet', 'So borrowers’ interest rates can be lowered to the investors’ coupon once the deal closes', 'So the loans no longer need to be collected or serviced'],
     answer: 0,
     feedback: { 1: 'The point is the opposite: the loans leave the lender’s balance sheet.', 2: 'Borrowers keep their rates; investors receive a net coupon below them.', 3: 'A servicer still collects the payments, for a fee.' },
     solution: 'The SPV owns the loans, so investors depend on the loans’ payments, not on the lender’s solvency, and the lender’s creditors have no claim on them.',

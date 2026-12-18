@@ -25,7 +25,8 @@ const FL = SCENARIOS.flattener.spots, flPeak = FL.indexOf(Math.max(...FL));
 // the New York Fed's model (sourced parameters), and FRED figures used in the text
 const NYF = { a: -0.5333, b: -0.6330, spreadNov2026: 0.74882, probNov2027: 0.156895 };
 const probit = (s) => normCdf(NYF.a + NYF.b * s);
-const may2023 = -1.73;
+const may2023 = -1.73;                     // FRED T10Y3M, May 2023 monthly average of daily values
+const nyfMay2023 = -1.71, fredNov2026 = 0.67; // NY Fed spread (GS10 minus TB3MS on a bond-equivalent basis); FRED T10Y3M
 const EPISODES = [
   ['June–August and November–December 1989', '−0.16', 'August 1990', 14],
   ['July 2000 – January 2001', '−0.70', 'April 2001', 9],
@@ -100,7 +101,7 @@ export default {
     { p: 'In the United States the slope that has been studied most is the 10-year Treasury yield minus the 3-month Treasury bill yield. In a 1996 article published by the Federal Reserve Bank of New York, Estrella and Mishkin showed that this spread predicted US recessions two to six quarters ahead and did significantly better than other financial and macroeconomic indicators. A 2022 Economic Letter from the Federal Reserve Bank of San Francisco by Bauer and Mertens reported that the Treasury curve had inverted before every one of the ten US recessions since 1955, and that the 10-year minus 3-month spread was the most reliable of the spreads they compared, with a recession typically following within one or two years.' },
     { p: 'The Federal Reserve Bank of New York publishes a monthly estimate of the probability of a recession twelve months ahead from this spread alone, using a probit model fitted to data from January 1959 to December 2009:' },
     { math: String.raw`P(\text{recession in 12 months}) = \Phi(\alpha + \beta \times \text{spread}), \qquad \alpha = ${NYF.a},\; \beta = ${NYF.b}` },
-    { p: `Here Φ is the standard normal cumulative probability and the spread is the monthly average in percentage points. In its update of 4 December 2026 the model put the November 2026 spread at ${NYF.spreadNov2026.toFixed(2)} points and the probability of a recession by November 2027 at ${pc(NYF.probNov2027, 1)}%. At a spread of zero it gives ${pc(probit(0), 1)}%. Applying the same parameters to FRED’s monthly average for May 2023, ${may2023.toFixed(2)} points, gives ${pc(probit(may2023), 0)}%.` },
+    { p: `Here Φ is the standard normal cumulative probability and the spread is the monthly average in percentage points. In its update of 4 December 2026 the model put the November 2026 spread at ${NYF.spreadNov2026.toFixed(2)} points and the probability of a recession by November 2027 at ${pc(NYF.probNov2027, 1)}%. At a spread of zero it gives ${pc(probit(0), 1)}%. Applying the same parameters to FRED’s monthly average for May 2023, ${may2023.toFixed(2)} points, gives ${pc(probit(may2023), 0)}%. The New York Fed’s own spread is not quite FRED’s T10Y3M: it converts the 3-month bill’s discount rate to a bond-equivalent yield before subtracting, so its monthly figures differ by up to a few tenths of a point (FRED’s average for November 2026 is ${fredNov2026.toFixed(2)}). On its own spread for May 2023, ${nyfMay2023.toFixed(2)} points, the model also gives about ${pc(probit(nyfMay2023), 0)}%, its highest reading for any month since 1981.` },
     { p: 'FRED’s daily series of the spread starts in 1982. Matching the months in which its average was negative against FRED’s NBER-based recession indicator gives the record below.' },
     { table: {
       caption: 'Months in which the 10-year minus 3-month Treasury spread averaged below zero, and the recessions that followed (from FRED series T10Y3M and USREC, retrieved 18 December 2026)',
@@ -254,6 +255,9 @@ export default {
     { what: 'May 2023', value: -1.73, shown: -1.73 },
     { what: 'Prob May 2023', value: normCdf(-0.5333 + 0.633 * 1.73) * 100, shown: 71, tol: 0.5 },
     { what: 'FRED daily min', value: -1.89, shown: -1.89 },
+    { what: 'NYF May 2023 spread', value: 3.57 - 365 * 0.0514 / (360 - 91 * 0.0514) * 100, shown: -1.71 },
+    { what: 'Prob NYF May 2023', value: normCdf(-0.5333 - 0.633 * (3.57 - 365 * 0.0514 / (360 - 91 * 0.0514) * 100)) * 100, shown: 71, tol: 0.5 },
+    { what: 'FRED Nov 2026 avg', value: 0.6731578947, shown: 0.67 },
     { what: 'Lag 1989', value: (1990 - 1989) * 12 + (8 - 6), shown: 14 },
     { what: 'Lag 2000', value: (2001 - 2000) * 12 + (4 - 7), shown: 9 },
     { what: 'Lag 2006', value: (2008 - 2006) * 12 + (1 - 8), shown: 17 },

@@ -175,7 +175,7 @@ export const check = [
     id: 'f09-dc-k2', type: 'num', kind: 'numerical',
     prompt: `The government 5.50% 2039 bond is priced at $${f(g10.price)} with modified duration ${f(g10.modified, 3)}. What is the DV01 of $10 million of face value, in dollars per basis point?`,
     answer: Math.round(g10.modified * g10.price * 1e-4 * 1e5), check: () => g10.modified * g10.price * 0.0001 * (10e6 / 100), unit: '$', places: 0, tol: 5,
-    wrong: [{ value: Math.round(g10.modified * 1e7 * 1e-4), say: 'Use the price, not the face value: the position is worth $10 million × 1.0527.' }],
+    wrong: [{ value: Math.round(g10.modified * 1e7 * 1e-4), say: `Use the price, not the face value: the position is worth $10 million × ${f(g10.price / 100, 4)}.` }],
     solution: `${f(g10.modified, 3)} × ${f(g10.price)} × 0.0001 = ${f(g10.dv01, 5)} per $100; × 100,000 = about $${Math.round(g10.dv01 * 1e5).toLocaleString('en-US')} a basis point.`,
   },
   {

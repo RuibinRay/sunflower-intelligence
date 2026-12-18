@@ -149,6 +149,23 @@ ok(SH.series[0].values.slice(q(2022, 3), q(2024, 3)).every((v) => v < 0), 'the s
 ok(SH.series[1].values.slice(q(2020, 2)).every((v) => v === null), 'no recession quarter marked after 2020 Q2');
 ok([q(1990, 2), q(2001, 1), q(2008, 0), q(2020, 0)].every((i) => SH.series[1].values[i] === -2.5), 'recessions marked in 1990, 2001, 2008 and 2020');
 ok(Math.min(...SH.series[0].values) === SH.series[0].values[q(2023, 1)], 'the deepest quarterly inversion was in 2023 Q2');
+// the NY Fed's spread uses the 3-month bill on a bond-equivalent basis: May 2023 is −1.71 (GS10 3.57, TB3MS 5.14), still about 71%
+const nyfMay = 3.57 - 365 * 0.0514 / (360 - 91 * 0.0514) * 100;
+ok(near(nyfMay, -1.71, 0.005) && near(normCdf(-0.5333 - 0.6330 * nyfMay), 0.71, 0.005), 'NY Fed spread for May 2023 −1.71 gives about 71%');
+ok(near(4.97 - 365 * 0.0412 / (360 - 91 * 0.0412) * 100, 0.74882, 0.000005), 'NY Fed spread reproduced from GS10 and TB3MS for November 2026');
+
+// ---------------------------------------------------------------- review fixes in module 1
+// Brightcup may call on any coupon date, but at any price the worst yield is to maturity or a January (step-down) date
+const semi = (P, n, K) => FI.yieldOfFlows(FI.flowsTo({ couponRate: 0.0625, freq: 2, years: n / 2, redemption: K }), P, 2);
+const kAt = (n) => (n < 12 ? 103.125 : n < 14 ? 102.083 : n < 16 ? 101.042 : 100);
+for (const P of [95, 99.268, 103.5, 106.4645, 108, 112]) {
+  const all = Math.min(semi(P, 20, 100), ...Array.from({ length: 10 }, (_, i) => semi(P, 10 + i, kAt(10 + i))));
+  const jan = Math.min(semi(P, 20, 100), ...[10, 12, 14, 16].map((n) => semi(P, n, kAt(n))));
+  ok(near(all, jan, 1e-9), `yield to worst at ${P}: July call dates never lower`);
+}
+ok(near((C.FORWARDS[1] + C.FORWARDS[2]) / 2, ((1 + C.FORWARDS[1]) * (1 + C.FORWARDS[2])) ** 0.5 - 1, 0.000005), 'f(1,3): arithmetic and geometric averages of the forwards agree to 3 decimals');
+ok(/geometric average/.test(SF.examples.find((e) => /Harlow/.test(e.setup ?? '') || /Harlow/.test(e.title ?? ''))?.interpretation ?? ''), 'lock-in example says f(1,3) is the geometric average of the forwards');
+ok(/premium is lost|whole/.test(YM.examples.find((e) => e.level === 'challenging').interpretation) && !/lost soonest/.test(YM.examples.find((e) => e.level === 'challenging').interpretation), 'YTW example explains the 2037 call correctly');
 
 // ---------------------------------------------------------------- every exercise's answer agrees with its check
 for (const [name, X] of [['bf', BFX], ['ym', YMX], ['sf', SFX], ['ts', TSX]])

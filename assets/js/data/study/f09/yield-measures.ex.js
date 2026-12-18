@@ -87,7 +87,7 @@ export const guided = [
     id: 'f09-ym-g3', type: 'num', kind: 'numerical',
     prompt: 'A fictional semi-annual bond is quoted at a bond-equivalent yield of 7.20%. What is its effective annual yield (%)?',
     answer: 7.33, check: () => ((1 + 0.072 / 2) ** 2 - 1) * 100, unit: '%', places: 2, tol: 0.005,
-    wrong: [{ value: 7.2, say: 'That is the quoted bond-equivalent yield; compound the 3.6% half-year rate twice.' }, { value: 14.67, say: 'That compounds the full 7.2% twice. The half-year rate is 3.6%.' }],
+    wrong: [{ value: 7.2, say: 'That is the quoted bond-equivalent yield; compound the 3.6% half-year rate twice.' }, { value: 14.92, say: 'That compounds the full 7.2% twice. The half-year rate is 3.6%.' }],
     hints: ['The half-year rate is 7.20 ÷ 2 = 3.60%.', '(1.036)² − 1.'],
     solution: '(1 + 0.036)² − 1 = 7.33%.',
   },
@@ -116,8 +116,8 @@ export const independent = [
     id: 'f09-ym-i1', type: 'num', kind: 'numerical',
     prompt: `Brightcup’s old 5% annual bond (fictional) last paid on 15 February 2028. For settlement on 2 January 2029, how much accrued interest per 100 would a buyer pay if the bond counted days 30/360 (4 decimals)?`,
     answer: 4.4028, check: () => accrued({ ...O, basis: '30/360' }).accrued, unit: '', places: 4, tol: 0.00005,
-    wrong: [{ value: 4.3989, say: 'That is the actual/actual figure (322 of 366 days). Under 30/360 it is 317 of 360.' }, { value: 4.4167, say: 'That counts 318 days. 30/360 from 15 February to 2 January is 10 × 30 + (2 − 15) + 30 = 317.' }],
-    solution: '30/360 days: 360 × 0 + 30 × (1 − 2 + 12) + (2 − 15) = 317. Accrued = 5 × 317 ÷ 360 = 4.4028.',
+    wrong: [{ value: 4.3989, say: 'That is the actual/actual figure (322 of 366 days). Under 30/360 it is 317 of 360.' }, { value: 4.4167, say: 'That counts 318 days. 30/360 from 15 February 2028 to 2 January 2029 is 360 × 1 + 30 × (1 − 2) + (2 − 15) = 317.' }],
+    solution: '30/360 days: 360 × (2029 − 2028) + 30 × (1 − 2) + (2 − 15) = 360 − 30 − 13 = 317. Accrued = 5 × 317 ÷ 360 = 4.4028.',
   },
   {
     id: 'f09-ym-i2', type: 'num', kind: 'numerical',
@@ -138,7 +138,7 @@ export const independent = [
     prompt: `At 103.50 the notes’ yields are: maturity ${pc2(W103.ytm)}%, 2034 call ${pc2(W103.calls[0].ytc)}%, 2035 call ${pc2(W103.calls[1].ytc)}%, 2036 call ${pc2(W103.calls[2].ytc)}%, 2037 call ${pc2(W103.calls[3].ytc)}%. What is the yield to worst?`,
     options: [`${pc2(W103.ytw)}%, to the 2037 call`, `${pc2(W103.ytm)}%, to maturity`, `${pc2(W103.calls[0].ytc)}%, to the 2034 call`, `${pc2((W103.ytm + W103.calls.reduce((a, c) => a + c.ytc, 0)) / 5)}%, the average of all five`],
     answer: 0,
-    feedback: { 1: 'Yield to worst is the lowest of all of them; three calls give less.', 2: 'That is the highest yield, the best case for the holder.', 3: 'Yield to worst is a minimum, not an average.' },
+    feedback: { 1: 'Yield to worst is the lowest of all of them; the 2036 and 2037 calls both give less.', 2: 'That is the highest yield, the best case for the holder.', 3: 'Yield to worst is a minimum, not an average.' },
     solution: `The lowest is ${pc2(W103.ytw)}%, if Brightcup calls at par in 2037. Note that the 2036 call (${pc2(W103.calls[2].ytc)}%) is also below the yield to maturity.`,
   },
   {

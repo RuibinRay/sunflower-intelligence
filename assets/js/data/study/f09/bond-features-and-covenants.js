@@ -63,7 +63,7 @@ export default {
       ['Incurrence covenant', `A test applied only when the issuer wants to do something, usually borrow more. Brightcup may take on new debt only if, counting it, net debt ÷ EBITDA stays at or below ${f1(inc)}×. Failing the test blocks the new borrowing; it is not a default.`],
       ['Maintenance covenant', `A test the borrower must pass at regular dates whatever it does. Brightcup’s bank loan requires net debt ÷ EBITDA of at most ${f1(mnt)}× at each quarter end. Failing it is a default on the loan.`],
     ] },
-    { p: 'Bonds sold to many investors usually carry incurrence covenants, because changing a bond’s terms means winning the votes of a scattered crowd of holders. Bank loans, held by a few lenders who can renegotiate quickly, usually carry maintenance covenants, which act as an early warning: the bank gets a seat at the table as soon as the borrower weakens, long before it misses a payment.' },
+    { p: 'Where a bond has a leverage test at all, it is usually an incurrence test, because changing a bond’s terms means winning the votes of a scattered crowd of holders, and a test that could put the issuer in default at any quarter end would be hard to waive. Bank loans, held by a few lenders who can renegotiate quickly, usually carry maintenance covenants, which act as an early warning: the bank gets a seat at the table as soon as the borrower weakens, long before it misses a payment.' },
   ],
   theory: [
     { h: 'Testing Brightcup’s leverage' },
@@ -77,13 +77,13 @@ export default {
     { p: 'A <g>sinking fund</g> requires the issuer to retire part of the issue on a schedule, by buying bonds in the market or by calling them at par by lottery. It reduces the risk that the whole amount falls due at once, but the holder whose bond is drawn loses it early. A <g>convertible bond</g> may be exchanged by the holder for a set number of the issuer’s shares, so holders share in a rising share price; in return they accept a lower coupon. Brightcup’s notes have neither.' },
     { table: {
       caption: 'How a feature changes the price and the yield investors ask, other things equal',
-      head: ['Feature', 'Who holds the right', 'Price', 'Yield asked'],
+      head: ['Feature', 'Whose right or protection', 'Price', 'Yield asked'],
       rows: [
         ['Call', 'Issuer', 'Lower', 'Higher'],
         ['Put', 'Holder', 'Higher', 'Lower'],
         ['Conversion into shares', 'Holder', 'Higher', 'Lower'],
         ['Security (collateral)', 'Holder', 'Higher', 'Lower'],
-        ['Subordination', 'Issuer (ranks after other debt)', 'Lower', 'Higher'],
+        ['Subordination', 'None: holders agree to rank after other debt', 'Lower', 'Higher'],
         ['Sinking fund', 'Both, in part', 'Depends', 'Depends'],
       ],
       align: ['l', 'l', 'l', 'l'],
@@ -134,7 +134,7 @@ export default {
       steps: [
         `Tax-equivalent yield at ${pc(tax1, 0)}%: ${pc(MUNI.yield)}% ÷ ${f2(1 - tax1)} = ${pc(tey1)}%, a little below Westmere’s ${pc(W.ytm)}%.`,
         `At a ${pc(tax2, 0)}% rate it would be ${pc(MUNI.yield)}% ÷ ${f2(1 - tax2)} = ${pc(tey2)}%, above Westmere’s.`,
-        `The rate at which the two are equal: 1 − ${pc(MUNI.yield)} ÷ ${pc(W.ytm)} = ${pc(taxBreak)}%.`,
+        `The tax rate at which the two are equal: 1 − ${pc(MUNI.yield)}% ÷ ${pc(W.ytm)}% = ${pc(taxBreak)}%.`,
         `The pension fund gains nothing from the exemption, so it compares ${pc(MUNI.yield)}% with ${pc(W.ytm)}%: Westmere wins by ${pc(W.ytm - MUNI.yield)} points.`,
       ],
       answer: `For the ${pc(tax1, 0)}% taxpayer the two are close (${pc(tey1)}% against ${pc(W.ytm)}%); above a ${pc(taxBreak, 1)}% tax rate the city’s bond wins; the pension fund should prefer Westmere.`,
@@ -159,7 +159,7 @@ export default {
   ],
   summary: [
     'Bonds are issued by governments, municipalities and companies, sold in the primary market and traded over the counter.',
-    'The indenture is the contract; the indenture trustee acts for all holders. US public debt must use an indenture that meets the Trust Indenture Act of 1939.',
+    'The indenture is the contract; the indenture trustee acts for all holders. Most bonds and notes sold to the US public must use an indenture that meets the Trust Indenture Act of 1939.',
     'Seniority and security decide the order of repayment in default and, with it, recovery and the yield asked.',
     'Affirmative covenants require, negative covenants forbid; incurrence tests block actions, maintenance tests trigger default.',
     'Calls (issuer’s option) raise the yield asked and cap the price when rates fall; puts and conversion rights (holder’s options) lower it.',

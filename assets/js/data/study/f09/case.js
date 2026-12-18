@@ -242,6 +242,10 @@ export const DERIVED = {
     currentYield: FI.currentYield(NOTES.couponRate, NOTES.issuePrice), effectiveAnnual: FI.effectiveAnnual(NOTES.reofferYield, NOTES.freq),
     spread: NOTES.reofferYield - CURVE.par[9], zSpread: FI.zSpread({ flows: NF, spots: SPOTS, price: NOTES.issuePrice }),
     straight: FI.flowMeasures(NF, NOTES.reofferYield, NOTES.freq),
+    // Price to worst has a kink at the 6.25% coupon, 10 bp below the re-offer yield, so these figures depend on the
+    // bump: ±10 bp never crosses it (7.34, +67), ±25 bp gives 6.99 and −210, ±50 bp (used here) 6.87 and −122. An
+    // option-adjusted model gives a somewhat shorter duration and convexity only a little below zero; the
+    // duration-and-convexity lesson says so.
     effDuration: FI.effectiveDuration((s) => ptw(NOTES.reofferYield + s), 0.0050),
     effConvexity: FI.effectiveConvexity((s) => ptw(NOTES.reofferYield + s), 0.0050),
     scenario: { yield: NOTES_SCENARIO.yield, price: scenPrice, straightPrice: FI.priceAtYield(NF, NOTES_SCENARIO.yield, NOTES.freq), ...notesAt(scenPrice), effDuration: FI.effectiveDuration((s) => ptw(NOTES_SCENARIO.yield + s), 0.0050), effConvexity: FI.effectiveConvexity((s) => ptw(NOTES_SCENARIO.yield + s), 0.0050) },

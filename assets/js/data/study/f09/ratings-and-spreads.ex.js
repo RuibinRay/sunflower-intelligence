@@ -176,8 +176,8 @@ export const check = [
   },
   {
     id: 'f09-rs-k5', type: 'mc', kind: 'applied',
-    prompt: 'Brightcup’s notes have a z-spread of 1.64%; an expected-loss model on historical BBB defaults explains 0.34%. Which conclusion is best supported?',
-    options: ['The 1.30-point gap mostly pays for risks other than average default loss', 'The market expects Brightcup to default five times as often as BBB issuers have in the past', 'The notes are mispriced by 1.30 points and will converge to the model price', 'The historical default table must understate BBB defaults by a factor of five'],
+    prompt: 'Brightcup’s notes have a z-spread of 164.1 basis points; an expected-loss model on historical BBB defaults explains 33.5 of them. Which conclusion is best supported?',
+    options: ['The 130.6-basis-point gap mostly pays for risks other than average default loss', 'The market expects Brightcup to default five times as often as BBB issuers have in the past', 'The notes are mispriced by 130.6 basis points and will converge to the model price', 'The historical default table must understate BBB defaults by a factor of five'],
     answer: 0,
     feedback: { 1: 'A spread ÷ LGD is a risk-neutral rate, not the market’s forecast: it includes the premium.', 2: 'A premium beyond expected loss is normal (the credit-spread puzzle), not a mispricing.', 3: 'The same gap appears across investment-grade bonds; it is a premium, not an error in the table.' },
     solution: 'Expected loss explains a small part of investment-grade spreads; the rest pays for systematic default risk, downgrades, liquidity, taxes and, here, the call option.',

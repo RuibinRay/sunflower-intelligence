@@ -82,6 +82,14 @@ ok(sv.every((x, i) => i === 0 || x > sv[i - 1]), 'expected loss explains a large
 ok(sv.every((x) => x < 1), 'every spread exceeds its expected loss');
 ok(near(C.SPREADS.BB - C.SPREADS.BBB, 0.014, 1e-12) && near(FI.priceAtYield(C.NOTES.flows, C.NOTES.reofferYield + 0.014, C.NOTES.freq), 89.69, 0.005), 'Brightcup downgrade scenario prices at $89.69');
 ok(C.BRIGHTCUP.rating.startsWith('BBB'), 'Brightcup is rated BBB−');
+// Brightcup's z-spread split, printed in basis points to one decimal so the parts add up as printed
+const zB = Math.round(D.notes.zSpread * 1e5) / 10, eB = Math.round(D.notes.credit.modelZ * 1e5) / 10;
+ok(near(zB, 164.1, 1e-9) && near(eB, 33.5, 1e-9) && near(Math.round((D.notes.zSpread - D.notes.credit.modelZ) * 1e5) / 10, zB - eB, 1e-9), 'notes: 164.1 = 33.5 + 130.6 basis points, consistently rounded');
+// the full expected-cash-flow model needs more spread than hazard × LGD (Kestrel, B row)
+const kModel = FI.riskyBondPrice({ flows: K.flows, spots: C.SPOTS, hazard: FI.hazardFromCumulative(DT.B).piecewise, recovery: 0.4 }).price;
+ok(FI.zSpread({ flows: K.flows, spots: C.SPOTS, price: kModel }) > D.spreadVsLoss.B.lossRate && FI.zSpread({ flows: K.flows, spots: C.SPOTS, price: kModel }) < C.SPREADS.B, 'Kestrel: model z between hazard × LGD and the B spread');
+// credit-risk: a small hazard and the one-year PD it implies round to the same 0.51%
+ok((1 - Math.exp(-D.bbb.averageHazard[9])).toFixed(4) === D.bbb.averageHazard[9].toFixed(4), 'BBB ten-year hazard and its one-year PD both 0.51%');
 
 // ---------------------------------------------------------------- securitisation
 const P = D.pool;

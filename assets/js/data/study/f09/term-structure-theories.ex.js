@@ -174,7 +174,7 @@ export const check = [
     id: 'f09-ts-k4', type: 'num', kind: 'numerical',
     prompt: `Using the case’s curves, what one-year holding-period return did a buyer of the ten-year government zero earn from 2 January 2029 to 2 January 2030 (%, 2 decimals)? It cost DF₁₀ = ${DF[9].toFixed(6)}; a year later the nine-year spot rate was ${(LATER.spots[8] * 100).toFixed(4)}%.`,
     answer: 3.55, check: () => ((1 + LATER.spots[8]) ** -9 / DF[9] - 1) * 100, unit: '%', places: 2, tol: 0.005,
-    wrong: [{ value: 4, say: 'That assumes next year’s curve matched the forwards. The actual nine-year rate was higher.' }, { value: 1.75, say: 'That discounts ten years a year later. The bond then has nine years left.' }],
+    wrong: [{ value: 4, say: 'That assumes next year’s curve matched the forwards. The actual nine-year rate was higher.' }, { value: -1.42, say: 'That discounts ten years a year later. The bond then has nine years left.' }],
     solution: `(1.050420)^(−9) = ${((1 + LATER.spots[8]) ** -9).toFixed(6)}; ÷ ${DF[9].toFixed(6)} − 1 = ${(((1 + LATER.spots[8]) ** -9 / DF[9] - 1) * 100).toFixed(2)}%.`,
   },
   {

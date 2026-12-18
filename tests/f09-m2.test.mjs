@@ -61,6 +61,10 @@ const ptw = (y) => FI.priceToWorst(NOTES, NOTES.calls, y), straight = (y) => FI.
 ok(near(ptw(NOTES.couponRate + 1e-6), straight(NOTES.couponRate + 1e-6), 1e-9) && ptw(NOTES.couponRate - 1e-4) < straight(NOTES.couponRate - 1e-4) - 1e-6, 'the price-to-worst kink sits at the 6.25% coupon');
 ok(NOTES.reofferYield - 0.005 < NOTES.couponRate && NOTES.couponRate < NOTES.reofferYield, 'a ±50bp step from the re-offer yield straddles the kink, 10 basis points away');
 ok(ptw(0.0425) / ptw(0.0525) - 1 < straight(0.0425) / straight(0.0525) - 1, 'a further point down adds less to the notes than to a straight bond');
+const effAt = (y, h) => [(ptw(y - h) - ptw(y + h)) / (2 * ptw(y) * h), (ptw(y - h) + ptw(y + h) - 2 * ptw(y)) / (ptw(y) * h * h)];
+const [dT, cT] = effAt(NOTES.reofferYield, 0.001), [dS, cS] = effAt(NOTES.reofferYield, 0.0025), [dW, cW] = effAt(NOTES.reofferYield, 0.01);
+ok(near(dT, D.notes.straight.modified, 1e-3) && near(cT, D.notes.straight.convexity, 0.05), 'a step that does not pass the kink gives the straight bond’s duration and convexity');
+ok(cS < D.notes.effConvexity && D.notes.effConvexity < cW && cW < 0 && dS > D.notes.effDuration && D.notes.effDuration > dW, 'the price-to-worst measures depend on the step: −210 at ±25bp, −122 at ±50bp, −44 at ±100bp');
 ok(near(D.krd10.total, g10.curve.duration, 1e-4) && near(D.krdStrip.total, s7.curve.duration, 1e-4), 'key-rate durations add up to the curve duration');
 ok(D.krdStrip.list.every((k) => (k.key === 7 ? k.duration > 6 : Math.abs(k.duration) < 1e-9)), 'the strip’s key-rate duration sits entirely at 7 years');
 ok(D.krd10.list[5].duration > 0.8 * D.krd10.total, 'the 10-year bond’s risk sits mostly at the 10-year key');
@@ -135,6 +139,7 @@ ok(near(LK.breakeven.exact, 0.02577, 0.000005) && near(LK.breakeven.approx, 0.02
 const grow = (p) => ((1 + LINKER.realYield) * (1 + p)) ** 3, nomG = (1 + NOMINAL_MATCH.couponRate) ** 3;
 ok(near(grow(LK.breakeven.exact), nomG, 1e-12), 'at breakeven the linker and the nominal bond grow alike');
 ok(grow(ANA_DEPOSIT.inflation) > nomG && grow(0.02) < nomG, 'above breakeven (Ana’s 2.8%) the linker wins; at 2% the nominal bond does');
+ok(near(D.ana.saved * (nomG - grow(0.02)), 376.68, 0.005), 'at 2% inflation the nominal bond beats the linker by $377 on Ana’s savings (hundreds, not a few dollars)');
 const fl = FI.linkerFlows({ realCoupon: LINKER.realCoupon, ratios: FI.projectIndexRatios({ start: LK.indexRatio, inflation: 0.025, years: 3 }) });
 ok(near(fl.reduce((s, x) => s + x.cf * ((1 + LINKER.realYield) * 1.025) ** (3 - x.t), 0), LK.nominal * grow(0.025), 1e-9), 'with coupons reinvested at its own yield the linker’s value grows by g³');
 ok(near(D.ana.saved, 19785.02, 0.005) && D.ana.depositsLeft === 39, 'Ana has $19,785.02 after 21 deposits, 39 to go');
