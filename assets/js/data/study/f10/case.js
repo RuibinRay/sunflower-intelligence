@@ -300,7 +300,7 @@ const routes = (() => {
   return { values: V, debt: D, fcfe, equityFcfe: eq.value, equityFcff: V[0] - D[0] };
 })();
 // APV of the recapitalisation (valued at 1 January 2029): unlevered value at ku, shields at kd while the debt is
-// scheduled, and on the permanent $300 million after 2033 (worth tax × debt then)
+// scheduled, and on the permanent $260 million after 2033 (worth tax × debt then)
 const recapRd = MARKET.rf + RECAP.spread;
 const recapDebt = (() => { const d0 = B.debt + RECAP.borrow; return Array.from({ length: RECAP.years + 1 }, (_, t) => d0 - RECAP.repay * t); })();
 const tvU = DL.gordonTV({ cf1: last.fcff * (1 + gT), r: ku, g: gT });
@@ -407,6 +407,8 @@ export const DERIVED = {
     dilutedAtOffer, purchase: DEAL.offer * dilutedAtOffer, evAtOffer: DEAL.offer * dilutedAtOffer + claims,
     evEbitdaAtOffer: (DEAL.offer * dilutedAtOffer + claims) / MORROW.fy2028.ebitda, peAtOffer: DEAL.offer / MORROW.fy2028.eps,
     synergy, synergyNpv: synergy.npv, synergyPerShare: synergy.npv / dilutedAtOffer,
+    // the premium per share ($9.00) on the 40.99m diluted shares at the offer: not the price paid less the market value
+    // of the equity at $29 (which counts fewer in-the-money options and is $381.7m)
     premiumTotal: (DEAL.offer - MORROW.undisturbed.price) * dilutedAtOffer,
     synergyShareOfPremium: synergy.npv / ((DEAL.offer - MORROW.undisturbed.price) * dilutedAtOffer),
     strategicMax: strategicMax.perShare, overpayPerShare: DEAL.offer - strategicMax.perShare,

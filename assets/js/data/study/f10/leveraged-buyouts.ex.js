@@ -115,7 +115,7 @@ export const guided = [
     steps: [
       { id: 'f10-lb-g2a', type: 'num', kind: 'numerical', prompt: 'What is the year-1 interest ($ millions)?', answer: 34, check: () => 0.08 * 300 + 0.10 * 100, unit: '$m', places: 1, tol: 0.05, hints: ['Each rate times the opening balance.'] },
       { id: 'f10-lb-g2b', type: 'num', kind: 'numerical', prompt: 'What tax is paid ($ millions)?', answer: 6.5, check: () => 0.25 * (80 - 20 - 34), unit: '$m', places: 1, tol: 0.05, wrong: [{ value: 11.5, say: 'Interest is deductible: tax is on EBIT less interest, 60 − 34 = 26.' }, { value: 15, say: 'That taxes EBIT before interest and depreciation is ignored too. Taxable income is 80 − 20 − 34.' }], hints: ['EBIT = EBITDA − depreciation; taxable = EBIT − interest.'] },
-      { id: 'f10-lb-g2c', type: 'num', kind: 'numerical', prompt: 'What free cash flow is available to repay debt ($ millions)?', answer: 14.5, check: () => 80 - 34 - 6.5 - 22 - 3, unit: '$m', places: 1, tol: 0.05, wrong: [{ value: 34.5, say: 'Depreciation is not cash: start from EBITDA, not EBIT, and subtract interest, tax, capital spending and working capital (you subtracted depreciation and left out capex).' }], hints: ['EBITDA − interest − tax − capex − ΔNWC.'] },
+      { id: 'f10-lb-g2c', type: 'num', kind: 'numerical', prompt: 'What free cash flow is available to repay debt ($ millions)?', answer: 14.5, check: () => 80 - 34 - 6.5 - 22 - 3, unit: '$m', places: 1, tol: 0.05, wrong: [{ value: 34.5, say: 'That adds depreciation back to EBITDA, which already excludes it. Start from EBITDA and subtract interest, tax, capital spending and the increase in working capital.' }, { value: -5.5, say: 'Depreciation is not a cash cost: it reduces tax, but it is not subtracted again from EBITDA.' }], hints: ['EBITDA − interest − tax − capex − ΔNWC.'] },
       { id: 'f10-lb-g2d', type: 'num', kind: 'numerical', prompt: 'What is the term loan’s balance at the end of year 1 ($ millions)?', answer: 285.5, check: () => 300 - (80 - 34 - 6.5 - 22 - 3), unit: '$m', places: 1, tol: 0.05, wrong: [{ value: 297, say: 'That repays only the scheduled 1%. The sweep sends the remaining $11.5m to the term loan too.' }], hints: ['Scheduled $3m, then the sweep takes the rest of the free cash flow.'] },
     ],
     solution: 'Interest 0.08 × 300 + 0.10 × 100 = $34m. Tax 25% × (80 − 20 − 34) = $6.5m. FCF 80 − 34 − 6.5 − 22 − 3 = $14.5m: $3m scheduled amortisation and an $11.5m sweep. Term loan 300 − 14.5 = $285.5m; the notes stay at $100m.',
@@ -150,7 +150,7 @@ export const independent = [
     id: 'f10-lb-i2', type: 'num', kind: 'numerical',
     prompt: 'A sponsor put $200 million into a buyout and sells after four years at an enterprise value of $700 million, when the company has $260 million of debt and $10 million of cash. What is the IRR (% a year)?',
     answer: 22.47, check: () => (((700 - 260 + 10) / 200) ** (1 / 4) - 1) * 100, unit: '%', places: 2, tol: 0.01,
-    wrong: [{ value: 31.25, say: 'That spreads the 125% gain evenly over four years. IRR = 2.25^(1/4) − 1.' }, { value: 22.05, say: 'Cash at the exit belongs to the equity: equity out is 700 − 260 + 10 = $450m, not $440m.' }],
+    wrong: [{ value: 31.25, say: 'That spreads the 125% gain evenly over four years. IRR = 2.25^(1/4) − 1.' }, { value: 21.79, say: 'Cash at the exit belongs to the equity: equity out is 700 − 260 + 10 = $450m, not $440m.' }],
     solution: 'Equity out = 700 − 260 + 10 = $450m. MOIC = 2.25. IRR = 2.25^(0.25) − 1 = 22.47%.',
   },
   {
@@ -186,7 +186,7 @@ export const check = [
     options: ['Harbour Street’s synergies, which a financial buyer lacks', 'Harbour Street pays lower tax on Morrow & Pike’s profits', 'Private-equity firms cannot borrow against a target’s EBITDA', 'Strategic buyers never pay fees to advisers or lenders'],
     answer: 0,
     feedback: { 1: `Both pay the same ${pc(TAX, 0)}% tax in the case; the buyout even saves more tax through its interest.`, 2: `Borrowing against EBITDA is exactly how a buyout is financed: ${f1(L.leverage0)}× here.`, 3: `Harbour Street’s maximum allows for its $${f0(DEAL.fees)}m of fees.` },
-    solution: 'A strategic buyer can add the present value of synergies to the standalone value. A financial buyer has none and must earn its hurdle from the plan, leverage and the exit.',
+    solution: 'A strategic buyer can add the present value of synergies to the standalone value. A financial buyer has none and must earn its hurdle from the plan, leverage and the exit. The yardsticks differ too: Ironbridge’s 20% is a target IRR on levered equity, well above Morrow & Pike’s cost of capital, which is what Harbour Street discounts at.',
   },
   {
     id: 'f10-lb-k2', type: 'num', kind: 'numerical',
@@ -215,7 +215,7 @@ export const check = [
     id: 'f10-lb-k5', type: 'num', kind: 'numerical',
     prompt: 'Just after a buyout closes, a company has $310 million of debt and $10 million of cash. At the exit it has $180 million of debt and $25 million of cash. How much does debt paydown contribute to the sponsor’s gain ($ millions)?',
     answer: 145, check: () => (310 - 10) - (180 - 25), unit: '$m', places: 0, tol: 0.5,
-    wrong: [{ value: 130, say: 'That compares debt only. The contribution is the fall in net debt: cash built up also belongs to the equity.' }, { value: 160, say: 'Cash went up, not down: net debt at the exit is 180 − 25 = 155.' }],
+    wrong: [{ value: 130, say: 'That compares debt only. The contribution is the fall in net debt: cash built up also belongs to the equity.' }, { value: 115, say: 'Cash is subtracted from debt, not added: net debt is 310 − 10 = $300m at entry and 180 − 25 = $155m at the exit.' }],
     solution: 'Net debt fell from 310 − 10 = $300m to 180 − 25 = $155m: a $145m contribution.',
   },
   {
@@ -224,6 +224,6 @@ export const check = [
     options: ['The loan can be prepaid at par, while the notes are usually protected from early call', 'The notes are secured, so repaying them first releases the collateral', 'Repaying the notes would raise the tax the company pays on its profits', 'Notes holders are paid only after the shareholders, so they can wait'],
     answer: 0,
     feedback: { 1: 'In Ironbridge’s structure the term loan is the secured layer; the notes are unsecured.', 2: 'Any repayment lowers interest and so raises tax slightly; that is not why the order is chosen.', 3: 'Noteholders rank ahead of shareholders.' },
-    solution: 'Loan agreements allow (and usually require) prepayment of the term loan; bonds normally carry call protection or a call premium (F09). Here the loan is also the cheaper debt, so the order follows the contracts.',
+    solution: 'Loan agreements allow (and usually require) prepayment of the term loan; bonds normally carry call protection or a call premium (F09). The order follows the contracts, even though here the loan is the cheaper debt.',
   },
 ];

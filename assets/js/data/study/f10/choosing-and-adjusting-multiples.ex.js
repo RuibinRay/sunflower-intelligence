@@ -138,10 +138,10 @@ export const independent = [
   },
   {
     id: 'f10-mu-i5', type: 'num', kind: 'numerical',
-    prompt: 'A fictional snack maker will grow at 3% a year for ever and earn 12% on new capital. Its WACC is 9%, its tax rate 25% and EBIT is 80% of EBITDA. What EV/EBITDA does the value-driver formula justify (×, 2 decimals)?',
-    answer: 7.73, check: () => (1 - 0.25) * 0.8 * 1.03 * (1 - 0.03 / 0.12) / (0.09 - 0.03), unit: '×', places: 2, tol: 0.005,
-    wrong: [{ value: 10.3, say: 'That leaves out the reinvestment: multiply by (1 − g ÷ RONIC) = 0.75.' }, { value: 7.5, say: 'That leaves out (1 + g): the multiple is on this year’s EBITDA, and next year’s cash flow is 3% larger.' }],
-    solution: '0.75 × 0.80 × 1.03 × (1 − 0.03 ÷ 0.12) ÷ (0.09 − 0.03) = 0.618 × 0.75 ÷ 0.06 = 7.73×.',
+    prompt: 'A fictional snack maker will grow at 3% a year for ever and earn 12% on new capital. Its WACC is 8.5%, its tax rate 25% and EBIT is 80% of EBITDA. What EV/EBITDA (on this year’s EBITDA) does the value-driver formula justify (×, 2 decimals)?',
+    answer: 8.43, check: () => (1 - 0.25) * 0.8 * 1.03 * (1 - 0.03 / 0.12) / (0.085 - 0.03), unit: '×', places: 2, tol: 0.005,
+    wrong: [{ value: 11.24, say: 'That leaves out the reinvestment: multiply by (1 − g ÷ RONIC) = 0.75.' }, { value: 8.18, say: 'That leaves out (1 + g): the multiple is on this year’s EBITDA, and next year’s cash flow is 3% larger.' }],
+    solution: '0.75 × 0.80 × 1.03 × (1 − 0.03 ÷ 0.12) ÷ (0.085 − 0.03) = 0.618 × 0.75 ÷ 0.055 = 8.43×. Growth is worth paying for here only because 12% on new capital beats the 8.5% WACC; at RONIC = 8.5% the multiple would be 0.618 × (1 − 0.03 ÷ 0.085) ÷ 0.055 = 7.27×.',
   },
 ];
 

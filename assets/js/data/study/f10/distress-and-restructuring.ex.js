@@ -207,7 +207,7 @@ export const check = [
     options: ['The cut is too small to fix the balance sheet, and Chapter 11 can bind holdouts', 'Chapter 11 lets the shareholders keep their shares in full', 'In Chapter 11 the bondholders must accept whatever the company offers', 'Exchange offers are not allowed once bonds trade below 50'],
     answer: 0,
     feedback: { 1: 'Under absolute priority shareholders usually lose most or all of their stake when creditors are not paid in full.', 2: 'Classes vote; a plan can be crammed down only if it is fair and equitable and meets the other tests.', 3: 'There is no such rule; the problem is that the offer would not solve the company’s problem.' },
-    solution: 'If the business has shrunk for good, a small debt cut only delays the reckoning (as at Kestrel, where even a successful offer would have left debt at ${f2((K.debt - K.exchange.atNinetyFive.debtCut) / KESTREL.ltmEbitdaMar2029)} times EBITDA). Chapter 11’s class voting overcomes the holdout problem and allows a deeper restructuring.',
+    solution: `If the business has shrunk for good, a small debt cut only delays the reckoning (as at Kestrel, where even a successful offer would have left debt at ${f2((K.debt - K.exchange.atNinetyFive.debtCut) / KESTREL.ltmEbitdaMar2029)} times EBITDA). Chapter 11’s class voting overcomes the holdout problem and allows a deeper restructuring.`,
   },
   {
     id: 'f10-dr-k6', type: 'num', kind: 'numerical',

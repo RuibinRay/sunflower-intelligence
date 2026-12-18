@@ -129,6 +129,28 @@ for (const W of [W3, W4]) for (const i of W.inputs) for (const v of [i.min, i.ma
   ok(r && r.headline && Array.isArray(r.rows) && r.rows.every((row) => !String(row[1]).includes('NaN')), `${W.title}: works at ${i.id}=${v}`);
 }
 
+// ================================================================ review additions
+// the 20% hurdle is well above the levered equity's cost of capital (F05 relevering at the buyout's debt-to-equity)
+{
+  const cc = D.morrow.costOfCapital, de = L.debt0 / L.equityIn;
+  const bL = DL.releverBeta(DL.unleverBeta(MORROW.beta, MORROW.targetDE, TAX), de, TAX);
+  const keL = DL.capm({ rf: cc.rf, beta: bL, mrp: cc.mrp });
+  ok(keL > cc.ke && keL < LBO.targetIrr - 0.05, 'LBO: the levered cost of equity (about 13%) is above Morrow’s ke and well below the 20% hurdle');
+  ok(L.max.perShare > D.morrow.perShare, 'LBO: Ironbridge’s maximum is above the standalone value (its plan is richer)');
+  ok(near(1 - L.equityIn / L.uses.total, 0.53, 0.005), 'LBO: debt funds 53% of the uses');
+}
+// contractual subordination: if the subordinated notes ranked with trade and turned their recovery over to senior debt
+{
+  const p1 = K.apr.byRank[0], sub = KESTREL_CLAIMS.find((c) => c.short === 'Subordinated'), tl = KESTREL_CLAIMS.find((c) => c.short === 'Term loan');
+  const r = p1.paid / (p1.claims + sub.amount), senior = (tl.amount - tl.collateral) + notes.amount;
+  const notesAlt = notes.amount * r * (senior + sub.amount) / senior, tradeAlt = 85 * r;
+  ok(notesAlt > rec['Senior notes'].recovery && tradeAlt < rec.Trade.recovery && notesAlt < notes.amount, 'DR: with turnover the notes gain and trade loses, as the lesson says');
+  const pBreak = (0.25 * notes.face / notes.amount) * p1.claims + 150 + tl.collateral;
+  ok(pBreak < K.reorgValue && Math.abs(DL.absolutePriority(pBreak, KESTREL_CLAIMS).rows[2].recovery / notes.face * 100 - 25) < 1e-9, 'DR: at the break-even value the notes recover exactly $25 per $100');
+}
+// no unexpanded template placeholders in any exercise text
+for (const [name, X] of [['lb', LBX], ['dr', DRX]]) ok(!JSON.stringify([X.guided, X.independent, X.check]).includes('${'), `${name}: no literal \${…} in exercise text`);
+
 // ================================================================ every exercise's answer agrees with its check
 for (const [name, X] of [['lb', LBX], ['dr', DRX]])
   for (const it of [...X.guided, ...X.independent, ...X.check])

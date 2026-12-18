@@ -161,7 +161,7 @@ export const check = [
     prompt: `The committee asks why the FCFE route gives Morrow &amp; Pike’s equity as $${f(R.equityFcfe)} million but the bridge gives $${f(M.equity)} million. Which answer is right?`,
     options: ['The FCFE route must contain an error, since two equity values for one company should match', 'The routes are on 1 January with target debt; the bridge on 30 June with actual claims', 'The bridge deducts the lease liabilities and the FCFE route does not', 'The cost of equity exceeds the WACC, so the FCFE route always gives less'],
     answer: 1,
-    feedback: { 0: 'Both are right for their date and claims; the gap reconciles exactly.', 2: 'Neither deducts the leases: the rent is inside FCFF under US GAAP.', 3: 'A higher rate applies to a smaller cash flow; done consistently, the routes agree on the same date and claims.' },
+    feedback: { 0: 'Each is right for what it values: the routes, the company with debt at target and no other claims, on 1 January; the bridge, the company as it stands on 30 June. The gap reconciles exactly.', 2: 'Neither deducts the leases: the rent is inside FCFF under US GAAP.', 3: 'A higher rate applies to a smaller cash flow; done consistently, the routes agree on the same date and claims.' },
     solution: `Rolling the value from 1 January to 30 June adds $${f(M.ev - M.evJan)} million; the actual claims ($${f(M.claims)} million) are below the target debt ($${f(R.debt[0])} million) by $${f(R.debt[0] - M.claims)} million. Together: $${f(M.equity - R.equityFcff)} million, the whole gap.`,
   },
   {

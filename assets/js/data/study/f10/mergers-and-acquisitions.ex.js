@@ -145,7 +145,7 @@ export const check = [
   },
   {
     id: 'f10-ma-k3', type: 'num', kind: 'numerical',
-    prompt: `On 30 June 2029 Morrow & Pike’s shares trade at $${MORROW.june30.price.toFixed(2)} against Harbour Street’s $${DEAL.offer.toFixed(2)} cash offer. What return does a buyer of the shares earn if the deal completes at that price (%, 2 decimals)?`,
+    prompt: `On 30 June 2029 Morrow & Pike’s shares trade at $${MORROW.june30.price.toFixed(2)} against Harbour Street’s $${DEAL.offer.toFixed(2)} offer (treat it as paid in cash). What return does a buyer of the shares earn if the deal completes at that price (%, 2 decimals)?`,
     answer: Math.round((DEAL.offer / MORROW.june30.price - 1) * 10000) / 100, check: () => (38 / 36.9 - 1) * 100, unit: '%', places: 2, tol: 0.01,
     wrong: [{ value: 31.03, say: 'That is the takeover premium over the undisturbed $29.00. The question is the return from today’s price.' }, { value: 2.89, say: 'That divides the $1.10 gap by the offer. Divide by the price paid today, $36.90.' }],
     solution: '38.00 ÷ 36.90 − 1 = 2.98%: the merger arbitrage spread, earned for waiting until completion and bearing the risk that the deal fails.',
@@ -161,9 +161,9 @@ export const check = [
   {
     id: 'f10-ma-k5', type: 'mc', kind: 'applied',
     prompt: `Ironbridge Capital, a buyout firm, can pay at most $${D.lbo.max.perShare.toFixed(2)} a share for Morrow & Pike at its target return; Harbour Street can pay up to $${X.strategicMax.toFixed(2)}. What best explains the gap?`,
-    options: ['Harbour Street can borrow more cheaply than a buyout fund, so it can afford to pay any price it chooses', 'Synergies that only a combined company can capture', 'Ironbridge must by law pay no more than the undisturbed price because it is a financial buyer', 'Morrow & Pike’s standalone value is higher in Harbour Street’s hands than in anyone else’s hands'],
+    options: ['Harbour Street can borrow more cheaply than a buyout fund, so it can afford to pay any price it chooses', 'Synergies that only a combined company can capture', 'Ironbridge must by law pay no more than the undisturbed price because it is a financial buyer', 'Harbour Street must discount Morrow & Pike’s cash flows at its own cost of capital, which raises Morrow & Pike’s standalone value'],
     answer: 1,
-    feedback: { 0: 'Cheaper finance helps, but no buyer can pay any price; the synergies are what raise Harbour Street’s limit.', 2: 'No such rule exists; Ironbridge proposed $32.00, above the undisturbed price.', 3: 'Standalone value is the same for every buyer; what differs is what each can add to it.' },
+    feedback: { 0: 'Cheaper finance helps, but no buyer can pay any price; the synergies are what raise Harbour Street’s limit.', 2: 'No such rule exists; Ironbridge proposed $32.00, above the undisturbed price.', 3: 'Standalone value depends on the risk of Morrow & Pike’s cash flows, not on who buys them, so it is the same for every buyer; what differs is what each can add to it.' },
     solution: 'A strategic buyer adds synergies to the same standalone value; a financial buyer has no business to combine and must earn its return from the target alone with debt, discipline and an exit. That is why strategic buyers can usually outbid financial ones.',
   },
   {

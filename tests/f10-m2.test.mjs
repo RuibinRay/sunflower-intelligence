@@ -52,6 +52,11 @@ ok(share > 0.35 && share < 0.45, 'growth explains about two-fifths of Morrow’s
 const F2 = fit(R.map((r) => r.evEbitda), { growth: R.map((r) => r.growth), roic: R.map((r) => r.roic) });
 ok(F2.r2 > F.r2 && near(F2.r2, 0.93, 0.005) && F2.coefs[2].estimate > 0, 'adding ROIC raises R² to 0.93 with a positive coefficient');
 const resid = F.residuals, ro = R.map((r) => r.roic);
+const ri = (id) => R.findIndex((r) => r.id === id);
+ok(resid[ri('harbour')] < -0.5 && resid[ri('graniteview')] < -0.5 && Math.min(...C.PEERS.map((p) => p.roic)) === src('tidewater').roic, 'Harbour Street and Graniteview well below the line; Tidewater has the lowest ROIC');
+const resid2 = row('morrow').evEbitda - (F2.coefs[0].estimate + F2.coefs[1].estimate * src('morrow').growth + F2.coefs[2].estimate * src('morrow').roic);
+ok(near(F2.sigma, 0.41, 0.005) && near(resid2 / F2.sigma, 1.4, 0.05) && resid2 > F2.sigma, 'two-variable SE 0.41: Morrow 1.4 standard errors above, not within one');
+ok(near(F.adjR2, 0.75, 0.005) && near(F2.adjR2, 0.90, 0.005), 'adjusted R² 0.75 and 0.90');
 ok(resid[R.findIndex((r) => r.id === 'saltmarsh')] > 0.9 && resid[R.findIndex((r) => r.id === 'fernhill')] > 0.8 && Math.abs(resid[R.findIndex((r) => r.id === 'tidewater')]) < 0.05, 'Saltmarsh and Fernhill well above the line; Tidewater on it');
 ok([...C.PEERS].sort((a, b) => b.growth - a.growth)[1].id === 'tidewater', 'Tidewater grows faster than all but one peer');
 ok(ro.length === 10 && MU.checks.find((c) => c.what === 'Residual–ROIC correlation').value > 0.8, 'residuals correlate 0.81 with ROIC');
@@ -63,10 +68,14 @@ ok(claims === 129, 'net debt and other claims $129m');
 const ps = (m) => DL.perShareValue({ equity: m * M.fy2028.ebitda - claims, shares: M.shares, options: M.options }).perShare;
 ok(near(ps(D.peers.medianEvEbitda), 26.21, 0.005) && near(ps(D.peers.morrowFitted), 27.37, 0.005) && near(D.morrow.perShare, 29.43, 0.005), 'median $26.21, line $27.37, DCF $29.43');
 ok(near(ps(row('morrow').evEbitda), M.undisturbed.price, 0.01), 'the closed-form bridge reproduces $29.00 at the trading multiple');
+const lo = ps(D.peers.morrowFitted - F.se), hi = ps(D.peers.morrowFitted + F.se);
+ok(near(hi - ps(D.peers.morrowFitted), 2.01, 0.005) && lo < M.undisturbed.price && M.undisturbed.price < hi && D.morrow.perShare > hi && D.morrow.perShare - hi < 0.1, 'the line ± one SE ($25.35–$29.37) holds the $29.00 price; the DCF’s $29.43 sits at its upper edge');
+ok(near(D.morrow.terminal.perShareDriver, 25.07, 0.005) && near(0.03 / D.morrow.reinvestment2033, 0.264, 0.001), 'the DCF’s Gordon TV implies 26% on new capital; with the value-driver TV it gives $25.07');
 // transaction multiples
 ok(near(D.deal.evEbitdaAtOffer, 13.26, 0.005) && near(D.deal.evAtOffer / M.ltm.ebitda, 12.78, 0.005) && near(D.deal.premium, 0.3103, 0.0001), 'offer 13.26× (12.78× LTM), 31.0% premium');
 ok(near(D.deal.evAtOffer / row('morrow').ev - 1, 0.293, 0.0005) && D.deal.evAtOffer / row('morrow').ev - 1 < D.deal.premium, 'enterprise premium 29.3%, smaller than the share premium');
 ok(near(D.lbo.entryMultipleFy2028, 11.25, 0.005) && near(D.lbo.entryMultiple, 10.84, 0.005), 'Ironbridge 11.25× FY2028, 10.84× LTM');
+ok(near(D.lbo.entryMultiple, D.lbo.ev / M.ltm.ebitda, 1e-9) && near(D.lbo.entryMultipleFy2028, D.lbo.ev / M.fy2028.ebitda, 1e-9), 'the LBO lesson’s 10.84× is the same enterprise value on LTM EBITDA');
 ok(near(D.morrow.market.june30.ev / M.fy2028.ebitda, 12.89, 0.005), '30 June price is 12.89× FY2028');
 // what the multiple implies through the value driver
 const W = D.morrow.costOfCapital.wacc, eb = M.fy2028.ebit / M.fy2028.ebitda;
@@ -97,6 +106,7 @@ for (const lev of [0, 2, 3, 4]) {
 // break-up
 ok(B.dissynergies === 102 && B.stranded === 102 && B.separation === 33.75 && B.saleTax === 117.75 && B.costs === 355.5, 'break-up costs 102 + 102 + 33.75 + 117.75 = 355.5');
 ok(B.ev === 3662.5 && B.equity === 2552.5 && near(B.perShare, 21.27, 0.005), 'break-up $21.27 a share');
+ok(near((B.ev - 3558) / (H.undisturbed.price * H.shares), B.perShare / H.undisturbed.price - 1, 1e-12), 'the per-share gain is the same $104.5m on market capitalisation');
 ok(near(B.gainOverMarket, 0.029, 0.0005) && near(B.perShare / H.undisturbed.price - 1, 0.043, 0.0005) && near(B.perShare / H.june30.price - 1, 0.091, 0.0005), 'gain 2.9% on EV, 4.3% per share, 9.1% over 30 June');
 ok(B.costs / (S.ev - 3558) > 0.75, 'costs absorb more than three-quarters of the paper discount');
 ok(A.stake < 0.05 && near(A.stake * H.shares, 5.76, 1e-9), 'Pell Street’s 4.8% (5.76m shares) is below 5%');

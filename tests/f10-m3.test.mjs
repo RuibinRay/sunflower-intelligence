@@ -46,6 +46,17 @@ ok(near(npvH, -146.9, 0.05) && near(gainM, 363.7, 0.05) && near(npvH + gainM, X.
 ok(near(X.harbourReaction * 100, -4.4, 0.05) && near(X.harbourValueChange, -108.0, 0.05), 'Harbour fell 4.4%, $108.0m');
 ok(near(D.morrow.market.june30.spreadToOffer * 100, 2.98, 0.005), 'arbitrage spread 2.98% at $36.90');
 ok(D.lbo.max.perShare < X.strategicMax && near(D.lbo.max.perShare, 32.08, 0.005), 'Ironbridge’s $32.08 is below Harbour’s $34.57');
+// timing: the synergies are valued at completion; brought back to 30 June they lose $10.3m and the walk-away price is $34.33
+const synJune = X.synergy.npv / Math.sqrt(1 + wacc);
+ok(near(X.synergy.npv - synJune, 10.3, 0.05) && near((maxEq - X.synergy.npv + synJune + 68.8) / 42.8, 34.33, 0.005) && (maxEq - X.synergy.npv + synJune + 68.8) / 42.8 < DEAL.offer, 'timing: −$10.3m, walk-away $34.33, still below $38');
+ok(text(MA).includes('$10.3 million') && text(MA).includes('$34.33'), 'the lesson states the timing simplification and its size');
+// the premium figure is premium per share × diluted shares (not purchase − undisturbed market value)
+ok(near(X.premiumTotal, 9 * X.dilutedAtOffer, 1e-9) && !text(MA).includes('more than the market valued it'), 'premium total described as $9.00 × diluted shares');
+// the winner's curse example: estimates unbiased, the winner overpays
+const hotel = [420, 470, 500, 540, 570];
+ok(hotel.reduce((s, x) => s + x, 0) / hotel.length === 500 && text(MA).includes('$420, $470, $500, $540, $570 million') && text(MA).includes('loses $45 million'), 'winner’s curse: right on average ($500m), winner pays $545m, loses $45m');
+// sources: primary court opinions, not an encyclopaedia
+ok(!MA.references.some((r) => /wikipedia/i.test(r.url)) && MA.references.some((r) => r.url.includes('static.case.law/a2d/506')) && MA.references.some((r) => r.url.includes('static.case.law/a2d/493')), 'Revlon and Unocal cited to the opinions');
 // the widget at its defaults reproduces the lesson
 const ws = run(MAX.widgets['ma-synergies']);
 ok(ws.headline.value === '−$146.9 million', 'widget: Harbour Street −$146.9m at defaults');
@@ -89,6 +100,9 @@ ok(A.cash.accretion > 0 && npvH < 0, 'the cash deal is accretive and value-destr
 ok(near(A.stock.ownership.target * X.synergy.npv, 96.6, 0.05) && near(A.stock.ownership.acquirer * X.synergy.npv, 145.2, 0.05), 'share deal: a synergy shortfall falls $145.2m / $96.6m');
 // the collar example
 ok(near(38 / 18 * 17, 35.89, 0.005) && near(38 / 21 * 23, 41.62, 0.005), 'collar: $35.89 at $17, $41.62 at $23');
+ok(text(AD).includes('fixed-value collar') && !/exchange-ratio collar/i.test(text(AD)) && !text(AD).includes('how much value Morrow & Pike’s holders can lose'), 'collar named as a fixed-value collar, its effect stated correctly');
+ok(near(A.half.exchangeRatio, 0.5 * X.exchangeRatio, 1e-12) && run(ADX.widgets['ad-mix']).rows.some((r) => r[1].startsWith(`${A.half.exchangeRatio.toFixed(4)} Harbour Street shares + $19.00 in cash`)), 'half and half: 0.9744 shares plus $19.00 cash per share, not the full ratio');
+ok(text(AD).includes('ASC 805') && text(AD).includes('IAS 36') && text(AD).includes('not amortised but tested for impairment'), 'acquisition accounting stated with IFRS 3 / ASC 805, IAS 38 and IAS 36');
 // the widget at its defaults (half and half) reproduces the lesson
 const wa = ADX.widgets['ad-mix'];
 const wd = run(wa);

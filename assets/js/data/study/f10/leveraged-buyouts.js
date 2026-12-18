@@ -42,6 +42,10 @@ const exitAt = (m) => DL.lbo({ ...spec, exitMultiple: m, ev: L.ev });
 const x10 = exitAt(10), x9 = exitAt(9), x12 = exitAt(12);
 const sMax = D.deal.strategicMax;
 const N = LBO.exitYear;
+// the cost of the buyout's levered equity by F05's relevering (debt beta zero), against Ironbridge's hurdle
+const debtToEquity = L.debt0 / L.equityIn;
+const betaLbo = DL.releverBeta(DL.unleverBeta(MORROW.beta, MORROW.targetDE, TAX), debtToEquity, TAX);
+const keLbo = DL.capm({ rf: D.morrow.costOfCapital.rf, beta: betaLbo, mrp: D.morrow.costOfCapital.mrp });
 
 // ---- an independent re-computation of the schedule (for `checks` only): interest on opening balances, tax on EBIT less
 // interest, 1% scheduled amortisation of the term loan, then every dollar above the minimum cash sweeps the term loan
@@ -103,14 +107,14 @@ export default {
       foot: [['<b>Total uses</b>', `<b>${f1(U.total)}</b>`, '<b>Total sources</b>', `<b>${f1(L.sources.total)}</b>`]],
       align: ['l', 'r', 'l', 'r'],
     } },
-    { p: `The lenders set the debt as multiples of EBITDA: $${f0(tl0)} million of senior term loan (${f1(TL.multiple)} times) and $${f0(nt0)} million of senior notes (${f1(NT.multiple)} times), ${f1(L.leverage0)} times in all. The sponsor’s equity is whatever is left: $${f1(L.equityIn)} million, ${pc(L.equityIn / U.total)}% of the total. That is a larger equity share than Kaplan and Strömberg’s typical range, because lenders cap the debt at a multiple of EBITDA and Morrow & Pike costs more than ten times its EBITDA: the higher the price, the larger the share the sponsor must fund.` },
+    { p: `The lenders set the debt as multiples of EBITDA: $${f0(tl0)} million of senior term loan (${f1(TL.multiple)} times) and $${f0(nt0)} million of senior notes (${f1(NT.multiple)} times), ${f1(L.leverage0)} times in all. The sponsor’s equity is whatever is left: $${f1(L.equityIn)} million, ${pc(L.equityIn / U.total)}% of the total, so debt funds only ${pc(1 - L.equityIn / U.total, 0)}%. That is more equity than in Kaplan and Strömberg’s typical deal. The fairer comparison is with recent buyouts, and Ironbridge’s share is still high: they find that equity funded 10 to 15 percent of US public-to-private buyouts in the 1980s wave but roughly 30 percent in the wave that ended in 2007, when prices relative to EBITDA were higher and debt levels lower. The reason is the same here, pushed further. Lenders size the debt as a multiple of EBITDA, not as a share of the price, and Morrow & Pike costs ${f2(L.entryMultiple)} times its EBITDA: every turn of EBITDA paid above the ${f1(L.leverage0)} turns the lenders provide must come from the sponsor.` },
     { h: 'From entry to exit' },
-    { p: `Ironbridge models five years to June 2034 on its own operating plan, which is more ambitious than the analysts’: revenue growth of ${LBO.plan.growth.map((g) => `${pc(g)}%`).join(', ')}, and the EBITDA margin raised from ${pc(ltmMargin)}% to ${pc(LBO.plan.ebitdaMargin.at(-1))}% by buying, roasting and distributing more cheaply, with capital spending held at ${pc(LBO.plan.capexShare)}% of revenue. Each year the cash left after interest, tax, capital spending and working capital first pays the term loan’s scheduled ${pc(TL.amort, 0)}% amortisation and then is swept into repaying more of it, keeping $${f0(LBO.minCash)} million of cash. At the end, Ironbridge assumes it sells the company at ${f1(LBO.exitMultiple)} times EBITDA.` },
+    { p: `Ironbridge’s model assumes the buyout closes on 30 June 2029 and runs five years to June 2034 on its own operating plan, which is more ambitious than the analysts’: revenue growth of ${LBO.plan.growth.map((g) => `${pc(g)}%`).join(', ')}, and the EBITDA margin raised from ${pc(ltmMargin)}% to ${pc(LBO.plan.ebitdaMargin.at(-1))}% by buying, roasting and distributing more cheaply, with capital spending held at ${pc(LBO.plan.capexShare)}% of revenue. Each year the cash left after interest, tax, capital spending and working capital first pays the term loan’s scheduled ${pc(TL.amort, 0)}% amortisation and then is swept into repaying more of it, keeping $${f0(LBO.minCash)} million of cash. At the end, Ironbridge assumes it sells the company at ${f1(LBO.exitMultiple)} times EBITDA.` },
     { p: `If all that happens, EBITDA reaches $${f1(R.exitEbitda)} million, the company sells for $${f1(R.exitEv)} million, and after repaying the $${f1(R.exitDebt)} million of debt still outstanding and keeping the $${f0(R.exitCash)} million of cash, Ironbridge’s equity is worth $${f1(L.equityOut)} million: ${f2(L.moic)} times the $${f1(L.equityIn)} million it put in. Over five years that is an internal rate of return of ${pc(L.irr)}% a year, just above the ${pc(LBO.targetIrr, 0)}% Ironbridge requires. The proposal is not a guess at what the shares are worth; it is close to the most Ironbridge can pay and still earn its required return.` },
   ],
   theory: [
     { h: 'The debt schedule and the cash sweep' },
-    { p: `The model is F07’s <g>debt schedule</g> with two layers of debt. Interest is charged on each layer’s opening balance (which avoids the circularity of interest depending on repayments made during the year), tax is ${pc(TAX, 0)}% of EBIT less interest, and the year’s free cash flow after interest and tax repays debt in a set order. The term loan’s ${pc(TL.amort, 0)}% scheduled amortisation ($${f2(y1.mandatory[0])} million a year) comes first. Then a <g>cash sweep</g> applies the rest of the cash above the minimum to prepay the term loan. The notes are not swept: like most bonds they are repaid at maturity and are protected from early call (F09). Loan agreements usually require the sweep, and it suits the lenders, who are repaid sooner, and the sponsor, whose interest bill falls.` },
+    { p: `The model is F07’s <g>debt schedule</g> with two layers of debt. Interest is charged on each layer’s opening balance (which avoids the circularity of interest depending on repayments made during the year), tax is ${pc(TAX, 0)}% of EBIT less interest, and the year’s free cash flow after interest and tax repays debt in a set order. The term loan’s ${pc(TL.amort, 0)}% scheduled amortisation ($${f2(y1.mandatory[0])} million a year) comes first. Then a <g>cash sweep</g> applies the rest of the cash above the minimum to prepay the term loan. The notes are not swept: like most bonds they are repaid at maturity and are protected from early call (F09). Term-loan agreements commonly require part of each year’s excess cash to be used this way; Ironbridge’s model sweeps all of it. That suits the lenders, who are repaid sooner, and the sponsor, whose interest bill falls.` },
     { table: {
       caption: 'Ironbridge’s plan and debt schedule, years to 30 June ($ millions; fictional)',
       head: ['Year', 'EBITDA', 'Interest', 'Tax', 'Free cash flow', 'Term loan at year end', 'Net debt ÷ EBITDA'],
@@ -138,7 +142,7 @@ export default {
       rows: [['Ironbridge’s plan', `${pc(L.irr)}%`, `${pc(allEquity.irr)}%`], ['Analysts’ plan', `${pc(cons.irr)}%`, `${pc(consAllEquity.irr)}%`]],
       align: ['l', 'r', 'r'],
     } },
-    { p: `Leverage raises the expected return because it raises the equity’s risk, as Modigliani and Miller’s second proposition says (F05): the extra return is mostly payment for bearing more risk, not value created. What leverage can create is the tax shield, and discipline: Kaplan and Strömberg, following Jensen (1986), argue that having to make interest and principal payments stops managers of mature companies wasting free cash flow. What it destroys, if it is too high, is value lost to costly <g>financial distress</g>.` },
+    { p: `Leverage raises the expected return because it raises the equity’s risk, as Modigliani and Miller’s second proposition says (F05): the extra return is mostly payment for bearing more risk, not value created. What leverage can create is the tax shield, and discipline: Kaplan and Strömberg, following Jensen (1986), argue that having to make interest and principal payments puts pressure on managers of mature companies not to waste free cash flow. What it destroys, if it is too high, is value lost to costly <g>financial distress</g>.` },
     { h: 'The most the sponsor can pay' },
     { p: `Turn the model round: instead of the IRR at a given price, find the highest price that still gives the target IRR. A higher price means a higher entry multiple, more fees and, with the debt fixed at ${f1(L.leverage0)} times EBITDA, more equity for the same exit proceeds, so the IRR falls as the price rises, and the price that gives exactly ${pc(LBO.targetIrr, 0)}% can be found by bisection. For Ironbridge it is an entry multiple of ${f2(L.max.entryMultiple)} times LTM EBITDA, an enterprise value of $${f1(L.max.ev)} million and $${f2(L.max.perShare)} a share. Ironbridge’s $${f2(P)} proposal leaves it almost nothing in hand.` },
     { table: {
@@ -155,7 +159,8 @@ export default {
       align: ['l', 'r', 'r'],
     } },
     { h: 'Strategic and financial buyers' },
-    { p: `The M&A lesson found that Harbour Street, as a strategic buyer, could pay up to $${f2(sMax)} a share: Morrow & Pike’s standalone value plus the present value of the cost and revenue synergies, less fees. At ${pc(LBO.targetIrr, 0)}% Ironbridge can pay only $${f2(L.max.perShare)}. A financial buyer has no coffee brand to feed with Morrow & Pike’s beans and no head office to merge, so it has no synergies; what it brings instead is cheaper operations (if its plan is right), leverage and a tax shield. And it measures the deal against the return its own investors expect from a levered, illiquid stake, ${pc(LBO.targetIrr, 0)}%, where Harbour Street discounts at Morrow & Pike’s cost of capital.` },
+    { p: `The M&A lesson found that Harbour Street, as a strategic buyer, could pay up to $${f2(sMax)} a share: Morrow & Pike’s standalone value plus the present value of the cost and revenue synergies, less fees. At ${pc(LBO.targetIrr, 0)}% Ironbridge can pay only $${f2(L.max.perShare)}. A financial buyer has no coffee brand to feed with Morrow & Pike’s beans and no head office to merge, so it has no synergies (worth $${f2(D.deal.synergyPerShare)} a share to Harbour Street before fees); what it brings instead is cheaper operations (if its plan is right), leverage and a tax shield.` },
+    { p: `The two buyers also measure value with different yardsticks. Harbour Street discounts Morrow & Pike’s free cash flows on the analysts’ plan at Morrow & Pike’s cost of capital (a WACC of ${pc(D.morrow.costOfCapital.wacc, 2)}%), which gives a standalone value of $${f2(D.morrow.perShare)} a share, and adds the synergies. Ironbridge asks whether its equity earns a <g>hurdle rate</g> of ${pc(LBO.targetIrr, 0)}%. That hurdle is not a cost of capital in F05’s sense. It is a target IRR on highly levered equity, and it sits well above even that equity’s cost: relevering Morrow & Pike’s beta (F05) from ${f2(MORROW.beta)} at a debt-to-equity ratio of ${f2(MORROW.targetDE)} to the buyout’s ${f2(debtToEquity)} ($${f0(L.debt0)} million ÷ $${f1(L.equityIn)} million) gives a beta of about ${f2(betaLbo)} and a cost of equity of about ${pc(keLbo, 0)}%. The gap pays for things a cost of capital leaves out: the fund’s fees (Kaplan and Strömberg cite an estimate that they are worth about $19 in present value per $100 of capital under management for the median fund), the stake’s illiquidity, and the risk that the sponsor’s own plan is too optimistic. So Ironbridge reaches $${f2(L.max.perShare)}, above the standalone value, only because its plan is richer than the analysts’; Harbour Street reaches $${f2(sMax)} because of its synergies and its lower discount rate.` },
     { p: `That is also why financial buyers outbid strategic ones at some times and not others. If Ironbridge would accept ${pc(0.15, 0)}%, it could pay $${f2(perShareOf(max15.ev))}, more than Harbour Street’s maximum. Cheap and plentiful debt has the same effect: Kaplan and Strömberg note that spreads on buyout loans rose from roughly 250 to 500 basis points over the benchmark between 2006 and 2008, and estimate that, if debt funds 70 percent of the price for eight years, mispricing of 250 basis points would let a buyer pay roughly 10 percent more. When credit is cheap, sponsors can pay strategic prices; when it tightens, buyouts fall away, as they did after June 2007.` },
     { h: 'Risks' },
     { list: [
@@ -167,7 +172,7 @@ export default {
     ] },
     { h: 'The evidence' },
     { p: 'Kaplan and Strömberg group what sponsors do to their companies as financial, governance and operational engineering: leverage and large equity stakes for managers; small, active boards that replace managers who disappoint; and industry and operating expertise applied to the business. They find the evidence consistent overall with significant operating improvements after buyouts, but warn that it should be read with caution, partly because performance data on private companies are often missing. They also cite evidence that private-equity firms pay lower premiums than public-company buyers in cash acquisitions. Of the buyouts in their sample that had been exited, 38 percent were sold to a strategic buyer, 24 percent to another private-equity fund and 14 percent through a stock-market listing.' },
-    { p: 'Defaults are fewer than the leverage suggests. In their sample of buyouts, 6 percent ended in bankruptcy or reorganisation; assuming a six-year holding period, they calculate an annual default rate of 1.2 percent, below the 1.6 percent Moody’s reported for all US corporate bond issuers from 1980 to 2002. And investors in buyout funds do not obviously beat the stock market after fees: the study they cite (Kaplan and Schoar, 2005) found that investors earned slightly less than the S&amp;P 500 net of fees, on average.' },
+    { p: 'Defaults are fewer than the leverage suggests. In their sample, 6 percent of buyouts had ended in bankruptcy or reorganisation, and 7 percent of those made before 2003 (later deals may not yet have had time to fail); with an average holding period of six years, they put the annual default rate at 1.2 percent, below the 1.6 percent Moody’s reported for all US corporate bond issuers from 1980 to 2002, while warning that some distress may go unrecorded. And investors in buyout funds do not obviously beat the stock market after fees: the study they cite (Kaplan and Schoar, 2005) found that investors earned slightly less than the S&amp;P 500 net of fees, on average, though more before fees, and with no adjustment for risk.' },
   ],
   formulas: [
     { id: 'lb-sources-uses', name: 'Sources and uses of a buyout',
@@ -208,7 +213,7 @@ export default {
         `Attribution: EBITDA growth $${f1(A.ebitdaGrowth)} million + multiple $${f1(A.multiple)} million + debt paydown $${f1(A.deleveraging)} million − fees $${f1(-A.fees)} million = $${f1(A.total)} million = $${f1(L.equityOut)} − $${f1(L.equityIn)}.`,
       ],
       answer: `IRR ${pc(L.irr)}%, MOIC ${f2(L.moic)}; ${pc(A.ebitdaGrowth / A.total, 0)}% of the $${f1(R.gain)} million gain comes from EBITDA growth.`,
-      interpretation: `The return rests on the operating plan. The sweep matters too: repaying the ${pc(TL.rate, 2)}% term loan early is, for the equity, a riskless return at that rate, and it cuts the next year’s interest.` },
+      interpretation: `The return rests on the operating plan. The sweep matters too: each dollar used to repay the ${pc(TL.rate, 2)}% term loan early earns the equity that rate (${pc(TL.rate * (1 - TAX), 2)}% after the tax deduction it gives up), with the low risk of a senior loan, and cuts the next year’s interest.` },
     { level: 'applied', title: 'Should Ironbridge raise its bid to match Harbour Street?', fictional: true,
       setup: `Harbour Street has offered $${f2(DEAL.offer)}. Ironbridge’s partners ask whether to raise their $${f2(P)} proposal. Use the model on Ironbridge’s plan and on the analysts’, and compare with what Harbour Street can afford.`,
       steps: [
@@ -229,7 +234,7 @@ export default {
     { title: 'Assuming the exit multiple will rise', html: `An exit multiple above the entry multiple makes almost any deal look good, and it is the one input the sponsor controls least. Ironbridge assumes ${f1(LBO.exitMultiple)} times against ${f2(L.entryMultiple)} at entry; at ${f0(10)} times its IRR falls to ${pc(x10.irr)}%. Test the return at an exit multiple no higher than the entry one.` },
     { title: 'Forgetting fees and the minimum cash', html: `Uses are not just the price: Ironbridge’s fees and minimum cash add $${f1(U.total - U.ev)} million, all of it funded with equity. Leaving them out overstates the IRR.` },
     { title: 'Reading the IRR without the multiple, or the multiple without the time', html: `A ${f2(L.moic)} multiple is ${pc(L.irr)}% a year over five years but ${pc(L.moic ** (1 / 7) - 1)}% over seven. An IRR alone can hide a small dollar gain made quickly. Quote both.` },
-    { title: 'Sweeping cash into the notes', html: 'Bonds usually cannot be prepaid without a call premium, and are often protected from calls for years (F09). The cash sweep goes to the prepayable senior loan, which is also the cheaper debt here; a model that repays the notes first gets both the interest and the legal terms wrong.' },
+    { title: 'Sweeping cash into the notes', html: 'Bonds usually cannot be prepaid without a call premium, and are often protected from calls for years (F09). The cash sweep goes to the prepayable senior loan, even though here it is the cheaper debt. A model that repays the 9.25% notes first shows interest savings the company could not in fact make, and ignores the call premium it would have to pay.' },
   ],
   application: [
     { p: `<b>The sponsor’s investment committee.</b> Ironbridge’s deal team presents the model as a range, not a number: the IRR on its plan and on the analysts’, at exit multiples from ${f0(9)} to ${f0(12)} times (${pc(x9.irr)}% to ${pc(x12.irr)}% on its plan), and the price at which each case still clears the hurdle. The committee approves a maximum price, here about $${f2(L.max.perShare)}, and the team does not go above it, however strongly it wants to win.` },
@@ -251,11 +256,12 @@ export default {
     { term: 'Private-equity sponsor', def: 'The investment firm that buys and controls a company in a leveraged buyout, investing equity from the funds it raises from pension funds, endowments and other investors.' },
     { term: 'Sources and uses', def: 'A table showing what the money in a transaction is spent on (price, fees, cash) and where it comes from (each layer of debt and the equity); the two totals must be equal.' },
     { term: 'Cash sweep', def: 'A requirement, usually in a loan agreement, that cash left after scheduled payments (above a minimum balance) be used to repay debt early, normally the senior loan.' },
+    { term: 'Hurdle rate', def: 'The minimum return an investor requires before it will make an investment. A private-equity sponsor’s hurdle is a target IRR on its levered equity, usually set above that equity’s cost of capital.' },
     { term: 'Multiple of invested capital', def: 'The cash an equity investor receives from an investment divided by the cash it put in. Abbreviated MOIC; also called the money multiple.' },
   ],
   references: [
     { text: 'Kaplan, S. N. &amp; Strömberg, P. (2009). “Leveraged Buyouts and Private Equity”. <i>Journal of Economic Perspectives</i>, 23(1), 121–146 (article page, American Economic Association).', url: 'https://www.aeaweb.org/articles?id=10.1257/jep.23.1.121', checked: '2026-12-18' },
-    { text: 'Kaplan, S. N. &amp; Strömberg, P. (2009). “Leveraged Buyouts and Private Equity”, full text of the published article (EconStor copy).', url: 'https://www.econstor.eu/bitstream/10419/262630/1/wp228.pdf', checked: '2026-12-18' },
+    { text: 'Kaplan, S. N. &amp; Strömberg, P. (2009). “Leveraged Buyouts and Private Equity”, full text (the journal’s typeset proof, EconStor copy).', url: 'https://www.econstor.eu/bitstream/10419/262630/1/wp228.pdf', checked: '2026-12-18' },
   ],
   checks: [
     // the offer
@@ -391,5 +397,22 @@ export default {
     { what: 'Moody’s default', value: 1.6, shown: 1.6 },
     { what: 'K&S exits', value: 38 + 24 + 14, shown: 76 },
     { what: 'K&S holding period', value: 6, shown: 6 },
+    { what: 'Debt share of sources', value: 792 / usesIndep * 100, shown: 53, tol: 0.5 },
+    { what: 'K&S equity share 1980s', value: 10 + 15, shown: 25 },
+    { what: 'K&S equity share recent wave', value: 30, shown: 30 },
+    { what: 'K&S wave end', value: 2007, shown: 2007 },
+    { what: 'K&S defaults before 2003', value: 7, shown: 7 },
+    { what: 'K&S cut-off year', value: 2003, shown: 2003 },
+    { what: 'K&S fees per $100', value: 19 + 100, shown: 119 },
+    { what: 'Morrow WACC', value: D.morrow.costOfCapital.wacc * 100, shown: 9.11, tol: 0.005 },
+    { what: 'Standalone per share', value: D.morrow.perShare, shown: 29.43 },
+    { what: 'Synergies per share', value: D.deal.synergyPerShare, shown: 5.90 },
+    { what: 'Morrow beta and D/E', value: 0.90 + 0.15, shown: 1.05 },
+    { what: 'Buyout debt to equity', value: 792 / (usesIndep - 792), shown: 1.13 },
+    { what: 'Relevered beta', value: 0.9 / (1 + 0.75 * 0.15) * (1 + 0.75 * 792 / (usesIndep - 792)), shown: 1.49 },
+    { what: 'Levered cost of equity', value: (0.0483 + 0.055 * 0.9 / (1 + 0.75 * 0.15) * (1 + 0.75 * 792 / (usesIndep - 792))) * 100, shown: 13, tol: 0.5 },
+    { what: 'Engine relevered beta agrees', value: betaLbo, shown: 1.49 },
+    { what: 'Term loan after tax', value: 8.25 * 0.75, shown: 6.19 },
+    { what: 'Notes rate', value: 9.25, shown: 9.25 },
   ],
 };

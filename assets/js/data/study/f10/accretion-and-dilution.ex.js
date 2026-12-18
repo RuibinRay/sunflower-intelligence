@@ -38,7 +38,7 @@ export const widgets = {
         rows: [
           ['EPS without the deal', `$${r.epsBefore.toFixed(4)}`],
           ['New debt and new shares', `$${r.newDebt.toFixed(1)} million; ${r.newShares.toFixed(2)} million shares`],
-          ['Harbour Street shares given per Morrow & Pike share', `${r.exchangeRatio.toFixed(4)}`],
+          ['Paid per Morrow & Pike share at this mix', `${r.exchangeRatio.toFixed(4)} Harbour Street shares + $${(DEAL.offer * (1 - v.stock / 100)).toFixed(2)} in cash`],
           ['Morrow & Pike’s holders own', `${(r.ownership.target * 100).toFixed(1)}% of Harbour Street`],
           ['Breakeven synergies (pre-tax, a year)', be <= 0 ? `none needed (cushion of $${(-be).toFixed(1)} million)` : `$${be.toFixed(1)} million`],
           ['Net debt ÷ FY2028 EBITDA after the deal', `${lev.toFixed(2)} times (now ${X.harbourLeverageNow.toFixed(2)})`],
