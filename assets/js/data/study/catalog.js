@@ -247,10 +247,25 @@ const ALL = [
     related: [{ plate: 'bonds' }, { plate: 'credit' }, { tool: 'finance/markets/', label: 'Bonds and options' }],
   }),
   C({
-    id: 'f10', school: 'finance', code: 'F10', level: 'advanced', requires: ['f05', 'f06'], recommends: ['f03'],
+    id: 'f10', school: 'finance', code: 'F10', level: 'advanced', status: 'in-progress', requires: ['f05', 'f06'], recommends: ['f03', 'f07', 'f09'],
     title: 'Valuation, Mergers and Restructuring',
     blurb: 'Value a whole business with intrinsic and relative methods, then the deals that change companies: acquisitions, leveraged buyouts, distress and restructuring.',
     topics: ['Intrinsic and relative valuation: when each fits', 'Free cash flow to the firm and to equity', 'Terminal value and its traps', 'Valuing young, cyclical and distressed companies', 'Multiples: choosing, adjusting and reading them', 'Sum of the parts', 'Mergers and acquisitions: synergies, premiums and who gains', 'Deal structure: cash or shares, accretion and dilution', 'Leveraged buyouts', 'Financial distress, bankruptcy and restructuring', 'Corporate governance and control in deals'],
+    case: 'lantern',
+    outcomes: [
+      'Choose and justify a valuation approach for a purpose and a buyer, and bridge enterprise value to equity value per share, including leases, minority interests, associates, pensions and options.',
+      'Value a firm with free cash flow to the firm, free cash flow to equity and adjusted present value, explain when they agree, and test a terminal value against the growth and reinvestment it assumes.',
+      'Value young, cyclical and distressed companies with probability-weighted scenarios, normalised earnings and equity as a call option on the firm.',
+      'Choose, adjust and read multiples (calendarised, adjusted for one-offs and leases, controlled for growth), and value a group as the sum of its parts.',
+      'Analyse a merger: value the synergies, set them against the premium, judge who gains, and show how paying in cash or shares changes earnings per share and ownership.',
+      'Model a leveraged buyout’s returns and the most a sponsor can pay, and analyse financial distress, bankruptcy and restructuring, including who recovers what under absolute priority.',
+    ],
+    modules: [
+      { n: 1, title: 'Valuing a business', lessons: ['choosing-a-valuation-approach', 'fcff-and-fcfe', 'terminal-value', 'young-cyclical-and-distressed'] },
+      { n: 2, title: 'Relative and sum-of-the-parts', lessons: ['choosing-and-adjusting-multiples', 'sum-of-the-parts'] },
+      { n: 3, title: 'Deals and restructuring', lessons: ['mergers-and-acquisitions', 'accretion-and-dilution', 'leveraged-buyouts', 'distress-and-restructuring'] },
+    ],
+    project: { title: 'The bid for Brightcup', blurb: 'Calder Ridge Partners offers to take Brightcup private: value Brightcup on its own with a DCF and a tested terminal value, cross-check it against the peers’ multiples, work out what a strategic buyer could pay for the synergies and what Calder Ridge can pay for its target return once the notes’ change-of-control put is honoured, and advise the board’s independent committee, and Hollis Avery with his 1,000 shares, in a memo.' },
     related: [{ tool: 'finance/company-valuation/', label: 'Company Valuation Studio' }, { tool: 'finance/company-intelligence/', label: 'Company Intelligence' }],
   }),
   C({
