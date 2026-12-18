@@ -2,8 +2,8 @@
 // spot-and-forward-rates, term-structure-theories). No hints; full solutions shown on review. Larkspur Hotels, Calder
 // Rail, Orrin Telecom, Pinehollow County and every figure about them are fictional and introduced here; the government
 // curve is the case's (fictional) curve of 2 January 2029.
-import { SPOTS, DF, FORWARDS, LATER } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { SPOTS, DF, FORWARDS, LATER } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const pct = (x, d = 2) => (x * 100).toFixed(d);
 const usd = (x, d = 0) => `$${x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
@@ -96,10 +96,10 @@ export const items = [
   },
   {
     id: 'f09-m1-8', lesson: 'spot-and-forward-rates', type: 'num', kind: 'applied',
-    prompt: `On 2 January 2029 a dealer offers to sell a fictional government 6% annual-coupon bond with two years left at ${richQuote.toFixed(2)}. The case’s discount factors are ${DF[0].toFixed(6)} (one year) and ${DF[1].toFixed(6)} (two years), and strips trade at those values. A desk sells $10,000,000 face of the bond short and buys strips that pay exactly what it owes. What does it lock in before costs ($)?`,
+    prompt: `On 2 January 2029 a dealer bids ${richQuote.toFixed(2)} for a fictional government 6% annual-coupon bond with two years left. The case’s discount factors are ${DF[0].toFixed(6)} (one year) and ${DF[1].toFixed(6)} (two years), and strips trade at those values. A desk sells $10,000,000 face of the bond short and buys strips that pay exactly what it owes. What does it lock in before costs ($)?`,
     answer: Math.round(richGain), check: () => (104.4 - (6 * 0.961538 + 106 * 0.92184)) * 100000, unit: '$', places: 0, tol: 15,
     wrong: [{ value: -Math.round(richGain), say: 'The bond is dear, not cheap: it sells for more than its strips cost, so the desk gains.' }],
-    solution: `Value on the curve = 6 × ${DF[0].toFixed(6)} + 106 × ${DF[1].toFixed(6)} = ${richValue.toFixed(4)} per 100. Selling at ${richQuote.toFixed(2)} and paying ${richValue.toFixed(4)} for strips that meet both payments leaves ${(richQuote - richValue).toFixed(4)} per 100: ${usd(richGain)} on $10,000,000 face, with no risk left if the strips cover every payment.`,
+    solution: `Value on the curve = 6 × ${DF[0].toFixed(6)} + 106 × ${DF[1].toFixed(6)} = ${richValue.toFixed(4)} per 100. Selling to the dealer at ${richQuote.toFixed(2)} and paying ${richValue.toFixed(4)} for strips that meet both payments leaves ${(richQuote - richValue).toFixed(4)} per 100: ${usd(richGain)} on $10,000,000 face, with no risk left if the strips cover every payment.`,
   },
   {
     id: 'f09-m1-9', lesson: 'spot-and-forward-rates', type: 'num', kind: 'numerical',

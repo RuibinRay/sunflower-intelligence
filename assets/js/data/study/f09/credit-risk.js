@@ -3,8 +3,8 @@
 // book's expected loss), DEFAULT_TABLE and DERIVED.bbb/ccc (the fictional agency's cumulative defaults, marginal PDs and
 // hazard rates), RECOVERY (fictional recovery by seniority), BOND.kestrel (priced with expected cash flows) and
 // DERIVED.notes.credit (Brightcup's new notes on the BBB hazard). Every number is computed here and restated in `checks`.
-import { LANTERN_LOAN as LL, COASTLINE_BOOK as BOOK, DEFAULT_TABLE as DT, RATINGS, RECOVERY as RC, BOND, SPOTS, DF, NOTES, DERIVED as D } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { LANTERN_LOAN as LL, COASTLINE_BOOK as BOOK, DEFAULT_TABLE as DT, RATINGS, RECOVERY as RC, BOND, SPOTS, DF, NOTES, DERIVED as D } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const usd = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 2) => (x * 100).toFixed(d);
@@ -40,7 +40,7 @@ export default {
   slug: 'credit-risk',
   title: 'Credit risk',
   blurb: 'A lender expects to lose a little on every loan it makes and must be able to survive losing a lot. Measure both with Coastline Bank’s small-business book: probability of default, loss given default and exposure, expected and unexpected loss, default probabilities over time, recovery by seniority, and the price of a bond whose payments may not arrive.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Define probability of default, loss given default and exposure at default, and calculate the expected loss on a loan and on a loan book.',
     'Calculate the unexpected loss on a single exposure and explain why a bank holds provisions for expected loss and capital for unexpected loss.',

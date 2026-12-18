@@ -21,7 +21,7 @@ const LESSONS = [['duration-and-convexity', DC, DCX], ['immunisation', IMm, IMX]
 
 // ---------------------------------------------------------------- every lesson: checks, answers and widgets
 for (const [slug, L, X] of LESSONS) {
-  ok(L.slug === slug && L.status === 'draft', `${slug}: slug and draft status`);
+  ok(L.slug === slug && L.status === 'reviewed', `${slug}: slug and reviewed status`);
   for (const c of L.checks) ok(Math.abs(c.value - c.shown) <= (c.tol ?? 0.005), `${slug} check ${c.what}: ${c.value} vs ${c.shown}`);
   for (const set of ['guided', 'independent', 'check']) for (const it of X[set]) for (const x of it.type === 'steps' ? it.steps : [it]) {
     if (x.check) ok(Math.abs(x.check() - x.answer) <= (x.tol ?? 0.005), `${slug} ${x.id}: answer agrees with check`);

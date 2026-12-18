@@ -2,8 +2,8 @@
 // floating-and-inflation-linked, bond-portfolio-strategies). No hints; full solutions shown on review. Thornbury
 // University, Marrow & Finch Insurance, Halden Pension Fund and every figure about them are fictional and introduced
 // here; bonds marked “case” are from the F09 case (fictional).
-import { SPOTS, DERIVED as D } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { SPOTS, DERIVED as D } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
 const G10 = D.bonds.gov10;
@@ -46,9 +46,9 @@ export const items = [
   {
     id: 'f09-m2-3', lesson: 'duration-and-convexity', type: 'mc', kind: 'conceptual',
     prompt: 'As yields fall towards the level where a callable bond is likely to be called, its effective duration shortens. Why?',
-    options: ['The issuer’s right to cut the coupon grows more valuable', 'The likely redemption date moves forward to the call date', 'Its price rises, and a higher price always means a shorter duration', 'Its yield to maturity rises above its yield to the call'],
+    options: ['The issuer’s right to cut the coupon grows more valuable', 'The likely redemption date moves forward to the call date', 'Its price rises, and a higher price always means a shorter duration', 'Its coupons will be reinvested at lower rates, which shortens its life'],
     answer: 1,
-    feedback: { 0: 'A call ends the bond early; the coupon is fixed until then.', 2: 'A higher price shortens a straight bond’s duration only slightly; the large effect here comes from the call.', 3: 'When yields fall below the coupon, the yield to call becomes the lower of the two, not the higher.' },
+    feedback: { 0: 'A call ends the bond early; the coupon is fixed until then.', 2: 'A higher price shortens a straight bond’s duration only slightly; the large effect here comes from the call.', 3: 'Reinvestment rates change the return the holder earns, not when the bond’s own cash flows end.' },
     solution: 'Near the call price, investors value the bond as if it will be repaid on the call date: its cash flows end years earlier, so its price responds like a shorter bond’s. That is also why its price gains are capped: negative convexity.',
   },
   {
@@ -94,7 +94,7 @@ export const items = [
   {
     id: 'f09-m2-8', lesson: 'floating-and-inflation-linked', type: 'multi', kind: 'conceptual',
     prompt: 'Which statements are true of an inflation-linked government bond with a deflation floor on its principal, as US TIPS have? Select all that apply.',
-    options: ['Each coupon is the fixed real rate × the face value × the index ratio on the payment date', 'At maturity the holder receives at least the original face value', 'Its coupons can never be smaller than in the year it was issued', 'Its price falls when real yields rise, as a nominal bond’s does when nominal yields rise', 'Its nominal cash flows are unknown when it is bought'],
+    options: ['Each coupon applies the fixed real coupon rate to the face value × the index ratio on the payment date', 'At maturity the holder receives at least the original face value', 'Its coupons can never be smaller than in the year it was issued', 'Its price falls when real yields rise, as a nominal bond’s does when nominal yields rise', 'Its nominal cash flows are unknown when it is bought'],
     answer: [0, 1, 3, 4],
     feedback: { 2: 'The floor applies to the principal at maturity. Coupons are paid on the adjusted principal, which falls in a deflation.' },
     solution: 'Coupons and principal are scaled by the index ratio, so their dollar amounts depend on future inflation; the real coupon rate is fixed. The deflation floor guarantees face value at maturity only. The bond still has real-rate duration: its price falls when real yields rise.',

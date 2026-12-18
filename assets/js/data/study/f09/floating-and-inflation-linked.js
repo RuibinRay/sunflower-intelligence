@@ -2,8 +2,8 @@
 // Figures from case.js: FRN and DERIVED.frn (Brightcup's floating-rate notes), CPI, LINKER, NOMINAL_MATCH and
 // DERIVED.linker (the government's 1.25% index-linked 2032 and its nominal twin), ANA_DEPOSIT and DERIVED.ana (Ana's
 // deposit savings). The 3-year quarterly fixed-rate comparison bond is lesson-only and fictional.
-import { FRN, CPI, LINKER, NOMINAL_MATCH, ANA_DEPOSIT, DERIVED as D } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { FRN, CPI, LINKER, NOMINAL_MATCH, ANA_DEPOSIT, DERIVED as D } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const f = (x, d = 2) => x.toFixed(d).replace('-', '−');
 const pc = (x, d = 2) => (x * 100).toFixed(d).replace('-', '−');
@@ -41,7 +41,7 @@ export default {
   slug: 'floating-and-inflation-linked',
   title: 'Floating-rate and inflation-linked bonds',
   blurb: 'Two bonds whose coupons are not fixed: a floating-rate note resets with short-term rates, so it carries little interest-rate risk but all of its issuer’s credit risk; an inflation-linked bond grows with prices, so it fixes a real return. Price both, read breakeven inflation from the gap between nominal and real yields, and help Ana decide where her deposit savings should wait.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate a floating-rate note’s coupon and price from its quoted margin, discount margin and benchmark rate.',
     'Explain why a floating-rate note has a short rate duration but a long spread duration, and estimate price changes with each.',

@@ -1,5 +1,6 @@
 // f09-assess.test.mjs — F09's assessments and applied project: every numerical answer agrees with an independent
-// recomputation (plain discounting and arithmetic here, not the fixed-income engine), the keyed options are the
+// recomputation (plain discounting and arithmetic here, not the fixed-income engine, on a spot curve bootstrapped here
+// from the case's par yields rather than read from case.js), the keyed options are the
 // intended ones, each module test covers every lesson in its module, the project's widgets run at their limits and
 // defaults, and the project's `verify` rows hold.
 // Run: node tests/f09-assess.test.mjs
@@ -9,29 +10,42 @@ import { items as M3 } from '../assets/js/data/study/f09/assess-m3.js?v=46';
 import { items as DG, route } from '../assets/js/data/study/f09/assess-diagnostic.js?v=46';
 import { items as FN } from '../assets/js/data/study/f09/assess-final.js?v=46';
 import PJ from '../assets/js/data/study/f09/project.js?v=46';
-import { SPOTS, DF, FORWARDS, LATER, MIGRATION, DEFAULT_TABLE, SPREADS, BOND, TRUST_BONDS, NOTES } from '../assets/js/data/study/f09/case.js?v=46';
+import { CURVE, SPOTS as CASE_SPOTS, LATER, MIGRATION, DEFAULT_TABLE, SPREADS, BOND, TRUST_BONDS, NOTES } from '../assets/js/data/study/f09/case.js?v=46';
 
 let pass = 0, fail = 0;
 const ok = (cond, what) => { if (cond) pass++; else { fail++; console.error(`✗ ${what}`); } };
 
 // ——— independent helpers
+// bootstrap the annual-coupon par curve by hand: DF_t = (1 − c_t × ΣDF_<t) ÷ (1 + c_t), spot = DF^(−1/t) − 1
+const DF = CURVE.par.reduce((a, c) => [...a, (1 - c * a.reduce((s, d) => s + d, 0)) / (1 + c)], []);
+const SPOTS = DF.map((d, i) => d ** (-1 / (i + 1)) - 1);
+ok(SPOTS.every((z, i) => Math.abs(z - CASE_SPOTS[i]) < 1e-12), 'case spot curve matches a hand bootstrap of its par yields');
 const df = (t, shift = 0) => (1 + SPOTS[t - 1] + (typeof shift === 'function' ? shift(t) : shift)) ** -t;
 const annualFlows = (c, n, face = 100) => Array.from({ length: n }, (_, i) => ({ t: i + 1, cf: face * c + (i === n - 1 ? face : 0) }));
 const pv = (flows, y, m = 1) => flows.reduce((s, { t, cf }) => s + cf / (1 + y / m) ** (t * m), 0);
 const onCurve = (flows, shift = 0) => flows.reduce((s, { t, cf }) => s + cf * df(t, shift), 0);
 const solve = (f, lo, hi) => { for (let i = 0; i < 200; i++) { const mid = (lo + hi) / 2; if (f(lo) * f(mid) <= 0) hi = mid; else lo = mid; } return (lo + hi) / 2; };
 const ytm = (flows, price, m = 1) => solve((y) => pv(flows, y, m) - price, -0.5, 1);
+const onCurveB = (b) => onCurve(b.couponRate > 0 ? annualFlows(b.couponRate, b.years) : [{ t: b.years, cf: 100 }]);
 const semiFlows = (c, years, redemption = 100) => Array.from({ length: years * 2 }, (_, i) => ({ t: (i + 1) / 2, cf: 100 * c / 2 + (i === years * 2 - 1 ? redemption : 0) }));
 
 // ——— expected answers, by item id
 const L = [3, 4, 5, 6];
 const pvL = (shift = 0) => L.reduce((s, t) => s + 40000 * df(t, shift), 0);
 const liabMac = L.reduce((s, t) => s + t * 40000 * df(t), 0) / pvL();
-// cash-flow match by hand: 2035 bond, then 2034, 2033, 2032 (coupon bonds offered, prices as quoted)
+// cash-flow match by hand, last fee first, cash before a fee earning nothing (prices as quoted). With the strip: the strip
+// pays 2035, so the 2034 bond pays 2034 alone; the 2033 bond covers what the 2034 coupon leaves; the 2032 bond covers
+// what three years of coupons (2030–32) from the 2033 and 2034 bonds, and two of its own, leave.
 const q = Object.fromEntries(TRUST_BONDS.map((b) => [b.id, b.price]));
-const u35 = 40000 / 105, u34 = (40000 - 5 * u35) / 104.25, u33 = (40000 - 5 * u35 - 4.25 * u34) / 104.5;
-const u32 = (40000 - 3 * (5 * u35 + 4.25 * u34 + 4.5 * u33)) / (103.75 + 3.75 * 2);
-const cfmCost = u35 * q.t35 + u34 * q.t34 + u33 * q.t33 + u32 * q.t32;
+ok(TRUST_BONDS.every((b) => Math.abs(b.price - Math.round(onCurveB(b) * 100) / 100) < 1e-9), 'bond quotes are their hand-curve values to the cent');
+const uS = 400, u34 = 40000 / 104.25, u33 = (40000 - 4.25 * u34) / 104.5;
+const u32 = (40000 - 3 * (4.25 * u34 + 4.5 * u33)) / (103.75 + 3.75 * 2);
+const cfmCost = uS * q.s35 + u34 * q.t34 + u33 * q.t33 + u32 * q.t32;
+// the same with the 5.00% 2035 in place of the strip (its coupons of 2030–34 count too)
+const c35 = 40000 / 105, c34 = (40000 - 5 * c35) / 104.25, c33 = (40000 - 5 * c35 - 4.25 * c34) / 104.5;
+const c32 = (40000 - 3 * (5 * c35 + 4.25 * c34 + 4.5 * c33)) / (103.75 + 3.75 * 2);
+const cfmCostNoStrip = c35 * q.t35 + c34 * q.t34 + c33 * q.t33 + c32 * q.t32;
+ok(cfmCost < cfmCostNoStrip, 'the strip makes the match cheaper');
 // immunisation by hand: curve durations (Fisher–Weil, annual) of the 2031 and 2039 bonds and of the fees
 const curveDur = (flows) => flows.reduce((s, { t, cf }) => s + t * cf * df(t) / (1 + SPOTS[t - 1]), 0) / onCurve(flows);
 const curveConv = (flows) => flows.reduce((s, { t, cf }) => s + t * (t + 1) * cf * df(t) / (1 + SPOTS[t - 1]) ** 2, 0) / onCurve(flows);
@@ -47,7 +61,9 @@ const P0 = r3(notesPTW(0.0635)), Pd = r3(notesPTW(0.0585)), Pu = r3(notesPTW(0.0
 // two-year migration for BBB by hand
 const bbb2 = [0, 1, 2, 3].reduce((s, j) => s + MIGRATION[3].reduce((a, m, k) => a + m * MIGRATION[k][j], 0), 0);
 const kq = Math.round(BOND.kestrel.price * 100) / 100;
-const kFace = (40000 - 5 * u35) / 1.085 * 100 / 100;
+// Kestrel's 8.5% 2034 in place of the 4.25% 2034 (the strip still pays 2035)
+const uK = 40000 / 108.5, kFace = uK * 100, uK33 = (40000 - 8.5 * uK) / 104.5, uK32 = (40000 - 3 * (8.5 * uK + 4.5 * uK33)) / (103.75 + 7.5);
+const kCost = uS * q.s35 + uK * kq + uK33 * q.t33 + uK32 * q.t32;
 
 const EXPECT = {
   // module 1
@@ -85,9 +101,9 @@ const EXPECT = {
   'f09-fn-3': 100 * (((5 * 1.03 ** 2 + 5 * 1.03 + 5 + pv(annualFlows(0.05, 2), 0.06)) / 100) ** (1 / 3) - 1),
   'f09-fn-5': onCurve(annualFlows(0.04, 3)),
   'f09-fn-9': annualFlows(0.06, 3).reduce((s, { t, cf }) => s + t * cf / 1.05 ** t, 0) / pv(annualFlows(0.06, 3), 0.05),
-  'f09-fn-10': 20e6 * 0.98 * 4.5 / 1e4,
-  'f09-fn-11': -(0.5 * -0.2 + 1 * 0.1 + 3.5 * 0.4),
-  'f09-fn-13': 2.4e6 * 4.2 / 8.3,
+  'f09-fn-10': (20e6 * 0.98 * 4.5 / 1e4 - 5000) / (0.98 * 4.5 / 1e4),
+  'f09-fn-11': 50e6 * 3.5 / 8,
+  'f09-fn-13': 2.4e6 * 4.2 / 8.3 - 900000,
   'f09-fn-14': 100000 * 1.0834 * 0.0075,
   'f09-fn-16': 100 * (DF[1] / DF[2] - 1),
   'f09-fn-17': 100 * (1 - Math.exp(-0.1)),
@@ -99,8 +115,7 @@ const EXPECT = {
   'f09-pj-1': pvL(),
   'f09-pj-2': 150000 - pvL(),
   'f09-pj-3': liabMac,
-  'f09-pj-5': u35 * q.t35,
-  'f09-pj-6': u34 * 100,
+  'f09-pj-6': u33 * 100,
   'f09-pj-7': cfmCost - pvL(),
   'f09-pj-9': v31,
   'f09-pj-10': w31 * curveConv(F31) + (1 - w31) * curveConv(F39),
@@ -118,7 +133,7 @@ const KEYS = {
   'f09-m3-4': 1, 'f09-m3-8': 0, 'f09-m3-11': 1,
   'f09-dg-4': 0, 'f09-dg-6': 0, 'f09-dg-9': 0, 'f09-dg-10': 0,
   'f09-fn-1': 0, 'f09-fn-6': 0, 'f09-fn-7': [0, 1, 2, 3], 'f09-fn-8': 0, 'f09-fn-12': 0, 'f09-fn-15': 0, 'f09-fn-18': 0, 'f09-fn-21': [0, 1], 'f09-fn-23': 0,
-  'f09-pj-4': 0, 'f09-pj-8': 0, 'f09-pj-12': [1, 0, 1, 1, 0], 'f09-pj-16': [0, 1, 2, 3],
+  'f09-pj-4': 0, 'f09-pj-5': 0, 'f09-pj-8': 0, 'f09-pj-12': [1, 0, 1, 1, 0], 'f09-pj-16': [0, 1, 2, 3],
 };
 
 // ——— walk every item (steps flattened)
@@ -178,12 +193,13 @@ for (const st of PJ.stages) {
 // the tools reproduce the stage answers at the settings the questions name
 const toolOf = (id) => PJ.stages.find((s) => s.id === id).tool.widget;
 ok(toolOf('liabilities').compute({ shift: 0 }).headline.value === `$${pvL().toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 'liabilities tool shows the fees’ PV at no shift');
-ok(toolOf('match').compute({ carry: 0, strip: 0 }).headline.value === `$${cfmCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 'match tool shows the hand-built match’s cost');
+const money = (x) => `$${x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+ok(toolOf('match').compute({ carry: 0, strip: 1 }).headline.value === money(cfmCost), 'match tool shows the hand-built match’s cost at its defaults');
+ok(toolOf('match').compute({ carry: 0, strip: 0 }).headline.value === money(cfmCostNoStrip), 'match tool shows the hand-built match without the strip');
 ok(toolOf('immunise').compute({ s1: -25, s10: 50 }).headline.value === `−$${Math.abs(immSteep).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 'shift tool shows the steepener’s shortfall at its defaults');
 ok(toolOf('credit').compute({ r: 2, face: 50000, years: 6, rec: 40 }).headline.value === '$678.00', 'credit tool shows the notes’ expected loss at its defaults');
 // Kestrel replaces the 2034 government bond: the hand-built match is cheaper by the stated saving
-const uK = kFace / 100, uK33 = (40000 - 5 * u35 - 8.5 * uK) / 104.5, uK32 = (40000 - 3 * (5 * u35 + 8.5 * uK + 4.5 * uK33)) / (103.75 + 7.5);
-ok(Math.abs(cfmCost - (u35 * q.t35 + uK * kq + uK33 * q.t33 + uK32 * q.t32) - PJ.verify().find((r) => r[0] === 'Kestrel: saving on the match')[2]) < 0.01, 'Kestrel saving recomputed by hand');
+ok(Math.abs(cfmCost - kCost - PJ.verify().find((r) => r[0] === 'Kestrel: saving on the match')[2]) < 0.01, 'Kestrel saving recomputed by hand');
 
 console.log(`f09 assessments: ${pass} passed, ${fail} failed`);
 const n = (items) => flat(items).reduce((m, x) => ((m[x.type] = (m[x.type] ?? 0) + 1), m), {});

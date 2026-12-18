@@ -2,8 +2,8 @@
 // hints; full solutions shown on review. Fenwick Logistics, Ashgrove Credit Fund, the Ridgeway auto-loan pool and every
 // figure about them are fictional and introduced here; the rating tables, the bonds and Coastline's mortgage pool are
 // the F09 case's (fictional).
-import { MIGRATION, DEFAULT_TABLE, RATINGS, SPREADS, RECOVERY, BOND, POOL, CREDIT_TRANCHES } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { MIGRATION, DEFAULT_TABLE, RATINGS, SPREADS, RECOVERY, BOND, POOL, CREDIT_TRANCHES } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const pct = (x, d = 2) => (x * 100).toFixed(d);
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
@@ -56,7 +56,7 @@ export const items = [
     id: 'f09-m3-3', lesson: 'credit-risk', type: 'num', kind: 'applied',
     prompt: 'A bank prices small-business loans at its funding cost of 4.5%, plus the expected loss rate (PD × LGD), plus 1.5% for capital and running costs. A new restaurant client has a one-year PD of 3.0%, and its equipment and a personal guarantee cut the bank’s LGD to 40%. What rate should it be offered (%, 2 decimals)?',
     answer: Math.round(cpRate * 1e4) / 100, check: () => (0.045 + 0.03 * 0.4 + 0.015) * 100, unit: '%', places: 2, tol: 0.005,
-    wrong: [{ value: 7.8, say: 'That adds the PD in full. The bank loses only the LGD share of the loan in a default: 3.0% × 40% = 1.2%.' }, { value: 7.5, say: 'That adds PD × recovery (3.0% × 60%). The loss rate is PD × LGD, and LGD is 40%.' }],
+    wrong: [{ value: 9.0, say: 'That adds the PD in full. The bank loses only the LGD share of the loan in a default: 3.0% × 40% = 1.2%.' }, { value: 7.8, say: 'That adds PD × recovery (3.0% × 60%). The loss rate is PD × LGD, and LGD is 40%.' }, { value: 6.0, say: 'That leaves out the expected loss. Add PD × LGD = 1.2%.' }],
     solution: `Expected loss rate = 3.0% × 40% = 1.20%. Rate = 4.50% + 1.20% + 1.50% = ${pct(cpRate)}%.`,
   },
   {

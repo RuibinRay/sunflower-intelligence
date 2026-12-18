@@ -4,8 +4,8 @@
 // government bonds offered, immunises them with two bonds, tests both under the case's shifts and twists, weighs
 // Brightcup's new notes and Kestrel's bonds, and writes a memo to Hollis. Every figure is computed below from case.js
 // and the engine, and checked by `verify`. The stage tools are built here on the engine, not taken from the lessons.
-import { TRUST, TRUST_BONDS, TRUST_DERIVED as TD, CURVE, SPOTS, SCENARIOS, NOTES, DERIVED as D, BOND, DEFAULT_TABLE, RECOVERY, SPREADS } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { TRUST, TRUST_BONDS, TRUST_DERIVED as TD, CURVE, SPOTS, FORWARDS as FWD, SCENARIOS, NOTES, DERIVED as D, BOND, DEFAULT_TABLE, RECOVERY, SPREADS } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${n(Math.abs(x), d)}`;
@@ -20,13 +20,19 @@ const pvEach = LF.map((f) => f.cf * FI.dfAt(SPOTS, f.t));
 const pvAtPar = LF.reduce((s, f) => s + f.cf / (1 + CURVE.par[f.t - 1]) ** f.t, 0);
 const liabYield = FI.yieldOfFlows(LF, PV, 1);
 
-// ——— stage 2: cash-flow matching with the coupon bonds offered
+// ——— stage 2: cash-flow matching with the bonds offered. The engine's rule (last fee first, the highest-yielding bond
+// maturing on each date) picks the 2035 strip over the 5.00% 2035; that is also the cheapest match these seven bonds
+// allow with idle cash earning nothing (checked against a linear programme in review). The coupon-bonds-only match
+// (case.js TRUST_DERIVED.cashFlowMatch) is shown for comparison.
 const COUPON_BONDS = TRUST_BONDS.filter((b) => b.couponRate > 0);
-const CFM = TD.cashFlowMatch, CFM_COST = CFM.cost, CFM_EXTRA = CFM_COST - PV;
+const CFM = FI.cashFlowMatch({ liabilities: TRUST.liabilities, bonds: TRUST_BONDS }), CFM_COST = CFM.cost, CFM_EXTRA = CFM_COST - PV;
+const CFM_C = TD.cashFlowMatch;                                      // with the 5.00% 2035 instead of the strip
 const hold = (id) => CFM.holdings.find((h) => h.bond.id === id);
-const H35 = hold('t35'), H34 = hold('t34');
+const HS = hold('s35'), H34 = hold('t34'), H33 = hold('t33');
+const H35C = CFM_C.holdings.find((h) => h.bond.id === 't35');
 const idle = CFM.schedule[0].cashIn;                                 // coupons received in 2030 (and again in 2031) with no fee due
-const cfmWithStrip = FI.cashFlowMatch({ liabilities: TRUST.liabilities, bonds: TRUST_BONDS });
+const yS35 = FI.yieldOfFlows(B.s35.flows, B.s35.price, 1), yT35 = FI.yieldOfFlows(B.t35.flows, B.t35.price, 1);
+const extraAt4 = FI.cashFlowMatch({ liabilities: TRUST.liabilities, bonds: TRUST_BONDS, carry: 0.04 }).cost - PV;
 const cfmHold = CFM.holdings.map((h) => ({ flows: h.bond.flows, units: h.units }));
 
 // ——— stage 3: immunisation with the 2031 and 2039 bonds
@@ -36,7 +42,9 @@ const immCostAtQuotes = I31.units * B.t31.price + I39.units * B.t39.price;
 const twist = (s1, s10) => (t) => (s1 + (s10 - s1) * (t - 1) / 9) / 1e4;
 const surplusOf = (holdings, shift) => FI.surplus({ liabilities: TRUST.liabilities, holdings, spots: SPOTS, shift });
 const SC = Object.fromEntries(Object.entries(SCENARIOS).map(([k, s]) => [k, { name: s.name, imm: surplusOf(immHold, s.shift), cfm: surplusOf(cfmHold, s.shift) }]));
-const pvUp = FI.priceFromSpots(LF, SCENARIOS.parallelUp.spots);
+const BASE = { imm: surplusOf(immHold, 0), cfm: surplusOf(cfmHold, 0) };   // surplus on today's curve (curve values, not quotes)
+const pvDown = FI.priceFromSpots(LF, SCENARIOS.parallelDown.spots);
+const feesSteep = FI.priceFromSpots(LF, SCENARIOS.steepener.spots) - PV;
 // the given (rounded) inputs for the immunisation questions
 const G = { pv: Math.round(PV * 100) / 100, dL: Math.round(DUR * 1e4) / 1e4, d31: Math.round(I31.duration * 1e4) / 1e4, d39: Math.round(I39.duration * 1e4) / 1e4,
   w31: Math.round(I31.weight * 1e4) / 1e4, c31: Math.round(I31.convexity * 1000) / 1000, c39: Math.round(I39.convexity * 1000) / 1000, cL: Math.round(CONV * 100) / 100 };
@@ -48,14 +56,17 @@ const notesEAY = D.notes.effectiveAnnual, pickup = notesEAY - t39Yield;
 const ptw = (y) => FI.priceToWorst(NOTES, NOTES.calls, y);
 const P0 = Math.round(ptw(NOTES.reofferYield) * 1000) / 1000, Pdn = Math.round(ptw(NOTES.reofferYield - 0.005) * 1000) / 1000, Pup = Math.round(ptw(NOTES.reofferYield + 0.005) * 1000) / 1000;
 const effDur = (Pdn - Pup) / (2 * P0 * 0.005);
+// the price-to-worst duration depends on the step (a kink at the 6.25% coupon): the duration-and-convexity lesson's caveat
+const effDurAt = (dy) => FI.effectiveDuration((s) => ptw(NOTES.reofferYield + s), dy);
+const swapDur = (I31.value * I31.duration + I39.value * effDur) / PV;   // the immunised pair with notes in place of the 2039s
 const LGD_UNSEC = 1 - RECOVERY.seniorUnsecured.rate;
 const NOTES_FACE = 50_000, notesEL = NOTES_FACE * DEFAULT_TABLE.BBB[5] * LGD_UNSEC;
-const notesLater = FI.priceAtYield(FI.flowsTo({ couponRate: NOTES.couponRate, freq: 2, years: 4 }), NOTES.reofferYield, 2);
 const KS = BOND.kestrel, KQ = Math.round(KS.price * 100) / 100;
 const kestrelBond = { id: 'kestrel', name: KS.name, couponRate: KS.couponRate, years: KS.years, price: KQ };
-const CFM_K = FI.cashFlowMatch({ liabilities: TRUST.liabilities, bonds: [...COUPON_BONDS, kestrelBond] });
+const CFM_K = FI.cashFlowMatch({ liabilities: TRUST.liabilities, bonds: [...TRUST_BONDS, kestrelBond] });
 const HK = CFM_K.holdings.find((h) => h.bond.id === 'kestrel');
 const kFace = HK.units * 100, kEL = kFace * DEFAULT_TABLE.B[KS.years - 1] * LGD_UNSEC, kSaving = CFM_COST - CFM_K.cost;
+const kShort = Math.round((kFace * (1 + KS.couponRate) - RECOVERY.seniorUnsecured.rate * kFace) / 100) * 100;   // 2034 fee short if Kestrel defaults just before
 
 // ——— stage tools
 const RATING_KEYS = ['A', 'BBB', 'BB', 'B'];
@@ -80,10 +91,10 @@ const TOOLS = {
   },
   match: {
     type: 'formula', title: 'Cash-flow matching the fees',
-    intro: 'The engine buys, for each fee from the last to the first, enough of the highest-yielding bond maturing on that date to cover what earlier purchases leave unpaid. Coupons that arrive before a fee is due are kept as cash until then, earning the rate you set.',
+    intro: 'The engine buys, for each fee from the last to the first, enough of the highest-yielding bond maturing on that date to cover what the bonds already bought leave unpaid. Coupons that arrive before a fee is due are kept as cash until then, earning the rate you set.',
     inputs: [
       { id: 'carry', label: 'Interest on cash held between payments (% a year)', min: 0, max: 5, step: 0.5, value: 0, fmt: 'pct' },
-      { id: 'strip', label: 'Offer the 2035 strip too (0 = no, 1 = yes)', min: 0, max: 1, step: 1, value: 0, fmt: 'int' },
+      { id: 'strip', label: 'Offer the 2035 strip (0 = no, 1 = yes)', min: 0, max: 1, step: 1, value: 1, fmt: 'int' },
     ],
     compute: (v) => {
       const res = FI.cashFlowMatch({ liabilities: TRUST.liabilities, bonds: v.strip ? TRUST_BONDS : COUPON_BONDS, carry: v.carry / 100 });
@@ -91,7 +102,7 @@ const TOOLS = {
         headline: { label: 'Cost of the matched portfolio', value: usd(res.cost, 2) },
         rows: [...res.holdings.map((h) => [`${h.bond.name} at ${h.bond.price.toFixed(2)}: face ${usd(h.units * 100, 2)}`, usd(h.cost, 2)]),
           ['Cost less the fees’ present value', sgn(res.cost - PV)], ['$150,000 less the cost', sgn(TRUST.funds - res.cost)]],
-        note: v.carry === 0 ? 'With no interest on cash, the coupons of 2030 and 2031 sit idle until the first fee, so the trust buys a little more than the fees are worth.' : 'Interest on the idle coupons means fewer bonds are needed; the engine assumes the trust can earn this rate with certainty.',
+        note: v.carry > 0 ? 'Interest on the idle coupons means fewer bonds are needed, but the engine assumes the trust can earn this rate with certainty, which nobody can promise today.' : v.strip ? 'With no interest on cash, the coupons of 2030 and 2031 sit idle until the first fee, so the trust buys a little more than the fees are worth.' : 'Without the strip, the 5.00% 2035 covers the last fee, and its coupons for 2030 and 2031 sit idle as well: the match costs more.',
         chart: { kind: 'bar', x: { label: 'Year', values: res.schedule.map((s) => `${2029 + s.t}`) },
           series: [{ name: 'Bond cash flows ($)', values: res.schedule.map((s) => Math.round(s.cashIn)) }, { name: 'Fees ($)', values: res.schedule.map((s) => s.liability) }],
           y: { label: 'Cash ($)', format: 'money' } },
@@ -186,41 +197,50 @@ export default {
           prompt: `Hollis reads the result and says: “So there is about $18,000 to spare, whatever happens to interest rates.” What is wrong with that?`,
           options: ['It holds only once the money is invested to move with the fees', 'Nothing: the fees are fixed in dollars, so their value cannot change with rates', 'The surplus should be measured with the trust’s expected return on shares', 'The fees should be valued at the 10-year rate, the longest on the curve'],
           answer: 0,
-          feedback: { 1: 'The fees are fixed in dollars, but their present value moves with rates: the tool shows it rising about $5,800 if rates fall one point.', 2: 'A fixed obligation is valued at the rate on safe bonds with the same timing; an expected return on shares would understate what is needed.', 3: 'Each fee is discounted at the spot rate for its own date.' },
-          solution: `If rates fell one point, the fees would be worth ${usd(FI.priceFromSpots(LF, SCENARIOS.parallelDown.spots), 2)}; held as cash, the $150,000 would not move. The surplus is safe only once the money is invested in assets that move with the fees, which is what the next two stages build.` },
+          feedback: { 1: `The fees are fixed in dollars, but their present value moves with rates: the tool shows it rising about ${usd(Math.round((pvDown - PV) / 10) * 10)} if rates fall one point.`, 2: 'A fixed obligation is valued at the rate on safe bonds with the same timing; an expected return on shares would understate what is needed.', 3: 'Each fee is discounted at the spot rate for its own date.' },
+          solution: `If rates fell one point, the fees would be worth ${usd(pvDown, 2)}; held as cash, the $150,000 would not move. The surplus is safe only once the money is invested in assets that move with the fees, which is what the next two stages build.` },
       ],
     },
     {
       id: 'match', title: 'Match the fees with government bonds',
-      html: `The trust is offered seven fictional government bonds at market prices: ${TRUST_BONDS.map((b) => `${b.name} at ${b.price.toFixed(2)}`).join('; ')}. All pay annual coupons on 2 January. A cash-flow-matched portfolio holds bonds whose coupons and redemptions pay each fee as it falls due, so it needs no selling and no forecast of rates.`,
+      html: `The trust is offered seven fictional government bonds at market prices: ${TRUST_BONDS.map((b) => `${b.name} at ${b.price.toFixed(2)}`).join('; ')}. All mature on 2 January; all but the strip pay an annual coupon on that date, and the strip pays only its 100 at maturity. A cash-flow-matched portfolio holds bonds whose coupons and redemptions pay each fee as it falls due, so it needs no selling and no forecast of rates. Build it from the last fee backwards: for each fee, buy the highest-yielding bond maturing on its date, in just the amount that pays what the bonds already bought leave unpaid. Assume, as a cautious trustee would, that coupons received before a fee is due are kept as cash earning nothing until then: nobody can promise today what they will earn.`,
       tool: { kind: 'widget', widget: TOOLS.match },
       items: [
-        { id: 'f09-pj-5', type: 'num', kind: 'numerical',
-          prompt: 'Work from the last fee backwards. How much does the trust spend on the Government 5.00% 2035, so that its final coupon and redemption pay exactly $40,000 in 2035 ($, to the cent)?',
-          answer: Math.round(H35.cost * 100) / 100, check: () => 40000 / 105 * 102.22, unit: '$', places: 2, tol: 0.5,
-          wrong: [{ value: Math.round(40000 / 100 * 102.22 * 100) / 100, say: 'That buys $40,000 of face value, but the 2035 payment also includes the last coupon: each 100 of face pays 105.' }],
-          solution: `Units of 100 face: 40,000 ÷ 105 = ${H35.units.toFixed(4)}; face ${usd(H35.units * 100, 2)}; cost ${H35.units.toFixed(4)} × 102.22 = ${usd(H35.cost, 2)}.` },
+        { id: 'f09-pj-5', type: 'mc', kind: 'conceptual',
+          prompt: `Two bonds mature on the date of the last fee: the Government 5.00% 2035 and the 2035 strip. The rule picks the strip. Why is it the better choice here?`,
+          options: ['It pays nothing early, so no coupons sit idle as cash', 'A zero-coupon bond carries no interest-rate risk', 'It is quoted below its value on the spot curve', 'Its yield is the lower of the two, so it is the safer bond'],
+          answer: 0,
+          feedback: { 1: 'A strip has the longest duration of any bond of its maturity. Held to the fee date its price along the way does not matter, but that is true of the 5.00% 2035 as well.', 2: 'Every quote is the bond’s spot-curve value rounded to the cent; neither bond is cheap.', 3: `The strip yields more: ${(yS35 * 100).toFixed(2)}% (the 6-year spot rate) against ${(yT35 * 100).toFixed(2)}% for the 5.00% 2035, which is why the rule picks it.` },
+          solution: `To pay the 2035 fee the 5.00% 2035 would need ${usd(H35C.units * 100, 2)} of face, and that would also pay ${usd(H35C.units * 5, 2)} of coupons in each of 2030 and 2031, when no fee is due; kept as cash at 0% until 2032, that money earns less than the curve assumes. The strip pays its whole value on the fee date. Set the tool’s strip switch to 0 and the match costs ${usd(CFM_C.cost, 2)}, ${usd(CFM_C.cost - CFM_COST, 2)} more than with the strip. Here the highest-yielding bond also gives the cheapest match these seven bonds allow.` },
         { id: 'f09-pj-6', type: 'num', kind: 'numerical',
-          prompt: 'The 2035 bond also pays a coupon of 5% in 2034. How much face value of the Government 4.25% 2034 is then needed to complete the $40,000 due in 2034 ($, to the cent)?',
-          answer: Math.round(H34.units * 100 * 100) / 100, check: () => (40000 - 40000 / 105 * 5) / 1.0425, unit: '$', places: 2, tol: 0.5,
-          wrong: [{ value: Math.round(40000 / 1.0425 * 100) / 100, say: 'That ignores the 2035 bond’s coupon in 2034, which already pays part of the fee.' }],
-          solution: `The 2035 bond pays ${n(H35.units * 5, 2)} in 2034. The rest, ${n(40000 - H35.units * 5, 2)}, comes from the 2034 bond, which pays 104.25 per 100 of face: face = ${n(40000 - H35.units * 5, 2)} ÷ 1.0425 = ${usd(H34.units * 100, 2)}.` },
+          prompt: 'The strip pays the 2035 fee. The Government 4.25% 2034 is bought so that its final coupon and redemption pay the 2034 fee exactly. How much face value of the Government 4.50% 2033 does the 2033 fee then need ($, to the cent)?',
+          answer: Math.round(H33.units * 100 * 100) / 100, check: () => (40000 - 4.25 * 40000 / 104.25) / 1.045, unit: '$', places: 2, tol: 0.5,
+          wrong: [
+            { value: Math.round(40000 / 1.045 * 100) / 100, say: 'That ignores the 2034 bond’s coupon in 2033, which already pays part of the fee.' },
+            { value: Math.round((40000 - 0.0425 * 40000) / 1.045 * 100) / 100, say: 'That gives the 2034 bond $40,000 of face. Its final payment is 104.25 per 100 of face, so its face is 40,000 ÷ 1.0425 and its 2033 coupon is a little under $1,700.' },
+          ],
+          solution: `2034 bond: face = 40,000 ÷ 1.0425 = ${usd(H34.units * 100, 2)}, which pays a coupon of 4.25% × ${n(H34.units * 100, 2)} = ${usd(H34.units * 4.25, 2)} in 2033. The 2033 bond must pay the rest, 40,000 − ${n(H34.units * 4.25, 2)} = ${n(40000 - H34.units * 4.25, 2)}, and pays 104.50 per 100 of face: face = ${n(40000 - H34.units * 4.25, 2)} ÷ 1.045 = ${usd(H33.units * 100, 2)}.` },
         { id: 'f09-pj-7', type: 'num', kind: 'numerical',
-          prompt: 'Completing the match with the 2033 and 2032 bonds, how much more does the whole matched portfolio cost than the fees’ present value from stage 1 ($, to the cent)? Use the tool with no interest on cash and no strip.',
-          answer: Math.round(CFM_EXTRA * 100) / 100, check: () => CFM.holdings.reduce((s, h) => s + h.units * h.bond.price, 0) - 40000 * (0.881922 + 0.842 + 0.802443 + 0.763579), unit: '$', places: 2, tol: 1,
-          wrong: [{ value: Math.round((cfmWithStrip.cost - PV) * 100) / 100, say: 'That includes the strip. Set the strip to 0: the question uses the coupon bonds only.' }],
-          solution: `Cost = ${CFM.holdings.map((h) => usd(h.cost, 2)).join(' + ')} = ${usd(CFM_COST, 2)}, which is ${usd(CFM_EXTRA, 2)} more than the fees’ ${usd(PV, 2)}. It leaves ${usd(TRUST.funds - CFM_COST, 2)} of the $150,000 free.` },
+          prompt: 'The 2032 fee is completed with the Government 3.75% 2032, counting every coupon the other bonds pay in 2030, 2031 and 2032. How much more does the whole matched portfolio cost than the fees’ present value from stage 1 ($, to the cent)? The tool, with the strip offered and no interest on cash, shows the holdings.',
+          answer: Math.round(CFM_EXTRA * 100) / 100,
+          check: () => { const u34 = 40000 / 104.25, u33 = (40000 - 4.25 * u34) / 104.5, u32 = (40000 - 3 * (4.25 * u34 + 4.5 * u33)) / (103.75 + 2 * 3.75); return 400 * 76.36 + u34 * 98.99 + u33 * 100.43 + u32 * 98.56 - 40000 * (0.881922 + 0.842 + 0.802443 + 0.763579); },
+          unit: '$', places: 2, tol: 1,
+          wrong: [
+            { value: Math.round((CFM_C.cost - PV) * 100) / 100, say: 'That uses the 5.00% 2035 for the last fee. The strip is offered and yields more, so the match uses it.' },
+            { value: Math.round(CFM_COST * 100) / 100, say: 'That is the cost itself. Subtract the fees’ present value from stage 1.' },
+          ],
+          solution: `Cost = ${CFM.holdings.map((h) => `${usd(h.cost, 2)} (${h.bond.name.replace('Government ', '')})`).join(' + ')} = ${usd(CFM_COST, 2)}, which is ${usd(CFM_EXTRA, 2)} more than the fees’ ${usd(PV, 2)}. It leaves ${usd(TRUST.funds - CFM_COST, 2)} of the $150,000 free.` },
         { id: 'f09-pj-8', type: 'mc', kind: 'conceptual',
           prompt: 'Every bond is priced on the same curve as the fees. Why does the matched portfolio still cost more than the fees are worth?',
           options: ['Early coupons sit idle as cash until the first fee', 'The government bonds are quoted above the values the spot curve gives them', 'Matching must buy whole bonds, so it rounds up every holding', 'Coupon bonds always cost more than zero-coupon bonds with the same yield'],
           answer: 0,
-          feedback: { 1: 'Each bond’s quote is its spot-curve value rounded to the cent; rounding moves the total by a few cents at most.', 2: 'The tool buys fractions of 100 face, so nothing is rounded up.', 3: 'Prices depend on discounting each payment at its spot rate, not on whether the bond pays coupons.' },
-          solution: `The bonds pay ${usd(idle, 2)} of coupons in each of 2030 and 2031, when no fee is due. Held as cash at 0% until 2032 they are worth less than the curve assumes; the forward rates say they could earn about 4.3–4.5% a year. Set the tool’s interest on cash to 4% and the extra cost almost disappears. A strip maturing in 2035 avoids the problem for the last fee: with it, the match costs ${usd(cfmWithStrip.cost, 2)}.` },
+          feedback: { 1: 'Each bond’s quote is its spot-curve value rounded to the cent; here rounding moves the total by less than a dollar.', 2: 'The tool buys fractions of 100 face, so nothing is rounded up.', 3: 'Prices depend on discounting each payment at its spot rate, not on whether the bond pays coupons.' },
+          solution: `The 2032, 2033 and 2034 bonds pay ${usd(idle, 2)} of coupons in each of 2030 and 2031, when no fee is due. Kept as cash at 0% until 2032, that money is worth less than the curve assumes: the forward rates say it could earn about ${(FWD[1] * 100).toFixed(1)}–${(FWD[2] * 100).toFixed(1)}% a year. Set the tool’s interest on cash to 4% and the extra cost falls to about ${usd(extraAt4)}; but the trust cannot be sure today of earning it, so it pays the extra for certainty.` },
       ],
     },
     {
       id: 'immunise', title: 'Immunise, then test both portfolios',
-      html: 'An immunised portfolio matches the fees’ present value and duration with just two bonds, the 4.00% 2031 and the 4.75% 2039, and needs convexity at least as high as theirs. It is not tied to the fees’ dates, so it can be built from the most liquid bonds, but it must be sold down to pay each fee and rebalanced as time passes.',
+      html: 'An immunised portfolio matches the fees’ present value and duration with just two bonds, the 4.00% 2031 and the 4.75% 2039, and needs convexity at least as high as theirs. It is not tied to the fees’ dates, so it can be built from the most liquid bonds, but it must be rebalanced as time passes: the 2031 bond repays a year before the first fee, so its proceeds must be reinvested at whatever rates then hold, and 2039 bonds must be sold to pay the fees.',
       tool: { kind: 'widget', widget: TOOLS.shifts },
       items: [
         { id: 'f09-pj-9', type: 'num', kind: 'numerical',
@@ -237,19 +257,19 @@ export default {
           prompt: 'Set the tool to the case’s steepener: the 1-year spot rate falls 25 basis points and the 10-year rises 50, in a straight line between. What is the immunised portfolio’s surplus ($, to the nearest dollar; negative for a shortfall)?',
           answer: Math.round(SC.steepener.imm), check: () => I31.units * FI.priceFromSpots(B.t31.flows, FI.shiftCurve(SPOTS, (t) => -0.0025 + 0.0075 * (t - 1) / 9)) + I39.units * FI.priceFromSpots(B.t39.flows, FI.shiftCurve(SPOTS, (t) => -0.0025 + 0.0075 * (t - 1) / 9)) - LF.reduce((s, f) => s + f.cf / (1 + SPOTS[f.t - 1] - 0.0025 + 0.0075 * (f.t - 1) / 9) ** f.t, 0), unit: '$', places: 0, tol: 2,
           wrong: [{ value: Math.round(SC.steepener.cfm), say: 'That is the matched portfolio. Read the immunised portfolio’s surplus, the tool’s headline.' }, { value: Math.round(SC.parallelUp.imm), say: 'That is a parallel rise of one point. Set the 1-year change to −25 and the 10-year to +50.' }],
-          solution: `The 2039 bond’s price falls ${Math.abs(FI.priceFromSpots(B.t39.flows, SCENARIOS.steepener.spots) - B.t39.price).toFixed(2)} per 100 as its rates rise most, while the fees, centred on year 4, rise by less. Surplus: ${sgn(SC.steepener.imm)}. In the flattener the same portfolio gains ${sgn(SC.flattener.imm)}: immunisation protects against parallel shifts, not twists.` },
+          solution: `The 2039 bond’s price falls ${Math.abs(FI.priceFromSpots(B.t39.flows, SCENARIOS.steepener.spots) - B.t39.price).toFixed(2)} per 100 as its rates rise most, while the fees, due in years 3 to 6, sit near the pivot of the twist, where rates barely move: their value changes by only ${sgn(feesSteep)}. Surplus: ${sgn(SC.steepener.imm)}. In the flattener the same portfolio gains ${sgn(SC.flattener.imm)}: immunisation protects against parallel shifts, not twists.` },
         { id: 'f09-pj-12', type: 'classify', kind: 'applied',
           prompt: 'Which portfolio does each statement describe?',
-          items: ['Costs less today at the quoted prices', 'Pays every fee from coupons and redemptions, with no bond sold early', `Ends ${usd(Math.abs(SC.steepener.imm))} short if the curve steepens as in the case’s scenario`, 'Must be rebalanced as the durations drift apart over time', 'Keeps a surplus in all four of the case’s scenarios'],
+          items: ['Costs less today at the quoted prices', 'Pays every fee from coupons and redemptions, with no bond sold early', `Ends ${usd(Math.abs(SC.steepener.imm))} short if the curve steepens as in the case’s scenario`, 'Must be rebalanced as the durations drift apart over time', 'Its surplus barely moves in any of the case’s four scenarios, twists included'],
           categories: ['Cash-flow-matched portfolio', 'Immunised portfolio'],
           answer: [1, 0, 1, 1, 0],
-          feedback: { 0: `At the quotes, immunisation costs ${usd(immCostAtQuotes, 2)} against ${usd(CFM_COST, 2)}.`, 4: `The matched portfolio’s surplus in the four scenarios: ${Object.values(SC).map((s) => sgn(s.cfm)).join(', ')}.` },
-          solution: `The immunised portfolio is ${usd(CFM_COST - immCostAtQuotes, 2)} cheaper but has to sell 2039 bonds to pay fees, and loses when the long end rises relative to the short end. The matched portfolio’s bonds pay the fees whatever happens to prices; its surplus in the scenarios (${Object.values(SC).map((s) => sgn(s.cfm, 0)).join(', ')}) is only a measure of value, not of risk to the fees.` },
+          feedback: { 0: `At the quotes, immunisation costs ${usd(immCostAtQuotes, 2)} against ${usd(CFM_COST, 2)}.`, 4: `On today’s curve the matched portfolio’s bonds are worth ${usd(BASE.cfm)} more than the fees; in the four scenarios the gap is ${Object.values(SC).map((s) => usd(s.cfm)).join(', ')}. The immunised portfolio’s ranges from ${sgn(SC.steepener.imm)} to ${sgn(SC.flattener.imm)}.` },
+          solution: `The immunised portfolio is ${usd(CFM_COST - immCostAtQuotes, 2)} cheaper but has to sell 2039 bonds to pay fees, and loses when the long end rises relative to the short end. The matched portfolio’s bonds pay the fees whatever happens to prices; its surplus is mostly the ${usd(CFM_EXTRA)} extra it cost, and it moves little in the scenarios because its cash flows fall on the fees’ dates. Even if it moved, it would measure value, not risk to the fees.` },
       ],
     },
     {
       id: 'credit', title: 'Consider corporate bonds',
-      html: `Brightcup’s new 6.25% notes (BBB−, senior unsecured, semi-annual coupons, maturing in 2039, callable from 2034) are offered at ${NOTES.issuePrice.toFixed(3)} to yield ${(NOTES.reofferYield * 100).toFixed(2)}%. Kestrel Retail’s 8.5% bonds (B, maturing 2 January 2034, annual coupons) trade at ${KQ.toFixed(2)}. The tool sets expected default loss, from the case’s default table, against spread income.`,
+      html: `Brightcup’s new 6.25% notes (BBB−, senior unsecured, semi-annual coupons, maturing in 2039, callable from 2034) are offered at ${NOTES.issuePrice.toFixed(3)} to yield ${(NOTES.reofferYield * 100).toFixed(2)}%. Kestrel Retail’s 8.5% bonds (B, maturing 2 January 2034, annual coupons) trade at ${KQ.toFixed(2)}. The tool sets expected default loss, from the case’s default table, against spread income. The table gives whole letter grades only, so a BBB− issuer is read from the BBB column: it sits at the bottom of that grade, so the column’s figures probably understate its risk.`,
       tool: { kind: 'widget', widget: TOOLS.credit },
       items: [
         { id: 'f09-pj-13', type: 'num', kind: 'numerical',
@@ -261,29 +281,29 @@ export default {
           prompt: `Suppose the trust bought $${n(NOTES_FACE)} face of the notes and held them six years, to the last fee. Using the case’s BBB column (cumulative default probability ${(DEFAULT_TABLE.BBB[5] * 100).toFixed(2)}% at six years) and the case’s 40% recovery on senior unsecured bonds, what is the expected default loss ($)?`,
           answer: Math.round(notesEL), check: () => 50000 * 0.0226 * 0.6, unit: '$', places: 0, tol: 1,
           wrong: [{ value: Math.round(NOTES_FACE * DEFAULT_TABLE.BBB[9] * LGD_UNSEC), say: 'That uses the ten-year probability. The trust holds the notes for six years.' }, { value: Math.round(NOTES_FACE * DEFAULT_TABLE.BBB[5] * RECOVERY.seniorUnsecured.rate), say: 'That multiplies by the recovery rate. The loss is the part not recovered: 60%.' }],
-          solution: `EL = 50,000 × ${DEFAULT_TABLE.BBB[5]} × (1 − 0.40) = ${usd(notesEL)} over six years, about ${usd(notesEL / 6)} a year, against about ${usd(NOTES_FACE * pickup)} a year of extra yield. The tool shows the same comparison at any rating.` },
+          solution: `EL = 50,000 × ${DEFAULT_TABLE.BBB[5]} × (1 − 0.40) = ${usd(notesEL)} over six years, about ${usd(notesEL / 6)} a year, against about ${usd(NOTES_FACE * pickup)} a year of extra yield. Brightcup is BBB−, the bottom of the grade, so its true expected loss is likely higher than the BBB average; set the tool to BB (${usd(NOTES_FACE * DEFAULT_TABLE.BB[5] * LGD_UNSEC)}) for a sense of the range.` },
         { id: 'f09-pj-15', type: 'num', kind: 'numerical',
-          prompt: `Priced to the worst of maturity and each call date, the notes are worth ${P0.toFixed(3)} at a ${(NOTES.reofferYield * 100).toFixed(2)}% yield, ${Pdn.toFixed(3)} at ${((NOTES.reofferYield - 0.005) * 100).toFixed(2)}% and ${Pup.toFixed(3)} at ${((NOTES.reofferYield + 0.005) * 100).toFixed(2)}%. What is their effective duration (2 decimals)?`,
+          prompt: `Priced to the worst of maturity and each call date, the notes are worth ${P0.toFixed(3)} at a ${(NOTES.reofferYield * 100).toFixed(2)}% yield, ${Pdn.toFixed(3)} at ${((NOTES.reofferYield - 0.005) * 100).toFixed(2)}% and ${Pup.toFixed(3)} at ${((NOTES.reofferYield + 0.005) * 100).toFixed(2)}%. What effective duration do these three prices give (2 decimals)?`,
           answer: Math.round(effDur * 100) / 100, check: () => (Pdn - Pup) / (2 * P0 * 0.005), unit: '', places: 2, tol: 0.01,
           wrong: [{ value: Math.round((Pdn - Pup) / (P0 * 0.005) * 100) / 100, say: 'The two prices are 1 point of yield apart: divide by 2 × Δy.' }],
-          solution: `(${Pdn.toFixed(3)} − ${Pup.toFixed(3)}) ÷ (2 × ${P0.toFixed(3)} × 0.005) = ${effDur.toFixed(2)}, against ${D.notes.straight.modified.toFixed(2)} for the same notes without the call. If the trust swapped its 2039 government bonds for the same value of notes, the portfolio’s duration would fall from ${DUR.toFixed(2)} to about ${((I31.value * I31.duration + I39.value * effDur) / PV).toFixed(2)} (mixing a yield-based and a curve-based duration, so only roughly), and immunisation would be lost; the call would cap the gain if rates fell.` },
+          solution: `(${Pdn.toFixed(3)} − ${Pup.toFixed(3)}) ÷ (2 × ${P0.toFixed(3)} × 0.005) = ${effDur.toFixed(2)}, against ${D.notes.straight.modified.toFixed(2)} for the same notes without the call. This is a price-to-worst approximation, not an option-adjusted figure, and it depends on the step: the ±25 basis-point prices give ${effDurAt(0.0025).toFixed(2)}, and at ±10 the call is never worth exercising, so the figure is the straight ${effDurAt(0.001).toFixed(2)}. An option-pricing model would give a somewhat shorter duration. On this approximation, if the trust swapped its 2039 government bonds for the same value of notes, the portfolio’s duration would fall from ${DUR.toFixed(2)} to about ${swapDur.toFixed(1)} (mixing a yield-based and a curve-based duration, so only roughly), and immunisation would be lost; the call would also cap the gain if rates fell.` },
         { id: 'f09-pj-16', type: 'multi', kind: 'conceptual',
           prompt: 'The notes’ extra yield is far more than their expected default loss. Why is the difference not free money for the trust? Select all that apply.',
           options: ['Defaults cluster in recessions, when losses are hardest to bear', 'The notes mature in 2039, so the trust must sell them in 2032–35 at whatever price the market sets', 'A downgrade would widen their spread and cut their price even without a default', 'Brightcup can call the notes from 2034, when that suits Brightcup', 'The expected loss figure already allows for every risk the spread pays for', 'A BBB− issuer cannot default within six years'],
           answer: [0, 1, 2, 3],
-          feedback: { 4: 'Expected loss is only the average default loss. The rest of the spread pays for bearing the risk: losses in bad times, downgrades, illiquidity and the call.', 5: `The case’s table gives BBB issuers a ${(DEFAULT_TABLE.BBB[5] * 100).toFixed(2)}% chance of default within six years.` },
+          feedback: { 4: 'Expected loss is only the average default loss, and here it comes from the BBB average for a BBB− issuer. The rest of the spread pays for bearing the risk: losses in bad times, downgrades, illiquidity and the call.', 5: `The case’s table gives even the average BBB issuer a ${(DEFAULT_TABLE.BBB[5] * 100).toFixed(2)}% chance of default within six years, and a BBB− issuer is riskier than the average.` },
           solution: 'Most of a corporate spread is not expected loss, the credit-spread puzzle the module described. The rest pays for losses that arrive in bad times, for downgrade and liquidity risk and, here, for the call and the mismatch between a 2039 maturity and 2032–35 fees. The trust exists to pay four known fees, so these are risks it is poorly placed to take.' },
         { id: 'f09-pj-17', type: 'steps', kind: 'applied',
-          prompt: `Kestrel’s 8.5% bonds mature in 2034, so they could replace the Government 4.25% 2034 in the matched portfolio. With them, the engine’s match costs ${usd(CFM_K.cost, 2)} instead of ${usd(CFM_COST, 2)}. The 2035 government bond still pays ${n(H35.units * 5, 2)} in 2034.`,
+          prompt: `Kestrel’s 8.5% bonds mature in 2034 and yield more than the Government 4.25% 2034, so the engine’s rule picks them for the 2034 fee if they are offered. The strip still pays the 2035 fee, so nothing else pays in 2034, and Kestrel’s coupons also pay part of the 2032 and 2033 fees. With them the match costs ${usd(CFM_K.cost, 2)} instead of ${usd(CFM_COST, 2)}.`,
           steps: [
-            { id: 'f09-pj-17a', type: 'num', kind: 'numerical', prompt: 'How much face value of Kestrel’s bonds is needed to complete the 2034 fee ($, to the cent)?',
-              answer: Math.round(kFace * 100) / 100, check: () => (40000 - 40000 / 105 * 5) / 1.085, unit: '$', places: 2, tol: 0.5,
-              wrong: [{ value: Math.round(40000 / 1.085 * 100) / 100, say: 'The 2035 bond’s coupon already pays part of the 2034 fee.' }] },
+            { id: 'f09-pj-17a', type: 'num', kind: 'numerical', prompt: 'How much face value of Kestrel’s bonds is needed to pay the 2034 fee ($, to the cent)?',
+              answer: Math.round(kFace * 100) / 100, check: () => 40000 / 1.085, unit: '$', places: 2, tol: 0.5,
+              wrong: [{ value: 40000, say: 'In 2034 each 100 of face pays its redemption and a last coupon of 8.50: divide the fee by 1.085.' }, { value: Math.round(40000 / 1.0425 * 100) / 100, say: 'That is the face of the 4.25% government bond. Kestrel’s final payment is 108.50 per 100 of face.' }] },
             { id: 'f09-pj-17b', type: 'num', kind: 'numerical', prompt: `Kestrel is rated B. The case’s table gives a B issuer a ${(DEFAULT_TABLE.B[4] * 100).toFixed(2)}% chance of default within five years; use 40% recovery. What is the expected default loss on that holding ($)?`,
-              answer: Math.round(kEL), check: () => (40000 - 40000 / 105 * 5) / 1.085 * 0.1964 * 0.6, unit: '$', places: 0, tol: 2,
+              answer: Math.round(kEL), check: () => 40000 / 1.085 * 0.1964 * 0.6, unit: '$', places: 0, tol: 2,
               wrong: [{ value: Math.round(kFace * DEFAULT_TABLE.B[4]), say: 'That assumes nothing is recovered. Multiply by the loss given default, 60%.' }] },
           ],
-          solution: `Face = (40,000 − ${n(H35.units * 5, 2)}) ÷ 1.085 = ${usd(kFace, 2)}. EL = ${usd(kFace, 2)} × ${DEFAULT_TABLE.B[4]} × 0.60 = ${usd(kEL, 2)}. The match is ${usd(kSaving, 2)} cheaper, so on average Kestrel pays. But about one time in five Kestrel defaults first, and even after a 40% recovery the 2034 fee would be about ${usd(Math.round((kFace * 1.085 - RECOVERY.seniorUnsecured.rate * kFace) / 100) * 100)} short; Kestrel’s bonds would also fall in price long before any default. A trust built to pay known fees should not take that bet with the money for the fees; if Hollis wants more yield, it belongs with the surplus.` },
+          solution: `Face = 40,000 ÷ 1.085 = ${usd(kFace, 2)}. EL = ${usd(kFace, 2)} × ${DEFAULT_TABLE.B[4]} × 0.60 = ${usd(kEL, 2)}. The match is ${usd(kSaving, 2)} cheaper, so on average Kestrel pays. But about one time in five Kestrel defaults within the five years; a default just before 2034, even with a 40% recovery, would leave that fee about ${usd(kShort)} short, and an earlier one would also cut off the coupons meant for 2032 and 2033. Kestrel’s bonds would fall in price long before any default. A trust built to pay known fees should not take that bet with the money for the fees; if Hollis wants more yield, it belongs with the surplus.` },
       ],
     },
     {
@@ -296,10 +316,10 @@ export default {
             'Leads with a clear recommendation: which bonds, how much, and what is left over.',
             'Values the fees on the spot curve and states the surplus.',
             'Compares cash-flow matching and immunisation on cost and on risk, using the steepener as evidence.',
-            'Explains why the corporate bonds’ extra yield is not free: expected loss is small, but defaults, downgrades, the call and the 2039 maturity are risks the fees cannot bear.',
+            'Explains why the corporate bonds’ extra yield is not free: expected loss is small (and, read from the BBB column, understated for a BBB− issuer), but defaults, downgrades, the call and the 2039 maturity are risks the fees cannot bear.',
             'Says what risk remains (none on the fees if matched with government bonds; reinvestment or market risk on any surplus) and how the trust will be reviewed.',
           ],
-          model: `<b>Recommendation.</b> Buy a cash-flow-matched portfolio of government bonds for ${usd(CFM_COST, 2)}: ${CFM.holdings.map((h) => `${usd(h.units * 100)} face of the ${h.bond.name.replace('Government ', '')}`).join(', ')}. Their coupons and redemptions pay each $40,000 fee on its date, with no bond sold early and no forecast of rates needed. <b>The numbers.</b> On the 2 January 2029 curve the fees are worth ${usd(PV, 2)}, leaving ${usd(SURPLUS, 2)} of the $150,000 to spare. Matching costs ${usd(CFM_EXTRA, 2)} more than that, because the 2030 and 2031 coupons sit as cash until the first fee. A two-bond immunised portfolio (2031 and 2039 bonds) would cost ${usd(immCostAtQuotes, 2)}, but it must sell bonds to pay the fees and be rebalanced, and in the case’s steepener it ends ${usd(Math.abs(SC.steepener.imm))} short. Saving $700 is not worth that. <b>Corporate bonds.</b> Brightcup’s notes yield about ${(pickup * 100).toFixed(2)} points more than the 2039 government bond, and their expected default loss on $${n(NOTES_FACE)} over six years is only ${usd(notesEL)}. But defaults come in recessions, a downgrade or a call would cut their value, and they mature in 2039, so the trust would have to sell them to pay fees. Kestrel’s bonds would cut the cost of the match by ${usd(kSaving)}, with an expected loss of ${usd(kEL)} and a one-in-five chance of default. Neither belongs in the money for the fees. <b>The surplus.</b> The ${usd(TRUST.funds - CFM_COST, 2)} left can be invested for growth, including some corporate bonds if you wish, without putting a fee at risk. <b>Review.</b> The matched bonds are held to maturity; we will report each year on the payments made and on the surplus.` },
+          model: `<b>Recommendation.</b> Buy a cash-flow-matched portfolio of government bonds for ${usd(CFM_COST, 2)}: ${CFM.holdings.map((h) => `${usd(h.units * 100)} face of the ${h.bond.name.replace('Government ', '')}`).join(', ')}. Their coupons and redemptions pay each $40,000 fee on its date, with no bond sold early and no forecast of rates needed; the strip pays the last fee, so fewer coupons wait idle. <b>The numbers.</b> On the 2 January 2029 curve the fees are worth ${usd(PV, 2)}, leaving ${usd(SURPLUS, 2)} of the $150,000 to spare. Matching costs ${usd(CFM_EXTRA, 2)} more than that, because the 2030 and 2031 coupons sit as cash until the first fee. A two-bond immunised portfolio (2031 and 2039 bonds) would cost ${usd(immCostAtQuotes, 2)}, but it must sell bonds to pay the fees and be rebalanced, and in the case’s steepener it ends ${usd(Math.abs(SC.steepener.imm))} short. Saving about ${usd(Math.round((CFM_COST - immCostAtQuotes) / 100) * 100)} is not worth that. <b>Corporate bonds.</b> Brightcup’s notes yield about ${(pickup * 100).toFixed(2)} points more than the 2039 government bond, and their expected default loss on $${n(NOTES_FACE)} over six years is only ${usd(notesEL)} on the BBB average, more for a BBB− issuer. But defaults come in recessions, a downgrade would cut their price, the call caps any gain, and they mature in 2039, so the trust would have to sell them to pay fees. Kestrel’s bonds would cut the cost of the match by ${usd(kSaving)}, with an expected loss of ${usd(kEL)} and a one-in-five chance of default. Neither belongs in the money for the fees. <b>The surplus.</b> The ${usd(TRUST.funds - CFM_COST, 2)} left can be invested for growth, including some corporate bonds if you wish, without putting a fee at risk. <b>Review.</b> The matched bonds are held to maturity; we will report each year on the payments made and on the surplus.` },
       ],
     },
   ],
@@ -318,13 +338,16 @@ export default {
       ['fees: curve duration', DUR, 4.2502, 0.00005],
       ['fees: convexity', CONV, 23.2655, 0.00005],
       ['fees: single yield', liabYield, 0.044661, 5e-7],
-      ['fees: PV after a one-point rise', pvUp, 126154.35, 0.005],
-      ['match: cost', CFM_COST, 132297.92, 0.005],
-      ['match: cost less PV', CFM_EXTRA, 700.14, 0.005],
-      ['match: 2035 bond cost', H35.cost, 38940.95, 0.005],
-      ['match: 2034 bond face', H34.units * 100, 36542.19, 0.005],
-      ['match: idle coupons a year', idle, 5870.91, 0.005],
-      ['match with the strip: cost', cfmWithStrip.cost, 132112.55, 0.005],
+      ['fees: PV after a one-point fall', pvDown, 137347.52, 0.005],
+      ['fees: change in the steepener', feesSteep, -333.35, 0.005],
+      ['match: cost', CFM_COST, 132112.55, 0.005],
+      ['match: cost less PV', CFM_EXTRA, 514.77, 0.005],
+      ['match: strip cost', HS.cost, 30544.00, 0.005],
+      ['match: 2034 bond face', H34.units * 100, 38369.30, 0.005],
+      ['match: 2033 bond face', H33.units * 100, 36717.04, 0.005],
+      ['match: idle coupons a year', idle, 4299.29, 0.005],
+      ['match: extra cost with 4% on cash', extraAt4, 53.50, 0.005],
+      ['match without the strip: cost', CFM_C.cost, 132297.92, 0.005],
       ['immunise: 2031 bond value', I31.value, 78795.38, 0.005],
       ['immunise: 2039 bond value', I39.value, 52802.40, 0.005],
       ['immunise: 2031 bond weight', I31.weight, 0.59876, 5e-6],
@@ -334,19 +357,21 @@ export default {
       ['immunised surplus: parallel −1', SC.parallelDown.imm, 72.81, 0.005],
       ['immunised surplus: steepener', SC.steepener.imm, -1159.21, 0.005],
       ['immunised surplus: flattener', SC.flattener.imm, 1211.95, 0.005],
-      ['matched surplus: parallel +1', SC.parallelUp.cfm, 837.86, 0.005],
-      ['matched surplus: parallel −1', SC.parallelDown.cfm, 558.30, 0.005],
-      ['matched surplus: steepener', SC.steepener.cfm, 707.88, 0.005],
-      ['matched surplus: flattener', SC.flattener.cfm, 730.40, 0.005],
+      ['matched surplus: today', BASE.cfm, 513.92, 0.005],
+      ['matched surplus: parallel +1', SC.parallelUp.cfm, 613.57, 0.005],
+      ['matched surplus: parallel −1', SC.parallelDown.cfm, 408.85, 0.005],
+      ['matched surplus: steepener', SC.steepener.cfm, 518.38, 0.005],
+      ['matched surplus: flattener', SC.flattener.cfm, 534.87, 0.005],
       ['notes: effective annual yield', notesEAY, 0.0645081, 5e-7],
       ['2039 government bond: yield at 99.37', t39Yield, 0.0483091, 5e-7],
       ['notes: pickup over the 2039 bond', pickup, 0.0161990, 5e-7],
       ['notes: effective duration from three prices', effDur, 6.87, 0.005],
       ['notes: expected loss on $50,000 over six years', notesEL, 678, 1e-6],
-      ['notes: price with four years left at 6.35%', notesLater, 99.65, 0.005],
-      ['Kestrel: face in the match', kFace, 35110.82, 0.005],
-      ['Kestrel: expected loss', kEL, 4137.46, 0.005],
-      ['Kestrel: saving on the match', kSaving, 6734.99, 0.005],
+      ['notes: effective duration from ±25bp', effDurAt(0.0025), 6.99, 0.005],
+      ['notes: effective duration from ±10bp', effDurAt(0.001), 7.34, 0.005],
+      ['Kestrel: face in the match', kFace, 36866.36, 0.005],
+      ['Kestrel: expected loss', kEL, 4344.33, 0.005],
+      ['Kestrel: saving on the match', kSaving, 7071.74, 0.005],
     ];
   },
 };

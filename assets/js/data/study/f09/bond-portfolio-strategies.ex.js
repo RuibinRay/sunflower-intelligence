@@ -1,7 +1,7 @@
 // bond-portfolio-strategies.ex.js — F09 · Bond portfolio strategies: widgets, practice and the knowledge check (answer keys
 // here). Figures from case.js (CURVE, SPOTS, LATER, BOND); every num item's `check` recomputes its answer.
-import { CURVE, SPOTS, LATER, BOND } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { CURVE, SPOTS, LATER, BOND } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const f = (x, d = 2) => x.toFixed(d).replace('-', '−');
 const sgn = (x) => `${x >= 0 ? '+' : '−'}$${Math.abs(Math.round(x)).toLocaleString('en-US')}`;

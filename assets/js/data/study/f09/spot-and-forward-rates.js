@@ -3,8 +3,8 @@
 // BOND (the government bonds priced on the spot curve), MISPRICED and DERIVED.mispriced (the 6% 2032 quoted below its
 // value), DERIVED.forward. Harlow College, the gift and the 4.00% 2034 government bond price check are defined here
 // (fictional). Real-world statements are from TreasuryDirect and the US Treasury, opened 18 December 2026.
-import { CURVE, SPOTS, DF, FORWARDS, BOND, MISPRICED as M, DERIVED as D } from './case.js?v=46';
-import { priceAtYield, forwardRate } from '../../../core/fixedincome.js?v=46';
+import { CURVE, SPOTS, DF, FORWARDS, BOND, MISPRICED as M, DERIVED as D } from './case.js?v=47';
+import { priceAtYield, forwardRate } from '../../../core/fixedincome.js?v=47';
 
 const pc = (x, d = 2) => (x * 100).toFixed(d);
 const f2 = (x) => x.toFixed(2), f3 = (x) => x.toFixed(3), f4 = (x) => x.toFixed(4), f6 = (x) => x.toFixed(6);
@@ -23,7 +23,7 @@ export default {
   slug: 'spot-and-forward-rates',
   title: 'Spot and forward rates',
   blurb: 'A coupon bond is a bundle of zero-coupon payments, and each should be discounted at its own rate. Bootstrap those spot rates from the government’s par yields, price bonds off them, catch a bond quoted below its value, and find the forward rates the curve lets you lock in today.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate spot rates and discount factors by bootstrapping from par yields.',
     'Price a coupon bond by discounting each payment at its own spot rate.',

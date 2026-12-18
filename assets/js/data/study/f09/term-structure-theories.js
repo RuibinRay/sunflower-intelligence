@@ -4,9 +4,9 @@
 // 18 December 2026: FRED series T10Y3M (daily, from 1982) and USREC (NBER-based recession months), the New York Fed's
 // recession-probability page, Estrella and Mishkin (1996), Engstrom and Sharpe (2018) and Bauer and Mertens (2022).
 // The FRED episode table and the model value for May 2023 are this lesson's own calculations from those series.
-import { CURVE, SPOTS, DF, FORWARDS, LATER, SCENARIOS, DERIVED as D } from './case.js?v=46';
-import { forwardRate } from '../../../core/fixedincome.js?v=46';
-import { normCdf } from '../../../core/stats.js?v=46';
+import { CURVE, SPOTS, DF, FORWARDS, LATER, SCENARIOS, DERIVED as D } from './case.js?v=47';
+import { forwardRate } from '../../../core/fixedincome.js?v=47';
+import { normCdf } from '../../../core/stats.js?v=47';
 
 const pc = (x, d = 2) => (x * 100).toFixed(d);
 const f2 = (x) => x.toFixed(2), f3 = (x) => x.toFixed(3), f4 = (x) => x.toFixed(4);
@@ -39,7 +39,7 @@ export default {
   slug: 'term-structure-theories',
   title: 'Term-structure theories',
   blurb: 'Why does the yield curve slope the way it does, and what is it telling us? Test the expectations, liquidity-preference and market-segmentation theories against the case’s curve a year later, then look at what an inverted curve has, and has not, signalled in real data.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Describe the usual shapes of the yield curve and the moves known as steepeners and flatteners.',
     'Explain the pure expectations theory and calculate the future spot rates it implies from today’s curve.',
@@ -197,7 +197,6 @@ export default {
     { term: 'Term premium', def: 'The extra expected return that investors demand for holding a long-term bond rather than rolling over short-term bonds for the same period.' },
     { term: 'Segmented markets theory', def: 'The theory that borrowers and lenders keep to their own maturities, so each maturity’s yield is set by supply and demand in its own segment.' },
     { term: 'Preferred habitat theory', def: 'The theory that investors have preferred maturities but will move to others for a high enough premium, so both expectations and supply and demand shape the yield curve.' },
-    { term: 'Holding-period return', def: 'The return on an investment over the time it is held, from its price changes and income, whatever its maturity.' },
   ],
   references: [
     { text: 'Federal Reserve Bank of St. Louis. “10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity (T10Y3M)”. FRED.', url: 'https://fred.stlouisfed.org/series/T10Y3M', checked: '2026-12-18' },

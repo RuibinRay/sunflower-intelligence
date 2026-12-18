@@ -225,7 +225,7 @@ const ALL = [
     related: [{ plate: 'options' }, { plate: 'mrisk' }, { tool: 'finance/risk/', label: 'Risk management' }, { tool: 'finance/markets/', label: 'Bonds and options' }],
   }),
   C({
-    id: 'f09', school: 'finance', code: 'F09', level: 'advanced', status: 'in-progress', requires: ['f04', 'f06'], recommends: ['f05', 'f08'],
+    id: 'f09', school: 'finance', code: 'F09', level: 'advanced', status: 'reviewed', requires: ['f04', 'f06'], recommends: ['f05', 'f08'],
     title: 'Fixed Income and Credit',
     blurb: 'Price and analyse bonds beyond the basics: the yield curve, duration and convexity, credit risk and spreads, and the securitised products built from loans.',
     topics: ['Bond features, indentures and covenants', 'Yield measures: yield to maturity, current yield, yield to call', 'Spot rates, forward rates and the yield curve', 'Theories of the term structure', 'Duration and convexity', 'Immunisation and liability matching', 'Credit risk: default probability, loss given default, expected loss', 'Credit ratings and credit spreads', 'Floating-rate notes and inflation-linked bonds', 'Mortgage-backed and asset-backed securities', 'Bond portfolio strategies'],

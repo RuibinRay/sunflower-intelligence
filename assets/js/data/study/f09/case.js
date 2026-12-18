@@ -19,12 +19,12 @@
 // Lesson data and project data are kept apart: everything above the PROJECT ONLY line is for lessons, exercises and
 // assessments; TRUST, TRUST_BONDS and TRUST_DERIVED are the project's, and lessons must not use them or solve the
 // trust's problem (a single-liability example, as in DERIVED.immunise, is fine).
-import { DEBT as F05_DEBT, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=46';
-import { COMPANIES, ANA as F06_ANA, BRIGHTCUP_BOND as F06_BRIGHTCUP_BOND } from '../f06/case.js?v=46';
-import { ANA_PLAN } from '../f04/case.js?v=46';
-import { termLoan } from '../f07/case.js?v=46';
-import { BOOK, FINANCING, SWAP as F08_SWAP } from '../f08/case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { DEBT as F05_DEBT, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=47';
+import { COMPANIES, ANA as F06_ANA, BRIGHTCUP_BOND as F06_BRIGHTCUP_BOND } from '../f06/case.js?v=47';
+import { ANA_PLAN } from '../f04/case.js?v=47';
+import { termLoan } from '../f07/case.js?v=47';
+import { BOOK, FINANCING, SWAP as F08_SWAP } from '../f08/case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 export const TODAY = 'January 2029';
 export const SETTLE = '2029-01-02';                  // the valuation (settlement) date for every price
@@ -332,6 +332,8 @@ export const TRUST_BONDS = [
 const TL_FLOWS = TRUST.liabilities.map((l) => ({ t: l.t, cf: l.amount }));
 export const TRUST_DERIVED = {
   pv: FI.priceFromSpots(TL_FLOWS, SPOTS), ...(({ macaulay, duration, convexity }) => ({ macaulay, duration, convexity }))(FI.curveMeasures(TL_FLOWS, SPOTS)),
+  // Coupon bonds only: the project's comparison case. project.js builds its keyed match from all of TRUST_BONDS (the
+  // strip included), which is cheaper.
   cashFlowMatch: FI.cashFlowMatch({ liabilities: TRUST.liabilities, bonds: TRUST_BONDS.filter((b) => b.couponRate > 0) }),
   immunise: FI.immunise({ liabilities: TRUST.liabilities, bonds: [TRUST_BONDS.find((b) => b.id === 't31'), TRUST_BONDS.find((b) => b.id === 't39')], curve: SPOTS }),
 };

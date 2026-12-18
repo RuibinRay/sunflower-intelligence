@@ -4,8 +4,8 @@
 // flows at 50, 100 and 300 PSA, WALs, sequential tranche windows, the loss waterfall). The PSA definition comes from SIFMA's
 // Uniform Practices; the 2007–09 facts from the Federal Reserve History essay and the New York Fed staff report in the
 // references. Every number is computed here and restated in `checks`.
-import { POOL, SEQUENTIAL, CREDIT_TRANCHES as CT, LOSS_SCENARIOS as LS, DERIVED as D } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { POOL, SEQUENTIAL, CREDIT_TRANCHES as CT, LOSS_SCENARIOS as LS, DERIVED as D } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const usd = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 2) => (x * 100).toFixed(d);
@@ -28,7 +28,7 @@ export default {
   slug: 'securitisation',
   title: 'Securitisation',
   blurb: 'Coastline Bank turns 400 home loans into bonds. Follow the cash from borrowers to investors, measure prepayments with CPR, SMM and the PSA benchmark, see why mortgage securities have negative convexity, and split one pool into tranches that share out prepayment risk and credit losses, with the lessons of 2007–09 for the senior ones.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain how a securitisation moves loans from a lender to investors through a special purpose vehicle, and why lenders and investors use it.',
     'Calculate a mortgage pool’s monthly cash flows to investors, using CPR, SMM and the PSA prepayment benchmark.',

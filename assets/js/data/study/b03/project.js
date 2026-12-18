@@ -6,10 +6,10 @@
 import {
   ORDERS, ORDER_COLUMNS, PRODUCTS, PRODUCT_COLUMNS, DELIVERY_BANDS, EVENTS, EVENT_COLUMNS, SHOP_MODEL, SHOP_SHEET, STOCK_PLAN,
   DERIVED as D, tableCells, orderRecords,
-} from './case.js?v=46';
-import { Sheet, solveSheet, goalSeek, dataTable, shiftFormula } from '../../../core/sheet.js?v=46';
-import { ols } from '../../../core/stats.js?v=46';
-import { TARGETS } from '../b01/case.js?v=46';
+} from './case.js?v=47';
+import { Sheet, solveSheet, goalSeek, dataTable, shiftFormula } from '../../../core/sheet.js?v=47';
+import { ols } from '../../../core/stats.js?v=47';
+import { TARGETS } from '../b01/case.js?v=47';
 
 const WORKBOOK = '../../../../assets/data/study/lantern-shop-workbook.xlsx';
 const num = (id, prompt, answer, check, solution, wrong, { unit = '$', places = 2, tol = 0.005, kind = 'numerical' } = {}) =>

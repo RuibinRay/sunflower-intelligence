@@ -4,8 +4,8 @@
 // Skyharbor Airlines and Kestrel Retail: nominal and z-spreads), NOTES and DERIVED.notes (Brightcup's new notes: z-spread
 // against the BBB expected-loss model). Real-world statements about NRSROs come from the SEC pages in the references; the
 // rating counts are the SEC's figures for 31 December 2025. Every number is computed here and restated in `checks`.
-import { RATINGS, MIGRATION as M, DEFAULT_TABLE as DT, SPREADS, RECOVERY as RC, BOND, CURVE, SPOTS, NOTES, BRIGHTCUP, DERIVED as D } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { RATINGS, MIGRATION as M, DEFAULT_TABLE as DT, SPREADS, RECOVERY as RC, BOND, CURVE, SPOTS, NOTES, BRIGHTCUP, DERIVED as D } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const pc = (x, d = 2) => (x * 100).toFixed(d);
 const bp = (x, d = 1) => (x * 1e4).toFixed(d);
@@ -45,7 +45,7 @@ export default {
   slug: 'ratings-and-spreads',
   title: 'Ratings and spreads',
   blurb: 'Rating agencies grade borrowers; markets price them. Learn what agencies do and how ratings migrate, measure a bond’s spread properly with the z-spread and its price risk with spread duration, and find out why corporate bonds pay far more than their expected default losses: the credit-spread puzzle, applied to Brightcup’s new notes.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Describe what credit rating agencies do, how US regulation recognises them, and what separates investment grade from high yield.',
     'Use a rating migration matrix to calculate the probability of an upgrade, a downgrade or default over one and two years.',
@@ -157,7 +157,7 @@ export default {
         `Downgrade: at a yield of ${pc(NOTES.reofferYield)}% + ${pc(gap)}% = ${pc(yDown)}%, the notes are worth $${pDown.toFixed(2)}, a fall of ${pc(1 - pDown / NOTES.issuePrice, 1)}%. Duration and convexity estimate it: −${st.modified.toFixed(2)} × ${pc(gap)}% + ½ × ${st.convexity.toFixed(1)} × (${pc(gap)}%)² = ${pc(approxPct, 2)}%, or $${pApprox.toFixed(2)}.`,
       ],
       answer: `Expected loss explains ${elBp.toFixed(1)} basis points of the ${zBp.toFixed(1)}-basis-point z-spread; the other ${premBp.toFixed(1)} pay for systematic default risk, downgrade risk, liquidity, taxes and the call. A downgrade to BB would cost about ${pc(1 - pDown / NOTES.issuePrice, 0)}% of the price.`,
-      interpretation: 'The analyst cannot judge the notes by comparing the spread with expected loss alone: every corporate bond would look cheap. The useful comparisons are the premium with other BBB bonds of similar maturity and liquidity, and the downgrade risk the insurer can bear. Brightcup’s leverage (2.9 times EBITDA once the proceeds are spent) and its one notch of room above high yield are what the analyst watches.' },
+      interpretation: 'The analyst cannot judge the notes by comparing the spread with expected loss alone: every corporate bond would look cheap. The useful comparisons are the premium with other BBB bonds of similar maturity and liquidity, and the downgrade risk the insurer can bear. Brightcup’s leverage (2.9 times EBITDA once the proceeds are spent) and its one notch of room above high yield are what the analyst watches. One more caution: the default table has whole grades only, so the expected loss here uses the BBB row for a BBB− issuer. The lowest notch of a grade usually defaults more often than the grade’s average, so the true expected loss is probably somewhat higher and the premium somewhat smaller.' },
   ],
   demo: [
     { widget: 'rs-spread', intro: 'Pick a bond and move its z-spread. Compare the exact price change with the spread-duration estimate: they agree for small moves and part for large ones.' },

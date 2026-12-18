@@ -3,8 +3,8 @@
 // each government bond if the curve is unchanged or moves to LATER). The ladder, barbell and bullet are lesson-only
 // portfolios of the government's par bonds (fictional): $1 million each, the barbell and bullet matched to the ladder's
 // duration.
-import { CURVE, SPOTS, SCENARIOS, LATER, FORWARDS, BOND, DERIVED as D } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { CURVE, SPOTS, SCENARIOS, LATER, FORWARDS, BOND, DERIVED as D } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const f = (x, d = 2) => x.toFixed(d).replace('-', '−');
 const pc = (x, d = 2) => (x * 100).toFixed(d).replace('-', '−');
@@ -44,7 +44,7 @@ export default {
   slug: 'bond-portfolio-strategies',
   title: 'Bond portfolio strategies',
   blurb: 'How bond portfolios are run: track an index, or build a ladder, a barbell or a bullet and see how each fares when the curve moves in parallel or twists; ride a sloping curve for extra return and measure the risk; break a year’s return into income, roll-down and rate change; and the active bets managers make on duration, curve and credit.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Compare passive (index-tracking) and active bond management, and explain where an index fund’s tracking error comes from.',
     'Build a ladder, a barbell and a bullet with the same duration, and calculate how each responds to parallel and non-parallel moves in the curve.',

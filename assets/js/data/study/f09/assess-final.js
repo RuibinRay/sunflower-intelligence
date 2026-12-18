@@ -1,8 +1,8 @@
 // assess-final.js — F09 final test: 24 items across the three modules. No hints; full solutions shown on review.
 // Saltmarsh Utilities, Tovey Brothers, Quillon Power, Harrowgate Rail, the Fernhill auto-loan trust and every figure
 // about them are fictional and introduced here; the curve, spreads and recovery table are the F09 case's (fictional).
-import { SPOTS, DF, SPREADS, RECOVERY } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { SPOTS, DF, SPREADS, RECOVERY } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const pct = (x, d = 2) => (x * 100).toFixed(d);
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
@@ -17,12 +17,15 @@ const hzRet = ((hzCoupons + hzSale) / 100) ** (1 / 3) - 1;
 const p3 = FI.priceFromSpots(FI.flowsTo({ couponRate: 0.04, freq: 1, years: 3 }), SPOTS);
 // Macaulay duration of a 3-year 6% bond at 5%
 const m3 = FI.flowMeasures(FI.flowsTo({ couponRate: 0.06, freq: 1, years: 3 }), 0.05, 1);
-// key-rate exposure
-const KR = { k2: 0.5, k5: 1.0, k10: 3.5, d2: -0.002, d5: 0.001, d10: 0.004 };
-const krChange = -(KR.k2 * KR.d2 + KR.k5 * KR.d5 + KR.k10 * KR.d10);
-// Saltmarsh Utilities' pension: two-bond immunisation
-const SU = { pv: 2_400_000, dL: 7.4, dA: 3.2, dB: 11.5 };
-const suLong = SU.pv * (SU.dL - SU.dA) / (SU.dB - SU.dA);
+// cutting a position's DV01 by selling part of it
+const DV = { face: 20e6, price: 0.98, dur: 4.5, target: 5000 };
+const dvNow = DV.face * DV.price * DV.dur * 1e-4, dvSell = (dvNow - DV.target) / (DV.price * DV.dur * 1e-4);
+// hedging only the 10-year key-rate exposure
+const KR = { value: 50e6, k2: 0.5, k5: 1.0, k10: 3.5, hedge10: 8.0 };
+const krHedge = KR.value * KR.k10 / KR.hedge10;
+// Saltmarsh Utilities' pension: rebalancing a two-bond immunised portfolio
+const SU = { pv: 2_400_000, dL: 7.4, dA: 3.2, dB: 11.5, heldA: 1_500_000, heldB: 900_000 };
+const suLong = SU.pv * (SU.dL - SU.dA) / (SU.dB - SU.dA), suMove = suLong - SU.heldB;
 // a linker coupon
 const lkCoupon = 100_000 * 0.015 / 2 * 1.0834;
 // riding the curve with a 3-year strip
@@ -50,7 +53,7 @@ export const items = [
   },
   {
     id: 'f09-fn-2', lesson: 'bond-features-and-covenants', type: 'num', kind: 'numerical',
-    prompt: `Tovey Brothers’ convertible bond can be exchanged for ${CV.ratio} shares per $1,000 of face value. The shares trade at $${CV.share} and the bond at $${CV.price.toLocaleString('en-US')} per $1,000. What is the conversion premium (%, 2 decimals)?`,
+    prompt: `Tovey Brothers’ convertible bond can be exchanged for ${CV.ratio} shares per $1,000 of face value. The shares trade at $${CV.share} and the bond at $${CV.price.toLocaleString('en-US')} per $1,000. The conversion premium is how much more the bond costs than its conversion value, the market value of the shares it can be exchanged for, as a percentage of that value. What is it (%, 2 decimals)?`,
     answer: Math.round(cvPremium * 1e4) / 100, check: () => (1120 / (40 * 27) - 1) * 100, unit: '%', places: 2, tol: 0.01,
     wrong: [{ value: 12, say: 'That compares the price with the face value. The premium is measured against the conversion value, 40 × $27 = $1,080.' }, { value: Math.round((1 - cvValue / CV.price) * 1e4) / 100, say: 'Divide by the conversion value, not the bond price.' }],
     solution: `Conversion value = 40 × $27 = $${cvValue.toLocaleString('en-US')}. Premium = 1,120 ÷ 1,080 − 1 = ${pct(cvPremium)}%: what a buyer pays for the bond’s floor and coupons over the value of converting now.`,
@@ -87,15 +90,15 @@ export const items = [
   {
     id: 'f09-fn-7', lesson: 'term-structure-theories', type: 'classify', kind: 'conceptual',
     prompt: 'Which theory of the term structure does each statement belong to?',
-    items: ['A forward rate is the market’s unbiased forecast of the future short rate', 'Long yields include a premium for tying money up longer', 'Insurers buying long bonds for their liabilities can push long yields down', 'Investors will leave their favourite maturity only for enough extra yield'],
+    items: ['A forward rate is the market’s unbiased forecast of the future short rate', 'Long yields include a premium for tying money up longer', 'Each maturity’s yield is set by its own buyers and sellers, who never switch to another maturity', 'Investors will leave their favourite maturity only for enough extra yield'],
     categories: ['Pure expectations', 'Liquidity preference', 'Segmented markets', 'Preferred habitat'],
     answer: [0, 1, 2, 3],
-    feedback: { 2: 'In segmented markets each maturity has its own buyers, so demand at one end moves that end alone.', 3: 'Preferred habitat lets investors move maturity, but only when paid to.' },
+    feedback: { 2: 'Investors who never leave their maturity, whatever the yields elsewhere, are the segmented-markets view; preferred habitat lets them move for enough extra yield.', 3: 'Preferred habitat lets investors move maturity, but only when paid to.' },
     solution: 'Pure expectations: forwards forecast rates. Liquidity preference: forwards = expected rates + a term premium. Segmented markets: separate supply and demand by maturity. Preferred habitat: separate habitats, but investors cross for a premium.',
   },
   {
     id: 'f09-fn-8', lesson: 'term-structure-theories', type: 'mc', kind: 'applied',
-    prompt: 'The US 10-year less 3-month Treasury spread was negative for most of 2022–24. A colleague says a recession is now certain because inversions have preceded past US recessions. What is the best reply?',
+    prompt: 'The US 10-year less 3-month Treasury spread was negative from late 2022 to late 2024. A colleague says a recession is now certain because inversions have preceded past US recessions. What is the best reply?',
     options: ['Inversion raises the odds of a recession, but has not always been followed by one', 'Inversions have nothing to say about recessions', 'Inversion means long rates must rise, so bond prices will fall', 'The term premium is always zero, so inversion only forecasts rate cuts'],
     answer: 0,
     feedback: { 1: 'The curve’s slope has had a good record as a signal; models such as the New York Fed’s turn it into a probability.', 2: 'Inversion says nothing certain about long rates.', 3: 'Term premia vary and can be negative, which is one reason the signal is noisy.' },
@@ -111,17 +114,17 @@ export const items = [
   },
   {
     id: 'f09-fn-10', lesson: 'duration-and-convexity', type: 'num', kind: 'applied',
-    prompt: 'A fund holds $20 million face of a bond priced at 98.00 with a modified duration of 4.5. What is the position’s DV01, the dollar change for a one-basis-point move in yield ($)?',
-    answer: 8820, check: () => 20e6 * 0.98 * 4.5 * 0.0001, unit: '$', places: 0, tol: 1,
-    wrong: [{ value: 9000, say: 'That uses face value. Duration applies to the market value: $20 million × 0.98.' }, { value: 882000, say: 'One basis point is 0.0001, not 0.01.' }],
-    solution: 'Market value = $19.6 million. DV01 = 19,600,000 × 4.5 × 0.0001 = $8,820.',
+    prompt: 'A fund holds $20 million face of a bond priced at 98.00 with a modified duration of 4.5. Its risk limit allows a DV01, the dollar change for a one-basis-point move in yield, of at most $5,000 on this position. How much face value must it sell to bring the DV01 down to exactly $5,000 ($)?',
+    answer: Math.round(dvSell), check: () => (20e6 * 0.98 * 4.5e-4 - 5000) / (0.98 * 4.5e-4), unit: '$', places: 0, tol: 50,
+    wrong: [{ value: Math.round((DV.face * DV.dur * 1e-4 - DV.target) / (DV.dur * 1e-4)), say: 'That works with face value throughout. DV01 depends on market value: each $1 of face is worth $0.98.' }, { value: Math.round(DV.target / (DV.price * DV.dur * 1e-4)), say: 'That is the face value the fund keeps. It sells the rest.' }],
+    solution: `DV01 now = 20,000,000 × 0.98 × 4.5 × 0.0001 = ${usd(dvNow)}. Each $1 of face carries 0.98 × 4.5 × 0.0001 = $0.000441 of DV01, so cutting ${usd(dvNow - DV.target)} of DV01 means selling ${usd(dvNow - DV.target)} ÷ 0.000441 = ${usd(dvSell)} of face.`,
   },
   {
     id: 'f09-fn-11', lesson: 'duration-and-convexity', type: 'num', kind: 'applied',
-    prompt: 'A portfolio’s key-rate durations are 0.5 at 2 years, 1.0 at 5 years and 3.5 at 10 years. The 2-year yield falls 0.20 points, the 5-year rises 0.10 and the 10-year rises 0.40. Estimate the portfolio’s percentage change in value (%, 2 decimals; negative for a fall).',
-    answer: Math.round(krChange * 1e4) / 100, check: () => -(0.5 * -0.2 + 1 * 0.1 + 3.5 * 0.4), unit: '%', places: 2, tol: 0.01,
-    wrong: [{ value: -1.6, say: 'That treats the 2-year fall as a rise. A fall in yield adds value: −0.5 × (−0.20) = +0.10.' }, { value: 1.4, say: 'Rising yields lower prices: each term is −KRD × Δy, and the 10-year rise dominates.' }],
-    solution: `ΔP/P ≈ −Σ KRD × Δy = −(0.5 × −0.20 + 1.0 × 0.10 + 3.5 × 0.40) = ${pct(krChange)}%. Almost all of the loss comes from the 10-year rate, where the duration sits.`,
+    prompt: 'A $50 million portfolio has key-rate durations of 0.5 at 2 years, 1.0 at 5 years and 3.5 at 10 years. Its manager wants to remove only the exposure to the 10-year rate, by selling short a 10-year government bond whose 10-year key-rate duration is 8.0 and whose other key-rate durations are zero. What market value of the bond must be sold ($)?',
+    answer: Math.round(krHedge), check: () => 50e6 * 3.5 / 8, unit: '$', places: 0, tol: 500,
+    wrong: [{ value: Math.round(KR.value * (KR.k2 + KR.k5 + KR.k10) / KR.hedge10), say: 'That hedges the whole duration of 5.0. Only the 10-year exposure, 3.5, is to be removed.' }, { value: Math.round(KR.value * KR.hedge10 / KR.k10), say: 'The ratio is upside down: the hedge’s 8.0 × its value must equal the portfolio’s 3.5 × $50 million.' }],
+    solution: `The hedge must lose what the portfolio gains, and gain what it loses, when the 10-year rate moves: 8.0 × H = 3.5 × 50,000,000, so H = ${usd(krHedge)}. The 2- and 5-year exposures, 0.5 and 1.0, are left in place.`,
   },
   {
     id: 'f09-fn-12', lesson: 'immunisation', type: 'mc', kind: 'conceptual',
@@ -133,10 +136,10 @@ export const items = [
   },
   {
     id: 'f09-fn-13', lesson: 'immunisation', type: 'num', kind: 'applied',
-    prompt: `Saltmarsh Utilities’ pension promises have a present value of $${(SU.pv / 1e6).toFixed(1)} million and a duration of ${SU.dL}. It will hold two government bonds, with durations of ${SU.dA} and ${SU.dB} (measured the same way). How much should it put in the longer bond ($)?`,
-    answer: Math.round(suLong), check: () => 2.4e6 * (7.4 - 3.2) / (11.5 - 3.2), unit: '$', places: 0, tol: 5,
-    wrong: [{ value: Math.round(SU.pv - suLong), say: 'That is the amount for the shorter bond. The longer bond’s share is (7.4 − 3.2) ÷ (11.5 − 3.2).' }, { value: 1200000, say: 'Half each would give a duration of 7.35, not 7.4. Solve for the weight.' }],
-    solution: `Weight in the long bond w: 3.2 (1 − w) + 11.5 w = 7.4, so w = 4.2 ÷ 8.3 = ${(suLong / SU.pv).toFixed(4)} and the amount ${usd(suLong)}. The rest, ${usd(SU.pv - suLong)}, goes in the shorter bond.`,
+    prompt: `Saltmarsh Utilities’ pension promises have a present value of $${(SU.pv / 1e6).toFixed(1)} million and a duration of ${SU.dL}. Its pension fund holds $${(SU.heldA / 1e6).toFixed(1)} million of a government bond with a duration of ${SU.dA} and $${(SU.heldB / 1e6).toFixed(1)} million of one with a duration of ${SU.dB} (measured the same way). How much must it move from the shorter bond into the longer one to match the promises’ duration ($)?`,
+    answer: Math.round(suMove), check: () => 2.4e6 * (7.4 - 3.2) / (11.5 - 3.2) - 900000, unit: '$', places: 0, tol: 5,
+    wrong: [{ value: Math.round(suLong), say: 'That is the whole amount the longer bond should hold. The fund already has $900,000 in it.' }, { value: 300000, say: 'That moves to half in each bond, a duration of 7.35, not 7.4. Solve for the weight.' }],
+    solution: `Today’s duration = (1.5 × 3.2 + 0.9 × 11.5) ÷ 2.4 = ${((SU.heldA * SU.dA + SU.heldB * SU.dB) / SU.pv).toFixed(2)}, too short. Weight in the long bond w: 3.2 (1 − w) + 11.5 w = 7.4, so w = 4.2 ÷ 8.3 = ${(suLong / SU.pv).toFixed(4)}, or ${usd(suLong)}. It holds $900,000, so it moves ${usd(suMove)}.`,
   },
   {
     id: 'f09-fn-14', lesson: 'floating-and-inflation-linked', type: 'num', kind: 'numerical',

@@ -1,7 +1,7 @@
 // duration-and-convexity.ex.js — F09 · Duration and convexity: widgets, practice and the knowledge check (answer keys here).
 // Figures from case.js (BOND, DERIVED.bonds, krd10, krdStrip, NOTES); every num item's `check` recomputes its answer.
-import { BOND, SPOTS, NOTES, DERIVED as D } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { BOND, SPOTS, NOTES, DERIVED as D } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const f = (x, d = 2) => x.toFixed(d).replace('-', '−');
 const sg = (x, d = 2) => `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(d)}`;

@@ -4,7 +4,7 @@
 // DERIVED.notes (issue price, pro forma leverage, the 5.25% scenario), BOND (Westmere Water, Skyharbor Airlines, Kestrel
 // Retail) and RECOVERY. The City of Port Alder bond is defined here (fictional, lesson only). Real-world statements are
 // from the SEC, the Legal Information Institute's copy of 15 U.S.C. § 77jjj, FINRA and the MSRB, opened 18 December 2026.
-import { NOTES as N, BRIGHTCUP as B, BOND, RECOVERY as R, CURVE, DERIVED as D } from './case.js?v=46';
+import { NOTES as N, BRIGHTCUP as B, BOND, RECOVERY as R, CURVE, DERIVED as D } from './case.js?v=47';
 
 const pc = (x, d = 2) => (x * 100).toFixed(d);
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2), f3 = (x) => x.toFixed(3);
@@ -23,7 +23,7 @@ export default {
   slug: 'bond-features-and-covenants',
   title: 'Bond features and covenants',
   blurb: 'A bond is more than a coupon and a maturity: its indenture says where it ranks, what the issuer may and may not do, and when either side can end it early. Read Brightcup Coffee’s new notes line by line, test its covenants, and see how calls, puts, security and tax change the yield investors ask.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Describe the main issuers of bonds, the indenture and the role of the indenture trustee.',
     'Classify a company’s debts by seniority and security, and explain what each rank means for recovery in default.',

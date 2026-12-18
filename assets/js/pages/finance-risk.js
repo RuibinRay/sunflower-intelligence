@@ -1,14 +1,14 @@
 // finance-risk.js — market risk (Value at Risk, Expected Shortfall, backtest, stress) and credit risk (Altman Z).
-import { initSite, syncRanges, fillRange } from '../core/site.js?v=46';
-import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=46';
-import * as F from '../core/format.js?v=46';
-import * as S from '../core/stats.js?v=46';
-import { barChart, tableTwin, lineChart, scatter, histogramChart, lin } from '../core/charts.js?v=46';
-import { verdict, whenNear, afterPaint } from '../core/ui.js?v=46';
-import { parseTable, isNumeric } from '../core/csv.js?v=46';
-import { simulatedMarket } from '../core/finsim.js?v=46';
-import { returns } from '../core/portfolio.js?v=46';
-import * as RK from '../core/risk.js?v=46';
+import { initSite, syncRanges, fillRange } from '../core/site.js?v=47';
+import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=47';
+import * as F from '../core/format.js?v=47';
+import * as S from '../core/stats.js?v=47';
+import { barChart, tableTwin, lineChart, scatter, histogramChart, lin } from '../core/charts.js?v=47';
+import { verdict, whenNear, afterPaint } from '../core/ui.js?v=47';
+import { parseTable, isNumeric } from '../core/csv.js?v=47';
+import { simulatedMarket } from '../core/finsim.js?v=47';
+import { returns } from '../core/portfolio.js?v=47';
+import * as RK from '../core/risk.js?v=47';
 
 initSite();
 

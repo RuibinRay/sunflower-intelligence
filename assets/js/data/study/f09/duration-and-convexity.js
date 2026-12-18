@@ -3,8 +3,8 @@
 // (key-rate durations), SCENARIOS (parallel, steepener, flattener), NOTES and DERIVED.notes (Brightcup’s callable notes,
 // effective duration and convexity by the price-to-worst approximation). The Harrow College endowment in the applied
 // example is fictional and lesson-only: $4 million each in the 2-year and 10-year bonds and $2 million in the strip.
-import { BOND, SPOTS, SCENARIOS, NOTES, DERIVED as D } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { BOND, SPOTS, SCENARIOS, NOTES, DERIVED as D } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const pc = (x, d = 2) => (x * 100).toFixed(d).replace('-', '−');
 const f = (x, d = 2) => x.toFixed(d).replace('-', '−');
@@ -49,7 +49,7 @@ export default {
   slug: 'duration-and-convexity',
   title: 'Duration and convexity',
   blurb: 'Go beyond the yield-based duration of F06: measure risk in dollars with DV01, find the effective duration and convexity of a bond whose cash flows depend on rates (Brightcup’s new callable notes), add durations across a portfolio, and use key-rate durations to see what a twist in the yield curve does.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate a bond’s DV01 and use DV01s to size a hedge with another bond.',
     'Calculate effective duration and effective convexity by repricing a bond after a shift up and down, and explain why they replace modified duration for a callable bond.',

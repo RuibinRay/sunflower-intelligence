@@ -2,8 +2,8 @@
 // Figures from case.js: SPOTS, SCENARIOS, LATER (the curve a year on), BOND (gov2, gov3, gov5, gov10) and
 // DERIVED.immunise (the single $40,000 liability in three years, immunised with the 2- and 5-year bonds). The client,
 // the purpose of the payment and the $36,500 fund in the contingent-immunisation example are fictional and lesson-only.
-import { BOND, SPOTS, SCENARIOS, LATER, DERIVED as D } from './case.js?v=46';
-import * as FI from '../../../core/fixedincome.js?v=46';
+import { BOND, SPOTS, SCENARIOS, LATER, DERIVED as D } from './case.js?v=47';
+import * as FI from '../../../core/fixedincome.js?v=47';
 
 const f = (x, d = 2) => x.toFixed(d).replace('-', '−');
 const pc = (x, d = 2) => (x * 100).toFixed(d).replace('-', '−');
@@ -57,7 +57,7 @@ export default {
   slug: 'immunisation',
   title: 'Immunisation and liability matching',
   blurb: 'A client must pay $40,000 in three years. Match the payment with bonds three ways: buy cash flows that arrive on the day (dedication), hold a portfolio whose value moves with the liability’s (immunisation, with Redington’s three conditions), or manage actively above a safety net (contingent immunisation); then see what each leaves exposed.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate the present value, duration and convexity of a single future liability on a spot curve.',
     'Build a two-bond portfolio that meets Redington’s three conditions for a single liability.',
