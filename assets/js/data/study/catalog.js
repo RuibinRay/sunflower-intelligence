@@ -225,10 +225,25 @@ const ALL = [
     related: [{ plate: 'options' }, { plate: 'mrisk' }, { tool: 'finance/risk/', label: 'Risk management' }, { tool: 'finance/markets/', label: 'Bonds and options' }],
   }),
   C({
-    id: 'f09', school: 'finance', code: 'F09', level: 'advanced', requires: ['f04', 'f06'],
+    id: 'f09', school: 'finance', code: 'F09', level: 'advanced', status: 'in-progress', requires: ['f04', 'f06'], recommends: ['f05', 'f08'],
     title: 'Fixed Income and Credit',
     blurb: 'Price and analyse bonds beyond the basics: the yield curve, duration and convexity, credit risk and spreads, and the securitised products built from loans.',
     topics: ['Bond features, indentures and covenants', 'Yield measures: yield to maturity, current yield, yield to call', 'Spot rates, forward rates and the yield curve', 'Theories of the term structure', 'Duration and convexity', 'Immunisation and liability matching', 'Credit risk: default probability, loss given default, expected loss', 'Credit ratings and credit spreads', 'Floating-rate notes and inflation-linked bonds', 'Mortgage-backed and asset-backed securities', 'Bond portfolio strategies'],
+    case: 'lantern',
+    outcomes: [
+      'Read a bond’s terms and indenture, including its seniority, call schedule and covenants, and explain what each protects.',
+      'Calculate a bond’s yield to maturity, current yield, yield to call and yield to worst, and its clean and dirty prices between coupon dates.',
+      'Build spot and forward curves from bond prices by bootstrapping, price bonds on them, and explain the yield curve’s shape with the theories of the term structure.',
+      'Measure a bond’s or a portfolio’s interest-rate risk with duration, convexity and DV01, and immunise or cash-flow match a set of liabilities.',
+      'Price floating-rate notes and inflation-linked bonds, and read breakeven inflation from the gap between nominal and real yields.',
+      'Measure credit risk with default probabilities, loss given default, expected loss and spreads, and explain how securitised products and their tranches share out prepayments and losses.',
+    ],
+    modules: [
+      { n: 1, title: 'Bonds and the yield curve', lessons: ['bond-features-and-covenants', 'yield-measures', 'spot-and-forward-rates', 'term-structure-theories'] },
+      { n: 2, title: 'Interest-rate risk', lessons: ['duration-and-convexity', 'immunisation', 'floating-and-inflation-linked', 'bond-portfolio-strategies'] },
+      { n: 3, title: 'Credit and securitisation', lessons: ['credit-risk', 'ratings-and-spreads', 'securitisation'] },
+    ],
+    project: { title: 'The Avery Trust’s bond portfolio', blurb: 'Hollis Avery moves his $150,000 of bonds into a trust that must pay $40,000 a year from 2032 to 2035: value the payments on the spot curve, cash-flow match them with government bonds, immunise instead and test the plan against parallel and twisting moves in rates, weigh Brightcup’s new notes for extra yield against their expected loss, and recommend a portfolio in a memo to Hollis.' },
     related: [{ plate: 'bonds' }, { plate: 'credit' }, { tool: 'finance/markets/', label: 'Bonds and options' }],
   }),
   C({
