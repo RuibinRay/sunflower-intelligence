@@ -3,9 +3,9 @@
 // KESTREL_MERTON and DERIVED.kestrel (Altman Z, the absolute-priority waterfall, the debt-for-equity plan, the exchange
 // offer, equity as a call), and F09's case (BOND.kestrel, RECOVERY, DEFAULT_TABLE). Every printed number is restated in
 // `checks`, most of them by an independent re-computation below.
-import { KESTREL, KESTREL_CLAIMS, KESTREL_PLAN, EXCHANGE, DERIVED as D } from './case.js?v=47';
-import { BOND, RECOVERY, DEFAULT_TABLE } from '../f09/case.js?v=47';
-import * as DL from '../../../core/deals.js?v=47';
+import { KESTREL, KESTREL_CLAIMS, KESTREL_PLAN, EXCHANGE, DERIVED as D } from './case.js?v=48';
+import { BOND, RECOVERY, DEFAULT_TABLE } from '../f09/case.js?v=48';
+import * as DL from '../../../core/deals.js?v=48';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -52,7 +52,7 @@ export default {
   slug: 'distress-and-restructuring',
   title: 'Distress and restructuring',
   blurb: 'When a company cannot pay its debts, who gets what? Follow Kestrel Retail, the B-rated issuer of F09’s 8.50% notes, from the first warning signs through a failed exchange offer to Chapter 11: rank its creditors’ claims, share out the reorganised company’s value by absolute priority, turn debt into equity, and work out what F09’s bondholders actually recover.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Identify the warning signs of financial distress, including Altman’s Z-score, covenant breaches and ratings, and interpret them for a real borrower.',
     'Compare an out-of-court restructuring, a Chapter 11 reorganisation and a Chapter 7 liquidation, and explain what each does for the company and its creditors.',
@@ -172,8 +172,8 @@ export default {
       where: [[String.raw`C`, 'Allowed claim: principal plus interest accrued to the filing date', '$'], [String.raw`A`, 'Value of the collateral', '$'], [String.raw`S`, 'Secured part of the claim', '$']],
       assumptions: 'The deficiency is an unsecured claim and ranks with the other general unsecured claims.' },
     { id: 'dr-priority', name: 'Recovery rate in an unsecured class under absolute priority',
-      tex: String.raw`r_k = \min\!\left(1,\ \frac{V - \sum S - \sum_{j<k} P_j}{\sum_{i \in k} C_i}\right)`,
-      where: [[String.raw`r_k`, 'Recovery rate of each claim in unsecured rank k', ''], [String.raw`V`, 'Reorganisation (or liquidation) value to distribute', '$'], [String.raw`\sum S`, 'Secured claims paid out of their collateral', '$'], [String.raw`P_j`, 'Amount paid to each more senior unsecured rank j', '$'], [String.raw`C_i`, 'Unsecured claims in rank k (including deficiency claims)', '$']],
+      tex: String.raw`r_k = \min\!\left(1,\ \frac{V - \sum S - \sum_{j=1}^{k-1} P_j}{\sum_{i \in k} C_i}\right)`,
+      where: [[String.raw`r_k`, 'Recovery rate of each claim in unsecured rank k', ''], [String.raw`V`, 'Reorganisation (or liquidation) value to distribute', '$'], [String.raw`\sum S`, 'Secured claims paid out of their collateral', '$'], [String.raw`P_j`, 'Amount paid to each more senior unsecured rank j (ranks numbered from 1, the most senior)', '$'], [String.raw`C_i`, 'Unsecured claims in rank k (including deficiency claims)', '$']],
       assumptions: 'Claims of equal rank share pro rata; a rank receives nothing until every senior rank is paid in full; equity takes what is left after all claims.' },
     { id: 'dr-exchange', name: 'Value to bondholders of an exchange offer',
       tex: String.raw`\text{Value} = \frac{F}{100}\,\big[\,p\,v_T + (1-p)\,v_H\,\big] \text{ if } p \ge p_{\min}; \quad \frac{F}{100}\,R \text{ otherwise}`,

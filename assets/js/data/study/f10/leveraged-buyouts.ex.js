@@ -1,7 +1,7 @@
 // leveraged-buyouts.ex.js — F10 · Leveraged buyouts: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (LBO, MORROW, DEAL, DERIVED) and core/deals.js; every num item's `check` recomputes its answer.
-import { LBO, MORROW, MORROW_FORECAST, DEAL, TAX, DERIVED as D } from './case.js?v=47';
-import * as DL from '../../../core/deals.js?v=47';
+import { LBO, MORROW, MORROW_FORECAST, DEAL, TAX, DERIVED as D } from './case.js?v=48';
+import * as DL from '../../../core/deals.js?v=48';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

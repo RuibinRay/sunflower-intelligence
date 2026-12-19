@@ -124,7 +124,7 @@ for (const [name, Xm] of [['ma', MAX], ['ad', ADX]])
     ok(!/NaN|undefined|Infinity/.test(out), `${name} widget works at every input’s ${pick}`);
   }
 for (const L of [MA, AD]) {
-  ok(L.status === 'draft' && L.references.every((r) => r.checked === '2026-12-18'), `${L.slug}: draft, every reference opened`);
+  ok(L.status === 'reviewed' && L.references.every((r) => r.checked === '2026-12-18'), `${L.slug}: reviewed, every reference opened`);
   ok(!/Brightcup/.test(text(L)), `${L.slug}: no project data`);
 }
 

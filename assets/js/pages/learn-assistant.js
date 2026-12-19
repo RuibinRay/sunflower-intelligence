@@ -8,16 +8,16 @@
 // files from this browser to Anthropic with the visitor's own API key (core/ai.js).
 // In both, the valuation is still done by the workbook's formulas, the four reconciliation checks below are plain
 // arithmetic in this file, and none of the three produces a rating or a price.
-import { initSite } from '../core/site.js?v=47';
-import { $, $$, h, copyText } from '../core/dom.js?v=47';
-import { ask, key, usesProxy, AiError, MODEL_NAME, estimateTokens, estimateCost, costOf, echoContent } from '../core/ai.js?v=47';
-import { readForModel, loadXLSX } from '../core/ai-files.js?v=47';
-import { patchWorkbook, excelDate } from '../core/xlsx-patch.js?v=47';
-import { INPUT_SHEET, YEAR_COLS, INFO_ROWS, INPUT_LINES } from '../data/valuation-inputs.js?v=47';
-import { factsToInputs } from '../core/facts-inputs.js?v=47';
-import { lookupTicker, factsUrl, fetchFacts, companySearchUrl } from '../core/valuation-edgar.js?v=47';
-import { readModelFigures, checkReport, SECTION_NAMES } from '../core/report-check.js?v=47';
-import { buildQuiz, mark, observations } from '../core/model-quiz.js?v=47';
+import { initSite } from '../core/site.js?v=48';
+import { $, $$, h, copyText } from '../core/dom.js?v=48';
+import { ask, key, usesProxy, AiError, MODEL_NAME, estimateTokens, estimateCost, costOf, echoContent } from '../core/ai.js?v=48';
+import { readForModel, loadXLSX } from '../core/ai-files.js?v=48';
+import { patchWorkbook, excelDate } from '../core/xlsx-patch.js?v=48';
+import { INPUT_SHEET, YEAR_COLS, INFO_ROWS, INPUT_LINES } from '../data/valuation-inputs.js?v=48';
+import { factsToInputs } from '../core/facts-inputs.js?v=48';
+import { lookupTicker, factsUrl, fetchFacts, companySearchUrl } from '../core/valuation-edgar.js?v=48';
+import { readModelFigures, checkReport, SECTION_NAMES } from '../core/report-check.js?v=48';
+import { buildQuiz, mark, observations } from '../core/model-quiz.js?v=48';
 
 initSite();
 const ROOT = document.body.dataset.root || '../../';

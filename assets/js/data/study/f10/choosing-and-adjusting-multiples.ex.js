@@ -1,8 +1,8 @@
 // choosing-and-adjusting-multiples.ex.js — F10 · Choosing and adjusting multiples: widgets, practice and the knowledge
 // check (answer keys live here). Figures from case.js (PEERS, DERIVED.peers, MORROW, DEAL) and core/deals.js; companies
 // named only in an exercise are fictional and defined in it. Every num item's `check` recomputes.
-import { MORROW as M, PEERS, DEAL, DERIVED as D } from './case.js?v=47';
-import * as DL from '../../../core/deals.js?v=47';
+import { MORROW as M, PEERS, DEAL, DERIVED as D } from './case.js?v=48';
+import * as DL from '../../../core/deals.js?v=48';
 
 const R = D.peers.rows, F = D.peers.fit, src = (id) => PEERS.find((p) => p.id === id), row = (id) => R.find((r) => r.id === id);
 const MP = row('morrow'), claims = MP.ev - MP.marketCap;

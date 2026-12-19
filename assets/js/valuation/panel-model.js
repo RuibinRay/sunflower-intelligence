@@ -1,16 +1,16 @@
 // panel-model.js — the central workspace: the model selection guide, the assumptions (sliders and a per-year table),
 // the DCF with its forecast, bridge and sensitivities, the other models, scenarios and Monte Carlo.
-import { h, $, $$, download, onResize } from '../core/dom.js?v=47';
-import * as F from '../core/format.js?v=47';
-import * as V from '../core/valuation.js?v=47';
-import * as IO from '../core/valuation-io.js?v=47';
-import { barChart, lineChart, tableTwin, histogramChart } from '../core/charts.js?v=47';
-import { verdict } from '../core/ui.js?v=47';
-import { formatter } from '../core/valuation-report.js?v=47';
-import { waterfall, heatGrid, historyForecastBars } from './charts.js?v=47';
-import { state, on, recompute, scheduleRecompute, resetAssumptions, toggleModel, openTutorial, emit } from './state.js?v=47';
-import { numInput, selectEl, field, pctSlider, numSlider, segmented, block, btn, stat, dataTable, helpLink, id } from './ui.js?v=47';
-import { renderTutorial } from './tutorial.js?v=47';
+import { h, $, $$, download, onResize } from '../core/dom.js?v=48';
+import * as F from '../core/format.js?v=48';
+import * as V from '../core/valuation.js?v=48';
+import * as IO from '../core/valuation-io.js?v=48';
+import { barChart, lineChart, tableTwin, histogramChart } from '../core/charts.js?v=48';
+import { verdict } from '../core/ui.js?v=48';
+import { formatter } from '../core/valuation-report.js?v=48';
+import { waterfall, heatGrid, historyForecastBars } from './charts.js?v=48';
+import { state, on, recompute, scheduleRecompute, resetAssumptions, toggleModel, openTutorial, emit } from './state.js?v=48';
+import { numInput, selectEl, field, pctSlider, numSlider, segmented, block, btn, stat, dataTable, helpLink, id } from './ui.js?v=48';
+import { renderTutorial } from './tutorial.js?v=48';
 
 const fin = Number.isFinite;
 const series = (arr, n) => Array.from({ length: n }, (_, i) => (fin(arr?.[i]) ? arr[i] : (arr?.length ? arr[arr.length - 1] : 0)));

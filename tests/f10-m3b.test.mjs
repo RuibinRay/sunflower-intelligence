@@ -156,7 +156,7 @@ for (const [name, X] of [['lb', LBX], ['dr', DRX]])
   for (const it of [...X.guided, ...X.independent, ...X.check])
     for (const x of it.type === 'steps' ? it.steps : [it]) if (x.check) ok(Math.abs(x.check() - x.answer) <= (x.tol ?? 0.005), `${name} ${x.id}: answer agrees with check`);
 for (const Ls of [LB, DR]) {
-  ok(Ls.status === 'draft' && Ls.references.every((r) => r.checked === '2026-12-18'), `${Ls.slug}: draft, every reference opened`);
+  ok(Ls.status === 'reviewed' && Ls.references.every((r) => r.checked === '2026-12-18'), `${Ls.slug}: reviewed, every reference opened`);
   for (const c of Ls.checks) ok(Math.abs(c.value - c.shown) <= (c.tol ?? 0.005), `${Ls.slug} check ${c.what}`);
 }
 

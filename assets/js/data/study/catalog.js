@@ -247,7 +247,7 @@ const ALL = [
     related: [{ plate: 'bonds' }, { plate: 'credit' }, { tool: 'finance/markets/', label: 'Bonds and options' }],
   }),
   C({
-    id: 'f10', school: 'finance', code: 'F10', level: 'advanced', status: 'in-progress', requires: ['f05', 'f06'], recommends: ['f03', 'f07', 'f09'],
+    id: 'f10', school: 'finance', code: 'F10', level: 'advanced', status: 'reviewed', requires: ['f05', 'f06'], recommends: ['f03', 'f07', 'f09'],
     title: 'Valuation, Mergers and Restructuring',
     blurb: 'Value a whole business with intrinsic and relative methods, then the deals that change companies: acquisitions, leveraged buyouts, distress and restructuring.',
     topics: ['Intrinsic and relative valuation: when each fits', 'Free cash flow to the firm and to equity', 'Terminal value and its traps', 'Valuing young, cyclical and distressed companies', 'Multiples: choosing, adjusting and reading them', 'Sum of the parts', 'Mergers and acquisitions: synergies, premiums and who gains', 'Deal structure: cash or shares, accretion and dilution', 'Leveraged buyouts', 'Financial distress, bankruptcy and restructuring', 'Corporate governance and control in deals'],

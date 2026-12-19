@@ -2,8 +2,8 @@
 // Figures from case.js: MARKET, MORROW, RECAP, TAX and DERIVED.morrow (cost of capital, forecast, the two routes valued at
 // 1 January 2029 with debt held at the target share of value, the 30 June bridge, the recapitalisation's APV). Every number
 // is computed here and restated in `checks`.
-import { MARKET, MORROW, MORROW_FORECAST, RECAP, TAX, DERIVED as D } from './case.js?v=47';
-import * as DL from '../../../core/deals.js?v=47';
+import { MARKET, MORROW, MORROW_FORECAST, RECAP, TAX, DERIVED as D } from './case.js?v=48';
+import * as DL from '../../../core/deals.js?v=48';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 2) => (x * 100).toFixed(d);
@@ -35,7 +35,7 @@ export default {
   slug: 'fcff-and-fcfe',
   title: 'Free cash flow to the firm and to equity',
   blurb: 'Value the equity directly from the cash left for shareholders, at the cost of equity, and see why it agrees with the enterprise route only when the debt policy is consistent. Then value a recapitalisation with adjusted present value, adding the tax shields to the value of the business without debt.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate free cash flow to equity from free cash flow to the firm, interest and net borrowing.',
     'Calculate equity value by discounting free cash flow to equity at the cost of equity, and show that it equals the enterprise value less debt when leverage is consistent.',

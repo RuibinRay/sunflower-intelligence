@@ -2,8 +2,8 @@
 // Every figure comes from case.js (HARBOUR, SEGMENTS, CORPORATE, ACTIVIST and DERIVED.harbour: the sum of the parts and
 // the break-up, both computed there with core/deals.js) or is computed here from them, and is restated in `checks`.
 // Halden Group (the applied example) and the net-debt split illustration are fictional figures defined in this file.
-import { HARBOUR as H, SEGMENTS, CORPORATE, ACTIVIST as A, DEAL, TAX, DERIVED as D } from './case.js?v=47';
-import * as DL from '../../../core/deals.js?v=47';
+import { HARBOUR as H, SEGMENTS, CORPORATE, ACTIVIST as A, DEAL, TAX, DERIVED as D } from './case.js?v=48';
+import * as DL from '../../../core/deals.js?v=48';
 
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2);
 const pc = (x, d = 1) => (x * 100).toFixed(d);
@@ -42,7 +42,7 @@ export default {
   slug: 'sum-of-the-parts',
   title: 'Sum of the parts',
   blurb: 'A group with unrelated businesses is worth what each would be worth on its own, less the head office, the debt and the cost of taking it apart. Value Harbour Street’s coffee, snacks and frozen-meals businesses separately, measure its conglomerate discount, and test an activist’s case for breaking it up.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate the value of a multi-business company as the sum of its parts, choosing a method for each segment and capitalising unallocated head-office costs.',
     'Convert a sum-of-the-parts enterprise value to equity per share, and explain how splitting the net debt between the parts affects each part but not the total.',

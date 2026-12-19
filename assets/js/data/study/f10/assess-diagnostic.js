@@ -1,5 +1,5 @@
 // assess-diagnostic.js — F10 diagnostic: ten items across the three modules; `route` suggests where to start. Alnwick
-// Bakeries, Galloway Ferries, Rothbury Cafés, Hexham Group, Morland Hotels, Ashwell Paints and every figure about them
+// Bakeries, Galloway Ferries, Rothbury Cafés, Hexham Group, Morland Cinemas, Ashwell Paints and every figure about them
 // are fictional and introduced here.
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f2 = (x) => x.toFixed(2);
@@ -12,8 +12,8 @@ const RC = { price: 20, shares: 50, debt: 300, cash: 50, ebitda: 125 };
 const rcMult = (RC.price * RC.shares + RC.debt - RC.cash) / RC.ebitda;
 const HG = { brewing: { ebitda: 50, mult: 10 }, distribution: { ebitda: 30, mult: 6 }, netDebt: 200, shares: 40 };
 const hgEv = HG.brewing.ebitda * HG.brewing.mult + HG.distribution.ebitda * HG.distribution.mult, hgPer = (hgEv - HG.netDebt) / HG.shares;
-const MH = { undisturbed: 24.00, offer: 30.00, now: 28.50 };
-const mhPremium = MH.offer / MH.undisturbed - 1;
+const MH = { undisturbed: 24.00, ratio: 0.75, bidderPrice: 40.00, now: 28.50 };
+const mhOffer = MH.ratio * MH.bidderPrice, mhPremium = mhOffer / MH.undisturbed - 1;
 const AP = { ni: 100, shares: 50, targetNi: 12, price: 200, rate: 0.05, tax: 0.25 };
 const apChange = (AP.ni + AP.targetNi - AP.price * AP.rate * (1 - AP.tax)) / AP.ni - 1;
 
@@ -78,13 +78,14 @@ export const items = [
   },
   {
     id: 'f10-dg-7', lesson: 'mergers-and-acquisitions', type: 'num', kind: 'applied',
-    prompt: `Morland Hotels’ shares closed at $${f2(MH.undisturbed)} the day before rumours of a bid. A rival now offers $${f2(MH.offer)} a share in cash, and Morland’s shares trade at $${f2(MH.now)}. What premium does the offer pay (%, 1 decimal)?`,
-    answer: Math.round(mhPremium * 1000) / 10, check: () => (30 / 24 - 1) * 100, unit: '%', places: 1, tol: 0.05,
+    prompt: `Morland Cinemas’ shares closed at $${f2(MH.undisturbed)} the day before rumours of a bid. A rival now offers ${f2(MH.ratio)} of its own shares, which trade at $${f2(MH.bidderPrice)}, for each Morland share, and Morland’s shares trade at $${f2(MH.now)}. What premium does the offer pay (%, 1 decimal)?`,
+    answer: Math.round(mhPremium * 1000) / 10, check: () => (0.75 * 40 / 24 - 1) * 100, unit: '%', places: 1, tol: 0.05,
     wrong: [
-      { value: Math.round((MH.offer / MH.now - 1) * 1000) / 10, say: 'That compares the offer with today’s price, which already includes the chance of a deal. The premium is measured from the undisturbed price.' },
-      { value: Math.round((MH.offer - MH.undisturbed) / MH.offer * 1000) / 10, say: 'Divide by the undisturbed price, not the offer.' },
+      { value: Math.round((mhOffer / MH.now - 1) * 1000) / 10, say: 'That compares the offer with today’s price, which already includes the chance of a deal. The premium is measured from the undisturbed price.' },
+      { value: Math.round((mhOffer - MH.undisturbed) / mhOffer * 1000) / 10, say: 'Divide by the undisturbed price, not the offer.' },
+      { value: Math.round((MH.bidderPrice / MH.undisturbed - 1) * 1000) / 10, say: 'Each Morland share gets 0.75 of a bidder share, not a whole one: the offer is worth 0.75 × $40.00.' },
     ],
-    solution: `Premium = 30.00 ÷ 24.00 − 1 = ${pc(mhPremium)}%. The gap between today’s $28.50 and the offer is the market’s doubt that the deal will complete, and the time until it does.`,
+    solution: `The offer is worth ${f2(MH.ratio)} × $${f2(MH.bidderPrice)} = $${f2(mhOffer)} a share. Premium = ${f2(mhOffer)} ÷ ${f2(MH.undisturbed)} − 1 = ${pc(mhPremium)}%. The gap between today’s $${f2(MH.now)} and the offer’s value is the market’s doubt that the deal will complete, and the time until it does; in a share offer the bidder’s own price can move too.`,
   },
   {
     id: 'f10-dg-8', lesson: 'accretion-and-dilution', type: 'num', kind: 'applied',

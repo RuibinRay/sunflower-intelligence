@@ -2,8 +2,8 @@
 // Figures from case.js: MARKET, MORROW, MORROW_FORECAST and DERIVED.morrow (the forecast, the DCF on 30 June 2029, ROIC,
 // the 2033 reinvestment rate and the terminal-value variants: Gordon, exit multiple and value driver). Every number is
 // computed here and restated in `checks`.
-import { MARKET, MORROW, MORROW_FORECAST, DEAL, DERIVED as D } from './case.js?v=47';
-import * as DL from '../../../core/deals.js?v=47';
+import { MARKET, MORROW, MORROW_FORECAST, DEAL, DERIVED as D } from './case.js?v=48';
+import * as DL from '../../../core/deals.js?v=48';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);
@@ -37,7 +37,7 @@ export default {
   slug: 'terminal-value',
   title: 'Terminal value',
   blurb: 'Three-quarters of Morrow & Pike’s value lies beyond its five-year forecast. Compare the Gordon growth, exit-multiple and value-driver terminal values, see why growth adds value only when new investment earns more than the cost of capital, and learn the checks that keep a terminal value honest.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate a terminal value with the Gordon growth model, an exit multiple and the value-driver formula, and the value per share each implies.',
     'Explain why growth adds value only when the return on new invested capital exceeds the WACC, using the value-driver formula.',
@@ -112,7 +112,7 @@ export default {
     { id: 'tv-driver', name: 'Value-driver terminal value',
       tex: String.raw`TV_N = \frac{NOPAT_{N+1}\left(1 - \dfrac{g}{RONIC}\right)}{WACC - g}`,
       where: [[String.raw`NOPAT_{N+1}`, 'Net operating profit after tax in the first year after the forecast', '$'], [String.raw`RONIC`, 'Return on new invested capital', '%'], [String.raw`g/RONIC`, 'Reinvestment rate needed for growth g', '']],
-      assumptions: 'Constant g, RONIC and WACC after year N; WACC > g. With RONIC = WACC, TV = NOPAT_{N+1} ÷ WACC.' },
+      assumptions: 'Constant g, RONIC and WACC after year N; WACC > g. With RONIC = WACC, TV = next year’s NOPAT ÷ WACC.' },
     { id: 'tv-implied', name: 'Growth implied by a terminal value',
       tex: String.raw`g = \frac{TV_N \times WACC - FCFF_N}{TV_N + FCFF_N}`,
       where: [[String.raw`g`, 'Perpetual growth rate the terminal value implies', '%'], [String.raw`TV_N`, 'A terminal value from any method, such as an exit multiple', '$'], [String.raw`WACC`, 'Weighted average cost of capital', '%'], [String.raw`FCFF_N`, 'Final-year free cash flow', '$']],

@@ -4,8 +4,8 @@
 // DERIVED.lbo / DERIVED.deal / DERIVED.morrow. Variants the lesson needs (the all-equity deal, the analysts' plan, other
 // prices and hurdle rates) are run here with core/deals.js on the case's own inputs; none is a new fact. Every printed
 // number is restated in `checks`, most of them by an independent re-computation of the schedule below.
-import { LBO, MORROW, MORROW_FORECAST, DEAL, TAX, DERIVED as D } from './case.js?v=47';
-import * as DL from '../../../core/deals.js?v=47';
+import { LBO, MORROW, MORROW_FORECAST, DEAL, TAX, DERIVED as D } from './case.js?v=48';
+import * as DL from '../../../core/deals.js?v=48';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -72,7 +72,7 @@ export default {
   slug: 'leveraged-buyouts',
   title: 'Leveraged buyouts',
   blurb: 'A private-equity firm buys a company with a little equity and a lot of borrowed money, repays the debt from the company’s cash, and sells it a few years later. Model Ironbridge Capital’s proposed buyout of Morrow & Pike: sources and uses, the debt schedule with a cash sweep, the equity’s IRR and multiple, where the gain comes from, the most Ironbridge can pay, and why Harbour Street could pay more.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain how a leveraged buyout is financed and build its sources and uses of funds.',
     'Build a buyout’s debt schedule with scheduled amortisation and a cash sweep, and calculate leverage and interest cover each year.',

@@ -4,8 +4,8 @@
 // proposal, a forward reference only) and DERIVED.deal / DERIVED.morrow / DERIVED.lbo (the premium, the synergies' NPV, the
 // most Harbour Street can pay, Morrow & Pike's standalone DCF value from module 1). Every number is computed here and
 // restated in `checks` by an independent route.
-import { DEAL, MORROW, HARBOUR, LBO, TAX, DERIVED as D } from './case.js?v=47';
-import * as DL from '../../../core/deals.js?v=47';
+import { DEAL, MORROW, HARBOUR, LBO, TAX, DERIVED as D } from './case.js?v=48';
+import * as DL from '../../../core/deals.js?v=48';
 
 const usd = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const m1 = (x) => usd(x, 1);
@@ -48,7 +48,7 @@ export default {
   slug: 'mergers-and-acquisitions',
   title: 'Mergers and acquisitions',
   blurb: 'Why companies buy other companies, how much a buyer can afford to pay, and who ends up with the value. Value Harbour Street Foods’ synergies from buying Morrow & Pike, set them against the premium it offered, and see how boards, tender-offer rules and competition law shape the deal.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Distinguish motives for a merger that can create value for the buyer’s shareholders from motives that cannot.',
     'Calculate the value of cost and revenue synergies with phase-in, growth, integration costs and a discount rate that fits their risk.',

@@ -3,9 +3,9 @@
 // peers at 14 May 2029, calendarised, adjusted, and the regression of EV/EBITDA on growth; MORROW; DEAL's $38.00 offer and
 // LBO's $32.00 proposal, quoted only as transaction multiples) or is computed here from them, and is restated in `checks`.
 // Brightcup appears only as a row of the peer table (market data); it is not valued or discussed (the project's).
-import { MORROW as M, MORROW_FORECAST as MF, PEERS, DEAL, LBO, TAX, DERIVED as D } from './case.js?v=47';
-import * as DL from '../../../core/deals.js?v=47';
-import { fit } from '../../../core/regression.js?v=47';
+import { MORROW as M, MORROW_FORECAST as MF, PEERS, DEAL, LBO, TAX, DERIVED as D } from './case.js?v=48';
+import * as DL from '../../../core/deals.js?v=48';
+import { fit } from '../../../core/regression.js?v=48';
 
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2), f3 = (x) => x.toFixed(3);
 const pc = (x, d = 1) => (x * 100).toFixed(d);
@@ -74,7 +74,7 @@ export default {
   slug: 'choosing-and-adjusting-multiples',
   title: 'Choosing and adjusting multiples',
   blurb: 'A peer multiple is only as good as the comparison behind it. Put ten coffee and food companies on the same basis (one-offs, leases, stock pay, year ends), control for growth and returns with a regression, tell trading multiples from transaction multiples, and read what Morrow & Pike’s multiple says the market expects.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Adjust peers’ EBITDA and enterprise value for one-off items, lease accounting and stock-based pay so that numerator and denominator match.',
     'Convert figures for non-December financial years to a common calendar year, and calculate last-twelve-months (LTM) figures and multiples.',

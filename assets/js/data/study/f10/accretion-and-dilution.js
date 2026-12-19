@@ -5,7 +5,7 @@
 // and half, with 2030 and run-rate synergies, breakeven synergies, leverage). The engine (core/deals.js
 // accretionDilution) leaves Morrow & Pike's own debt in place and ignores the amortisation of acquired intangibles; the
 // lesson says so. Every number is computed here and restated in `checks` by an independent route.
-import { DEAL, MORROW, HARBOUR, MARKET, TAX, DERIVED as D } from './case.js?v=47';
+import { DEAL, MORROW, HARBOUR, MARKET, TAX, DERIVED as D } from './case.js?v=48';
 
 const usd = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const m1 = (x) => usd(x, 1);
@@ -41,7 +41,7 @@ export default {
   slug: 'accretion-and-dilution',
   title: 'Accretion and dilution',
   blurb: 'Paying for an acquisition in cash, in shares or with a mix changes the buyer’s earnings per share, its ownership and its debt. Work out Harbour Street’s 2030 EPS under each way of paying for Morrow & Pike, see why the answer follows a simple rule about P/E ratios, and why an accretive deal can still destroy value.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate the exchange ratio, the new shares issued, the ownership split and the pro-forma EPS of a deal paid in cash, shares or a mix.',
     'Apply the P/E rule (shares) and the earnings-yield rule (cash) to predict whether a deal is accretive or dilutive.',

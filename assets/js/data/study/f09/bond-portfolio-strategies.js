@@ -3,8 +3,8 @@
 // each government bond if the curve is unchanged or moves to LATER). The ladder, barbell and bullet are lesson-only
 // portfolios of the government's par bonds (fictional): $1 million each, the barbell and bullet matched to the ladder's
 // duration.
-import { CURVE, SPOTS, SCENARIOS, LATER, FORWARDS, BOND, DERIVED as D } from './case.js?v=47';
-import * as FI from '../../../core/fixedincome.js?v=47';
+import { CURVE, SPOTS, SCENARIOS, LATER, FORWARDS, BOND, DERIVED as D } from './case.js?v=48';
+import * as FI from '../../../core/fixedincome.js?v=48';
 
 const f = (x, d = 2) => x.toFixed(d).replace('-', '−');
 const pc = (x, d = 2) => (x * 100).toFixed(d).replace('-', '−');

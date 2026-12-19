@@ -2,8 +2,8 @@
 // leveraged-buyouts, distress-and-restructuring). No hints; full solutions shown on review. Holbeck Foods, Mallard
 // Snacks, Garside Retail, Langdale Dairies, Calver Capital, Redmire Packaging, Hawes Outdoor, Brigham Hotels and every
 // figure about them are fictional and introduced here.
-import { TAX } from './case.js?v=47';
-import * as DL from '../../../core/deals.js?v=47';
+import { TAX } from './case.js?v=48';
+import * as DL from '../../../core/deals.js?v=48';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2);
@@ -96,7 +96,7 @@ export const items = [
     prompt: 'A buyout firm says: “We need a 20% IRR, so 20% is our cost of capital, and any company is worth to us its free cash flows discounted at 20%.” What is wrong with this?',
     options: ['Nothing: a sponsor’s required return is by definition its cost of capital', 'It is a target IRR on levered equity, not a rate for the business', 'The 20% is too low, as buyout equity is riskier than any listed share', 'It should use its cost of debt, because most of the price is borrowed'],
     answer: 1,
-    feedback: { 0: 'A cost of capital is the return investors could earn elsewhere at the same risk. The hurdle sits well above that, to cover fees, illiquidity and an optimistic plan.', 2: 'Even relevered to buyout leverage, a food company’s cost of equity is far below 20%; and the hurdle applies to the equity, not to the whole firm’s cash flows.', 3: 'The debt’s cost is the lenders’ return; the business’s cash flows carry the business’s risk, whoever finances it.' },
+    feedback: { 0: 'A cost of capital is the return investors could earn elsewhere at the same risk. The target sits well above that, to allow for fees, illiquidity and plans that tend to be optimistic.', 2: 'For the steady, mature businesses buyouts favour, the cost of equity even at buyout leverage is usually well below 20%; and the target applies to the equity, not to the whole firm’s cash flows.', 3: 'The debt’s cost is the lenders’ return; the business’s cash flows carry the business’s risk, whoever finances it.' },
     solution: 'The hurdle is a target return on the sponsor’s heavily levered equity. Applied to free cash flows, which belong to lenders and shareholders together, it mixes up the two: the business is worth its cash flows at its WACC whoever owns it. The sponsor’s question is different: given the price and the debt, does its equity earn 20%?',
   },
   {

@@ -1,14 +1,14 @@
 // marketing-map.js — the Market map: a world choropleth of World Bank data, a weighted market-attractiveness score,
 // attractiveness against reach (GE–McKinsey style) and the visitor's own measures by country.
 // The outlines are prebuilt SVG paths (tools/build_map.mjs), so the page needs no map library.
-import { initSite, syncRanges } from '../core/site.js?v=47';
-import { $, $$, h, s, download, toCSV, onResize, debounce, rafThrottle, reducedMotion } from '../core/dom.js?v=47';
-import * as F from '../core/format.js?v=47';
-import * as S from '../core/stats.js?v=47';
-import { parseTable, isNumeric } from '../core/csv.js?v=47';
-import { Tooltip, frame, axisX, axisY, lin, tableTwin, legendEl } from '../core/charts.js?v=47';
-import { verdict } from '../core/ui.js?v=47';
-import { measures, attractiveness, rankDesc, haversine, reachScore } from '../core/market.js?v=47';
+import { initSite, syncRanges } from '../core/site.js?v=48';
+import { $, $$, h, s, download, toCSV, onResize, debounce, rafThrottle, reducedMotion } from '../core/dom.js?v=48';
+import * as F from '../core/format.js?v=48';
+import * as S from '../core/stats.js?v=48';
+import { parseTable, isNumeric } from '../core/csv.js?v=48';
+import { Tooltip, frame, axisX, axisY, lin, tableTwin, legendEl } from '../core/charts.js?v=48';
+import { verdict } from '../core/ui.js?v=48';
+import { measures, attractiveness, rankDesc, haversine, reachScore } from '../core/market.js?v=48';
 initSite();
 
 // ---------------------------------------------------------------- measures and colour

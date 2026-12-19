@@ -217,6 +217,39 @@ ok(Math.abs(IRR_STAND - PJ.verify().find((r) => r[0] === 'Calder: IRR on the sta
 ok(Math.abs(bisect((p) => buyout(evAt(p), undefined, 10.5, 0).irr - 0.2, 40, 50) - PJ.verify().find((r) => r[0] === 'Calder: highest price for 20% without the put')[1]) < 1e-6, 'walk-away price without the put recomputed by hand');
 ok(MAXP < 45.75 && STRAT > 45.75 && PS_VD < 41.2 && PS_G > 41.2, 'the story holds: Calder is past its 20% price, a strategic buyer could pay more, the standalone range straddles $41.20');
 
+// ——— review fixes (December 2026): wording and conventions a student needs, and figures quoted in option text
+const byId = (items, id) => flat(items).find((x) => x.id === id) ?? items.find((x) => x.id === id);
+const pjItem = (id) => byId(PJ.stages.flatMap((s) => s.items), id);
+const strip = (h) => String(h).replace(/<[^>]+>/g, '');
+const fn15 = byId(FN, 'f10-fn-15');
+ok(/Swale’s EPS/.test(fn15.prompt) && !/Tarn/.test(fn15.prompt + fn15.solution), 'fn-15 asks about Swale Brewing, the company it describes');
+const fn19 = byId(FN, 'f10-fn-19'), zOne = 1.2 * 0.05 + 1.4 * 0.10 + 3.3 * 0.02 + 0.6 * 0.30 + 1.0 * 1.20;
+ok(Math.abs(Math.round(zOne * 100) / 100 - fn19.answer) <= fn19.tol && Math.abs(1.67 - fn19.answer) > fn19.tol, 'fn-19 accepts 1.65 (last coefficient rounded to 1.0) and still rejects the unweighted 1.67');
+ok(/1\.6448/.test(fn19.solution), 'fn-19 solution shows Z to four decimals, so its 2-decimal answer is not ambiguous');
+ok(!/food company’s cost of equity/.test(JSON.stringify(byId(M3, 'f10-m3-7').feedback)), 'm3-7 feedback does not bring in a food company the prompt never mentions');
+const m24 = byId(M2, 'f10-m2-4');
+ok(!/Saltmarsh|Fernhill|Graniteview/.test(m24.prompt), 'm2-4 is a new scenario, not the lesson’s own residual example');
+ok(/listed food company/.test(byId(FN, 'f10-fn-10').prompt) && /check the shares’ price/.test(byId(FN, 'f10-fn-10').prompt), 'fn-10 gives the trust a reason to use multiples rather than the share price itself');
+const f2t = (x) => x.toFixed(2);
+const pj10 = pjItem('f10-pj-10');
+ok(pj10.options[0].includes(`${f2t(DERIVED.deal.evEbitdaAtOffer)}×`) && pj10.options[2].includes(`${f2t(MED9)}×`) && /offered/.test(pj10.options[0]), 'pj-10 options quote Harbour Street’s FY2028 multiple and the nine-peer median as computed');
+ok(Math.abs(DERIVED.lbo.entryMultipleFy2028 - 11.25) < 0.005 && Math.abs(DERIVED.lbo.entryMultiple - 10.84) < 0.005 && /11\.25× FY2028 \(10\.84× LTM\)/.test(pj10.prompt), 'pj-10 quotes Ironbridge at 11.25× FY2028 and 10.84× LTM');
+const pj18 = pjItem('f10-pj-18');
+ok(pj18.options[pj18.answer].includes(d2(MAXP)) && /capital spending 5% of revenue rather than 4\.8%/.test(pj18.prompt), 'pj-18 key names the walk-away price and the prompt says the capital spending changes too');
+ok(/original term loan/.test(pjItem('f10-pj-15').prompt) && /original amount/.test(toolOf('calder').intro), 'the buyout’s amortisation is 1% of the original term loan, as the engine and the hand run apply it');
+const calderHtml = PJ.stages.find((s) => s.id === 'calder').html;
+ok(/LTM revenue \$1,673 million/.test(calderHtml) && /can’t be called before 2034/.test(calderHtml), 'the buyout stage gives the LTM revenue the plan grows from and why the notes are put');
+ok(/in the money at the value per share you find/.test(pjItem('f10-pj-3').prompt), 'pj-3 says how to count the options');
+ok(!/\d+\.\d\d cents/.test(strip(pjItem('f10-pj-16').solution + pjItem('f10-pj-17').solution)), 'no cents quoted to hundredths');
+ok(/fiduciary out/.test(PJ.stages.find((s) => s.id === 'memo').html), 'memo stage: the no-shop is described with its usual fiduciary out');
+ok(/48,200/.test(memo.model) && !/48,224/.test(memo.model), 'memo model: Hollis’s figure at the strategic ceiling is rounded and named as the ceiling');
+const dg7 = byId(DG, 'f10-dg-7');
+ok(/0\.75 of its own shares/.test(dg7.prompt) && dg7.wrong.some((w) => Math.abs(w.value - (40 / 24 - 1) * 100) < 0.05), 'dg-7 is a share offer (a new angle on the lesson’s cash-premium exercise), with feedback for using a whole bidder share');
+ok(!/hurdle/i.test(JSON.stringify(PJ.stages.map((s) => [s.html, s.items.map((x) => [x.prompt, x.solution, x.options, x.feedback])])) + toolOf('calder').compute({ price: 45.75, exit: 10.5, plan: 0, put: 1 }).note), 'the project calls Calder Ridge’s 20% a target IRR, not a hurdle or cost of capital');
+// the two points the writer flagged: the case's ten-company median includes Brightcup, and BID_DERIVED.evEbitdaAtOffer is on LTM
+ok(Math.abs(MED9 - PJ.verify().find((r) => r[0] === 'multiples: nine peers’ median')[1]) < 1e-12 && pjItem('f10-pj-8').wrong.some((w) => /includes Brightcup/.test(w.say)), 'the project leaves Brightcup out of its own peer median and explains the ten-company slip');
+ok(pjItem('f10-pj-7').wrong.some((w) => /LTM/.test(w.say) && Math.abs(w.value - EV_OFFER / 268) < 0.01), 'the project’s FY2028 offer multiple is kept apart from the LTM figure');
+
 console.log(`f10 assessments: ${pass} passed, ${fail} failed`);
 const n = (items) => flat(items).reduce((m, x) => ((m[x.type] = (m[x.type] ?? 0) + 1), m), {});
 for (const [file, items] of Object.entries(FILES)) console.log(`  ${file}: ${items.length} items`, JSON.stringify(n(items)));

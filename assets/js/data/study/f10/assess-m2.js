@@ -1,8 +1,8 @@
 // assess-m2.js — F10 module 2 test: Relative and sum-of-the-parts (choosing-and-adjusting-multiples, sum-of-the-parts).
-// No hints; full solutions shown on review. Northmere Foods, Bransdale Roasters, Kirkby Brewing, Amberley Holdings,
-// Ludlow Brands and every figure about them are fictional and introduced here; the peer table and its regression line
+// No hints; full solutions shown on review. Northmere Foods, Bransdale Roasters, Corran Packaging, Kirkby Brewing,
+// Amberley Holdings, Ludlow Brands and every figure about them are fictional and introduced here; the peer table and its regression line
 // are the case's (fictional).
-import { PEERS, TAX, DERIVED as D } from './case.js?v=47';
+import { TAX, DERIVED as D } from './case.js?v=48';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2);
@@ -16,9 +16,6 @@ const LINE = { a: Math.round(D.peers.fit.intercept * 100) / 100, b: Math.round(D
 const BR = { g: 0.08, ebitda: 40, netDebt: 90 };
 const brMult = LINE.a + LINE.b * BR.g, brEquity = brMult * BR.ebitda - BR.netDebt;
 const MED = Math.round(D.peers.medianEvEbitda * 100) / 100;
-// residuals of the case's line for three peers
-const R = D.peers.rows, idx = (id) => R.findIndex((r) => r.id === id), name = (id) => PEERS.find((p) => p.id === id).name;
-const res = (id) => D.peers.fit.residuals[idx(id)];
 // Kirkby Brewing: a forward multiple applied to forward EBITDA
 const KB = { mult: 9.0, ltm: 100, ntm: 112, netDebt: 300, shares: 50 };
 const kbPer = (KB.mult * KB.ntm - KB.netDebt) / KB.shares;
@@ -50,7 +47,7 @@ export const items = [
   },
   {
     id: 'f10-m2-3', lesson: 'choosing-and-adjusting-multiples', type: 'num', kind: 'applied',
-    prompt: `Bransdale Roasters is private. Its owners expect revenue growth of ${pc(BR.g, 0)}% a year, close to the peers’ range; its EBITDA is $${BR.ebitda} million and its net debt $${BR.netDebt} million. The case’s peers give the line EV/EBITDA = ${f2(LINE.a)} + ${f2(LINE.b)} × growth (growth as a decimal). What equity value does the line give Bransdale before any adjustment for its being private ($ million)?`,
+    prompt: `Bransdale Roasters is private. Its owners expect revenue growth of ${pc(BR.g, 0)}% a year, within the peers’ range; its EBITDA is $${BR.ebitda} million and its net debt $${BR.netDebt} million. The case’s peers give the line EV/EBITDA = ${f2(LINE.a)} + ${f2(LINE.b)} × growth (growth as a decimal). What equity value does the line give Bransdale before any adjustment for its being private ($ million)?`,
     answer: Math.round(brEquity * 10) / 10, check: () => (7.00 + 38.86 * 0.08) * 40 - 90, unit: '$ million', places: 1, tol: 0.5,
     wrong: [
       { value: Math.round((MED * BR.ebitda - BR.netDebt) * 10) / 10, say: `That uses the peers’ median of ${f2(MED)}×. The line adjusts for Bransdale’s faster growth.` },
@@ -61,11 +58,11 @@ export const items = [
   },
   {
     id: 'f10-m2-4', lesson: 'choosing-and-adjusting-multiples', type: 'mc', kind: 'applied',
-    prompt: `On the case’s line of EV/EBITDA against growth, ${name('saltmarsh')} (ROIC ${pc(src('saltmarsh').roic, 0)}%) sits ${f2(res('saltmarsh'))} turns above the line and ${name('fernhill')} (ROIC ${pc(src('fernhill').roic, 0)}%) ${f2(res('fernhill'))} turns above it, while ${name('graniteview')} (ROIC ${pc(src('graniteview').roic, 0)}%) is ${f2(-res('graniteview'))} below. What should an analyst conclude?`,
-    options: ['The line leaves out returns on capital, which explain what growth can’t', 'Saltmarsh and Fernhill are overpriced and Graniteview is a bargain to buy', 'The line has failed, so the peers’ median is the better yardstick', 'Graniteview’s low multiple is the one to apply to the target'],
+    prompt: 'An analyst fits EV/EBITDA on expected growth across eight listed packaging companies (R² 0.45) to price Corran Packaging, which earns 18% on its invested capital. The peers furthest above the line earn 16–19% on their capital and those furthest below 6–8%; all have costs of capital near 8%. What should the analyst do before pricing Corran on the line?',
+    options: ['Add return on capital to the regression, as it explains what growth leaves out', 'Sell the peers above the line and buy those below it, as the line shows they are mispriced', 'Use the eight peers’ median instead, since a line with an R² of 0.45 has failed', 'Apply the line as it is, since Corran’s growth is close to the peers’ average'],
     answer: 0,
-    feedback: { 1: 'Residuals that line up with ROIC are a sign of a missing variable, not of mispricing: high-return firms are worth more per dollar of EBITDA at any growth rate.', 2: 'The median ignores growth as well as ROIC; a better line, with ROIC added, is the cure.', 3: 'A single peer’s multiple carries its own quirks; the point is to explain why the multiples differ.' },
-    solution: 'Value per dollar of earnings depends on growth and on the return earned on the capital that growth needs. If the residuals from a growth-only line rise with ROIC, add ROIC to the regression (the lesson’s two-variable fit explains much more of the spread) before calling any peer cheap or dear.',
+    feedback: { 1: 'Residuals that line up with returns on capital point to a missing variable, not to mispricing: a firm that earns more on its capital is worth more per dollar of EBITDA at any growth rate.', 2: 'The median ignores growth as well as returns; growth still explains a good part of the spread. A better line, with return on capital added, is the cure.', 3: 'Corran earns 18%, like the peers that sit above the line, so a line on growth alone would probably undervalue it.' },
+    solution: 'Value per dollar of EBITDA depends on growth and on the return earned on the capital that growth needs. When the residuals from a growth-only line rise with return on capital, add it as a second variable (and compare the two fits on adjusted R², since an extra variable never lowers R²) before pricing a high-return company like Corran or calling any peer cheap or dear.',
   },
   {
     id: 'f10-m2-5', lesson: 'choosing-and-adjusting-multiples', type: 'mc', kind: 'conceptual',
@@ -114,4 +111,3 @@ export const items = [
   },
 ];
 
-function src(id) { return PEERS.find((p) => p.id === id); }

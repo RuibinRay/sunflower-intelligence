@@ -127,7 +127,7 @@ ok(/24\.23/.test(text(SP)) && /21\.27/.test(text(SP)) && /11\.4%/.test(text(SP))
 for (const [name, X] of [['mu', MUX], ['sp', SPX]])
   for (const it of [...X.guided, ...X.independent, ...X.check])
     for (const x of it.type === 'steps' ? it.steps : [it]) if (x.check) ok(Math.abs(x.check() - x.answer) <= (x.tol ?? 0.005), `${name} ${x.id}: answer agrees with check`);
-for (const L of [MU, SP]) ok(L.status === 'draft' && L.references.every((r) => r.checked === '2026-12-18'), `${L.slug}: draft, every reference opened`);
+for (const L of [MU, SP]) ok(L.status === 'reviewed' && L.references.every((r) => r.checked === '2026-12-18'), `${L.slug}: reviewed, every reference opened`);
 
 console.log(fail ? `${fail} failed, ${pass} passed` : `${pass}/${pass} F10 module 2 checks passed`);
 process.exit(fail ? 1 : 0);

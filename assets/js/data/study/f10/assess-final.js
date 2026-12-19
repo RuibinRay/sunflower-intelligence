@@ -2,7 +2,7 @@
 // review. Ormside Chemicals, Ivel Logistics, Wharfe Water, Hawkshead Labs, Kelda Foods, Garrow
 // Group, Esk Valley Foods, Swale Brewing, Sowerby Mills, Ravel Retail and every figure about them are fictional and
 // introduced here.
-import * as DL from '../../../core/deals.js?v=47';
+import * as DL from '../../../core/deals.js?v=48';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2);
@@ -122,7 +122,7 @@ export const items = [
   },
   {
     id: 'f10-fn-10', lesson: 'choosing-and-adjusting-multiples', type: 'mc', kind: 'applied',
-    prompt: 'A family trust wants to value its 4% holding in a listed food company that it can’t use to change how the company is run. Which multiples suit the job best?',
+    prompt: 'A family trust holds 4% of a listed food company, too little to change how the company is run, and wants to check the shares’ price against what other companies are worth. Which multiples suit the job best?',
     options: ['Trading multiples: listed peers’ prices for small stakes', 'Transaction multiples, because takeovers show what whole companies fetch', 'The highest multiple in the sector, since the trust may sell to a bidder', 'Its own multiple at the last takeover rumour, before the market settled'],
     answer: 0,
     feedback: { 1: 'Takeover prices include a premium for control, which a 4% holder doesn’t have.', 2: 'A bid is possible, but the stake should be valued on what it is today; any bid premium is a separate chance.', 3: 'Rumours move prices away from fundamentals; the undisturbed price, or peers’ prices, is the guide.' },
@@ -169,7 +169,7 @@ export const items = [
   },
   {
     id: 'f10-fn-15', lesson: 'accretion-and-dilution', type: 'num', kind: 'numerical',
-    prompt: `Swale Brewing earns $${TB.ni} million on ${TB.shares} million shares. It pays $${TB.cash} million from its own cash, which was earning ${pc(TB.cashRate, 0)}% before tax, for a brewer that earns $${TB.targetNi} million after tax. Tax is ${pc(TB.tax, 0)}%, with no synergies or fees. By how much does Tarn’s EPS change (%, 2 decimals)?`,
+    prompt: `Swale Brewing earns $${TB.ni} million on ${TB.shares} million shares. It pays $${TB.cash} million from its own cash, which was earning ${pc(TB.cashRate, 0)}% before tax, for a brewer that earns $${TB.targetNi} million after tax. Tax is ${pc(TB.tax, 0)}%, with no synergies or fees. By how much does Swale’s EPS change (%, 2 decimals)?`,
     answer: Math.round(tbChange * 1e4) / 100, check: () => ((150 + 20 - 300 * 0.04 * 0.75) / 150 - 1) * 100, unit: '%', places: 2, tol: 0.01,
     wrong: [
       { value: Math.round(TB.targetNi / TB.ni * 1e4) / 100, say: 'Spending the cash gives up the interest it earned, after tax.' },
@@ -203,9 +203,9 @@ export const items = [
   {
     id: 'f10-fn-19', lesson: 'distress-and-restructuring', type: 'num', kind: 'numerical',
     prompt: `Sowerby Mills’ ratios are: working capital ÷ total assets ${f2(SM.wc)}; retained earnings ÷ total assets ${f2(SM.re)}; EBIT ÷ total assets ${f2(SM.ebit)}; market value of equity ÷ total liabilities ${f2(SM.mveTl)}; sales ÷ total assets ${f2(SM.sales)}. What is its Altman Z-score (2 decimals)?`,
-    answer: Math.round(smZ * 100) / 100, check: () => 1.2 * 0.05 + 1.4 * 0.10 + 3.3 * 0.02 + 0.6 * 0.30 + 0.999 * 1.20, unit: '', places: 2, tol: 0.006,
+    answer: Math.round(smZ * 100) / 100, check: () => 1.2 * 0.05 + 1.4 * 0.10 + 3.3 * 0.02 + 0.6 * 0.30 + 0.999 * 1.20, unit: '', places: 2, tol: 0.011,
     wrong: [{ value: Math.round((SM.wc + SM.re + SM.ebit + SM.mveTl + SM.sales) * 100) / 100, say: 'The ratios are weighted: 1.2, 1.4, 3.3, 0.6 and 0.999.' }],
-    solution: `Z = 1.2 × 0.05 + 1.4 × 0.10 + 3.3 × 0.02 + 0.6 × 0.30 + 0.999 × 1.20 = ${smZ.toFixed(3)}: below 1.81, in Altman’s distress zone. Its low profitability and thin equity cushion do the damage; the sales ratio keeps it from being lower still.`,
+    solution: `Z = 1.2 × 0.05 + 1.4 × 0.10 + 3.3 × 0.02 + 0.6 × 0.30 + 0.999 × 1.20 = ${smZ.toFixed(4)}, or 1.64 (1.65 with the common rounding of the last coefficient to 1.0): below 1.81, in Altman’s distress zone. Its low profitability and thin equity cushion do the damage; the sales ratio keeps it from being lower still.`,
   },
   {
     id: 'f10-fn-20', lesson: 'distress-and-restructuring', type: 'mc', kind: 'conceptual',

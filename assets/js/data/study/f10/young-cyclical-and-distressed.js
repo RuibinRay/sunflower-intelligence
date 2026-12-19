@@ -2,8 +2,8 @@
 // young-cyclical-and-distressed.ex.js. Figures from case.js: LANTERN (F07's DCF, in dollars, and a café group's
 // indication), BREWBOX, CARRICK, KESTREL, KESTREL_MERTON, KESTREL_VALUES and the DERIVED figures for each. Every number is
 // computed here and restated in `checks`.
-import { LANTERN, BREWBOX, CARRICK, KESTREL, KESTREL_MERTON, KESTREL_VALUES, KESTREL_CLAIMS, KESTREL_PLAN, TAX, DERIVED as D } from './case.js?v=47';
-import * as DL from '../../../core/deals.js?v=47';
+import { LANTERN, BREWBOX, CARRICK, KESTREL, KESTREL_MERTON, KESTREL_VALUES, KESTREL_CLAIMS, KESTREL_PLAN, TAX, DERIVED as D } from './case.js?v=48';
+import * as DL from '../../../core/deals.js?v=48';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);
@@ -29,7 +29,7 @@ export default {
   slug: 'young-cyclical-and-distressed',
   title: 'Young, cyclical and distressed companies',
   blurb: 'A standard DCF assumes a business with a history, normal earnings and a future as a going concern. Adapt it for a start-up that may not survive, a steelmaker at the top of its cycle, and a retailer whose debts exceed the value of its assets, whose shares are worth something only as an option.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate a probability-weighted value for a young company from its going-concern value, its value if it fails and its chance of survival.',
     'Calculate normalised earnings for a cyclical company from its average margin across a cycle, and compare trailing and normalised P/E ratios.',
