@@ -142,6 +142,18 @@ export const PLAN = {
     'ratings-and-spreads': { moment: 'The notes’ 1.64% spread over the government curve split into the third of a point that BBB expected loss explains and the 1.3 points of premium left over.', visual: 'bridge' },
     'securitisation': { moment: 'Coastline’s $120 million pool paid down at PSA 100 and at PSA 300: the average life falls from 11.35 to 5.62 years, tranche A’s from 4.90 to 2.42, then an 8% loss wipes out the $6 million equity tranche and reaches the mezzanine.', visual: 'growth' },
   },
+  f10: {
+    'choosing-a-valuation-approach': { moment: 'Morrow & Pike’s enterprise value of $1,322.9 million walked down to equity of $1,193.9 million (debt, cash, the minority, the pension after tax, the associate), then options dilute it to $29.43 a share against $29.00 on the market.', visual: 'bridge' },
+    'fcff-and-fcfe': { moment: 'Free cash flow to the firm at the 9.11% WACC and free cash flow to equity at 9.78% arrive at the same $1,101.3 million of equity, and APV puts $73.5 million on the tax shields of a $300 million recapitalisation.', visual: 'bridge' },
+    'terminal-value': { moment: 'Three terminal values for 2033: Gordon growth $1,488 million (8.7 times EBITDA), the market’s 10.3 times multiple $1,746 million (3.9% growth for ever), the value driver $1,218 million: from $25.07 to $33.56 a share.', visual: 'bridge' },
+    'young-cyclical-and-distressed': { moment: 'Carrick Steel at a P/E of 6.9 on peak 2028 earnings and 12.5 on its cycle-average margin, then Kestrel’s shares valued as a call on its $520 million of assets: $100 million against debt of $920 million.', visual: 'payoff' },
+    'choosing-and-adjusting-multiples': { moment: 'Ten peers’ EV/EBITDA, adjusted for one-offs, leases and year ends, plotted against growth: the line 7.00 + 38.9 × growth explains 78% of the spread, and Morrow & Pike sits half a turn above it.', visual: 'curve' },
+    'sum-of-the-parts': { moment: 'Harbour Street’s coffee, snacks and frozen meals worth $4,018 million less head office, 11.4% more than the market’s $3,558 million, until dis-synergies, stranded costs, separation and tax take $355.5 million of the break-up gain.', visual: 'bridge' },
+    'mergers-and-acquisitions': { moment: 'Harbour Street’s $38.00 offer is a 31.0% premium, $368.9 million; the synergies are worth $241.8 million, 65.5% of it, so the most it can pay is $34.57 and Ironbridge’s most is $32.08.', visual: 'bridge' },
+    'accretion-and-dilution': { moment: 'The same $38.00 paid three ways: in cash 2030 EPS rises 3.7%, half and half it falls 8.3%, in shares it falls 15.5% (Harbour’s P/E of 11.4 against 19.6 paid), and Morrow & Pike’s holders end up with 40% of Harbour.', visual: 'bridge' },
+    'leveraged-buyouts': { moment: 'Ironbridge’s $32.00: $792 million of debt and $702.6 million of equity, the term loan swept down to $264 million, the equity out at $1,757 million: 20.1% a year and 2.50 times, mostly from EBITDA growth.', visual: 'growth' },
+    'distress-and-restructuring': { moment: 'Kestrel’s $522.5 million of reorganisation value poured down its claims: the ABL in full, the term loan 92.8%, F09’s notes and the suppliers 28.1%, the subordinated notes and the shareholders nothing.', visual: 'tree' },
+  },
 };
 
 /** Proposed modules and lessons for the finance courses not yet written, from the benchmark review in FINANCE_PLAN.md. */

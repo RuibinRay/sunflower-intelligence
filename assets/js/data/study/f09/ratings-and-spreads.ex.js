@@ -1,8 +1,8 @@
 // ratings-and-spreads.ex.js — F09 · Ratings and spreads: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (BOND, DERIVED.bonds, SPOTS, SPREADS, DEFAULT_TABLE, MIGRATION, CURVE); every num item's `check`
 // recomputes its answer.
-import { BOND, DERIVED as D, SPOTS, SPREADS, DEFAULT_TABLE as DT, MIGRATION as M, RATINGS, CURVE } from './case.js?v=47';
-import * as FI from '../../../core/fixedincome.js?v=47';
+import { BOND, DERIVED as D, SPOTS, SPREADS, DEFAULT_TABLE as DT, MIGRATION as M, RATINGS, CURVE } from './case.js?v=48';
+import * as FI from '../../../core/fixedincome.js?v=48';
 
 const IDS = ['westmere', 'skyharbor', 'kestrel'];
 const sdOf = (b, z) => { const p = (s) => FI.priceFromSpots(b.flows, SPOTS, z + s); return -(p(1e-4) - p(-1e-4)) / (2e-4 * p(0)); };

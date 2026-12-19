@@ -4,8 +4,8 @@
 // flows at 50, 100 and 300 PSA, WALs, sequential tranche windows, the loss waterfall). The PSA definition comes from SIFMA's
 // Uniform Practices; the 2007–09 facts from the Federal Reserve History essay and the New York Fed staff report in the
 // references. Every number is computed here and restated in `checks`.
-import { POOL, SEQUENTIAL, CREDIT_TRANCHES as CT, LOSS_SCENARIOS as LS, DERIVED as D } from './case.js?v=47';
-import * as FI from '../../../core/fixedincome.js?v=47';
+import { POOL, SEQUENTIAL, CREDIT_TRANCHES as CT, LOSS_SCENARIOS as LS, DERIVED as D } from './case.js?v=48';
+import * as FI from '../../../core/fixedincome.js?v=48';
 
 const usd = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 2) => (x * 100).toFixed(d);

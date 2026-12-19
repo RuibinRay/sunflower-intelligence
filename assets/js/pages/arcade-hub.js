@@ -1,8 +1,8 @@
 // arcade-hub.js — the arcade's front page: the player's rank, streak and daily run, progress on each game, badges.
-import { initSite } from '../core/site.js?v=47';
-import { pixelHeadings, drawSprite, PAL } from '../arcade/pixel.js?v=47';
-import * as store from '../arcade/store.js?v=47';
-import { h } from '../arcade/ui.js?v=47';
+import { initSite } from '../core/site.js?v=48';
+import { pixelHeadings, drawSprite, PAL } from '../arcade/pixel.js?v=48';
+import * as store from '../arcade/store.js?v=48';
+import { h } from '../arcade/ui.js?v=48';
 
 initSite();
 const hub = document.getElementById('arcade-hub');
