@@ -167,6 +167,19 @@ export const PLAN = {
     'smoothed-returns-and-biases': { moment: 'The Ashgrove property fund’s calm appraisal returns unsmoothed with ρ = 0.6: volatility doubles from 5.1% to 10.0% and the Sharpe ratio falls from 1.54 to 0.83.', visual: 'curve' },
     'due-diligence-and-allocation': { moment: 'Private credit’s weight year by year with and without new commitments: existing funds pay back and it fades towards zero, until $72 million a year brings it to 7% in year four.', visual: 'curve' },
   },
+  f12: {
+    'managerial-accounting-and-cost-concepts': { moment: 'A kilogram of House Blend followed through the roastery’s accounts, green coffee to work in process to finished goods to cost of goods sold: $18.80 of variable cost and $12.60 of fixed overhead make its $31.40 full cost.', visual: 'ledger' },
+    'cost-behaviour': { moment: 'Millbrook’s 24 months of operating cost against transactions: the burst pipe in its busiest month swings the high-low slope from $1.61 to $3.04 a transaction, while regression moves only from $1.91 to $2.50.', visual: 'curve' },
+    'cost-volume-profit': { moment: 'The roastery’s cost line, $63,000 fixed plus $15.94 a kg, crosses Kilnworth’s $37.50 at 2,921 kg; Lantern’s own 2,750 kg falls short, and wholesale carries it past to a break-even of 3,775 kg and a 24.5% margin of safety.', visual: 'curve' },
+    'job-and-process-costing': { moment: 'The Arts Society gala’s job cost sheet: $1,480 of food, 34 kitchen hours at $24 and overhead at $15 an hour make $2,806 against a $3,950 price; at the year end $900 of over-applied overhead is closed to cost of services.', visual: 'ledger' },
+    'activity-based-costing': { moment: 'House Blend 250 g under one per-kg rate and under activity-based costing: order lines, free shipping and subscription parcels take its margin from 24.6% to 11.5%, the lowest of the shop’s coffees, as F02 found.', visual: 'bridge' },
+    'relevant-costs-for-decisions': { moment: 'Sumatra’s product-line statement shows a $1,676 loss after allocations, but dropping it saves only $1,100 of avoidable cost and gives up $9,870 of contribution and some shop traffic: Lantern would be $9,569 worse off.', visual: 'bridge' },
+    'master-budget': { moment: 'The 2030 budget quarter by quarter: 5,000 kg sold, green coffee bought six weeks ahead, the equipment loan at $807.23 a month, cash never below the $15,000 minimum and a current ratio of 2.22 against the covenant’s 1.2.', visual: 'timeline' },
+    'flexible-budgets-and-variances': { moment: 'The two cafés’ 2030 results split from the static budget: Harbourside’s extra transactions give a $6,751 favourable sales-volume variance and Millbrook’s road closure a $7,583 unfavourable one, while its barista hours stay a step too high.', visual: 'tree' },
+    'standard-costing': { moment: 'The roastery’s 2030 variance tree: materials price $1,959 U and usage $860 U, labour rate $354 U and efficiency $585 U, fixed overhead spending $2,400 U, and a $3,780 favourable volume variance that saves nothing.', visual: 'tree' },
+    'responsibility-centres-and-transfer-pricing': { moment: 'The roastery as an investment centre: $20,926 of income on $79,000 of assets, ROI 26.5% = 12.2% margin × 2.17 turnover and residual income of $11,446 at 12%; priced at full cost instead, its transfers leave it $1,078 and Lantern’s profit unchanged.', visual: 'equation' },
+    'balanced-scorecard-and-control-systems': { moment: 'Lantern’s 2031 strategy map: training and a roaster certification lead to yield and cupping scores, then to wholesale accounts and loyal café customers, then to a roastery cost of $28.97 a kg against Kilnworth’s $37.50.', visual: 'tree' },
+  },
 };
 
 /** Proposed modules and lessons for the finance courses not yet written, from the benchmark review in FINANCE_PLAN.md. */

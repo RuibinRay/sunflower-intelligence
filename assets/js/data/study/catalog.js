@@ -291,10 +291,26 @@ const ALL = [
     project: { title: 'Calder Ridge Fund III', blurb: 'Calder Ridge Partners is raising its third buyout fund and the Northfield University Endowment must decide whether to commit and how much: measure Funds I and II against the market and see how much of Fund II’s record is unrealised value and a subscription line, turn Fund III’s gross case into net returns through its waterfall, unsmooth Fund II’s reported returns, size a commitment with a pacing model so buyouts return to their target without overshooting, check liquidity, and write the investment committee memo.' },
   }),
   C({
-    id: 'f12', school: 'finance', code: 'F12', level: 'intermediate', requires: ['f02'], recommends: ['f03'],
+    id: 'f12', school: 'finance', code: 'F12', level: 'intermediate', status: 'in-progress', requires: ['f02'], recommends: ['f03'],
     title: 'Managerial Accounting and Control',
     blurb: 'The numbers managers use inside the business: cost behaviour, product costing, budgets, variances and performance measures that steer decisions.',
     topics: ['Financial versus managerial accounting', 'Cost behaviour: fixed, variable and mixed costs', 'Cost–volume–profit analysis and break-even', 'Job-order and process costing', 'Activity-based costing', 'Relevant costs for decisions: make or buy, special orders, dropping a product', 'Budgets and the master budget', 'Flexible budgets and variance analysis', 'Standard costing', 'Responsibility centres, transfer pricing and return on investment', 'Balanced scorecard and management control systems'],
+    case: 'lantern',
+    outcomes: [
+      'Explain how managerial accounting differs from financial reporting, classify costs by behaviour, traceability and function, and follow product costs through inventory into cost of goods sold.',
+      'Estimate cost behaviour from data with the high-low method and regression, and use contribution margins for break-even, target-profit, margin-of-safety, operating-leverage and multi-product analysis.',
+      'Cost products and jobs with job-order, process and activity-based costing, and explain how the choice of overhead base changes reported product costs and margins.',
+      'Identify the relevant costs and revenues of make-or-buy, special-order, keep-or-drop and scarce-resource decisions, including opportunity costs.',
+      'Build a master budget through to the cash budget, flex it to actual activity, and analyse sales, materials (price, mix and yield), labour and overhead variances under standard costing.',
+      'Measure the performance of responsibility centres with segment margins, ROI, residual income and a balanced scorecard, set transfer prices that leave the business as a whole better off, and explain how control systems can help or distort behaviour.',
+    ],
+    modules: [
+      { n: 1, title: 'Costs and cost behaviour', lessons: ['managerial-accounting-and-cost-concepts', 'cost-behaviour', 'cost-volume-profit'] },
+      { n: 2, title: 'Product costing and decisions', lessons: ['job-and-process-costing', 'activity-based-costing', 'relevant-costs-for-decisions'] },
+      { n: 3, title: 'Budgets and variances', lessons: ['master-budget', 'flexible-budgets-and-variances', 'standard-costing'] },
+      { n: 4, title: 'Performance and control', lessons: ['responsibility-centres-and-transfer-pricing', 'balanced-scorecard-and-control-systems'] },
+    ],
+    project: { title: 'Brightwater’s workshop: costing, pricing and control', blurb: 'Brightwater Bike Repair now runs three mechanics, a conventional bay and an e-bike bay, and a delivery fleet wants a yearly service contract for its 40 e-cargo bikes: estimate the workshop’s overhead from two years of monthly data, set a predetermined rate and cost three jobs, close 2030’s under-applied overhead, find the break-even billable hours, price the fleet contract by season from its relevant costs, look back at 2030 with a flexible budget and variances, judge the e-bike bay with ROI and residual income, and write the memo to Mateo.' },
   }),
   C({
     id: 'f13', school: 'finance', code: 'F13', level: 'intermediate', requires: ['f00'], recommends: ['f06'],

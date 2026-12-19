@@ -1,0 +1,742 @@
+{
+ "highLow": {
+  "in": [
+   {
+    "x": 820,
+    "y": 14120
+   },
+   {
+    "x": 910,
+    "y": 14980
+   },
+   {
+    "x": 760,
+    "y": 13510
+   },
+   {
+    "x": 1040,
+    "y": 16210
+   },
+   {
+    "x": 980,
+    "y": 15390
+   },
+   {
+    "x": 700,
+    "y": 13300
+   },
+   {
+    "x": 1120,
+    "y": 16950
+   },
+   {
+    "x": 860,
+    "y": 14400
+   },
+   {
+    "x": 950,
+    "y": 15600
+   },
+   {
+    "x": 1010,
+    "y": 15720
+   }
+  ],
+  "out": {
+   "variable": 8.69047619047619,
+   "fixed": 7216.666666666668
+  }
+ },
+ "costRegression": {
+  "in": [
+   {
+    "x": 820,
+    "y": 14120
+   },
+   {
+    "x": 910,
+    "y": 14980
+   },
+   {
+    "x": 760,
+    "y": 13510
+   },
+   {
+    "x": 1040,
+    "y": 16210
+   },
+   {
+    "x": 980,
+    "y": 15390
+   },
+   {
+    "x": 700,
+    "y": 13300
+   },
+   {
+    "x": 1120,
+    "y": 16950
+   },
+   {
+    "x": 860,
+    "y": 14400
+   },
+   {
+    "x": 950,
+    "y": 15600
+   },
+   {
+    "x": 1010,
+    "y": 15720
+   }
+  ],
+  "out": {
+   "fixed": 6849.055357720939,
+   "variable": 8.927808352217552,
+   "r2": 0.9818000294186008,
+   "seFixed": 396.8388474908504,
+   "seVariable": 0.42975772113226235,
+   "sigma": 168.89533116964242
+  }
+ },
+ "stepCost": {
+  "in": {
+   "step": 180,
+   "costPerStep": 150,
+   "xs": [
+    0,
+    1,
+    179,
+    180,
+    181,
+    360,
+    361,
+    1000
+   ]
+  },
+  "out": [
+   0,
+   150,
+   150,
+   150,
+   300,
+   300,
+   450,
+   900
+  ]
+ },
+ "cvp": {
+  "in": {
+   "price": 30.0,
+   "variable": 16.5,
+   "fixed": 27000.0
+  },
+  "out": {
+   "cm": 13.5,
+   "cmRatio": 0.45,
+   "beUnits": 2000.0,
+   "beRevenue": 60000.0,
+   "target": 2888.8888888888887,
+   "mosRatio": 0.23076923076923078,
+   "dol": 4.333333333333333
+  }
+ },
+ "multiProduct": {
+  "in": {
+   "fixed": 12000,
+   "products": [
+    {
+     "name": "A",
+     "price": 15.0,
+     "variable": 9.0,
+     "mix": 5
+    },
+    {
+     "name": "B",
+     "price": 36.0,
+     "variable": 20.0,
+     "mix": 3
+    },
+    {
+     "name": "C",
+     "price": 60.0,
+     "variable": 26.0,
+     "mix": 2
+    }
+   ]
+  },
+  "out": {
+   "weightedCm": 14.600000000000001,
+   "units": 821.917808219178,
+   "byUnits": [
+    410.958904109589,
+    246.5753424657534,
+    164.3835616438356
+   ],
+   "revenue": 24904.10958904109
+  }
+ },
+ "indifference": {
+  "in": {
+   "a": {
+    "fixed": 90000,
+    "variable": 4.5
+   },
+   "b": {
+    "fixed": 1000,
+    "variable": 35
+   }
+  },
+  "out": {
+   "volume": 2918.0327868852455,
+   "cost": 103131.1475409836
+  }
+ },
+ "job": {
+  "in": {
+   "materials": 640,
+   "labourHours": 22,
+   "labourRate": 24,
+   "rate": 15.0
+  },
+  "out": {
+   "total": 1498.0,
+   "overhead": 330.0
+  }
+ },
+ "prorate": {
+  "in": {
+   "amount": 1500,
+   "balances": {
+    "wip": 2000,
+    "fg": 3000,
+    "cogs": 15000
+   }
+  },
+  "out": [
+   150.0,
+   225.0,
+   1125.0
+  ]
+ },
+ "absorption": {
+  "in": {
+   "opening": 300,
+   "openingRate": 11.0,
+   "produced": 5300,
+   "sold": 5000,
+   "price": 30,
+   "variable": 16.0,
+   "fixedManufacturing": 63000,
+   "denominator": 5000,
+   "fixedSelling": 8000,
+   "variableSelling": 1.5
+  },
+  "out": {
+   "absorption": -4240.0,
+   "variable": -8500.0,
+   "closingFixed": 7560.0,
+   "diff": 4260.0,
+   "volumeVariance": -3780.0
+  }
+ },
+ "process": {
+  "weighted": {
+   "completed": 5960,
+   "eu": {
+    "materials": 6520.0,
+    "conversion": 6220.0
+   },
+   "perEu": {
+    "materials": 10.015337423312884,
+    "conversion": 1.257234726688103
+   },
+   "perUnit": 11.272572150000986,
+   "transferredOut": 67184.53001400588,
+   "closingWip": 5259.115656994062,
+   "abnormal": 676.3543290000592,
+   "toAccountFor": 73120
+  },
+  "fifo": {
+   "completed": 5960,
+   "eu": {
+    "materials": 6120.0,
+    "conversion": 6020.0
+   },
+   "perEu": {
+    "materials": 10.049019607843137,
+    "conversion": 1.212624584717608
+   },
+   "perUnit": 11.261644192560745,
+   "transferredOut": 67177.26662758127,
+   "closingWip": 5267.03472086509,
+   "abnormal": 675.6986515536446,
+   "toAccountFor": 73120
+  },
+  "in": {
+   "opening": {
+    "units": 400,
+    "completion": {
+     "materials": 1.0,
+     "conversion": 0.5
+    },
+    "costs": {
+     "materials": 3800,
+     "conversion": 520
+    }
+   },
+   "started": 6300,
+   "closing": {
+    "units": 500,
+    "completion": {
+     "materials": 1.0,
+     "conversion": 0.4
+    }
+   },
+   "normalLoss": 180,
+   "abnormalLoss": 60,
+   "lossCompletion": 1.0,
+   "costs": {
+    "materials": 61500,
+    "conversion": 7300
+   }
+  }
+ },
+ "abc": {
+  "in": {
+   "pools": [
+    {
+     "name": "Roasting",
+     "cost": 30000,
+     "driver": "hours"
+    },
+    {
+     "name": "Setups",
+     "cost": 9680,
+     "driver": "batches"
+    },
+    {
+     "name": "Sourcing",
+     "cost": 6000,
+     "driver": "origins"
+    },
+    {
+     "name": "Orders",
+     "cost": 7200,
+     "driver": "orders"
+    }
+   ],
+   "usage": {
+    "HB": {
+     "hours": 300,
+     "batches": 175,
+     "origins": 3,
+     "orders": 600
+    },
+    "ER": {
+     "hours": 220,
+     "batches": 135,
+     "origins": 2,
+     "orders": 300
+    },
+    "SO": {
+     "hours": 80,
+     "batches": 174,
+     "origins": 3,
+     "orders": 300
+    }
+   },
+   "kg": {
+    "HB": 2200,
+    "ER": 1700,
+    "SO": 1100
+   }
+  },
+  "out": {
+   "abc": {
+    "HB": 24350.0,
+    "ER": 17000.0,
+    "SO": 11530.0
+   },
+   "traditional": {
+    "HB": 23267.2,
+    "ER": 17979.2,
+    "SO": 11633.6
+   }
+  }
+ },
+ "tdabc": {
+  "in": {
+   "capacityCost": 36000,
+   "practicalMinutes": 120000,
+   "activities": [
+    {
+     "name": "Pick and pack",
+     "minutesPerEvent": 6
+    },
+    {
+     "name": "Label",
+     "minutesPerEvent": 1.5
+    },
+    {
+     "name": "Customer query",
+     "minutesPerEvent": 9
+    }
+   ],
+   "events": {
+    "Pick and pack": 9000,
+    "Label": 9000,
+    "Customer query": 1100
+   }
+  },
+  "out": {
+   "costPerMinute": 0.3,
+   "assigned": 23220.0,
+   "unused": 12780.0,
+   "rates": {
+    "Pick and pack": 1.7999999999999998,
+    "Label": 0.44999999999999996,
+    "Customer query": 2.6999999999999997
+   }
+  }
+ },
+ "makeOrBuy": {
+  "in": {
+   "units": 52000,
+   "variable": 0.62,
+   "avoidableFixed": 4000,
+   "buyPrice": 1.05,
+   "opportunityCost": 6000
+  },
+  "out": {
+   "make": 42240.0,
+   "buy": 54600.0
+  }
+ },
+ "specialOrder": {
+  "in": {
+   "units": 600,
+   "price": 26,
+   "variable": 15.8,
+   "incrementalFixed": 900,
+   "displacedContribution": 0
+  },
+  "out": {
+   "gain": 5220.0,
+   "minimumPrice": 17.3
+  }
+ },
+ "constrainedMix": {
+  "in": {
+   "capacity": 1500,
+   "products": [
+    {
+     "name": "P",
+     "cm": 12.0,
+     "use": 2.0,
+     "maxDemand": 300
+    },
+    {
+     "name": "Q",
+     "cm": 20.0,
+     "use": 5.0,
+     "maxDemand": 200
+    },
+    {
+     "name": "R",
+     "cm": 9.0,
+     "use": 1.0,
+     "maxDemand": 400
+    }
+   ]
+  },
+  "out": {
+   "contribution": 9200,
+   "units": {
+    "P": 300,
+    "Q": 100,
+    "R": 400
+   }
+  }
+ },
+ "budgets": {
+  "in": {
+   "sales": [
+    1100,
+    1200,
+    1200,
+    1500
+   ],
+   "ratio": 0.1,
+   "next": 1150,
+   "openingFinished": 80,
+   "yield": 1.19,
+   "rawRatio": 0.25,
+   "nextNeed": 1368.5,
+   "openingRaw": 300,
+   "credit": [
+    30000,
+    34000,
+    33000,
+    41000
+   ],
+   "pattern": [
+    0.6,
+    0.38
+   ],
+   "openingAR": [
+    12000
+   ]
+  },
+  "out": {
+   "production": [
+    1140.0,
+    1200.0,
+    1230.0,
+    1465.0
+   ],
+   "purchases": [
+    1413.6,
+    1436.925,
+    1533.6125,
+    1649.6374999999998
+   ],
+   "receipts": [
+    30000.0,
+    31800.0,
+    32720.0,
+    37140.0
+   ],
+   "closingAR": 15580.0,
+   "badDebts": 2760.0
+  }
+ },
+ "materials": {
+  "in": {
+   "sq": 6300.0,
+   "sp": 9.4,
+   "aq": 6386.0,
+   "ap": 9.62,
+   "purchased": 6500.0
+  },
+  "out": {
+   "price": 1429.9999999999927,
+   "usage": 808.4000000000015,
+   "priceAtUsage": 1404.919999999991
+  }
+ },
+ "mixYield": {
+  "in": {
+   "inputs": [
+    {
+     "name": "Brazil",
+     "sp": 8.2,
+     "stdShare": 0.6,
+     "actualQty": 400.0
+    },
+    {
+     "name": "Colombia",
+     "sp": 10.4,
+     "stdShare": 0.25,
+     "actualQty": 260.0
+    },
+    {
+     "name": "Ethiopia",
+     "sp": 12.6,
+     "stdShare": 0.15,
+     "actualQty": 95.0
+    }
+   ],
+   "standardYield": 0.8403361344537815,
+   "actualOutput": 630.0
+  },
+  "out": {
+   "mix": 76.45000000000005,
+   "yield": 49.873000000000644,
+   "usage": 126.32300000000123
+  }
+ },
+ "labour": {
+  "in": {
+   "sh": 566.6,
+   "sr": 25.0,
+   "ah": 590.0,
+   "ar": 25.6
+  },
+  "out": {
+   "rate": 354.0,
+   "efficiency": 585.0
+  }
+ },
+ "voh": {
+  "in": {
+   "sh": 566.6,
+   "ah": 590.0,
+   "rate": 6,
+   "actual": 3700
+  },
+  "out": {
+   "spending": 160.0,
+   "efficiency": 140.39999999999986
+  }
+ },
+ "foh": {
+  "in": {
+   "budget": 63000,
+   "actual": 65400,
+   "rate": 12.6,
+   "standardBaseForActualOutput": 5300
+  },
+  "out": {
+   "spending": 2400,
+   "volume": -3780.0
+  }
+ },
+ "sales": {
+  "in": {
+   "budget": [
+    {
+     "name": "HB",
+     "price": 30.0,
+     "units": 1300,
+     "cm": 14.0
+    },
+    {
+     "name": "ER",
+     "price": 29.0,
+     "units": 400,
+     "cm": 13.5
+    },
+    {
+     "name": "SO",
+     "price": 38.0,
+     "units": 550,
+     "cm": 18.0
+    }
+   ],
+   "actual": [
+    {
+     "name": "HB",
+     "price": 29.5,
+     "units": 1500
+    },
+    {
+     "name": "ER",
+     "price": 29.0,
+     "units": 500
+    },
+    {
+     "name": "SO",
+     "price": 38.4,
+     "units": 600
+    }
+   ]
+  },
+  "out": {
+   "price": 510.00000000000085,
+   "volume": -5050.0,
+   "mix": 161.1111111111103,
+   "quantity": -5211.11111111111
+  }
+ },
+ "market": {
+  "in": {
+   "budgetSize": 90000,
+   "budgetShare": 0.025,
+   "actualSize": 100000,
+   "actualShare": 0.026,
+   "budgetCmPerUnit": 14.88888888888889
+  },
+  "out": {
+   "size": -3722.222222222222,
+   "share": -1488.888888888885
+  }
+ },
+ "transfer": {
+  "in": {
+   "units": 2700,
+   "prices": [
+    25.5,
+    30,
+    36.5
+   ],
+   "sellerVar": 15.9,
+   "sellerFixed": 30000,
+   "buyerRevenue": 160000,
+   "buyerOther": 50000
+  },
+  "out": [
+   {
+    "seller": -4080.0,
+    "buyer": 41150.0
+   },
+   {
+    "seller": 8070.0,
+    "buyer": 29000
+   },
+   {
+    "seller": 25620.0,
+    "buyer": 11450.0
+   }
+  ]
+ },
+ "roiRi": {
+  "in": {
+   "income": 21000,
+   "assets": 80000,
+   "revenue": 170000,
+   "rate": 0.12
+  },
+  "out": {
+   "roi": 0.2625,
+   "margin": 0.12352941176470589,
+   "turnover": 2.125,
+   "ri": 11400.0
+  }
+ },
+ "scorecard": {
+  "in": [
+   {
+    "perspective": "Financial",
+    "name": "ROI",
+    "target": 0.2,
+    "actual": 0.24,
+    "weight": 2,
+    "higherIsBetter": true
+   },
+   {
+    "perspective": "Customer",
+    "name": "On-time",
+    "target": 0.95,
+    "actual": 0.91,
+    "weight": 1,
+    "higherIsBetter": true
+   },
+   {
+    "perspective": "Process",
+    "name": "Yield loss",
+    "target": 0.16,
+    "actual": 0.17,
+    "weight": 1,
+    "higherIsBetter": false
+   },
+   {
+    "perspective": "Learning",
+    "name": "Training hours",
+    "target": 40,
+    "actual": 52,
+    "weight": 1,
+    "higherIsBetter": true
+   }
+  ],
+  "out": {
+   "attainment": [
+    1.2,
+    0.9578947368421054,
+    0.9411764705882353,
+    1.2
+   ],
+   "score": 1.099814241486068
+  }
+ }
+}
