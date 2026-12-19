@@ -10,12 +10,12 @@
 // - f06: Brightcup Coffee has $630 million of debt.
 // - f07: Lantern's base-case 2029 EBITDA, and its 2029 interest and scheduled principal on the $80,000 loan Coastline
 //   accepted; the base case passes the stepped covenant.
-import { ROASTER, TAX, HOLLIS } from '../f05/case.js?v=48';
-import { COMPANIES, SERIES, MONTHS, DERIVED as F06D } from '../f06/case.js?v=48';
-import { MODEL as F07M, scenario as f07Scenario, model as f07Model, ASSUME as F07A, WC as F07WC, FINANCE as F07FIN } from '../f07/case.js?v=48';
-import * as DV from '../../../core/derivatives.js?v=48';
-import { blackScholes } from '../../../core/fin.js?v=48';
-import * as RISK from '../../../core/risk.js?v=48';
+import { ROASTER, TAX, HOLLIS } from '../f05/case.js?v=49';
+import { COMPANIES, SERIES, MONTHS, DERIVED as F06D } from '../f06/case.js?v=49';
+import { MODEL as F07M, scenario as f07Scenario, model as f07Model, ASSUME as F07A, WC as F07WC, FINANCE as F07FIN } from '../f07/case.js?v=49';
+import * as DV from '../../../core/derivatives.js?v=49';
+import { blackScholes } from '../../../core/fin.js?v=49';
+import * as RISK from '../../../core/risk.js?v=49';
 
 export const TODAY = 'September 2028';
 export const TAX_RATE = TAX;

@@ -2,19 +2,19 @@
 // the three statements (values, common-size, year-on-year) with reconciliation checks, ratios with the formula and
 // inputs behind each one, valuation on the same engine as the Company Valuation Studio, operational datasets, data
 // lineage and quality, and the report and exports. Every figure is tagged: data, derived, assumption or unavailable.
-import { h, $, $$, download, onResize } from '../core/dom.js?v=48';
-import * as F from '../core/format.js?v=48';
-import * as V from '../core/valuation.js?v=48';
-import * as R from '../core/ratios.js?v=48';
-import * as W from '../core/workbook.js?v=48';
-import * as IO from '../core/valuation-io.js?v=48';
-import * as X from '../core/intel-export.js?v=48';
-import { METRICS, GROUPS, METRIC, metricTable, missingInputs, healthSummary } from '../core/metrics.js?v=48';
-import { formatter, historyNarrative } from '../core/valuation-report.js?v=48';
-import { barChart, lineChart, histogramChart, tableTwin } from '../core/charts.js?v=48';
-import { verdict } from '../core/ui.js?v=48';
-import { waterfall, heatGrid, historyForecastBars, football } from '../valuation/charts.js?v=48';
-import { numInput, textInput, selectEl, field, pctSlider, numSlider, segmented, btn, stat, dataTable, id, ROOT } from '../valuation/ui.js?v=48';
+import { h, $, $$, download, onResize } from '../core/dom.js?v=49';
+import * as F from '../core/format.js?v=49';
+import * as V from '../core/valuation.js?v=49';
+import * as R from '../core/ratios.js?v=49';
+import * as W from '../core/workbook.js?v=49';
+import * as IO from '../core/valuation-io.js?v=49';
+import * as X from '../core/intel-export.js?v=49';
+import { METRICS, GROUPS, METRIC, metricTable, missingInputs, healthSummary } from '../core/metrics.js?v=49';
+import { formatter, historyNarrative } from '../core/valuation-report.js?v=49';
+import { barChart, lineChart, histogramChart, tableTwin } from '../core/charts.js?v=49';
+import { verdict } from '../core/ui.js?v=49';
+import { waterfall, heatGrid, historyForecastBars, football } from '../valuation/charts.js?v=49';
+import { numInput, textInput, selectEl, field, pctSlider, numSlider, segmented, btn, stat, dataTable, id, ROOT } from '../valuation/ui.js?v=49';
 
 const fin = Number.isFinite;
 const TABS = [['overview', 'Overview'], ['statements', 'Statements'], ['ratios', 'Ratios'], ['valuation', 'Valuation'], ['operations', 'Operations'], ['lineage', 'Data lineage and quality'], ['report', 'Report and exports']];

@@ -1,13 +1,13 @@
 // lab-cleaning.js — the Data Cleaning Lab page (learn/labs/cleaning/). The panels come from cleaning-ui.js; this file
 // wires them to the page's sections, the dataset choice and uploads. The recipe for each course dataset is remembered
 // in this browser (localStorage key si:lab-cleaning); uploaded data never leave the tab and are not stored.
-import { initSite } from '../core/site.js?v=48';
-import { $, $$ } from '../core/dom.js?v=48';
-import * as F from '../core/format.js?v=48';
-import { afterPaint } from '../core/ui.js?v=48';
-import * as C from '../core/cleaning.js?v=48';
-import { createLab, STORE_KEY } from '../study/labs/cleaning-ui.js?v=48';
-import { scrollersFocusable } from '../study/common.js?v=48';
+import { initSite } from '../core/site.js?v=49';
+import { $, $$ } from '../core/dom.js?v=49';
+import * as F from '../core/format.js?v=49';
+import { afterPaint } from '../core/ui.js?v=49';
+import * as C from '../core/cleaning.js?v=49';
+import { createLab, STORE_KEY } from '../study/labs/cleaning-ui.js?v=49';
+import { scrollersFocusable } from '../study/common.js?v=49';
 
 initSite();
 

@@ -1,7 +1,7 @@
 // credit-risk.ex.js — F09 · Credit risk: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (LANTERN_LOAN, COASTLINE_BOOK, BOND.kestrel, SPOTS); every num item's `check` recomputes its answer.
-import { LANTERN_LOAN as LL, BOND, SPOTS, DEFAULT_TABLE as DT } from './case.js?v=48';
-import * as FI from '../../../core/fixedincome.js?v=48';
+import { LANTERN_LOAN as LL, BOND, SPOTS, DEFAULT_TABLE as DT } from './case.js?v=49';
+import * as FI from '../../../core/fixedincome.js?v=49';
 
 const usd = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const K = BOND.kestrel;

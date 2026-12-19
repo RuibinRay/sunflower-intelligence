@@ -1,9 +1,9 @@
 // study-course.js — a course's overview page: where you are, what's next, and each lesson's and test's status.
-import { initSite } from '../core/site.js?v=48';
-import { $, $$, h } from '../core/dom.js?v=48';
-import * as P from '../study/progress.js?v=48';
-import { initOutline, paintOutline, pct, scrollersFocusable } from '../study/common.js?v=48';
-import { MAP } from '../data/study/map.js?v=48';
+import { initSite } from '../core/site.js?v=49';
+import { $, $$, h } from '../core/dom.js?v=49';
+import * as P from '../study/progress.js?v=49';
+import { initOutline, paintOutline, pct, scrollersFocusable } from '../study/common.js?v=49';
+import { MAP } from '../data/study/map.js?v=49';
 
 initSite();
 scrollersFocusable();

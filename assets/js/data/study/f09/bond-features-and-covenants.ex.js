@@ -1,8 +1,8 @@
 // bond-features-and-covenants.ex.js — F09 · Bond features and covenants: widgets, practice and the knowledge check
 // (answer keys live here). Figures from case.js (NOTES, BRIGHTCUP, DERIVED.notes, BOND, RECOVERY); every num item's
 // `check` recomputes its answer.
-import { NOTES as N, BRIGHTCUP as B, BOND, RECOVERY as R, DERIVED as D } from './case.js?v=48';
-import { priceAtYield, priceToWorst, flowsTo } from '../../../core/fixedincome.js?v=48';
+import { NOTES as N, BRIGHTCUP as B, BOND, RECOVERY as R, DERIVED as D } from './case.js?v=49';
+import { priceAtYield, priceToWorst, flowsTo } from '../../../core/fixedincome.js?v=49';
 
 const PF = D.notes.proForma, inc = N.covenants.incurrence.max, mnt = B.bankCovenant.max;
 const r1 = (x) => Math.round(x * 10) / 10, r2 = (x) => Math.round(x * 100) / 100;

@@ -19,12 +19,12 @@
 // Lesson data and project data are kept apart: everything above the PROJECT ONLY line is for lessons, exercises and
 // assessments; TRUST, TRUST_BONDS and TRUST_DERIVED are the project's, and lessons must not use them or solve the
 // trust's problem (a single-liability example, as in DERIVED.immunise, is fine).
-import { DEBT as F05_DEBT, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=48';
-import { COMPANIES, ANA as F06_ANA, BRIGHTCUP_BOND as F06_BRIGHTCUP_BOND } from '../f06/case.js?v=48';
-import { ANA_PLAN } from '../f04/case.js?v=48';
-import { termLoan } from '../f07/case.js?v=48';
-import { BOOK, FINANCING, SWAP as F08_SWAP } from '../f08/case.js?v=48';
-import * as FI from '../../../core/fixedincome.js?v=48';
+import { DEBT as F05_DEBT, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=49';
+import { COMPANIES, ANA as F06_ANA, BRIGHTCUP_BOND as F06_BRIGHTCUP_BOND } from '../f06/case.js?v=49';
+import { ANA_PLAN } from '../f04/case.js?v=49';
+import { termLoan } from '../f07/case.js?v=49';
+import { BOOK, FINANCING, SWAP as F08_SWAP } from '../f08/case.js?v=49';
+import * as FI from '../../../core/fixedincome.js?v=49';
 
 export const TODAY = 'January 2029';
 export const SETTLE = '2029-01-02';                  // the valuation (settlement) date for every price

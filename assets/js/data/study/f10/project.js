@@ -7,8 +7,8 @@
 // and the engine, and checked by `verify`. The stage tools are built here on the engine, not taken from the lessons.
 // Defined here (fictional, consistent with the case): Brightcup is incorporated in Delaware; the cash-flow-sweep and
 // downside plans are the case's own forecast; "go-shop" is explained in the memo stage.
-import { BRIGHTCUP_2029 as BC, BID, BID_DERIVED as BD, MARKET, TAX, PEERS, DERIVED as D } from './case.js?v=48';
-import * as DL from '../../../core/deals.js?v=48';
+import { BRIGHTCUP_2029 as BC, BID, BID_DERIVED as BD, MARKET, TAX, PEERS, DERIVED as D } from './case.js?v=49';
+import * as DL from '../../../core/deals.js?v=49';
 
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (x, d = 1) => `${x < 0 ? '−' : ''}$${n(Math.abs(x), d)}`;

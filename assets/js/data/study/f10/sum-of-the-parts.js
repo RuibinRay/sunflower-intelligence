@@ -2,8 +2,8 @@
 // Every figure comes from case.js (HARBOUR, SEGMENTS, CORPORATE, ACTIVIST and DERIVED.harbour: the sum of the parts and
 // the break-up, both computed there with core/deals.js) or is computed here from them, and is restated in `checks`.
 // Halden Group (the applied example) and the net-debt split illustration are fictional figures defined in this file.
-import { HARBOUR as H, SEGMENTS, CORPORATE, ACTIVIST as A, DEAL, TAX, DERIVED as D } from './case.js?v=48';
-import * as DL from '../../../core/deals.js?v=48';
+import { HARBOUR as H, SEGMENTS, CORPORATE, ACTIVIST as A, DEAL, TAX, DERIVED as D } from './case.js?v=49';
+import * as DL from '../../../core/deals.js?v=49';
 
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2);
 const pc = (x, d = 1) => (x * 100).toFixed(d);

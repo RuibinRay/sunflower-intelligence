@@ -24,9 +24,9 @@
 //   a month to 6% at month 30 of a loan's age and holds it there.
 // Tested in tests/fixedincome.test.mjs against an independent NumPy/SciPy implementation
 // (tests/make_fixtures_fixedincome.py) and against identities that must hold.
-import { bondFlows, bondAtYield, bondYield } from './fin.js?v=48';
-import { duration as bulletDuration, priceChangeApprox } from './investments.js?v=48';
-import { discountFactors, swapRate } from './derivatives.js?v=48';
+import { bondFlows, bondAtYield, bondYield } from './fin.js?v=49';
+import { duration as bulletDuration, priceChangeApprox } from './investments.js?v=49';
+import { discountFactors, swapRate } from './derivatives.js?v=49';
 
 export { bondFlows, bondAtYield, bondYield, bulletDuration, priceChangeApprox, discountFactors };
 
