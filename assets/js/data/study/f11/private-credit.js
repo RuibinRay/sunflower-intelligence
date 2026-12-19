@@ -4,8 +4,8 @@
 // yield, expected loss, levered and unlevered fund returns, the floor case). Stress cases (the Federal Reserve note's
 // 33% recovery, a 0.5% base rate) are run here with core/alts.js on the case's own inputs. Every printed number is
 // restated in `checks`, most by an independent re-computation.
-import { TERN, NORTHFIELD, SHORT_RATE, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { TERN, NORTHFIELD, SHORT_RATE, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -29,7 +29,7 @@ export default {
   slug: 'private-credit',
   title: 'Private credit',
   blurb: 'Loans made and held by funds rather than banks: why the market grew, what a floating-rate unitranche loan yields, what defaults cost, and how fund leverage and fees turn the loans’ yield into an investor’s return.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain what private credit and direct lending are, why the market grew after 2008, and who borrows from it.',
     'Calculate a floating-rate loan’s coupon with a floor and its yield to an expected life when it is bought at a discount.',
@@ -59,7 +59,7 @@ export default {
         ['Coupon', `base rate (${pc(SHORT_RATE)}%, floor ${pc(L.floor, 0)}%) + ${pc(L.spread)}%, paid quarterly`],
         ['Price at issue', `${f0(100 - L.oid)} (an original issue discount of ${f0(L.oid)} points)`],
         ['Expected life', `${L.life} years`],
-        ['Borrower’s leverage; interest cover', `${L.leverage}; ${f1(L.interestCover)}×`],
+        ['Borrower’s leverage; interest cover', `${L.leverage}; ${f2(L.interestCover)}×`],
         ['Covenant', L.covenant],
         ['Default rate a year; recovery', `${pc(T.pd, 1)}%; ${pc(T.recovery, 0)}% (F09’s B rating, senior secured loans)`],
         ['Fund leverage', `${f1(F.leverage)} × equity, ${F.facility}, at base + ${pc(F.costSpread)}%`],
@@ -195,7 +195,7 @@ export default {
     { what: 'Unfunded / commitment / size / NAV', value: 95 + 40 + 1500 + 34.5, shown: 1669.5 },
     { what: 'Loans / largest / sponsor / EBITDA', value: 46 + 4.2 + 100 + 38, shown: 188.2 },
     { what: 'Base / floor / spread', value: 3.85 + 1 + 5.75, shown: 10.60 }, { what: 'Price / OID / life', value: 98 + 2 + 3, shown: 103 },
-    { what: 'Interest cover', value: 2.0, shown: 2.0 }, { what: 'PD / recovery', value: 3.5 + 65, shown: 68.5 },
+    { what: 'Interest cover (EBITDA ÷ interest at the coupon)', value: 1 / (5 * (0.0385 + 0.0575)), shown: 2.08 }, { what: 'PD / recovery', value: 3.5 + 65, shown: 68.5 },
     { what: 'Leverage / cost spread', value: 1.0 + 2.25, shown: 3.25 },
     { what: 'Fees', value: 1.25 + 10 + 6 + 0.3, shown: 17.55 },
     // the loan

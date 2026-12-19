@@ -1,8 +1,8 @@
 // hedge-fund-strategies.ex.js — F11 · Hedge-fund strategies: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (HEDGE_FUNDS, KITTIWAKE_POSITION, DERIVED.hedgeFunds) and core/alts.js; every num item's `check`
 // recomputes its answer by hand. Companies and funds in the exercises are fictional.
-import { HEDGE_FUNDS, KITTIWAKE_POSITION as KP, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { HEDGE_FUNDS, KITTIWAKE_POSITION as KP, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

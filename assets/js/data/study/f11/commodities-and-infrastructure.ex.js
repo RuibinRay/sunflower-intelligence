@@ -1,8 +1,8 @@
 // commodities-and-infrastructure.ex.js — F11 · Commodities and infrastructure: widgets, practice and the knowledge check
 // (answer keys live here). Figures from case.js (COFFEE, SEDGE_VALLEY, SHORT_RATE, DERIVED) and core/alts.js; every num
 // item's `check` recomputes its answer by hand. Contracts, companies and concessions in the exercises are fictional.
-import { COFFEE as CF, SEDGE_VALLEY as SV, SHORT_RATE, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { COFFEE as CF, SEDGE_VALLEY as SV, SHORT_RATE, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

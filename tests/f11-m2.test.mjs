@@ -155,7 +155,7 @@ for (const [name, X] of [['pe', PEX], ['vc', VCX], ['pc', PCX]])
     }
 // lesson-level rules
 for (const L of [PE, VC, PC]) {
-  ok(L.status === 'draft' && L.references.every((r) => ['2026-12-18', '2026-12-19'].includes(r.checked)), `${L.slug}: draft, every reference opened`);
+  ok(L.status === 'reviewed' && L.references.every((r) => ['2026-12-18', '2026-12-19'].includes(r.checked)), `${L.slug}: reviewed, every reference opened`);
   ok(L.examples.every((e) => e.fictional), `${L.slug}: examples labelled fictional`);
   ok(!/CALDER|Calder Ridge|Fund III/.test(text(L)), `${L.slug}: no project (Calder Ridge) material`);
 }

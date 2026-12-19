@@ -6,8 +6,8 @@
 // sedgeValley, commodities). Every figure is recomputed below by hand (own decomposition, growing-annuity formula,
 // correlations and yearly compounding) and restated in `checks`. The one-year commodity outlook in the applied example
 // is an illustration built from the case's curve and the short rate, not a forecast. No new case facts.
-import { COFFEE as CF, SEDGE_VALLEY as SV, REAL_ASSETS_HOLDINGS as RAH, NORTHFIELD, SERIES, MONTHS, SHORT_RATE, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { COFFEE as CF, SEDGE_VALLEY as SV, REAL_ASSETS_HOLDINGS as RAH, NORTHFIELD, SERIES, MONTHS, SHORT_RATE, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -58,7 +58,7 @@ export default {
   slug: 'commodities-and-infrastructure',
   title: 'Commodities and infrastructure',
   blurb: 'Two real assets that are meant to protect an endowment against inflation, for very different reasons. Take a rolled coffee futures position apart into spot, roll and collateral returns, see why contango costs a long investor money, weigh the evidence on commodities as an inflation hedge, and value a hospital concession whose payments rise with inflation.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain how a fully collateralised commodity futures position earns its return, and calculate its spot, roll and collateral components.',
     'Explain why contango produces a negative roll yield and backwardation a positive one, using a futures curve.',

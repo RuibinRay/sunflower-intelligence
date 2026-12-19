@@ -1,8 +1,8 @@
 // private-equity.ex.js — F11 · Private equity: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (IRONBRIDGE, DERIVED.ironbridge) and core/alts.js; every num item's `check` recomputes its answer.
 // Other settings (a four-deal fund, a dental roll-up, a co-investment) are fictional and defined in the prompts.
-import { IRONBRIDGE, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { IRONBRIDGE, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

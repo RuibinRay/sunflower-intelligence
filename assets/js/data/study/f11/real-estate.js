@@ -4,8 +4,8 @@
 // returns) and DERIVED (riverside, calloway, smoothing.re). Every figure is recomputed below by hand (own annuity
 // payment, amortisation loop and IRR by bisection) and restated in `checks`. The apartment block in the simple example
 // is fictional and defined here. No new case facts.
-import { RIVERSIDE as RV, ASHGROVE, CALLOWAY as CW, REAL_ESTATE_HOLDINGS as REH, NORTHFIELD, SERIES, QSERIES, QUARTERS, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { RIVERSIDE as RV, ASHGROVE, CALLOWAY as CW, REAL_ESTATE_HOLDINGS as REH, NORTHFIELD, SERIES, QSERIES, QUARTERS, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -57,7 +57,7 @@ export default {
   slug: 'real-estate',
   title: 'Real estate',
   blurb: 'Northfield has just bought a warehouse. Work out its net operating income and cap rate, value it, finance it with a mortgage and see what the debt does to the return. Then compare owning buildings directly or through a private fund with owning shares in a REIT, using funds from operations and net asset value.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate a property’s net operating income and value it with a capitalisation rate, and explain what moves cap rates.',
     'Calculate a property’s unlevered and levered IRR, and explain when borrowing raises the return to equity and when it lowers it.',

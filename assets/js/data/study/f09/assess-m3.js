@@ -2,8 +2,8 @@
 // hints; full solutions shown on review. Fenwick Logistics, Ashgrove Credit Fund, the Ridgeway auto-loan pool and every
 // figure about them are fictional and introduced here; the rating tables, the bonds and Coastline's mortgage pool are
 // the F09 case's (fictional).
-import { MIGRATION, DEFAULT_TABLE, RATINGS, SPREADS, RECOVERY, BOND, POOL, CREDIT_TRANCHES } from './case.js?v=48';
-import * as FI from '../../../core/fixedincome.js?v=48';
+import { MIGRATION, DEFAULT_TABLE, RATINGS, SPREADS, RECOVERY, BOND, POOL, CREDIT_TRANCHES } from './case.js?v=49';
+import * as FI from '../../../core/fixedincome.js?v=49';
 
 const pct = (x, d = 2) => (x * 100).toFixed(d);
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;

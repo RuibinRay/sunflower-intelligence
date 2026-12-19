@@ -5,8 +5,8 @@
 // top-up, other exit values, the conversion thresholds) are run here with core/alts.js on the case's own inputs. The
 // VC-method example uses a second fictional start-up, Tansy Health, defined here (not a case fact). Every printed number
 // is restated in `checks`, most by an independent re-computation.
-import { BREWBOX, LARKSPUR, BENCHMARKS, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { BREWBOX, LARKSPUR, BENCHMARKS, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -54,7 +54,7 @@ export default {
   slug: 'venture-capital',
   title: 'Venture capital',
   blurb: 'How start-ups are financed round by round, what a pre-money valuation and an option pool do to ownership, who gets what when a company is sold, and why venture returns depend on a few outliers.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Describe the stages of venture financing and explain why investors stage their money.',
     'Calculate the price per share, post-money valuation and ownership after a round, including an option-pool top-up in the pre-money.',

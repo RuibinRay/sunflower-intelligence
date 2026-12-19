@@ -5,8 +5,8 @@
 // stress-year liquidity test; pacing: the Takahashi–Alexander example and the private-credit plans). Two inputs are
 // defined in this lesson and are fictional: Northfield's capital-market assumptions (CMA) for the allocation example and
 // its rebalancing ranges (RANGE). Every number is computed here and restated in `checks`.
-import { NORTHFIELD, REAL_ESTATE_HOLDINGS, REAL_ASSETS_HOLDINGS, SHORT_RATE, ASHGROVE, HEDGE_FUNDS, TERN, IRONBRIDGE, CREDIT_PACING, QUARTERS, QSERIES, SERIES, SMOOTHING, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { NORTHFIELD, REAL_ESTATE_HOLDINGS, REAL_ASSETS_HOLDINGS, SHORT_RATE, ASHGROVE, HEDGE_FUNDS, TERN, IRONBRIDGE, CREDIT_PACING, QUARTERS, QSERIES, SERIES, SMOOTHING, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);
@@ -62,7 +62,7 @@ export default {
   slug: 'due-diligence-and-allocation',
   title: 'Due diligence and portfolio allocation',
   blurb: 'Before Northfield commits another dollar it must check the managers, measure risk with unsmoothed returns, keep enough liquidity for a bad year, and pace its commitments so private credit reaches its target without overshooting. Learn investment and operational due diligence, the Takahashi–Alexander model and the denominator effect, and write the recommendation.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Distinguish investment from operational due diligence and identify the operational red flags that a fraud such as Madoff’s displayed.',
     'Explain why an allocation to private assets must use unsmoothed risk, and compare optimised portfolios built with reported and unsmoothed returns.',

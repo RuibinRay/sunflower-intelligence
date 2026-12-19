@@ -269,7 +269,7 @@ const ALL = [
     related: [{ tool: 'finance/company-valuation/', label: 'Company Valuation Studio' }, { tool: 'finance/company-intelligence/', label: 'Company Intelligence' }],
   }),
   C({
-    id: 'f11', school: 'finance', code: 'F11', level: 'advanced', status: 'in-progress', requires: ['f06'], recommends: ['f10'],
+    id: 'f11', school: 'finance', code: 'F11', level: 'advanced', status: 'reviewed', requires: ['f06'], recommends: ['f10'],
     title: 'Alternative Investments',
     blurb: 'Private equity, venture capital, hedge funds, real estate, private credit and commodities: how each makes money, how its returns are measured, and what the reported numbers hide.',
     topics: ['What makes an investment alternative', 'Fund structures: general and limited partners, fees and carried interest', 'Private equity: buyouts and value creation', 'Venture capital: stages, valuation and the power law', 'Measuring private returns: IRR, multiples and public market equivalent', 'Hedge fund strategies and their risks', 'Real estate: income, cap rates and leverage', 'Private credit', 'Commodities and infrastructure', 'Smoothed returns, survivorship and selection bias', 'Due diligence and portfolio allocation'],

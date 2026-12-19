@@ -121,7 +121,7 @@ for (const L of [HF, RE, CI]) {
   for (const c of L.checks) ok(Math.abs(c.value - c.shown) <= (c.tol ?? 0.005), `${L.slug}: ${c.what}`);
   ok(L.references.every((r) => ['2026-12-18', '2026-12-19'].includes(r.checked)), `${L.slug}: every reference opened`);
   ok(L.examples.length === 3 && L.examples.every((e) => e.fictional), `${L.slug}: three examples, all fictional`);
-  ok(L.status === 'draft', `${L.slug}: draft`);
+  ok(L.status === 'reviewed', `${L.slug}: reviewed`);
   ok(!/Calder|Fund III|BID|PROJECT/.test(JSON.stringify(L)), `${L.slug}: the project is not used`);
 }
 

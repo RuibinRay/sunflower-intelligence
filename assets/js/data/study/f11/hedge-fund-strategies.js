@@ -5,9 +5,9 @@
 // below (own mean, SD, skew, kurtosis, drawdown, least squares and fee loop) and restated in `checks`. The fee example
 // over three years is fictional and run through core/alts.js hedgeFundFees. No new case facts; the position size
 // (KITTIWAKE_POSITION.shares = 0.6) is read as 0.6 million shares, like the case's other quantities in millions.
-import { HEDGE_FUNDS, HF_NET, SERIES, MONTHS, KITTIWAKE_POSITION as KP, NORTHFIELD, DERIVED as D } from './case.js?v=48';
-import { DEAL as F10_DEAL, HARBOUR as F10_HARBOUR } from '../f10/case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { HEDGE_FUNDS, HF_NET, SERIES, MONTHS, KITTIWAKE_POSITION as KP, NORTHFIELD, DERIVED as D } from './case.js?v=49';
+import { DEAL as F10_DEAL, HARBOUR as F10_HARBOUR } from '../f10/case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -91,7 +91,7 @@ export default {
   slug: 'hedge-fund-strategies',
   title: 'Hedge-fund strategies',
   blurb: 'Northfield’s three hedge funds earn their returns in very different ways. Measure what each is exposed to, value Kittiwake’s merger-arbitrage position in Harbour Street’s bid for Morrow & Pike, separate Saltire’s alpha from its beta, work out what the fees and a fund of funds cost, and read the tail risks that a Sharpe ratio hides.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Describe how hedge funds are organised and how investors get in and out (redemption terms, lock-ups, notice periods and gates).',
     'Explain how the main strategies earn their returns: equity long/short, event-driven and merger arbitrage, global macro, managed futures and relative value.',

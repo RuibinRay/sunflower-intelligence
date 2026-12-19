@@ -1,8 +1,8 @@
 // private-credit.ex.js — F11 · Private credit: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (TERN, SHORT_RATE, DERIVED.tern) and core/alts.js; every num item's `check` recomputes its answer.
 // Other loans and funds in the prompts are fictional and defined there.
-import { TERN, SHORT_RATE, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { TERN, SHORT_RATE, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const pc = (x, d = 2) => (x * 100).toFixed(d);
 const r2 = (x) => Math.round(x * 100) / 100;

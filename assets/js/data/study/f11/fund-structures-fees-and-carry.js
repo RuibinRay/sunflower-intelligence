@@ -5,8 +5,8 @@
 // a deal-by-deal (American) waterfall on the deals' own cash flows for comparison, and a small fictional hedge-fund
 // example of a high-water mark. ILPA's principles and Metrick and Yasuda's finding are real and sourced.
 // Every number is computed here and restated in `checks`.
-import { IRONBRIDGE, REPORTING_DATE, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { IRONBRIDGE, REPORTING_DATE, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -76,7 +76,7 @@ export default {
   slug: 'fund-structures-fees-and-carry',
   title: 'Fund structures, fees and carry',
   blurb: 'How a private fund is organised, what its managers are paid and when: management fees, carried interest, the preferred return and catch-up, whole-fund and deal-by-deal waterfalls, clawbacks, and how they turn Ironbridge IV’s gross returns into Northfield’s net ones.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Describe a limited partnership: the general and limited partners, commitments, capital calls, the investment period and the fund’s life.',
     'Calculate a fund’s management fees on commitments and on invested capital, with step-downs and fee offsets.',

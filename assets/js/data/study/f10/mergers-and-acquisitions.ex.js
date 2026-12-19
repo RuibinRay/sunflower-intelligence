@@ -1,8 +1,8 @@
 // mergers-and-acquisitions.ex.js — F10 · Mergers and acquisitions: widgets, practice and the knowledge check (answer keys
 // live here). Figures from case.js (DEAL, MORROW, DERIVED.deal, DERIVED.morrow); every num item's `check` recomputes its
 // answer. Businesses outside the case (a hotel group, a bakery chain, a software firm) are fictional.
-import { DEAL, MORROW, TAX, DERIVED as D } from './case.js?v=48';
-import * as DL from '../../../core/deals.js?v=48';
+import { DEAL, MORROW, TAX, DERIVED as D } from './case.js?v=49';
+import * as DL from '../../../core/deals.js?v=49';
 
 const usd = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const m1 = (x) => usd(x, 1);

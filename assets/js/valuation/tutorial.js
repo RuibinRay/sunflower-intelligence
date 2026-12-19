@@ -1,11 +1,11 @@
 // tutorial.js — the step-by-step walkthrough drawer: ten steps per model at the chosen level, with a worked example
 // computed from the company in the workspace and the sources with authors and dates.
-import { h } from '../core/dom.js?v=48';
-import { formatter, SOURCES } from '../core/valuation-report.js?v=48';
-import { TUTORIALS, STEPS, LEVELS } from '../data/valuation-tutorials.js?v=48';
-import { state, setLevel, closeTutorial, on } from './state.js?v=48';
-import { segmented, btn } from './ui.js?v=48';
-import { inline, pi } from './inline.js?v=48';
+import { h } from '../core/dom.js?v=49';
+import { formatter, SOURCES } from '../core/valuation-report.js?v=49';
+import { TUTORIALS, STEPS, LEVELS } from '../data/valuation-tutorials.js?v=49';
+import { state, setLevel, closeTutorial, on } from './state.js?v=49';
+import { segmented, btn } from './ui.js?v=49';
+import { inline, pi } from './inline.js?v=49';
 
 const stepState = new Map();
 export function renderTutorial(container, modelId) {

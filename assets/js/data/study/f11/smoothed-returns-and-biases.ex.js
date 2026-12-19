@@ -1,8 +1,8 @@
 // smoothed-returns-and-biases.ex.js — F11 · Smoothed returns, survivorship and selection bias: widgets, practice and the
 // knowledge check. Figures from case.js (QUARTERS, QSERIES and SERIES, all SIMULATED; SMOOTHING; DERIVED.smoothing);
 // every num item's `check` recomputes its answer.
-import { QUARTERS, QSERIES, SERIES, SMOOTHING, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { QUARTERS, QSERIES, SERIES, SMOOTHING, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);

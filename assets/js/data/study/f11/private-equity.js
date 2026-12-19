@@ -4,7 +4,7 @@
 // Northfield's multiples, gross against net). The lesson adds no case facts: the years to realisation in the secondary
 // example are an assumption the analyst varies, labelled as such. Every printed number is restated in `checks`, most by
 // an independent re-computation from the deal table.
-import { IRONBRIDGE, BENCHMARKS, NORTHFIELD, DERIVED as D } from './case.js?v=48';
+import { IRONBRIDGE, BENCHMARKS, NORTHFIELD, DERIVED as D } from './case.js?v=49';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -41,7 +41,7 @@ export default {
   slug: 'private-equity',
   title: 'Private equity',
   blurb: 'A buyout fund as a portfolio of deals: where its gains come from, how many deals lose money, how investors leave early through secondaries and continuation funds, and what the evidence says about buyout returns.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain how a buyout fund turns commitments into deals, and what dry powder and the investment period mean for its investors.',
     'Calculate a fund’s pooled multiple, loss ratio and the dispersion of its deal multiples, and explain why the pooled and average multiples differ.',

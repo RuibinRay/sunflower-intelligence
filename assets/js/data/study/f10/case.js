@@ -24,13 +24,13 @@
 // assessments. BID, BRIGHTCUP_2029 and BID_DERIVED (Calder Ridge's approach to Brightcup and Brightcup's 2029 numbers)
 // are the project's; lessons must not use them, and must not value Brightcup (the peer table's market data for
 // Brightcup is fine).
-import { PEERS as F05_PEERS, MARKET as F05_MARKET, TAX as F05_TAX, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=48';
-import { COMPANIES, MORROW_FORECAST as F06_MORROW, BRIGHTCUP_FORECAST as F06_BRIGHTCUP } from '../f06/case.js?v=48';
-import { DCF as F07_DCF, MODEL as F07_MODEL, VALUATION as F07_VALUATION } from '../f07/case.js?v=48';
-import { OPT as F08_OPT } from '../f08/case.js?v=48';
-import { CURVE, SPOTS, SPREADS, BOND as F09_BOND, BRIGHTCUP as F09_BRIGHTCUP, NOTES as F09_NOTES, DERIVED as F09D, DEFAULT_TABLE } from '../f09/case.js?v=48';
-import { days360 } from '../../../core/fixedincome.js?v=48';
-import * as DL from '../../../core/deals.js?v=48';
+import { PEERS as F05_PEERS, MARKET as F05_MARKET, TAX as F05_TAX, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=49';
+import { COMPANIES, MORROW_FORECAST as F06_MORROW, BRIGHTCUP_FORECAST as F06_BRIGHTCUP } from '../f06/case.js?v=49';
+import { DCF as F07_DCF, MODEL as F07_MODEL, VALUATION as F07_VALUATION } from '../f07/case.js?v=49';
+import { OPT as F08_OPT } from '../f08/case.js?v=49';
+import { CURVE, SPOTS, SPREADS, BOND as F09_BOND, BRIGHTCUP as F09_BRIGHTCUP, NOTES as F09_NOTES, DERIVED as F09D, DEFAULT_TABLE } from '../f09/case.js?v=49';
+import { days360 } from '../../../core/fixedincome.js?v=49';
+import * as DL from '../../../core/deals.js?v=49';
 
 export const TODAY = 'June 2029';
 export const VALUATION_DATE = '30 June 2029';

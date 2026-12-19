@@ -2,20 +2,20 @@
 // live numbers (DCF, WACC, two-share diversification, least squares), and guided practice with hints and instant
 // feedback. Everything is computed by the site's own engines; the example company is fictional unless the visitor
 // switches to the project saved in their browser by the Valuation Studio or Company Intelligence.
-import { initSite } from '../core/site.js?v=48';
-import { $, $$, h, s, store } from '../core/dom.js?v=48';
-import * as F from '../core/format.js?v=48';
-import * as V from '../core/valuation.js?v=48';
-import * as S from '../core/stats.js?v=48';
-import { wacc as costOfCapital } from '../core/fin.js?v=48';
-import { mulberry32, normalGen } from '../core/rng.js?v=48';
-import { verdict } from '../core/ui.js?v=48';
-import { formatter } from '../core/valuation-report.js?v=48';
-import { EXAMPLE } from '../data/valuation-example.js?v=48';
-import { TUTORIALS, LEVELS } from '../data/valuation-tutorials.js?v=48';
-import { numInput, selectEl, field, pctSlider, numSlider, segmented, btn, stat, id } from '../valuation/ui.js?v=48';
-import { inline, pi } from '../valuation/inline.js?v=48';
-import { scrollersFocusable } from '../study/common.js?v=48';
+import { initSite } from '../core/site.js?v=49';
+import { $, $$, h, s, store } from '../core/dom.js?v=49';
+import * as F from '../core/format.js?v=49';
+import * as V from '../core/valuation.js?v=49';
+import * as S from '../core/stats.js?v=49';
+import { wacc as costOfCapital } from '../core/fin.js?v=49';
+import { mulberry32, normalGen } from '../core/rng.js?v=49';
+import { verdict } from '../core/ui.js?v=49';
+import { formatter } from '../core/valuation-report.js?v=49';
+import { EXAMPLE } from '../data/valuation-example.js?v=49';
+import { TUTORIALS, LEVELS } from '../data/valuation-tutorials.js?v=49';
+import { numInput, selectEl, field, pctSlider, numSlider, segmented, btn, stat, id } from '../valuation/ui.js?v=49';
+import { inline, pi } from '../valuation/inline.js?v=49';
+import { scrollersFocusable } from '../study/common.js?v=49';
 
 initSite(); scrollersFocusable();
 const fin = Number.isFinite, ROOT = '../../';

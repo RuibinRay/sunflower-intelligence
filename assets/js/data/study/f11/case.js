@@ -28,13 +28,13 @@
 //
 // Lesson data and project data are kept apart: everything above the PROJECT ONLY line is for lessons, exercises and
 // assessments. CALDER, FUND_III, NORTHFIELD_PACING and PROJECT_DERIVED are the project's; lessons must not use them.
-import { MONTHLY_COLUMNS, MONTHLY, QUARTERLY_COLUMNS, QUARTERLY, SMOOTHING, HF_DB_YEARS, HF_DB, PROJECT_CALDER_II } from './data.js?v=48';
-import { RETURN_COLUMNS as F06_COLUMNS, RETURNS as F06_RETURNS } from '../f06/data.js?v=48';
-import { ANA as F06_ANA } from '../f06/case.js?v=48';
-import { COFFEE as F08_COFFEE } from '../f08/case.js?v=48';
-import { DEFAULT_TABLE, RECOVERY, FRN as F09_FRN, CPI as F09_CPI } from '../f09/case.js?v=48';
-import { MARKET as F10_MARKET, DEAL as F10_DEAL, MORROW as F10_MORROW, LBO as F10_LBO, BREWBOX as F10_BREWBOX, DERIVED as F10D } from '../f10/case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { MONTHLY_COLUMNS, MONTHLY, QUARTERLY_COLUMNS, QUARTERLY, SMOOTHING, HF_DB_YEARS, HF_DB, PROJECT_CALDER_II } from './data.js?v=49';
+import { RETURN_COLUMNS as F06_COLUMNS, RETURNS as F06_RETURNS } from '../f06/data.js?v=49';
+import { ANA as F06_ANA } from '../f06/case.js?v=49';
+import { COFFEE as F08_COFFEE } from '../f08/case.js?v=49';
+import { DEFAULT_TABLE, RECOVERY, FRN as F09_FRN, CPI as F09_CPI } from '../f09/case.js?v=49';
+import { MARKET as F10_MARKET, DEAL as F10_DEAL, MORROW as F10_MORROW, LBO as F10_LBO, BREWBOX as F10_BREWBOX, DERIVED as F10D } from '../f10/case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
 const sum = (a) => a.reduce((s, x) => s + x, 0);
@@ -232,7 +232,7 @@ const bbLarkspurShares = sum(bbFinal.holders.filter((h) => h.name === 'Larkspur 
  *  recovery: F09's senior secured loan rate. */
 export const TERN = {
   name: 'Tern Direct Lending Fund II', fictional: true, vintage: 2022, size: 1_500, northfield: 40, navNorthfield: 34.5,
-  loan: { base: SHORT_RATE, spread: 0.0575, floor: 0.01, oid: 2.0, upfrontFee: 0, life: 3, freq: 4, leverage: '5.0× EBITDA', interestCover: 2.0, covenant: 'maintenance: net debt ÷ EBITDA at most 6.25×' },
+  loan: { base: SHORT_RATE, spread: 0.0575, floor: 0.01, oid: 2.0, upfrontFee: 0, life: 3, freq: 4, leverage: '5.0× EBITDA', interestCover: 1 / (5 * (SHORT_RATE + 0.0575)) /* EBITDA ÷ interest at the coupon */, covenant: 'maintenance: net debt ÷ EBITDA at most 6.25×' },
   pd: DEFAULT_TABLE.B[0], recovery: RECOVERY.securedLoan.rate,
   fund: { leverage: 1.0, costSpread: 0.0225, facility: 'a NAV-based credit facility from two banks', fees: { mgmt: 0.0125, basis: 'assets', incentive: 0.10, hurdle: 0.06, catchUp: true }, expenses: 0.003 },
   portfolio: { loans: 46, largest: 0.042, sponsorBacked: 1.0, avgEbitda: 38 },

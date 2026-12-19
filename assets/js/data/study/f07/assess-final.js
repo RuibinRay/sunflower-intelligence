@@ -1,6 +1,6 @@
 // assess-final.js — F07 final: all three modules, 22 items (six, eight and eight); 70% passes. No hints; solutions on review. Marlow Garden
 // Centre and its figures are fictional and introduced here; the Lantern items ask new questions of case.js's model.
-import { MODEL as M, scenario, FORECAST as F, ASSUME as A } from './case.js?v=48';
+import { MODEL as M, scenario, FORECAST as F, ASSUME as A } from './case.js?v=49';
 
 const R = M.rows;
 const s70 = scenario({ termAmount: 70000 });

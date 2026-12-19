@@ -5,8 +5,8 @@
 // (fictional quartiles). Computed here: the J-curves of Northfield's two stakes, and small fictional examples of IRR
 // timing, a subscription line and time- against money-weighted returns. Research and ILPA's guidance are real and
 // sourced. Every number is computed here and restated in `checks`.
-import { IRONBRIDGE, LARKSPUR, MARKET_INDEX, BENCHMARKS, DERIVED as D } from './case.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { IRONBRIDGE, LARKSPUR, MARKET_INDEX, BENCHMARKS, DERIVED as D } from './case.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -83,7 +83,7 @@ export default {
   slug: 'measuring-private-returns',
   title: 'Measuring private returns',
   blurb: 'IRR, TVPI, DPI and RVPI, the J-curve, vintage-year quartiles and public market equivalents: how to tell whether Ironbridge IV and Larkspur III have earned their keep, and what each measure hides.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate a fund’s TVPI, DPI and RVPI, and explain what each says about realised and unrealised value.',
     'Explain why a fund’s IRR depends on timing, how early distributions and subscription lines raise it, and why funds report money-weighted rather than time-weighted returns.',

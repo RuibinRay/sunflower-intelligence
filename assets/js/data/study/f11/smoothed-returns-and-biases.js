@@ -4,9 +4,9 @@
 // buyout portfolio's reported and true returns), SERIES (SIMULATED monthly market, REIT index and bills), SMOOTHING,
 // HF_NET (SIMULATED hedge-fund net returns) and DERIVED.smoothing (reported and unsmoothed statistics; the SIMULATED
 // hedge-fund database's survivorship and backfill bias). Every number is computed here and restated in `checks`.
-import { QUARTERS, QSERIES, SERIES, MONTHS, SMOOTHING, ASHGROVE, HF_NET, DERIVED as D } from './case.js?v=48';
-import { HF_DB_YEARS } from './data.js?v=48';
-import * as AL from '../../../core/alts.js?v=48';
+import { QUARTERS, QSERIES, SERIES, MONTHS, SMOOTHING, ASHGROVE, HF_NET, DERIVED as D } from './case.js?v=49';
+import { HF_DB_YEARS } from './data.js?v=49';
+import * as AL from '../../../core/alts.js?v=49';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);
@@ -46,7 +46,7 @@ export default {
   slug: 'smoothed-returns-and-biases',
   title: 'Smoothed returns, survivorship and selection bias',
   blurb: 'Ashgrove’s property fund reports about a quarter of the volatility of listed property and a Sharpe ratio three times the market’s. Learn why appraisal and NAV returns are smooth, unsmooth them with Geltner’s method, and see how survivorship, backfill and selection flatter hedge-fund databases.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain why appraisal-based and NAV-based returns are smoothed and what smoothing does to their mean, volatility, correlation and Sharpe ratio.',
     'Estimate a smoothing parameter from a return series’ first-order autocorrelation.',

@@ -34,13 +34,13 @@
 // - amounts are in any one currency unit (the case uses $ millions; share counts in shares).
 // Tested in tests/alts.test.mjs against an independent NumPy/SciPy implementation (tests/make_fixtures_alts.py) and
 // against identities that must hold.
-import { npv, irr, irrAll } from './invest.js?v=48';
-import { sharpe, maxDrawdown, regressBeta, geometric, annualise, jensenAlpha, trackingError, feeDrag, wealth } from './investments.js?v=48';
-import { ols, mean, sd, skewness, kurtosis } from './stats.js?v=48';
-import { solve } from './fixedincome.js?v=48';
-import { vcMethod } from './valuation.js?v=48';
-import { dcf } from './deals.js?v=48';
-import { minVariance, maxSharpe, frontier, portRet, portVar } from './portfolio.js?v=48';
+import { npv, irr, irrAll } from './invest.js?v=49';
+import { sharpe, maxDrawdown, regressBeta, geometric, annualise, jensenAlpha, trackingError, feeDrag, wealth } from './investments.js?v=49';
+import { ols, mean, sd, skewness, kurtosis } from './stats.js?v=49';
+import { solve } from './fixedincome.js?v=49';
+import { vcMethod } from './valuation.js?v=49';
+import { dcf } from './deals.js?v=49';
+import { minVariance, maxSharpe, frontier, portRet, portVar } from './portfolio.js?v=49';
 
 export { npv, irr, irrAll, sharpe, maxDrawdown, regressBeta, geometric, annualise, jensenAlpha, trackingError, feeDrag, wealth, solve, vcMethod, dcf, minVariance, maxSharpe, frontier, portRet, portVar, mean, sd };
 /** Sample skewness and excess kurtosis (adjusted, as pandas and Excel): core/stats.js. */

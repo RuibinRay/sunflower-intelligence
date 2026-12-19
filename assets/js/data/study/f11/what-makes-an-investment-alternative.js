@@ -5,7 +5,7 @@
 // REAL_ESTATE_HOLDINGS and REAL_ASSETS_HOLDINGS (the listed funds inside two classes), Ashgrove via DERIVED.smoothing.re
 // (a preview of module 4). Yale's targets and rules and the SEC's accredited-investor tests are real and sourced.
 // Every number is computed here and restated in `checks`.
-import { NORTHFIELD, MARKET, IRONBRIDGE, ANA, REAL_ESTATE_HOLDINGS, REAL_ASSETS_HOLDINGS, SERIES, QUARTERS, QSERIES, SMOOTHING, DERIVED as D } from './case.js?v=48';
+import { NORTHFIELD, MARKET, IRONBRIDGE, ANA, REAL_ESTATE_HOLDINGS, REAL_ASSETS_HOLDINGS, SERIES, QUARTERS, QSERIES, SMOOTHING, DERIVED as D } from './case.js?v=49';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -56,7 +56,7 @@ export default {
   slug: 'what-makes-an-investment-alternative',
   title: 'What makes an investment alternative',
   blurb: 'Private equity, venture capital, hedge funds, real estate, private credit and real assets: what they share, how each earns its return, what it costs to lock money up, and how the Northfield University Endowment holds them.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain the traits that make an investment alternative: illiquidity, private valuation, manager-driven returns, leverage, high fees and restricted access.',
     'Distinguish the main families of alternatives by how each earns its return.',

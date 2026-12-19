@@ -1,8 +1,8 @@
 // fcff-and-fcfe.ex.js — F10 · Free cash flow to the firm and to equity: widgets, practice and the knowledge check.
 // Figures from case.js (MARKET, MORROW, RECAP, TAX, DERIVED.morrow's routes and recapitalisation); every num item's
 // `check` recomputes its answer.
-import { MARKET, MORROW, RECAP, TAX, DERIVED as D } from './case.js?v=48';
-import * as DL from '../../../core/deals.js?v=48';
+import { MARKET, MORROW, RECAP, TAX, DERIVED as D } from './case.js?v=49';
+import * as DL from '../../../core/deals.js?v=49';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 2) => (x * 100).toFixed(d);

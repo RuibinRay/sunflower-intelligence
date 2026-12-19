@@ -1,8 +1,8 @@
 // accretion-and-dilution.ex.js — F10 · Accretion and dilution: widgets, practice and the knowledge check (answer keys live
 // here). Figures from case.js (DEAL, HARBOUR, MORROW, DERIVED.deal); every num item's `check` recomputes its answer.
 // Businesses outside the case (a pharmacy chain, a cinema group, a software firm, a brewer) are fictional.
-import { DEAL, HARBOUR, MORROW, TAX, DERIVED as D } from './case.js?v=48';
-import * as DL from '../../../core/deals.js?v=48';
+import { DEAL, HARBOUR, MORROW, TAX, DERIVED as D } from './case.js?v=49';
+import * as DL from '../../../core/deals.js?v=49';
 
 const X = D.deal, A = X.accretion;
 const niH = X.ni2030.harbour, niM = X.ni2030.morrow, dil = X.dilutedAtOffer;
