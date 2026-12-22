@@ -180,6 +180,19 @@ export const PLAN = {
     'responsibility-centres-and-transfer-pricing': { moment: 'The roastery as an investment centre: $20,926 of income on $79,000 of assets, ROI 26.5% = 12.2% margin × 2.17 turnover and residual income of $11,446 at 12%; priced at full cost instead, its transfers leave it $1,078 and Lantern’s profit unchanged.', visual: 'equation' },
     'balanced-scorecard-and-control-systems': { moment: 'Lantern’s 2031 strategy map: training and a roaster certification lead to yield and cupping scores, then to wholesale accounts and loyal café customers, then to a roastery cost of $28.97 a kg against Kilnworth’s $37.50.', visual: 'tree' },
   },
+  f13: {
+    'banks-and-bank-runs': { moment: 'Coastline’s reserves through the March week: 78, 57, 23, 5 and then −1 on Thursday, at a bank with 11.25% capital; the same line with a $60 million discount-window loan never falls below 57.', visual: 'timeline' },
+    'central-banks-and-monetary-policy': { moment: 'The Taylor rule filled in with 2.9% inflation and a 0.5% output gap: a neutral rate of 1% gives 4.60%, inside the target range, and Taylor’s own 2% gives 5.60%, from a number nobody can observe.', visual: 'equation' },
+    'insurance-and-pooling-risk': { moment: 'Breakwater’s risk per policy as the pool grows from 100 to 10,000: $554 falls to $55 when losses are independent, but stops near $557 when they share even a 0.01 correlation.', visual: 'curve' },
+    'exchanges-dealers-and-clearing': { moment: 'A 1,500-share order walks up Harbourline’s book, 400 at $58.26, 600 at $58.28 and 500 at $58.31: an effective spread of 8.93 cents against the quoted 4, split into 4.00 of price impact and 4.93 kept by the dealer.', visual: 'bridge' },
+    'market-efficiency': { moment: 'Harbourline’s contract is worth $3.00 a share; $1.20 was already in the price, so the news moves it $1.80. Then one simulated 21-day return is tested against two benchmarks: t is 1.51 with one and 2.07 with the other.', visual: 'timeline' },
+    'behavioural-finance': { moment: 'Curlew shorts at $50 a share it values at $40: equity falls as the price rises and the margin call comes at $57.69, so being right about value is not enough.', visual: 'payoff' },
+    'bubbles-and-financial-crises': { moment: 'A fund with five times leverage meets a 5% fall: it sells $20 million, then 6.0, then 1.62, each sale moving the price, until 5% has become 7.7% and 35% of its equity is gone.', visual: 'growth' },
+    'foreign-exchange-markets': { moment: 'Lantern’s €42,000 bill at three November exchange rates, $44,520, $47,040 and $49,560, against the flat $47,510 that a forward fixes.', visual: 'payoff' },
+    'exchange-rate-parity': { moment: 'Three parity values for one euro: $1.1088 from inflation since 2028, $1.1297 from interest rates, $1.3529 from the price of a flat white, each the answer to a different question.', visual: 'tree' },
+    'financial-regulation': { moment: 'Coastline’s capital, reported and marked to market: 11.25% of risk-weighted assets, less the losses on its bonds, leaves 7.66%, just above the 7% line.', visual: 'bridge' },
+    'ethics-and-professional-standards': { moment: 'Castellan’s advice to Ana, checked fact by fact: a brokerage account, a retail customer, $49,236 needed in ten months and a fund that pays the firm 5.75%, so the recommendation fails the care obligation on the day it is made.', visual: 'tree' },
+  },
 };
 
 /** Proposed modules and lessons for the finance courses not yet written, from the benchmark review in FINANCE_PLAN.md. */
