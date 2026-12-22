@@ -4,8 +4,8 @@
 // roastery's level-2 report). Every variance is recomputed below by hand from ACTUAL_2030 and restated in `checks`.
 // The journal entries use the F12 chart (113, 117, 201, 210, 511, 513, 514, 516, 517). The pasta maker and the
 // furniture workshop in the examples are fictional and live only here.
-import { GREEN, PRODUCTS, FORMATS, STANDARDS, ACTUAL_2030 as AC, BUDGET_2030 as B, WHOLESALE_TERMS as WT, costCard, DERIVED as D } from './case.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { GREEN, PRODUCTS, FORMATS, STANDARDS, ACTUAL_2030 as AC, BUDGET_2030 as B, WHOLESALE_TERMS as WT, costCard, DERIVED as D } from './case.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -83,7 +83,7 @@ export default {
   slug: 'standard-costing',
   title: 'Standard costing and variance analysis',
   blurb: 'Set standards for what a kilogram of roasted coffee should cost, then explain Lantern’s first roasting year against them: the green-coffee price and usage variances, the mix and yield of House Blend’s second-quarter recipe change, labour and overhead variances, and why a favourable fixed-overhead volume variance is not a saving.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain how standards are set, distinguish ideal from attainable standards, and build a standard cost card.',
     'Calculate materials price and usage variances, with the price variance at purchase or at usage, and split a usage variance into mix and yield.',

@@ -14,8 +14,8 @@
 //   stock is two weeks of Q1 budget sales (BUDGET_2030), the same as on 1 January and 31 December. Per-kg averages from the 2030 budget, rounded to the cent.
 // - J-312: a wedding on 3 January 2031 prepared in December 2030 (in Work in Process—Catering Jobs at the year end).
 // The print shop in the simple example is fictional and lives only here.
-import { KITCHEN_2030 as K, SPECIAL_ORDER as SO, FORMATS, STANDARDS, ACTUAL_2030 as AC, BUDGET_2030 as BU, GREEN, DERIVED as D } from './case.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { KITCHEN_2030 as K, SPECIAL_ORDER as SO, FORMATS, STANDARDS, ACTUAL_2030 as AC, BUDGET_2030 as BU, GREEN, DERIVED as D } from './case.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -88,7 +88,7 @@ export default {
   slug: 'job-and-process-costing',
   title: 'Job and process costing',
   blurb: 'Cost Lantern’s catering events one job at a time with a predetermined overhead rate, follow the roastery’s coffee through Roasting and Packing with equivalent units, normal and abnormal losses, and see why absorption costing and variable costing report different profits when production and sales differ.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate a predetermined overhead rate, the cost of a job and the year’s under- or over-applied overhead, and record its disposal.',
     'Distinguish job-order costing from process costing and choose the right one for a business, including operation costing for batches.',

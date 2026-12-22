@@ -117,7 +117,7 @@ for (const X of [MBX, FBX, SVX]) for (const [id, w] of Object.entries(X.widgets)
   }
 }
 for (const [Ls, X, code] of [[MB, MBX, 'mb'], [FB, FBX, 'fb'], [SV, SVX, 'sv']]) {
-  ok(Ls.status === 'draft' && Ls.examples.length === 3 && Ls.mistakes.length >= 3 && Ls.mistakes.length <= 6, `${Ls.slug}: draft, three examples, 3–6 mistakes`);
+  ok(Ls.status === 'reviewed' && Ls.examples.length === 3 && Ls.mistakes.length >= 3 && Ls.mistakes.length <= 6, `${Ls.slug}: reviewed, three examples, 3–6 mistakes`);
   ok(X.guided.length >= 3 && X.guided.length <= 4 && X.independent.length >= 4 && X.independent.length <= 6 && X.check.length >= 5 && X.check.length <= 6, `${Ls.slug}: 3–4 guided, 4–6 independent, 5–6 check items`);
   const ids = [...X.guided, ...X.independent, ...X.check].flatMap((e) => [e.id, ...(e.steps ?? []).map((s) => s.id)]);
   ok(ids.every((i) => i.startsWith(`f12-${code}-`)) && new Set(ids).size === ids.length, `${Ls.slug}: exercise ids are unique f12-${code}-`);

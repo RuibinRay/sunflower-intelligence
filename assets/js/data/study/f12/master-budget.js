@@ -4,9 +4,9 @@
 // cafés); F07's FORECAST for the reconciliation table. Every figure is recomputed below by hand from the case's inputs
 // (own production, purchases, cost-card and cash loops) and restated in `checks`. The fictional businesses in the
 // examples are defined here. No new case facts.
-import { BUDGET_2030 as B, PRODUCTS, GREEN, FORMATS, STANDARDS, KILNWORTH_2030 as K, PRICES_2030 as P, WHOLESALE_TERMS as WT, ROASTERY, EQUIPMENT_LOAN as EL, CASH_2030 as C, CAFES, SHOP_ABC, TAX_RATE, DERIVED as D } from './case.js?v=49';
-import { FORECAST as F07 } from '../f07/case.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { BUDGET_2030 as B, PRODUCTS, GREEN, FORMATS, STANDARDS, KILNWORTH_2030 as K, PRICES_2030 as P, WHOLESALE_TERMS as WT, ROASTERY, EQUIPMENT_LOAN as EL, CASH_2030 as C, CAFES, SHOP_ABC, TAX_RATE, DERIVED as D } from './case.js?v=50';
+import { FORECAST as F07 } from '../f07/case.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -115,7 +115,7 @@ export default {
   slug: 'master-budget',
   title: 'The master budget',
   blurb: 'Build Lantern’s 2030 budget for its first year as a roaster, quarter by quarter: sales, production with a finished-stock policy, green-coffee purchases through the 1.19 yield, labour and overhead, the budgeted income statement, and the cash budget that shows whether Lantern stays above its $15,000 minimum and inside its bank covenant.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain the purposes of a budget and the order in which the operating and financial budgets of a master budget are built.',
     'Prepare a production budget from a sales budget and a finished-goods stock policy, and a materials purchases budget that allows for process yield and a raw-materials stock policy.',

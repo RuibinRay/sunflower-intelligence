@@ -1,8 +1,8 @@
 // assess-m3.js — F08 module 3 test: Managing risk (hedging-with-derivatives, margin-leverage-and-short-selling,
 // value-at-risk-and-stress-tests). No hints; full solutions shown on review. Copperline Foods, Westbay Pension Fund and
 // all their figures are fictional and introduced here.
-import { hedgeRatio, contractsNeeded } from '../../../core/derivatives.js?v=49';
-import { kupiec } from '../../../core/risk.js?v=49';
+import { hedgeRatio, contractsNeeded } from '../../../core/derivatives.js?v=50';
+import { kupiec } from '../../../core/risk.js?v=50';
 
 const h = hedgeRatio({ rho: 0.9, sdSpot: 0.025, sdFutures: 0.03 }).h;
 

@@ -135,7 +135,7 @@ ok(run(bw, { cap: 100 }).headline.value !== b0.headline.value, 'bc-score: a 100%
 // ---------------------------------------------------------------- the lessons' text
 ok(!/Brightwater|BRIGHTWATER|PROJECT_DERIVED|Mateo/.test(text(RT) + text(BC) + text(RTX) + text(BCX)), 'no project material in the lessons or exercises');
 ok(!/CAFE_MONTHS|simulated/i.test(text(RT) + text(BC)), 'module 4 uses no simulated series');
-ok([RT, BC].every((L) => L.status === 'draft' && L.case === 'lantern'), 'both lessons are drafts on the Lantern case');
+ok([RT, BC].every((L) => L.status === 'reviewed' && L.case === 'lantern'), 'both lessons are reviewed, on the Lantern case');
 ok(/Kaplan and Norton/.test(text(BC)) && /Jensen/.test(text(BC)) && /Jeremy Hope and Robin Fraser/.test(text(BC)) && /Simons/.test(text(BC)) && /Merchant and Wim Van der Stede/.test(text(BC)), 'bc names its sources');
 ok(/Article 9/.test(text(RT)) && /arm’s length/i.test(text(RT)) && /None of this applies to Lantern/.test(text(RT)), 'rt: the arm’s length paragraph says it does not apply to Lantern');
 

@@ -7,11 +7,11 @@
 // (January 2030, a plan), and a fictional pottery's cost of goods manufactured. IAS 2 (through AASB 102, which carries
 // its paragraph numbers), ASC 330 (through RSM's summary), OpenStax and the IMA's definition are real and sourced.
 // Every number is computed here and restated in `checks`.
-import { PEOPLE, ROASTERY, GREEN, PRODUCTS, FORMATS, STANDARDS, KILNWORTH_2030, PRICES_2030, BUDGET_2030, costCard, DERIVED as D } from './case.js?v=49';
-import { DERIVED as F02D } from '../f02/case.js?v=49';
-import { FACTS as F03F } from '../f03/case.js?v=49';
-import { KITCHEN as F05_KITCHEN, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=49';
-import { FINANCING as F08_FINANCING } from '../f08/case.js?v=49';
+import { PEOPLE, ROASTERY, GREEN, PRODUCTS, FORMATS, STANDARDS, KILNWORTH_2030, PRICES_2030, BUDGET_2030, costCard, DERIVED as D } from './case.js?v=50';
+import { DERIVED as F02D } from '../f02/case.js?v=50';
+import { FACTS as F03F } from '../f03/case.js?v=50';
+import { KITCHEN as F05_KITCHEN, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=50';
+import { FINANCING as F08_FINANCING } from '../f08/case.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -97,7 +97,7 @@ export default {
   slug: 'managerial-accounting-and-cost-concepts',
   title: 'Managerial accounting and cost concepts',
   blurb: 'What managers need from accounting that the financial statements do not give them, and the vocabulary of cost: cost objects, direct and indirect costs, product and period costs, prime and conversion costs, and how the cost of roasting coffee flows through inventory into cost of goods sold.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain how managerial accounting differs from financial accounting in its users, rules, time horizon, level of detail and data.',
     'Classify costs as direct or indirect to a cost object, and as product or period costs.',
@@ -186,7 +186,7 @@ export default {
         `Gross margin at $${f2(ws)}: $${f2(ws)} − $${f2(H1.total)} = $${f2(ws - H1.total)} a kg, ${pc((ws - H1.total) / ws)}% of the price.`,
       ],
       answer: `Prime cost $${f2(H1.prime)}, conversion cost $${f2(H1.conversion)}, product cost $${f2(H1.total)} a kg; gross margin $${f2(ws - H1.total)} a kg (${pc((ws - H1.total) / ws)}%).`,
-      interpretation: `A ${pc((ws - H1.total) / ws)}% gross margin looks thin, but $${f2(H1.foh)} of the $${f2(H1.total)} is fixed overhead that Lantern pays whether or not this kilogram is roasted. The cost that changes with one more kilogram is the variable part, $${f2(H1.variable)}, so each extra wholesale kilogram adds $${f2(ws - H1.variable)} before delivery and commission. Kilnworth would charge $${f2(k1)} for the same kilogram.`,
+      interpretation: `An ${pc((ws - H1.total) / ws)}% gross margin looks thin, but $${f2(H1.foh)} of the $${f2(H1.total)} is fixed overhead that Lantern pays whether or not this kilogram is roasted. The cost that changes with one more kilogram is the variable part, $${f2(H1.variable)}, so each extra wholesale kilogram adds $${f2(ws - H1.variable)} before delivery and commission. Kilnworth would charge $${f2(k1)} for the same kilogram.`,
     },
     {
       level: 'challenging', title: 'Cost of goods manufactured at a pottery', fictional: true,

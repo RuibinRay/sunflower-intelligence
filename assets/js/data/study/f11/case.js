@@ -28,13 +28,13 @@
 //
 // Lesson data and project data are kept apart: everything above the PROJECT ONLY line is for lessons, exercises and
 // assessments. CALDER, FUND_III, NORTHFIELD_PACING and PROJECT_DERIVED are the project's; lessons must not use them.
-import { MONTHLY_COLUMNS, MONTHLY, QUARTERLY_COLUMNS, QUARTERLY, SMOOTHING, HF_DB_YEARS, HF_DB, PROJECT_CALDER_II } from './data.js?v=49';
-import { RETURN_COLUMNS as F06_COLUMNS, RETURNS as F06_RETURNS } from '../f06/data.js?v=49';
-import { ANA as F06_ANA } from '../f06/case.js?v=49';
-import { COFFEE as F08_COFFEE } from '../f08/case.js?v=49';
-import { DEFAULT_TABLE, RECOVERY, FRN as F09_FRN, CPI as F09_CPI } from '../f09/case.js?v=49';
-import { MARKET as F10_MARKET, DEAL as F10_DEAL, MORROW as F10_MORROW, LBO as F10_LBO, BREWBOX as F10_BREWBOX, DERIVED as F10D } from '../f10/case.js?v=49';
-import * as AL from '../../../core/alts.js?v=49';
+import { MONTHLY_COLUMNS, MONTHLY, QUARTERLY_COLUMNS, QUARTERLY, SMOOTHING, HF_DB_YEARS, HF_DB, PROJECT_CALDER_II } from './data.js?v=50';
+import { RETURN_COLUMNS as F06_COLUMNS, RETURNS as F06_RETURNS } from '../f06/data.js?v=50';
+import { ANA as F06_ANA } from '../f06/case.js?v=50';
+import { COFFEE as F08_COFFEE } from '../f08/case.js?v=50';
+import { DEFAULT_TABLE, RECOVERY, FRN as F09_FRN, CPI as F09_CPI } from '../f09/case.js?v=50';
+import { MARKET as F10_MARKET, DEAL as F10_DEAL, MORROW as F10_MORROW, LBO as F10_LBO, BREWBOX as F10_BREWBOX, DERIVED as F10D } from '../f10/case.js?v=50';
+import * as AL from '../../../core/alts.js?v=50';
 
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
 const sum = (a) => a.reduce((s, x) => s + x, 0);

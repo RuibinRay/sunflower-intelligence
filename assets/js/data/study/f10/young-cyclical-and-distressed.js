@@ -2,8 +2,8 @@
 // young-cyclical-and-distressed.ex.js. Figures from case.js: LANTERN (F07's DCF, in dollars, and a café group's
 // indication), BREWBOX, CARRICK, KESTREL, KESTREL_MERTON, KESTREL_VALUES and the DERIVED figures for each. Every number is
 // computed here and restated in `checks`.
-import { LANTERN, BREWBOX, CARRICK, KESTREL, KESTREL_MERTON, KESTREL_VALUES, KESTREL_CLAIMS, KESTREL_PLAN, TAX, DERIVED as D } from './case.js?v=49';
-import * as DL from '../../../core/deals.js?v=49';
+import { LANTERN, BREWBOX, CARRICK, KESTREL, KESTREL_MERTON, KESTREL_VALUES, KESTREL_CLAIMS, KESTREL_PLAN, TAX, DERIVED as D } from './case.js?v=50';
+import * as DL from '../../../core/deals.js?v=50';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);

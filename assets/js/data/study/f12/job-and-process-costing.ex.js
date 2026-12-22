@@ -2,9 +2,9 @@
 // Figures from case.js (KITCHEN_2030, FORMATS, STANDARDS, ACTUAL_2030, DERIVED) and the lesson's fictional March and
 // Q4 data (MARCH, Q4); computed with core/managerial.js. Every num item's `check` recomputes its answer by hand.
 // The businesses in the exercises other than Lantern are fictional.
-import { KITCHEN_2030 as K, DERIVED as D } from './case.js?v=49';
-import { MARCH, Q4 } from './job-and-process-costing.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { KITCHEN_2030 as K, DERIVED as D } from './case.js?v=50';
+import { MARCH, Q4 } from './job-and-process-costing.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

@@ -7,9 +7,9 @@
 // scorecard in the applied example is fictional and defined there. Narrative added here (fictional): Lantern's mission
 // line, its boundary rules (no coffee below 80 on the cupping table leaves the roastery; wholesale credit no longer than
 // 30 days), Kwame's and Farah's monthly reviews and the board's February 2031 choices about the scorecard and bonuses.
-import { PERFORMANCE, PACKING_UPGRADE, DERIVED as D } from './case.js?v=49';
-import { FORECAST as F07 } from '../f07/case.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { PERFORMANCE, PACKING_UPGRADE, DERIVED as D } from './case.js?v=50';
+import { FORECAST as F07 } from '../f07/case.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -104,7 +104,7 @@ export default {
   slug: 'balanced-scorecard-and-control-systems',
   title: 'Balanced scorecard and control systems',
   blurb: 'Build Lantern’s 2031 balanced scorecard and strategy map, score 2030 against it, and design controls that steer people towards the strategy without inviting them to game the numbers.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain why financial measures alone can mislead managers, using leading and lagging indicators.',
     'Build a balanced scorecard and strategy map for a strategy, with measures, targets and weights in four perspectives.',

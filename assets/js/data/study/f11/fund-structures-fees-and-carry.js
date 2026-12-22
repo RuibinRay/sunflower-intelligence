@@ -5,8 +5,8 @@
 // a deal-by-deal (American) waterfall on the deals' own cash flows for comparison, and a small fictional hedge-fund
 // example of a high-water mark. ILPA's principles and Metrick and Yasuda's finding are real and sourced.
 // Every number is computed here and restated in `checks`.
-import { IRONBRIDGE, REPORTING_DATE, DERIVED as D } from './case.js?v=49';
-import * as AL from '../../../core/alts.js?v=49';
+import { IRONBRIDGE, REPORTING_DATE, DERIVED as D } from './case.js?v=50';
+import * as AL from '../../../core/alts.js?v=50';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

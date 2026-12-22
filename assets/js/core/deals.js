@@ -24,12 +24,12 @@
 //   scale (millions of shares).
 // Tested in tests/deals.test.mjs against an independent NumPy implementation (tests/make_fixtures_deals.py) and
 // against identities that must hold.
-import { npv, irr } from './invest.js?v=49';
-import { capm, unleverBeta, releverBeta, wacc } from './corpfin.js?v=49';
-import { gordon } from './valuation.js?v=49';
-import { blackScholes } from './fin.js?v=49';
-import { ols, normCdf } from './stats.js?v=49';
-import { solve } from './fixedincome.js?v=49';
+import { npv, irr } from './invest.js?v=50';
+import { capm, unleverBeta, releverBeta, wacc } from './corpfin.js?v=50';
+import { gordon } from './valuation.js?v=50';
+import { blackScholes } from './fin.js?v=50';
+import { ols, normCdf } from './stats.js?v=50';
+import { solve } from './fixedincome.js?v=50';
 
 export { npv, irr, capm, unleverBeta, releverBeta, wacc, solve };
 

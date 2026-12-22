@@ -1,8 +1,8 @@
 // cost-behaviour.ex.js — F12 · Cost behaviour: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (CAFES, CAFE_MONTHS — SIMULATED — and DERIVED.cafes) and core/managerial.js; every num item's
 // `check` recomputes its answer by hand.
-import { CAFES, CAFE_MONTHS, DERIVED as D } from './case.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { CAFES, CAFE_MONTHS, DERIVED as D } from './case.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US').replace(/^-/, '−');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/^-/, '−');

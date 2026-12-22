@@ -1,8 +1,8 @@
 // floating-and-inflation-linked.ex.js — F09 · Floating-rate and inflation-linked bonds: widgets, practice and the knowledge
 // check (answer keys here). Figures from case.js (FRN, LINKER, NOMINAL_MATCH, ANA_DEPOSIT, DERIVED); every num item's
 // `check` recomputes its answer.
-import { FRN, LINKER, NOMINAL_MATCH, ANA_DEPOSIT, DERIVED as D } from './case.js?v=49';
-import * as FI from '../../../core/fixedincome.js?v=49';
+import { FRN, LINKER, NOMINAL_MATCH, ANA_DEPOSIT, DERIVED as D } from './case.js?v=50';
+import * as FI from '../../../core/fixedincome.js?v=50';
 
 const f = (x, d = 2) => x.toFixed(d).replace('-', '−');
 const usd = (x) => `${x < 0 ? '−' : ''}$${Math.abs(Math.round(x)).toLocaleString('en-US')}`;

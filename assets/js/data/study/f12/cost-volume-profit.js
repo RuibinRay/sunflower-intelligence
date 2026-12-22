@@ -5,9 +5,9 @@
 // profit, margin of safety, operating leverage, the wholesale mix break-even and the indifference point with Kilnworth.
 // F05's roaster break-even is cited from that lesson. OpenStax is real and sourced. `checks` recompute every figure by
 // hand from the recipe, the formats and the prices.
-import { BUDGET_2030, KILNWORTH_2030, WHOLESALE_TERMS, ROASTERY, TAX_RATE, PRODUCTS, PEOPLE, DERIVED as D } from './case.js?v=49';
-import { ROASTER as F05_ROASTER } from '../f05/case.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { BUDGET_2030, KILNWORTH_2030, WHOLESALE_TERMS, ROASTERY, TAX_RATE, PRODUCTS, PEOPLE, DERIVED as D } from './case.js?v=50';
+import { ROASTER as F05_ROASTER } from '../f05/case.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US').replace(/^-/, '−');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/^-/, '−');
@@ -80,7 +80,7 @@ export default {
   slug: 'cost-volume-profit',
   title: 'Cost-volume-profit analysis',
   blurb: 'Contribution margin, break-even, target profit, margin of safety and operating leverage for Lantern’s planned roastery, the break-even for a mix of wholesale coffees, and the volume at which roasting becomes cheaper than buying from Kilnworth.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate contribution margin per unit and the contribution margin ratio, and explain what they measure.',
     'Calculate break-even volume and revenue, and the volume needed for a target profit before and after tax.',

@@ -6,8 +6,8 @@
 // The café sales price, mix and quantity variances are DERIVED.cafes.sales, whose contribution per transaction is net of
 // every variable cost, utilities included, so each café's mix + quantity ties to its level-2 report. The bike workshop
 // is fictional and lives only here.
-import { CAFES, KILNWORTH_2030 as K, BUDGET_2030 as B, ACTUAL_2030 as AC, PRICES_2030 as P, DERIVED as D } from './case.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { CAFES, KILNWORTH_2030 as K, BUDGET_2030 as B, ACTUAL_2030 as AC, PRICES_2030 as P, DERIVED as D } from './case.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -83,7 +83,7 @@ export default {
   slug: 'flexible-budgets-and-variances',
   title: 'Flexible budgets and variances',
   blurb: 'Compare Lantern’s two cafés with their 2030 budgets the right way: flex the budget to the transactions they actually served, split the gap into a flexible-budget variance and a sales-volume variance, and see why Millbrook’s barista roster kept costing the same through the summer Millbrook Road was closed.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain why comparing actual results with a static budget mixes up the effect of volume with the effect of prices and efficiency.',
     'Prepare a flexible budget from the behaviour of each cost, including a step cost, for the activity actually achieved.',

@@ -4,8 +4,8 @@
 // regular price) and DERIVED (kitchen, specialOrder, decaf, dropSumatra, q4Packing, cards), computed with core/managerial.js. No new case facts: the Q4
 // version of Cove's order combines SPECIAL_ORDER with Q4_PACKING's plan. The stationery maker in the simple example
 // is fictional and lives only here.
-import { KITCHEN_2030 as K, SPECIAL_ORDER as SO, DECAF, DROP_LINE as DL, Q4_PACKING as QP, ROASTERY, WHOLESALE_TERMS as WT, PRICES_2030 as PR, KILNWORTH_2030 as KW, FORMATS, STANDARDS, GREEN, BUDGET_2030 as BU, ACTUAL_2030 as AC, DERIVED as D } from './case.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { KITCHEN_2030 as K, SPECIAL_ORDER as SO, DECAF, DROP_LINE as DL, Q4_PACKING as QP, ROASTERY, WHOLESALE_TERMS as WT, PRICES_2030 as PR, KILNWORTH_2030 as KW, FORMATS, STANDARDS, GREEN, BUDGET_2030 as BU, ACTUAL_2030 as AC, DERIVED as D } from './case.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -44,7 +44,7 @@ export default {
   slug: 'relevant-costs-for-decisions',
   title: 'Relevant costs for decisions',
   blurb: 'Decide what Lantern should make, buy, accept, drop and pack by asking which future costs and revenues change: sunk, opportunity, avoidable and unavoidable costs; make or buy, special orders, keeping or dropping a product, a scarce resource, and the factors no figure captures.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Identify the relevant costs and revenues of a decision, separating sunk costs, unavoidable fixed costs and allocations from costs that change, and including opportunity costs.',
     'Decide whether to make or buy, with and without an opportunity cost for the capacity used.',

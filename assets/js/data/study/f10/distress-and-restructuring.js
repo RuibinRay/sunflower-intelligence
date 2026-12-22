@@ -3,9 +3,9 @@
 // KESTREL_MERTON and DERIVED.kestrel (Altman Z, the absolute-priority waterfall, the debt-for-equity plan, the exchange
 // offer, equity as a call), and F09's case (BOND.kestrel, RECOVERY, DEFAULT_TABLE). Every printed number is restated in
 // `checks`, most of them by an independent re-computation below.
-import { KESTREL, KESTREL_CLAIMS, KESTREL_PLAN, EXCHANGE, DERIVED as D } from './case.js?v=49';
-import { BOND, RECOVERY, DEFAULT_TABLE } from '../f09/case.js?v=49';
-import * as DL from '../../../core/deals.js?v=49';
+import { KESTREL, KESTREL_CLAIMS, KESTREL_PLAN, EXCHANGE, DERIVED as D } from './case.js?v=50';
+import { BOND, RECOVERY, DEFAULT_TABLE } from '../f09/case.js?v=50';
+import * as DL from '../../../core/deals.js?v=50';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

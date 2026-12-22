@@ -1,8 +1,8 @@
 // master-budget.ex.js — F12 · The master budget: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (BUDGET_2030, PRODUCTS, GREEN, FORMATS, STANDARDS, CASH_2030, DERIVED) and core/managerial.js;
 // every num item's `check` recomputes its answer by hand. Businesses in the exercises other than Lantern are fictional.
-import { BUDGET_2030 as B, PRODUCTS, GREEN, FORMATS, STANDARDS, CASH_2030 as C, ROASTERY, DERIVED as D, costCard } from './case.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { BUDGET_2030 as B, PRODUCTS, GREEN, FORMATS, STANDARDS, CASH_2030 as C, ROASTERY, DERIVED as D, costCard } from './case.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

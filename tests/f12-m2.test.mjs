@@ -98,7 +98,7 @@ for (const [name, X] of [['jp', JPX], ['ab', ABX], ['rd', RDX]])
 // ---------------------------------------------------------------- the lessons' text and rules
 const all = [JP, AB, RD], ex = [JPX, ABX, RDX];
 ok(!/Brightwater|BRIGHTWATER|PROJECT_DERIVED|Mateo/.test(text(all) + text(ex.map((x) => [x.guided, x.independent, x.check]))), 'no project material in the lessons or exercises');
-ok(all.every((L) => L.status === 'draft' && L.case === 'lantern'), 'all three lessons are drafts on the Lantern case');
+ok(all.every((L) => L.status === 'reviewed' && L.case === 'lantern'), 'all three lessons are reviewed, on the Lantern case');
 ok(all.every((L) => L.examples.length === 3 && L.examples.every((e) => e.fictional)), 'three fictional examples each');
 ok(all.every((L) => L.references.length >= 2 && L.references.length <= 6 && L.references.every((r) => ['2026-12-19', '2026-12-22'].includes(r.checked))), '2–6 references each, every one opened');
 ok(!/\\(frac|text|times)/.test(text(ex.map((x) => [x.guided, x.independent, x.check]))), 'no TeX in the exercises');

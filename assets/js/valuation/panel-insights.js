@@ -1,17 +1,17 @@
 // panel-insights.js — the right panel: the headline results across methods (football field), what they mean,
 // the risk register with its probability–impact matrix and explicit effects on the forecast, learning notes, and the
 // report generator.
-import { h, $, $$ } from '../core/dom.js?v=49';
-import * as F from '../core/format.js?v=49';
-import * as V from '../core/valuation.js?v=49';
-import { verdict } from '../core/ui.js?v=49';
-import { formatter, buildReport } from '../core/valuation-report.js?v=49';
-import { football, riskMatrix } from './charts.js?v=49';
-import { state, on, recompute, scheduleRecompute, emit, setStep } from './state.js?v=49';
-import { numInput, textInput, selectEl, field, numSlider, block, btn, dataTable, helpLink, id } from './ui.js?v=49';
-import { renderReport } from './report-view.js?v=49';
-import { LEARN_LINKS } from '../data/valuation-tutorials.js?v=49';
-import { ROOT } from './ui.js?v=49';
+import { h, $, $$ } from '../core/dom.js?v=50';
+import * as F from '../core/format.js?v=50';
+import * as V from '../core/valuation.js?v=50';
+import { verdict } from '../core/ui.js?v=50';
+import { formatter, buildReport } from '../core/valuation-report.js?v=50';
+import { football, riskMatrix } from './charts.js?v=50';
+import { state, on, recompute, scheduleRecompute, emit, setStep } from './state.js?v=50';
+import { numInput, textInput, selectEl, field, numSlider, block, btn, dataTable, helpLink, id } from './ui.js?v=50';
+import { renderReport } from './report-view.js?v=50';
+import { LEARN_LINKS } from '../data/valuation-tutorials.js?v=50';
+import { ROOT } from './ui.js?v=50';
 
 const fin = Number.isFinite;
 

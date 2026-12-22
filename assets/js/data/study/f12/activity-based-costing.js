@@ -3,8 +3,8 @@
 // BUDGET_2030 (kg by product), SHOP_ABC (the shop's drivers and the packing bench), PRICES_2030, WHOLESALE_ACCOUNTS and
 // COST_TO_SERVE, and DERIVED.abc / DERIVED.wholesaleAccounts (computed with core/managerial.js: abc, timeDrivenAbc,
 // customerProfitability). No new case facts. The bakery in the simple example is fictional and lives only here.
-import { STANDARDS, ROASTERY, PRODUCTS, BUDGET_2030 as BU, SHOP_ABC as SA, PRICES_2030 as PR, WHOLESALE_ACCOUNTS as WA, COST_TO_SERVE as CTS, DERIVED as D } from './case.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { STANDARDS, ROASTERY, PRODUCTS, BUDGET_2030 as BU, SHOP_ABC as SA, PRICES_2030 as PR, WHOLESALE_ACCOUNTS as WA, COST_TO_SERVE as CTS, DERIVED as D } from './case.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -46,7 +46,7 @@ export default {
   slug: 'activity-based-costing',
   title: 'Activity-based costing',
   blurb: 'Trace the roastery’s overhead and the online shop’s fulfilment costs to the activities that cause them, and see which of Lantern’s bags and wholesale customers really earn money: the cost hierarchy, the five steps of ABC, time-driven ABC and unused capacity, customer profitability and the whale curve.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain why a single volume-based overhead rate distorts product costs when products use batch-level, product-level and customer-level resources differently.',
     'Classify costs using the cost hierarchy and choose a cost driver for each activity cost pool.',

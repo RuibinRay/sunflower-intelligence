@@ -8,9 +8,9 @@
 // businesses in the exercises are fictional and defined there. Narrative added here (fictional): the board's February
 // 2031 decision to report the roastery as an investment centre with Kilnworth-price transfers, residual income at the
 // 12% hurdle beside ROI, and Kwame's controllable cost report.
-import { BUDGET_2030, PERFORMANCE, PACKING_UPGRADE, KILNWORTH_2030, PRICES_2030, WHOLESALE_TERMS, CAFES, KITCHEN_2030, ROASTERY, TAX_RATE, costCard, DERIVED as D } from './case.js?v=49';
-import { DERIVED as F05 } from '../f05/case.js?v=49';
-import * as M from '../../../core/managerial.js?v=49';
+import { BUDGET_2030, PERFORMANCE, PACKING_UPGRADE, KILNWORTH_2030, PRICES_2030, WHOLESALE_TERMS, CAFES, KITCHEN_2030, ROASTERY, TAX_RATE, costCard, DERIVED as D } from './case.js?v=50';
+import { DERIVED as F05 } from '../f05/case.js?v=50';
+import * as M from '../../../core/managerial.js?v=50';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const s0 = (x) => `${Math.round(x) < 0 ? '−' : ''}${f0(Math.abs(x))}`;
@@ -87,7 +87,7 @@ export default {
   slug: 'responsibility-centres-and-transfer-pricing',
   title: 'Responsibility centres and transfer pricing',
   blurb: 'Decide what each part of Lantern should answer for, judge the roastery on profit and on the money tied up in it, and set the price the roastery charges the cafés and the shop so that the business as a whole is better off.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Classify a part of a business as a cost, revenue, profit or investment centre, and say which costs its manager controls.',
     'Prepare a segmented income statement that separates contribution, traceable fixed costs and common costs.',

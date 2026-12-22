@@ -195,7 +195,7 @@ ok(near(mi2.lines[0].dr, Math.round(40 * D.cards['HB-1kg'].full * 100) / 100, 0.
 
 // ---------------------------------------------------------------- lesson-wide rules
 for (const [code, L, , slug] of LESSONS) {
-  ok(L.status === 'draft', `${code}: status draft`);
+  ok(L.status === 'reviewed', `${code}: status reviewed`);
   ok(L.case === 'lantern', `${code}: Lantern case`);
   ok(L.checks.every((c) => Math.abs(c.value - c.shown) <= (c.tol ?? 0.005) + 1e-12), `${code}: every shown figure matches its recomputation (${L.checks.filter((c) => Math.abs(c.value - c.shown) > (c.tol ?? 0.005) + 1e-12).map((c) => c.what).join('; ') || 'all'})`);
   ok(L.references.length >= 2 && L.references.length <= 6 && L.references.every((r) => ['2026-12-19', '2026-12-22'].includes(r.checked) && /^https:\/\//.test(r.url)), `${code}: 2–6 references, each opened and dated`);
