@@ -8,7 +8,7 @@ import { h, s, onResize } from '../../core/dom.js?v=52';
 import * as F from '../../core/format.js?v=52';
 import * as S from '../../core/stats.js?v=52';
 import * as C from '../../core/cleaning.js?v=52';
-import { tableTwin } from '../../core/charts.js?v=52';
+import { tableTwin, wrapLabel, textMeasure, textLines } from '../../core/charts.js?v=52';
 import { loadDataset, ensureStyles } from '../labs/cleaning-ui.js?v=52';
 
 const TF = {
@@ -131,8 +131,10 @@ export async function mount(el, config = {}, ctx = {}) {
   function histogram(box, vals, o) {
     const hist = S.histogram(vals, 30, binOpts());
     const bins = hist.bins;
-    const W = Math.max(280, Math.floor(box.clientWidth || el.clientWidth || 600)), H = 230;
-    const m = { t: 34, r: 14, b: 44, l: 44 };
+    const W = Math.max(280, Math.floor(box.clientWidth || el.clientWidth || 600));
+    const title = wrapLabel(o.label, W - 20, textMeasure(box, 'cl-axis-label')), more = (title.length - 1) * 13;   // a long title wraps and the chart grows
+    const H = 230 + more;
+    const m = { t: 34, r: 14, b: 44 + more, l: 44 };
     const markList = [[o.mean, 'mean', 'cl-m-mean'], [o.median, 'median', 'cl-m-median'], [o.lo, 'lower threshold', 'cl-m-fence'], [o.hi, 'upper threshold', 'cl-m-fence']].filter(([v]) => Number.isFinite(v));
     let lo = bins[0].x0, hi = bins[bins.length - 1].x1;
     const span = hi - lo;
@@ -146,8 +148,9 @@ export async function mount(el, config = {}, ctx = {}) {
     const px0 = (v) => m.l + ((v - lo) / (hi - lo || 1)) * iw;
     const marks = markList.filter(([v]) => v >= lo && v <= hi).sort((a, b) => a[0] - b[0]);
     const ends = [];
+    const markW = textMeasure(box, 'cl-mark-label');
     const placed = marks.map(([v, name, cls]) => {
-      const wLab = name.length * 6.2 + 10, cx = px0(v);
+      const wLab = markW(name) + 10, cx = px0(v);
       const left = Math.min(W - m.r - wLab, Math.max(m.l - 6, cx - wLab / 2));
       let row = ends.findIndex((e) => left > e);
       if (row < 0) { row = ends.length; ends.push(0); }
@@ -176,7 +179,7 @@ export async function mount(el, config = {}, ctx = {}) {
     g.append(s('line', { x1: m.l, x2: W - m.r, y1: m.t + ih, y2: m.t + ih, class: 'cl-axis' }));
     const ticks = [lo, (lo + hi) / 2, hi];
     ticks.forEach((t, k) => g.append(s('text', { x: x(t), y: HH - m.b + 16, 'text-anchor': k === 0 ? 'start' : k === 2 ? 'end' : 'middle', class: 'cl-tick' }, fmt(t))));
-    g.append(s('text', { x: W - m.r, y: HH - 8, 'text-anchor': 'end', class: 'cl-axis-label' }, o.label));
+    g.append(textLines({ x: W - m.r, y: HH - 8 - more, 'text-anchor': 'end', class: 'cl-axis-label' }, title));
     // markers with staggered labels
     placed.forEach(({ v, name, cls, row, left }) => {
       const px = x(v), ty = 12 + row * 13;

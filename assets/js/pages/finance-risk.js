@@ -129,8 +129,9 @@ function renderVar() {
   const order = METHODS.slice().sort((a, b) => one[b.key] - one[a.key]);
   order.forEach((m, k) => {
     const xv = x(-one[m.key]);
-    fr.g.append(s('line', { x1: xv, x2: xv, y1: -2, y2: fr.ih, class: `vline ${m.cls}` }),
-      s('text', { x: xv - 6, y: 10 + k * 15, 'text-anchor': 'end', class: 'pt-label' }, `${m.short} ${F.pct(-one[m.key], 1)}`));
+    const lab = s('text', { x: xv - 6, y: 10 + k * 15, 'text-anchor': 'end', class: 'pt-label' }, `${m.short} ${F.pct(-one[m.key], 1)}`);
+    fr.g.append(s('line', { x1: xv, x2: xv, y1: -2, y2: fr.ih, class: `vline ${m.cls}` }), lab);
+    if (lab.getComputedTextLength() > xv - 6) { lab.setAttribute('x', xv + 6); lab.setAttribute('text-anchor', 'start'); }   // no room before the axis
   });
   fr.svg.setAttribute('aria-label', `Histogram of ${ly(unit)} returns. One-${unit} VaR as a return: ${METHODS.map((m) => `${m.short} ${F.pct(-one[m.key], 2)}`).join(', ')}.`);
 }
