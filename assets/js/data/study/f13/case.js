@@ -102,11 +102,12 @@ export const RULEBOOK = {
   /** For a dated box beside the case. Educational, not legal advice. */
   dated: {
     asOf: '2026-12-22', agencies: 'Federal Reserve, FDIC and OCC', released: '2026-12-10', effective: '2028-01-01',
-    note: 'The agencies say the rules implement the final components of the Basel III standards; “endgame” is a nickname that the release does not use. Banks with $100 billion or more in assets must reflect unrealised gains and losses on certain securities in their capital. Coastline, with $1.4 billion, would be far too small.',
+    note: 'The agencies say the rules implement the final components of the Basel III standards; “endgame” is a nickname that the release does not use. Banks with $100 billion or more in assets must reflect unrealised gains and losses on certain securities in their capital; law-firm summaries read this as bonds available for sale, not those held to maturity. Coastline, with $1.4 billion, would be far too small.',
   },
 };
 /** Liquidity coverage as a SELF-TEST: the real ratio applies to large banks, not to one of Coastline's size. Outflow rates
- *  are those of the US rule in force in 2026 (12 CFR 249.32). */
+ *  are those of the US rule in force in 2026 (12 CFR 249.32), except that the self-test counts every maturing advance in full:
+ *  the rule uses 25% for some secured funding from government-sponsored enterprises, § 249.32(j)(1)(iii). */
 export const LIQUIDITY = {
   label: 'a self-test by Sam Merrin; the ratio applies to large banks', haircut: 0.15, inflows: 12,
   outflows: [
