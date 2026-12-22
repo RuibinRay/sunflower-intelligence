@@ -69,13 +69,13 @@ ok(D.q4Packing.plan.ranking.join() === 'House Blend 1 kg,Colombia 250 g,Espresso
 // ---------------------------------------------------------------- ABC, customers
 ok(D.abc.pools.map((p) => p.cost).join() === '16000,38000,9000,11352,28000,18200', 'ABC pools 16,000 / 38,000 / 9,000 / 11,352 / 28,000 / 18,200');
 ok(pct(D.abc.skus['HB-250g'].ratioTraditional) === '24.6' && pct(D.abc.skus['HB-250g'].ratioAbc) === '11.5', 'House Blend 250 g: 24.6% margin under the per-kg rate, 11.5% under ABC');
-ok(fix(D.abc.tdabc.unusedCost) === '9346' && pct(D.abc.tdabc.utilisation) === '61.1', 'time-driven ABC: $9,346 of unused bench capacity (61.1% used)');
+ok(fix(D.abc.tdabc.unusedCost) === '10869' && pct(D.abc.tdabc.utilisation) === '54.7', 'time-driven ABC: $10,869 of unused bench capacity (54.7% used)');
 ok(D.wholesaleAccounts.losers.length === 2 && D.wholesaleAccounts.rows[0].name === 'Cove Hotels', 'whale curve: Cove first; two accounts lose money');
 
 // ---------------------------------------------------------------- performance
 ok(D.performance.assets === 79_000 && pct(D.performance.roi, 2) === '26.49' && fix(D.performance.residualIncome) === '11446', 'roastery ROI 26.49%, RI $11,446 on $79,000');
 ok(D.performance.upgrade.riChange === 1_200 && !D.performance.upgrade.byRoi && D.performance.upgrade.byRi, 'packing upgrade: +$1,200 RI, rejected by ROI');
-ok(fix(D.performance.rangeFull.minimum, 2) === '29.68' && D.performance.rangeFull.maximum === 37.5, 'transfer range at full capacity $29.68 – $37.50');
+ok(fix(D.performance.rangeFull.minimum, 2) === '30.28' && fix(D.performance.rangeFull.maximum, 2) === '36.35', 'transfer range at full capacity $30.28 – $36.35 a kg of the internal mix');
 
 // ---------------------------------------------------------------- cash and covenant
 ok(fix(D.cash.opening.cash) === '18076' && D.cash.budget.rows.every((r) => r.debt === 0), 'opening cash $18,076; no line-of-credit draw in 2030');

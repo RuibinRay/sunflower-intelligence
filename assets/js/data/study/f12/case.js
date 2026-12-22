@@ -152,7 +152,7 @@ export const KILNWORTH_2030 = { perKg: { '250g': F08_COFFEE.forwardPerKg, '1kg':
 /** Shop (online) prices per bag; wholesale list per kg; wholesale delivery, commission and trade marketing. */
 export const PRICES_2030 = {
   shop: { HB: { '250g': 15.00, '1kg': 49.00 }, ER: { '250g': 16.50, '1kg': 52.00 }, CO: { '250g': 18.00 }, ET: { '250g': 20.50 }, SU: { '250g': 19.00 } },
-  decaf250: 17.50, giftBox: 60.00,
+  decaf250: 17.50, giftBox: 64.00,
   wholesale: { HB: 30.00, ER: 29.00, CO: 36.00, ET: 40.00, SU: 38.00 },
 };
 export const WHOLESALE_TERMS = { deliveryPerKg: 1.20, commission: 0.05, tradeMarketing: 1_500, rep: 'a part-time wholesale rep on 5% commission', creditDays: 30 };
@@ -273,7 +273,8 @@ export const KITCHEN_2030 = {
 
 // ================================================================ online shop: activity-based costing
 /** The online shop's coffee SKUs and Lantern's other shop products (decaf, gift boxes, Cold Brew packs, equipment), with
- *  the activity drivers for 2030's budget. Orders: about 9,000 a year, 1.6 lines an order (14,400 lines). Subscriptions:
+ *  the activity drivers for 2030's budget. Orders: about 9,000 a year, 1.6 lines an order (14,400 lines), subscription
+ *  shipments included. Subscriptions:
  *  each subscriber gets one bag a month, shipped free. Free shipping on orders over $35 (B01), otherwise $4.95; the
  *  courier charges $5.20 a parcel (B03). Pools: the roastery's $63,000 of fixed overhead split into unit-, batch- and
  *  product-level activities (Kwame spends about 80% of the year on batches and 20% on sourcing and recipes), and the
@@ -297,7 +298,9 @@ export const SHOP_ABC = {
   tdabc: {
     capacityCost: 24_000, practicalMinutes: 62_400,          // a part-time packer's bench: 1,300 hours a year at 80% practical
     activities: [{ name: 'Pick and pack an order', minutesPerEvent: 3 }, { name: 'Add a line', minutesPerEvent: 1 }, { name: 'Subscription shipment', minutesPerEvent: 2.5 }, { name: 'Gift wrap', minutesPerEvent: 4 }],
-    events: { 'Pick and pack an order': 9_000, 'Add a line': 5_400, 'Subscription shipment': 1_320, 'Gift wrap': 600 },
+    // the 9,000 orders and 14,400 lines include 1,320 one-bag subscription shipments, timed on their own: 7,680 regular
+    // orders with 13,080 lines, so 5,400 lines beyond each order's first
+    events: { 'Pick and pack an order': 7_680, 'Add a line': 5_400, 'Subscription shipment': 1_320, 'Gift wrap': 600 },
   },
 };
 {
@@ -345,7 +348,7 @@ export const SCORECARD_2031 = {
   measures: [
     { perspective: 'Financial', name: 'Roastery cost per kg (actual full cost)', target: 29.00, lower: true, weight: 2, target2031: 28.00 },
     { perspective: 'Financial', name: 'Roastery ROI (Kilnworth transfer prices)', target: 0.20, weight: 2, target2031: 0.22 },
-    { perspective: 'Financial', name: 'Lantern EBITDA margin', target: 0.115, actual: 0.119, weight: 1, target2031: 0.12 },
+    { perspective: 'Financial', name: 'Lantern EBITDA margin', target: 0.135, actual: 0.126, weight: 1, target2031: 0.14 },   // F07's 2030 forecast plus the roastery: see DERIVED.lanternEbitda
     { perspective: 'Customer', name: 'Loyalty members', target: 4_000, actual: 4_350, weight: 1, target2031: 4_600 },
     { perspective: 'Customer', name: 'Wholesale accounts retained', target: 9, actual: WHOLESALE_ACCOUNTS.length, weight: 1, target2031: 12 },
     { perspective: 'Customer', name: 'Repeat online orders (share)', target: 0.45, actual: 0.43, weight: 1, target2031: 0.47 },
@@ -421,7 +424,7 @@ const cvpDol = M.operatingLeverage({ contribution: bKg * (cvpPrice - cvpVar), op
 // wholesale on its own: multi-product break-even against its own traceable fixed costs (trade marketing) and the share
 // of fixed overhead it must cover once internal volume (2,750 kg) leaves the roastery short of indifference
 const wsMix = PRODUCT_KEYS.map((p) => { const ls = wsLines.filter((l) => l.product === p); const kg = kgOf(ls); return { name: p, mix: kg, price: sum(ls.map((l) => l.kg * priceFor(l))) / kg, variable: sum(ls.map((l) => l.kg * (varCost(l) + WHOLESALE_TERMS.deliveryPerKg + WHOLESALE_TERMS.commission * priceFor(l)))) / kg }; });
-const internalShortfall = FOH - bInternal * (KILNWORTH_2030.perKg['250g'] - avgVar);   // fixed overhead internal savings leave uncovered
+const internalShortfall = FOH - (bInternalKilnworth - (bVar - bWsVar));   // fixed overhead internal savings leave uncovered
 const wsBe = M.multiProductBreakEven({ products: wsMix, fixed: Math.max(0, internalShortfall) + WHOLESALE_TERMS.tradeMarketing });
 
 // ---- standard cost cards for every product and format used
@@ -533,7 +536,7 @@ const cafeActualLines = (c) => { const a = CAFES.actual[c]; return { Sales: a.re
 const cafeReports = Object.fromEntries(CAFES.names.map((c) => { const fb = cafeStatic(c, CAFES.actual[c].transactions); return [c, { static: fb.static, flexible: fb, report: M.budgetVarianceReport({ actual: cafeActualLines(c), flexible: fb, static: fb.static }) }]; }));
 const cafeBudgetSales = sum(CAFES.names.map((c) => CAFES.budget[c].transactions * CAFES.budget[c].ticket));
 const cafeSales = M.salesVariances({
-  budget: CAFES.names.map((c) => ({ name: c, price: CAFES.budget[c].ticket, units: CAFES.budget[c].transactions, cm: CAFES.budget[c].ticket - cafeVariablePerTx(c) })),
+  budget: CAFES.names.map((c) => ({ name: c, price: CAFES.budget[c].ticket, units: CAFES.budget[c].transactions, cm: CAFES.budget[c].ticket - cafeVariablePerTx(c) - CAFES.budget[c].utilities.perTransaction })),
   actual: CAFES.names.map((c) => ({ name: c, price: CAFES.actual[c].revenue / CAFES.actual[c].transactions, units: CAFES.actual[c].transactions })),
 });
 const cafeEst = Object.fromEntries(CAFES.names.map((c) => {
@@ -574,7 +577,9 @@ const suDrop = M.dropLine({ contribution: suRevenue - suVariable, avoidableFixed
 const q4Items = Q4_PACKING.items.map((it) => {
   if (it.gift) {
     const contents = ['CO', 'ET', 'SU'].map((p) => CARDS[`${p}-250g`].variable * FORMATS['250g'].kg);
-    return { name: it.name, cm: PRICES_2030.giftBox - sum(contents) - it.box, use: it.hours, maxDemand: it.demand };
+    // the bags' cost cards carry their own packing labour; assembling the box takes the rest of its hours
+    const assembly = (it.hours - 3 * FORMATS['250g'].packingHours * FORMATS['250g'].kg) * (STANDARDS.labourRate + STANDARDS.vohRate);
+    return { name: it.name, assembly, cm: PRICES_2030.giftBox - sum(contents) - it.box - assembly, use: it.hours, maxDemand: it.demand };
   }
   const bagKg = FORMATS[it.format].kg;
   return { name: it.name, cm: PRICES_2030.shop[it.product][it.format] - CARDS[`${it.product}-${it.format}`].variable * bagKg, use: FORMATS[it.format].packingHours * bagKg, maxDemand: it.demand };
@@ -634,18 +639,30 @@ const roi = M.roi({ income: bIncome, assets: assetsAvg, revenue: roasteryRevenue
 const ri = M.residualIncome({ income: bIncome, assets: assetsAvg, rate: PERFORMANCE.hurdle });
 const aRoi = M.roi({ income: aIncome, assets: assetsAvg, revenue: aInternalKilnworth + aWsRevenue });
 const upgrade = M.projectAcceptance({ roiNow: roi.roi, projectRoi: PACKING_UPGRADE.income / PACKING_UPGRADE.investment, rate: PERFORMANCE.hurdle, income: bIncome, assets: assetsAvg, projectIncome: PACKING_UPGRADE.income, projectAssets: PACKING_UPGRADE.investment });
-const tpPrices = { variable: bVar / bKg, fullCost: (bVar + FOH) / bKg, kilnworth: bInternalKilnworth / bInternal };
-const roasteryOtherCosts = { variable: 0, fixed: bDelivery + bSelling + FOH };
+// per kg of the internal mix (2,750 kg), all from the cost cards, so prices, costs and the market limit compare like with like
+const internalVarPerKg = bInternalFull / bInternal - FOH_RATE;
+const tpPrices = { variable: internalVarPerKg, fullCost: bInternalFull / bInternal, kilnworth: bInternalKilnworth / bInternal };
 const tp = Object.fromEntries(Object.entries(tpPrices).map(([k, price]) => [k, M.transferProfits({ units: bInternal, transferPrice: price,
-  sellerCosts: bInternal * (bVar / bKg) + bInternal * FOH_RATE, buyerRevenue: bInternalKilnworth, buyerOtherCosts: 0 })]));   // buyer: the channels' saving against Kilnworth's prices
-const tpRangeSpare = M.transferPriceRange({ variable: bVar / bKg, opportunityCost: 0, market: KILNWORTH_2030.perKg['250g'] });
+  sellerCosts: bInternalKilnworth - bIncome, buyerRevenue: bInternalKilnworth, buyerOtherCosts: 0 })]));   // seller: the roastery's costs net of wholesale revenue; buyer: the channels' saving against Kilnworth's prices
+const tpRangeSpare = M.transferPriceRange({ variable: tpPrices.variable, opportunityCost: 0, market: tpPrices.kilnworth });
 const wsCmPerKg = (bWsRevenue - bWsVar - bDelivery - bCommission) / bWholesale;
-const tpRangeFull = M.transferPriceRange({ variable: bVar / bKg, opportunityCost: wsCmPerKg, market: KILNWORTH_2030.perKg['250g'] });
+const tpRangeFull = M.transferPriceRange({ variable: tpPrices.variable, opportunityCost: wsCmPerKg, market: tpPrices.kilnworth });
 
 // ---- scorecard actuals that come from the figures above
 const SC = SCORECARD_2031.measures;
 SC.find((m) => m.name.startsWith('Roastery cost per kg')).actual = aFullCostPerKg;
 SC.find((m) => m.name.startsWith('Roastery ROI')).actual = aRoi.roi;
+// Lantern's EBITDA margin with the roastery: F07's 2030 forecast plus the roastery (occupancy is an internal charge, so
+// it is added back), and for 2030 as it happened the cafés' shortfall against budget; the rest of Lantern as in F07
+const ebitdaAddBack = ROASTERY.occupancy.annual + ROASTERY.depreciation;
+const cafeShortfall = sum(CAFES.names.map((c) => cafeReports[c].report.income.total));
+const cafeActualSales = sum(CAFES.names.map((c) => CAFES.actual[c].revenue));
+const ebitdaView = (ebitda, revenue) => ({ ebitda, revenue, margin: ebitda / revenue });
+const lanternEbitda = {
+  f07: ebitdaView(F07_FORECAST.ebitda[2], F07_FORECAST.revenue[2]),
+  budget: ebitdaView(F07_FORECAST.ebitda[2] + bIncome + ebitdaAddBack, F07_FORECAST.revenue[2] + bWsRevenue),
+  actual: ebitdaView(F07_FORECAST.ebitda[2] + aIncome + ebitdaAddBack - cafeShortfall, F07_FORECAST.revenue[2] + aWsRevenue + cafeActualSales - cafeBudgetSales),
+};
 const scorecard = M.scorecard({ measures: SC.map((m) => ({ ...m, higherIsBetter: !m.lower })) });
 
 export const DERIVED = {
@@ -696,7 +713,7 @@ export const DERIVED = {
     covenant2030: { currentAssets: ca2030, currentLiabilities: cl2030, ratio: ca2030 / cl2030, required: F08_FINANCING.covenant[2] },
     equipmentLoan: EQUIPMENT_LOAN,
   },
-  scorecard,
+  scorecard, lanternEbitda,
 };
 
 // ================================================================ IDENTITIES
@@ -751,7 +768,8 @@ export const IDENTITIES = [
   ['ROI = margin × turnover; ROI ≈ 26.5% and RI ≈ $11,446 at 12%', near(roi.margin * roi.turnover, roi.roi, 1e-12) && Math.abs(roi.roi - 0.2649) < 0.0005 && Math.round(ri) === 11_446],
   ['the packing upgrade raises RI but lowers the roastery’s ROI', upgrade.riChange > 0 && upgrade.roiAfter < upgrade.roiBefore],
   ['transfer prices move the roastery’s profit, not Lantern’s', tpCompany.every((t) => near(t.company, tpCompany[0].company, 1e-9)) && !near(tpCompany[0].seller, tpCompany[2].seller)],
-  ['transfer range: minimum = variable cost with spare capacity, + wholesale CM at full capacity; maximum Kilnworth’s $37.50', near(tpRangeSpare.minimum, bVar / bKg) && near(tpRangeFull.minimum, bVar / bKg + wsCmPerKg) && tpRangeSpare.maximum === 37.5],
+  ['transfer range per kg of the internal mix: minimum = variable cost with spare capacity, + wholesale CM at full capacity; maximum = Kilnworth’s price for the same mix', near(D.performance.rangeSpare.minimum, D.performance.transferPrices.variable) && near(D.performance.rangeFull.minimum, D.performance.transferPrices.variable + D.performance.wholesaleCmPerKg) && near(D.performance.rangeFull.maximum, D.budget.internalAtKilnworth / D.budget.internal)],
+  ['transfer profits match the budget’s roastery income at Kilnworth’s prices and at full cost', near(D.performance.transferProfits.kilnworth.seller, D.budget.roasteryIncome, 1e-6) && near(D.performance.transferProfits.fullCost.seller, D.budget.roasteryIncomeAtFullCost, 1e-6)],
   // ---- 2030 actual
   ['actual: 5,300 kg, 2,600 wholesale, 2,700 internal; standard hours 566.6', D.actual.kg === 5_300 && D.actual.wholesaleKg === 2_600 && near(D.actual.standardHours, 566.6)],
   ['actual green used = 5,300 × 1.205 green kg', near(D.actual.greenUsedTotal, 5_300 * 1.205, 1e-9)],
@@ -767,6 +785,8 @@ export const IDENTITIES = [
   ['cafés: Harbourside above budget in transactions, Millbrook below', CAFES.actual.Harbourside.transactions > CAFES.budget.Harbourside.transactions && CAFES.actual.Millbrook.transactions < CAFES.budget.Millbrook.transactions],
   ['cafés: opposite sales-volume variances (Harbourside F, Millbrook U)', cafeReports.Harbourside.report.income.volumeVariance < 0 && cafeReports.Millbrook.report.income.volumeVariance > 0],
   ['cafés: Millbrook’s barista step cost does not fall with its 7% drop in transactions (still five blocks)', cafeReports.Millbrook.flexible.lines.find((l) => l.name === 'Barista wages').amount === cafeReports.Millbrook.static.lines.find((l) => l.name === 'Barista wages').amount],
+  ['cafés: each sales-volume variance equals the one in that café’s flexible-budget report', CAFES.names.every((c) => near(cafeSales.byProduct.find((p) => p.name === c).volume, cafeReports[c].report.income.volumeVariance, 1e-6))],
+  ['at the wholesale break-even volume the roastery’s operating income is zero (internal transfers at Kilnworth’s prices)', near(D.cvp.wholesaleBreakEven.units * D.performance.wholesaleCmPerKg, D.cvp.internalShortfall + WHOLESALE_TERMS.tradeMarketing, 1e-6)],
   ['cafés: mix + quantity = sales-volume variance', near(cafeSales.mix + cafeSales.quantity, cafeSales.volume, 1e-9)],
   ['café data: the burst pipe is Millbrook’s busiest month, so high-low uses it', cafeEst.Millbrook.highLow.high.month === CAFE_MONTHS.outlier.month],
   ['café data: the outlier moves high-low’s slope more than regression’s', Math.abs(cafeEst.Millbrook.highLow.variable - cafeEst.Millbrook.withoutOutlier.highLow.variable) > 2 * Math.abs(cafeEst.Millbrook.regression.variable - cafeEst.Millbrook.withoutOutlier.regression.variable)],
@@ -782,6 +802,7 @@ export const IDENTITIES = [
   ['batches: about 175 HB, 135 ER, 71 CO, 63 ET, 40 SU (484)', Math.round(BATCHES.HB) === 175 && Math.round(BATCHES.ER) === 135 && Math.round(BATCHES.CO) === 71 && Math.round(BATCHES.ET) === 63 && Math.round(BATCHES.SU) === 40 && Math.round(sum(Object.values(BATCHES))) === 484],
   ['per-kg costing: the three single origins have the highest margins', (() => { const s = Object.entries(skuView).sort((a, b) => b[1].ratioTraditional - a[1].ratioTraditional).slice(0, 3).map(([k]) => k.split('-')[0]); return s.every((p) => ['CO', 'ET', 'SU'].includes(p)); })()],
   ['ABC: House Blend 250 g has the lowest margin (F02’s finding, explained)', Object.entries(skuView).sort((a, b) => a[1].ratioAbc - b[1].ratioAbc)[0][0] === 'HB-250g'],
+  ['packing bench: regular orders + subscription shipments = the shop’s orders, and the lines agree with the ABC pools', (() => { const e = SHOP_ABC.tdabc.events, all = e['Pick and pack an order'] + e['Subscription shipment']; return all === SHOP_ABC.orders && near(all + e['Add a line'], SHOP_ABC.orders * SHOP_ABC.linesPerOrder); })()],
   ['time-driven ABC: assigned + unused capacity = capacity cost', near(tdabc.assigned + tdabc.unusedCost, SHOP_ABC.tdabc.capacityCost, 1e-9) && tdabc.unusedCost > 0],
   ['wholesale accounts add up to 2030’s actual kg by product', PRODUCT_KEYS.every((p) => sum(WHOLESALE_ACCOUNTS.map((a) => a.kg[p] ?? 0)) === kgOf(aWsLines, (l) => l.product === p))],
   ['whale curve: some small accounts lose money; the curve peaks above 100%', whale.losers.length >= 2 && whale.peakShare > 1],
@@ -789,6 +810,7 @@ export const IDENTITIES = [
   ['cash budget: never below the $15,000 minimum', D.cash.budget.rows.every((r) => r.end >= F07_FINANCE.minCash - 1e-6)],
   ['covenant: 31 December 2029 current ratio ≥ 1.0 and 31 December 2030 ≥ 1.2', D.cash.covenant2029.ratio >= 1.0 && D.cash.covenant2030.ratio >= 1.2],
   ['equipment loan: 60 payments repay $40,000', near(EQUIP.rows.at(-1).end, 0, 1e-6) && near(sum(EQUIP.rows.map((r) => r.principal)), 40_000, 1e-9)],
+  ['scorecard: the EBITDA target and actual are Lantern’s 2030 budget and result with the roastery, to 0.1 of a point; the 2031 target is higher', (() => { const m = SC.find((x) => x.name === 'Lantern EBITDA margin'); return m.target.toFixed(3) === D.lanternEbitda.budget.margin.toFixed(3) && m.actual.toFixed(3) === D.lanternEbitda.actual.margin.toFixed(3) && m.target2031 > m.target; })()],
   ['scorecard: weighted attainment between 0 and the cap', scorecard.score > 0 && scorecard.score <= scorecard.cap],
 ];
 
