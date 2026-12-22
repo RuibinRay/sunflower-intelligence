@@ -4,8 +4,8 @@
 // DERIVED.lbo / DERIVED.deal / DERIVED.morrow. Variants the lesson needs (the all-equity deal, the analysts' plan, other
 // prices and hurdle rates) are run here with core/deals.js on the case's own inputs; none is a new fact. Every printed
 // number is restated in `checks`, most of them by an independent re-computation of the schedule below.
-import { LBO, MORROW, MORROW_FORECAST, DEAL, TAX, DERIVED as D } from './case.js?v=50';
-import * as DL from '../../../core/deals.js?v=50';
+import { LBO, MORROW, MORROW_FORECAST, DEAL, TAX, DERIVED as D } from './case.js?v=51';
+import * as DL from '../../../core/deals.js?v=51';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

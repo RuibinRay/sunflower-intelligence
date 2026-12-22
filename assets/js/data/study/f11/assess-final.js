@@ -1,8 +1,8 @@
 // assess-final.js — F11 final test: two items on each of the eleven lessons. No hints; full solutions shown on review.
 // Tern’s loan terms and the Sedge Valley concession are the case’s (fictional); every other fund, company, database and
 // figure is fictional and introduced here.
-import { TERN, SEDGE_VALLEY } from './case.js?v=50';
-import * as AL from '../../../core/alts.js?v=50';
+import { TERN, SEDGE_VALLEY } from './case.js?v=51';
+import * as AL from '../../../core/alts.js?v=51';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f2 = (x) => x.toFixed(2);

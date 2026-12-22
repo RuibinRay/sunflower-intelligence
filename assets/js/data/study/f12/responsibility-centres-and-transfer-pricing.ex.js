@@ -3,8 +3,8 @@
 // PERFORMANCE, PACKING_UPGRADE, KILNWORTH_2030, PRICES_2030, WHOLESALE_TERMS, KITCHEN_2030, costCard) and
 // core/managerial.js; every num item's `check` recomputes its answer by hand. The hotel laundry, the two divisions and
 // the bakery division are fictional and defined in their prompts.
-import { BUDGET_2030, PERFORMANCE, PACKING_UPGRADE, KILNWORTH_2030, PRICES_2030, WHOLESALE_TERMS, KITCHEN_2030, costCard, DERIVED as D } from './case.js?v=50';
-import * as M from '../../../core/managerial.js?v=50';
+import { BUDGET_2030, PERFORMANCE, PACKING_UPGRADE, KILNWORTH_2030, PRICES_2030, WHOLESALE_TERMS, KITCHEN_2030, costCard, DERIVED as D } from './case.js?v=51';
+import * as M from '../../../core/managerial.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const s0 = (x) => `${Math.round(x) < 0 ? '−' : ''}$${f0(Math.abs(x))}`;

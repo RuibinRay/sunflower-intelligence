@@ -1,8 +1,8 @@
 // spot-and-forward-rates.ex.js — F09 · Spot and forward rates: widgets, practice and the knowledge check (answer keys
 // live here). Figures from case.js (CURVE, SPOTS, DF, FORWARDS, BOND, MISPRICED) and core/fixedincome.js; every num
 // item's `check` recomputes its answer.
-import { CURVE, SPOTS, DF, FORWARDS, BOND, MISPRICED as M, DERIVED as D } from './case.js?v=50';
-import { bootstrap, forwardCurve, forwardRate, priceFromSpots, yieldOfFlows } from '../../../core/fixedincome.js?v=50';
+import { CURVE, SPOTS, DF, FORWARDS, BOND, MISPRICED as M, DERIVED as D } from './case.js?v=51';
+import { bootstrap, forwardCurve, forwardRate, priceFromSpots, yieldOfFlows } from '../../../core/fixedincome.js?v=51';
 
 const r3 = (x) => Math.round(x * 1000) / 1000;
 const yrs = CURVE.par.map((_, i) => i + 1);

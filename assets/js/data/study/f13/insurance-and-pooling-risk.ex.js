@@ -2,9 +2,9 @@
 // Figures from case.js (BREAKWATER, CLAIM, DATA_NOTES and DERIVED.insurance) and data.js (CLAIM_POOLS, simulated), computed with
 // core/institutions.js. Every num item's `check` recomputes its answer by hand. Tern Street Bakery, Fell Insurance and the other
 // names are fictional and used only here. Every claim item states the order of the calculation, because it is a policy term.
-import { BREAKWATER as BW, DATA_NOTES, DERIVED as D } from './case.js?v=50';
-import { CLAIM_POOLS as CP } from './data.js?v=50';
-import * as N from '../../../core/institutions.js?v=50';
+import { BREAKWATER as BW, DATA_NOTES, DERIVED as D } from './case.js?v=51';
+import { CLAIM_POOLS as CP } from './data.js?v=51';
+import * as N from '../../../core/institutions.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const PO = BW.policy, I = D.insurance;
@@ -20,7 +20,7 @@ const longRun = {
 
 export const widgets = {
   'ip-years': {
-    type: 'chart', kind: 'line', title: `Average claim cost per policy in ${CP.years} simulated years, 2,500 policies`,
+    type: 'chart', kind: 'line', endLabels: false, title: `Average claim cost per policy in ${CP.years} simulated years, 2,500 policies`,
     x: { label: 'Year', values: Array.from({ length: CP.years }, (_, i) => i + 1) },
     series: [{ name: 'Unrelated losses', values: CP.independent[2500] }, { name: 'Shared storm years', values: CP.shared[2500] }],
     y: { label: 'Average claim cost per policy ($)', format: 'num' },
@@ -34,7 +34,7 @@ export const widgets = {
       { id: 'rho', label: 'Correlation between policies', min: 0, max: 0.05, step: 0.005, value: 0, fmt: 'num' },
     ],
     compute: (v) => {
-      const s = poolOf(v.n, v.rho), ns = [25, 100, 400, 1_000, 2_500, 5_000, 10_000];
+      const s = poolOf(v.n, v.rho), ns = [25, 100, 400, 1_000, 2_500, 10_000];
       return {
         headline: { label: 'Standard deviation per policy', value: `$${f0(s)}` },
         rows: [

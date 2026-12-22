@@ -313,7 +313,7 @@ const ALL = [
     project: { title: 'Brightwater’s workshop: costing, pricing and control', blurb: 'Brightwater Bike Repair now runs three mechanics, a conventional bay and an e-bike bay, and a delivery fleet wants a yearly service contract for its 40 e-cargo bikes: estimate the workshop’s overhead from two years of monthly data, set a predetermined rate and cost three jobs, close 2030’s under-applied overhead, find the break-even billable hours, price the fleet contract by season from its relevant costs, look back at 2030 with a flexible budget and variances, judge the e-bike bay with ROI and residual income, and write the memo to Mateo.' },
   }),
   C({
-    id: 'f13', school: 'finance', code: 'F13', level: 'intermediate', status: 'in-progress', requires: ['f00'], recommends: ['f06'],
+    id: 'f13', school: 'finance', code: 'F13', level: 'intermediate', status: 'reviewed', requires: ['f00'], recommends: ['f06'],
     title: 'Financial Markets, Institutions and Ethics',
     blurb: 'How banks, insurers, exchanges and regulators work, why markets are efficient and when they are not, what behavioural finance adds, how currencies are priced, and the ethical standards of the profession.',
     topics: ['Banks: deposits, lending, capital and runs', 'Central banks and monetary policy', 'Insurance and pooling risk', 'Exchanges, brokers, dealers and clearing', 'Market efficiency: forms and evidence', 'Behavioural finance: biases and limits to arbitrage', 'Bubbles and financial crises', 'Regulation and its trade-offs', 'Foreign exchange: spot, forward and interest-rate parity', 'Ethics and professional standards: duties to clients, conflicts and misconduct'],

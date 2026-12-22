@@ -1,8 +1,8 @@
 // banks-and-bank-runs.ex.js — F13 · Banks and bank runs: widgets, practice and the knowledge check.
 // Figures from case.js (COASTLINE, EPISODE, RUN, DEPOSIT_INSURANCE and DERIVED), computed with core/institutions.js. Every num
 // item's `check` recomputes its answer by hand. Fulmar Bank and the named depositors are fictional and used only here.
-import { COASTLINE as K, EPISODE as E, RUN, DEPOSIT_INSURANCE as DI, DERIVED as D, runOutcome } from './case.js?v=50';
-import * as N from '../../../core/institutions.js?v=50';
+import { COASTLINE as K, EPISODE as E, RUN, DEPOSIT_INSURANCE as DI, DERIVED as D, runOutcome } from './case.js?v=51';
+import * as N from '../../../core/institutions.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -34,7 +34,7 @@ export const widgets = {
           ['Discount that would leave nothing', need > 0 ? pc(R.markedEquity / (R.markedEquity + need)) : 'No loans sold'],
         ],
         note: o.markedEquity < -0.05 ? 'Coastline now owes more than it owns. Its borrowers have done nothing different.' : need > 0 ? 'Still solvent, but every loan sold in a hurry has cost its owners money.' : 'No loan has been sold, so the discount makes no difference yet.',
-        chart: { kind: 'line', x: { label: 'Withdrawals ($ millions)', values: xs },
+        chart: { kind: 'line', endLabels: false, x: { label: 'Withdrawals ($ millions)', values: xs },
           series: [{ name: 'Equity left at your discount', values: xs.map((x) => r1(runOutcome(x, d).markedEquity)) },
             { name: 'Equity left at 25% off', values: xs.map((x) => r1(runOutcome(x, 0.25).markedEquity)) }],
           y: { label: 'Equity left ($ millions)', format: 'num' } },
@@ -55,7 +55,7 @@ export const widgets = {
         headline: { label: 'Lowest end-of-day reserves', value: m1(Math.min(...w.rows.map((r) => r.reserves))) },
         rows: [...w.rows.map((r, i) => [`${E.days[i]}, end of day`, m1(r.reserves)]), ['Net outflow in the week', m1(w.net)], ['Share of deposits', pc(w.net / D.bank.deposits)]],
         note: first >= 0 ? `Reserves run out on ${E.days[first]}. Coastline would have to sell bonds or borrow more.` : 'Coastline can make every payment from its reserves.',
-        chart: { kind: 'bar', x: { label: 'Day', values: E.days }, series: [{ name: 'Your loan', values: w.rows.map((r) => r1(r.reserves)) }, { name: 'No loan', values: none.rows.map((r) => r1(r.reserves)) }], y: { label: 'Reserves ($ millions)', format: 'num' } },
+        chart: { kind: 'bar', x: { label: 'Day', values: E.days.map((d) => d.slice(0, 3)) }, series: [{ name: 'Your loan', values: w.rows.map((r) => r1(r.reserves)) }, { name: 'No loan', values: none.rows.map((r) => r1(r.reserves)) }], y: { label: 'Reserves ($ millions)', format: 'num' } },
       };
     },
   },

@@ -6,12 +6,12 @@
 //     stat: 'mean' | 'proportion', sizes: [5, 10, 30, 60], n: 30, mode: 'means' | 'intervals', conf: 0.95,
 //     replace: true (sample with replacement; false draws without, and the standard error uses the finite population
 //     correction), seed: 1, places, note }
-import { h, s, onResize } from '../../core/dom.js?v=50';
-import { xl } from '../xl.js?v=50';
-import { frame, lin, niceTicks, axisX } from '../../core/charts.js?v=50';
-import { mulberry32 } from '../../core/rng.js?v=50';
-import * as I from '../../core/inference.js?v=50';
-import { segmented, fmtX } from '../dist-draw.js?v=50';
+import { h, s, onResize } from '../../core/dom.js?v=51';
+import { xl } from '../xl.js?v=51';
+import { frame, lin, niceTicks, axisX } from '../../core/charts.js?v=51';
+import { mulberry32 } from '../../core/rng.js?v=51';
+import * as I from '../../core/inference.js?v=51';
+import { segmented, fmtX } from '../dist-draw.js?v=51';
 
 export function mount(el, cfg, ctx) {
   const base = `sm-${ctx.id}`;

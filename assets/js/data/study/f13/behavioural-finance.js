@@ -3,8 +3,8 @@
 // wherever they appear) and DERIVED (prospect, accounts, curlew, insurance), recomputed with core/institutions.js.
 // Real studies: every reference was opened on 22 December 2026. Tversky and Kahneman's 1992 paper was NOT opened: its
 // parameters are cited to the two pages that were (Birnbaum's calculator; Brown et al.'s working paper). No new case facts.
-import { PROSPECT as PR, CURLEW as CU, BREAKWATER as BW, ACCOUNT_ROWS, DATA_NOTES, DERIVED as D } from './case.js?v=50';
-import * as N from '../../../core/institutions.js?v=50';
+import { PROSPECT as PR, CURLEW as CU, BREAKWATER as BW, ACCOUNT_ROWS, DATA_NOTES, DERIVED as D } from './case.js?v=51';
+import * as N from '../../../core/institutions.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -39,7 +39,7 @@ export default {
   slug: 'behavioural-finance',
   title: 'Behavioural finance',
   blurb: 'How people judge gains, losses and chances, how to measure a bias instead of only naming one, and why a wrong price can last even when someone knows it is wrong: prospect theory, the disposition effect, overtrading and the limits to arbitrage.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate how prospect theory values gains, losses and small chances, and state how uncertain its parameters are.',
     'Measure the disposition effect with the proportions of gains and losses realised, and evaluate rival explanations.',

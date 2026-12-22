@@ -1,8 +1,8 @@
 // young-cyclical-and-distressed.ex.js — F10 · Young, cyclical and distressed companies: widgets, practice and the
 // knowledge check. Figures from case.js (LANTERN, BREWBOX, CARRICK, KESTREL, KESTREL_MERTON, KESTREL_VALUES, DERIVED);
 // every num item's `check` recomputes its answer.
-import { LANTERN, BREWBOX, CARRICK, KESTREL, KESTREL_MERTON, KESTREL_VALUES, TAX, DERIVED as D } from './case.js?v=50';
-import * as DL from '../../../core/deals.js?v=50';
+import { LANTERN, BREWBOX, CARRICK, KESTREL, KESTREL_MERTON, KESTREL_VALUES, TAX, DERIVED as D } from './case.js?v=51';
+import * as DL from '../../../core/deals.js?v=51';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);

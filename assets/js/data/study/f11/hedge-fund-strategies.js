@@ -5,9 +5,9 @@
 // below (own mean, SD, skew, kurtosis, drawdown, least squares and fee loop) and restated in `checks`. The fee example
 // over three years is fictional and run through core/alts.js hedgeFundFees. No new case facts; the position size
 // (KITTIWAKE_POSITION.shares = 0.6) is read as 0.6 million shares, like the case's other quantities in millions.
-import { HEDGE_FUNDS, HF_NET, SERIES, MONTHS, KITTIWAKE_POSITION as KP, NORTHFIELD, DERIVED as D } from './case.js?v=50';
-import { DEAL as F10_DEAL, HARBOUR as F10_HARBOUR } from '../f10/case.js?v=50';
-import * as AL from '../../../core/alts.js?v=50';
+import { HEDGE_FUNDS, HF_NET, SERIES, MONTHS, KITTIWAKE_POSITION as KP, NORTHFIELD, DERIVED as D } from './case.js?v=51';
+import { DEAL as F10_DEAL, HARBOUR as F10_HARBOUR } from '../f10/case.js?v=51';
+import * as AL from '../../../core/alts.js?v=51';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

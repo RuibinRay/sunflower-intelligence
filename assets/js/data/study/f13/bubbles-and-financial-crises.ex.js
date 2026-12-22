@@ -1,8 +1,8 @@
 // bubbles-and-financial-crises.ex.js — F13 · Bubbles and financial crises: widgets, practice and the knowledge check.
 // Figures from case.js (CRISIS), recomputed with core/institutions.js. cascade().losses are final losses, and are labelled so.
 // Every num item's `check` recomputes its answer by hand. Households, funds, banks and firms in the exercises are fictional.
-import { CRISIS as CR } from './case.js?v=50';
-import * as N from '../../../core/institutions.js?v=50';
+import { CRISIS as CR } from './case.js?v=51';
+import * as N from '../../../core/institutions.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -51,7 +51,7 @@ export const widgets = {
           ['Second-round sales caused by each $1 sold', d.rounds[0].equity > 0.005 ? `$${f2(next)}` : 'not applicable'],
         ],
         note: gone ? 'The lenders now own what is left, and any further fall is their loss.' : v.leverage === 1 ? 'With no debt there is no limit to breach, so nothing is sold.' : v.impact === 0 ? 'With no price impact, one sale is enough.' : shrinking ? 'Each round is smaller than the last, so the selling dies out.' : 'The rounds grew before they shrank. Each sale left the fund with fewer assets, and in the end too few to keep the selling going.',
-        chart: { kind: 'line', x: { label: 'Round (0 = before the shock)', values: rounds }, series: [{ name: 'Price', values: price }, { name: 'Price with the first fall only', values: rounds.map((i) => (i === 0 ? 100 : 100 - v.shock)) }], y: { label: 'Price (start = 100)', format: 'num' } },
+        chart: { kind: 'line', endLabels: false, x: { label: 'Round (0 = before the shock)', values: rounds }, series: [{ name: 'Price', values: price }, { name: 'Price with the first fall only', values: rounds.map((i) => (i === 0 ? 100 : 100 - v.shock)) }], y: { label: 'Price (start = 100)', format: 'num' } },
       };
     },
   },

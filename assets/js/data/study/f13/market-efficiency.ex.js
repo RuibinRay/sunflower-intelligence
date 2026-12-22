@@ -2,8 +2,8 @@
 // The event-study widget runs case.js’s harbourlineStudy on the SIMULATED Harbourline series and prints
 // DATA_NOTES.harbourline; the luck widget uses core/institutions.js. The companies, funds and figures in the exercises are
 // fictional and exist only here; every num item’s `check` recomputes its answer by hand from the numbers in the prompt.
-import { LUCK, DATA_NOTES, harbourlineStudy } from './case.js?v=50';
-import * as N from '../../../core/institutions.js?v=50';
+import { LUCK, DATA_NOTES, harbourlineStudy } from './case.js?v=51';
+import * as N from '../../../core/institutions.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const pc = (x, d = 2) => { const r = Number(Math.abs(x * 100).toFixed(d)); return `${x < 0 && r > 0 ? '−' : ''}${r.toFixed(d)}`; };
@@ -39,7 +39,7 @@ export const widgets = {
           ['t with the other benchmark', mn(other.t)],
         ],
         note: `${beyond(me) ? 'Beyond 2: chance alone would rarely give this.' : 'Short of 2: noise could explain it.'} ${beyond(me) === beyond(other) ? 'The other benchmark gives the same verdict.' : 'The other benchmark gives the opposite verdict: what counts as normal decides it.'} Both use the simple formula, which treats α and β as known and so flatters the market model a little. The chart always shows all 21 days. ${DATA_NOTES.harbourline}`,
-        chart: { kind: 'line', x: { label: 'Day (0 = the news)', values: FULL }, series: [{ name: 'Share minus market', values: PATHS.adjusted }, { name: 'Market model', values: PATHS.market }], y: { label: 'Cumulative abnormal return from day −10 (%)', format: 'num' } },
+        chart: { kind: 'line', endLabels: false, x: { label: 'Day (0 = the news)', values: FULL }, series: [{ name: 'Share minus market', values: PATHS.adjusted }, { name: 'Market model', values: PATHS.market }], y: { label: 'Cumulative abnormal return from day −10 (%)', format: 'num' } },
       };
     },
   },

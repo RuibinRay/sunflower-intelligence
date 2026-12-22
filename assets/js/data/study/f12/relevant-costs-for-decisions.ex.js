@@ -2,8 +2,8 @@
 // Figures from case.js (SPECIAL_ORDER, Q4_PACKING, KITCHEN_2030, DROP_LINE, FORMATS, WHOLESALE_TERMS and DERIVED),
 // recomputed with core/managerial.js. Every num item's `check` recomputes its answer by hand. Businesses other than
 // Lantern are fictional.
-import { SPECIAL_ORDER as SO, Q4_PACKING as QP, KITCHEN_2030 as K, FORMATS, STANDARDS, WHOLESALE_TERMS as WT, PRICES_2030 as PR, DERIVED as D } from './case.js?v=50';
-import * as M from '../../../core/managerial.js?v=50';
+import { SPECIAL_ORDER as SO, Q4_PACKING as QP, KITCHEN_2030 as K, FORMATS, STANDARDS, WHOLESALE_TERMS as WT, PRICES_2030 as PR, DERIVED as D } from './case.js?v=51';
+import * as M from '../../../core/managerial.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

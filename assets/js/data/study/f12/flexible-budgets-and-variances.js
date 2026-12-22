@@ -6,8 +6,8 @@
 // The café sales price, mix and quantity variances are DERIVED.cafes.sales, whose contribution per transaction is net of
 // every variable cost, utilities included, so each café's mix + quantity ties to its level-2 report. The bike workshop
 // is fictional and lives only here.
-import { CAFES, KILNWORTH_2030 as K, BUDGET_2030 as B, ACTUAL_2030 as AC, PRICES_2030 as P, DERIVED as D } from './case.js?v=50';
-import * as M from '../../../core/managerial.js?v=50';
+import { CAFES, KILNWORTH_2030 as K, BUDGET_2030 as B, ACTUAL_2030 as AC, PRICES_2030 as P, DERIVED as D } from './case.js?v=51';
+import * as M from '../../../core/managerial.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

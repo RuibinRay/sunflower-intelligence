@@ -2,8 +2,8 @@
 // Coastline's figures come from case.js. Every num item's `check` recomputes its answer by hand. Banks other than Coastline
 // are fictional and live only here. The capital explorer adds one assumption of its own, stated on the page: bonds lose 5%
 // of their market value for each further point of yield.
-import { COASTLINE as K, RULEBOOK as RB, RULES as RU, DERIVED as D } from './case.js?v=50';
-import * as N from '../../../core/institutions.js?v=50';
+import { COASTLINE as K, RULEBOOK as RB, RULES as RU, DERIVED as D } from './case.js?v=51';
+import * as N from '../../../core/institutions.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -67,7 +67,7 @@ export const widgets = {
           ['Equity at which owners switch', g.threshold === null ? 'they never prefer the risky project' : `$${f2(g.threshold)}`],
         ],
         note: `The risky project is worth $${f2(S.safe - g.riskyMean)} less than the safe one on average, whoever owns it. ${risky ? 'Owners prefer it because the insurance fund carries part of the loss.' : 'With this much at stake, owners see that.'}`,
-        chart: { kind: 'line', x: { label: 'Owners’ equity ($)', values: xs }, series: [{ name: 'Safe', values: at.map((a) => r2(a.ownersSafe)) }, { name: 'Risky', values: at.map((a) => r2(a.ownersRisky)) }], y: { label: 'Owners’ average payoff ($)', format: 'num' } },
+        chart: { kind: 'line', endLabels: false, x: { label: 'Owners’ equity ($)', values: xs }, series: [{ name: 'Safe', values: at.map((a) => r2(a.ownersSafe)) }, { name: 'Risky', values: at.map((a) => r2(a.ownersRisky)) }], y: { label: 'Owners’ average payoff ($)', format: 'num' } },
       };
     },
   },

@@ -3,8 +3,8 @@
 // with core/institutions.js. No new case facts. Real evidence, dated in the text: Du, Tepper and Verdelhan (2018); the
 // average of older studies as reported by Frydman and Goldberg (2002); Zigraiova et al. (2021); Taylor and Taylor (2004);
 // the Big Mac index of July 2026 (a secondary copy). Carry-trade returns are profit per dollar invested.
-import { FX, DERIVED as D } from './case.js?v=50';
-import * as N from '../../../core/institutions.js?v=50';
+import { FX, DERIVED as D } from './case.js?v=51';
+import * as N from '../../../core/institutions.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -38,7 +38,7 @@ export default {
   slug: 'exchange-rate-parity',
   title: 'Exchange-rate parity',
   blurb: 'Three parity conditions give three different answers to “what should the euro be worth?”. Learn which one is an arbitrage, which is a forecast with a poor record, which works only over years, and when to use each.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate a forward rate from covered parity, and the interest rate implied by a forward that departs from it.',
     'Distinguish covered parity, an arbitrage relation, from uncovered parity, a forecast.',

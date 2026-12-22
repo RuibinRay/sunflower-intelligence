@@ -22,8 +22,8 @@
 // - bad inputs give NaN, or an object with `error`; nothing throws.
 // Tested in tests/institutions.test.mjs against an independent Python implementation
 // (tests/make_fixtures_institutions.py) and against identities that must hold.
-import { ols, mean, sd, normQuantile } from './stats.js?v=50';
-import { feeDrag } from './investments.js?v=50';
+import { ols, mean, sd, normQuantile } from './stats.js?v=51';
+import { feeDrag } from './investments.js?v=51';
 
 export { ols, mean, sd, normQuantile, feeDrag };
 

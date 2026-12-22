@@ -1,10 +1,10 @@
 // finance-markets.js — bonds and options.
-import { initSite, syncRanges } from '../core/site.js?v=50';
-import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=50';
-import * as F from '../core/format.js?v=50';
-import { barChart, tableTwin, lineChart, scatter } from '../core/charts.js?v=50';
-import { verdict } from '../core/ui.js?v=50';
-import { bond, blackScholes, impliedVol } from '../core/fin.js?v=50';
+import { initSite, syncRanges } from '../core/site.js?v=51';
+import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=51';
+import * as F from '../core/format.js?v=51';
+import { barChart, tableTwin, lineChart, scatter } from '../core/charts.js?v=51';
+import { verdict } from '../core/ui.js?v=51';
+import { bond, blackScholes, impliedVol } from '../core/fin.js?v=51';
 initSite();
 
 const ccVal = (id) => parseFloat($(`#${id}`).value);

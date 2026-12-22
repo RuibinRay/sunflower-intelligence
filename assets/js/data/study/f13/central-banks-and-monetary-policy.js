@@ -2,7 +2,7 @@
 // central-banks-and-monetary-policy.ex.js. Figures from case.js: POLICY (the story's fictional 2031 rates), COASTLINE and
 // DERIVED.policy, computed with core/institutions.js. taylor() takes and returns PERCENT (2.9 = 2.9%); everything else is a
 // decimal. No new case facts. Real rates are the ones in force in December 2026 and are always printed with their dates.
-import { POLICY as P, COASTLINE as K, DERIVED as D } from './case.js?v=50';
+import { POLICY as P, COASTLINE as K, DERIVED as D } from './case.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -24,7 +24,7 @@ export default {
   slug: 'central-banks-and-monetary-policy',
   title: 'Central banks and monetary policy',
   blurb: 'See how a central bank sets one overnight interest rate, how that rate reaches a bank, a bond and a café’s loan, and why sensible people disagree about where it should be.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain how a central bank keeps an overnight interest rate inside a range when banks hold ample reserves.',
     'Record an asset purchase on the balance sheets of the central bank, a commercial bank and its customer.',

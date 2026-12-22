@@ -1,8 +1,8 @@
 // choosing-a-valuation-approach.ex.js — F10 · Choosing a valuation approach: widgets, practice and the knowledge check.
 // Figures from case.js (MORROW's balance sheet and options, DERIVED.morrow's DCF and bridge, DEAL and LBO); every num
 // item's `check` recomputes its answer.
-import { MORROW, LBO, DERIVED as D } from './case.js?v=50';
-import * as DL from '../../../core/deals.js?v=50';
+import { MORROW, LBO, DERIVED as D } from './case.js?v=51';
+import * as DL from '../../../core/deals.js?v=51';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const M = D.morrow, B = MORROW.balance, O = MORROW.options, N = MORROW.shares;

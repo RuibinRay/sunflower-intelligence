@@ -2,8 +2,8 @@
 // young-cyclical-and-distressed). No hints; full solutions shown on review. Tealby Water, Haddon Tiles, Ravenglass
 // Mills, Selby Glass, Tarrant Foods, Pitcairn Robotics and every figure about them are fictional and introduced here;
 // Carrick Steel's history and the market's risk-free rate and premium are the case's (fictional).
-import { MARKET, CARRICK, TAX } from './case.js?v=50';
-import * as DL from '../../../core/deals.js?v=50';
+import { MARKET, CARRICK, TAX } from './case.js?v=51';
+import * as DL from '../../../core/deals.js?v=51';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2);

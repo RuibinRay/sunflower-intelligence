@@ -1,10 +1,10 @@
 // lab-accounting.js — the Accounting Lab page: the transaction-analysis drill, record and post, then the statements
 // and closing, all on Lantern Coffee Co. (fictional). The choices made and the entries recorded are kept in this
 // browser under 'si:lab-accounting' so a refresh doesn't lose a half-recorded month.
-import { initSite } from '../core/site.js?v=50';
-import { $, h, store } from '../core/dom.js?v=50';
-import * as U from '../study/labs/accounting-ui.js?v=50';
-import { scrollersFocusable } from '../study/common.js?v=50';
+import { initSite } from '../core/site.js?v=51';
+import { $, h, store } from '../core/dom.js?v=51';
+import * as U from '../study/labs/accounting-ui.js?v=51';
+import { scrollersFocusable } from '../study/common.js?v=51';
 
 initSite();
 const { A, CHART, MARCH, MARCH_ADJUSTMENTS } = U;

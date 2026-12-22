@@ -1,7 +1,7 @@
 // managerial-accounting-and-cost-concepts.ex.js — F12 · Managerial accounting and cost concepts: widgets, practice
 // and the knowledge check (answer keys live here). Figures from case.js (STANDARDS, costCard, KILNWORTH_2030,
 // PRICES_2030, DERIVED); every num item's `check` recomputes its answer by hand.
-import { STANDARDS, KILNWORTH_2030, PRICES_2030, costCard, DERIVED as D } from './case.js?v=50';
+import { STANDARDS, KILNWORTH_2030, PRICES_2030, costCard, DERIVED as D } from './case.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

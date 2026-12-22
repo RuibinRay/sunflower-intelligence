@@ -15,9 +15,9 @@
   <script>try{var p=JSON.parse(sessionStorage.getItem('si:portal')||'null');if(p&&Date.now()-p.t<6000&&p.url===location.pathname){document.documentElement.classList.add('is-arriving');document.documentElement.style.setProperty('--arrive',p.color)}}catch(e){}try{if(localStorage.getItem('si:outline')==='closed')document.documentElement.classList.add('outline-closed')}catch(e){}</script>
   <link rel="preload" href="../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/base.css?v=50">
-  <link rel="stylesheet" href="../assets/css/rooms.css?v=50">
-  <link rel="stylesheet" href="../assets/css/study.css?v=50">
+  <link rel="stylesheet" href="../assets/css/base.css?v=51">
+  <link rel="stylesheet" href="../assets/css/rooms.css?v=51">
+  <link rel="stylesheet" href="../assets/css/study.css?v=51">
 </head>
 <body class="room room--learn room--sub room--study page--home" data-root="../">
   <a class="skip-link" href="#ledger">Skip to the courses</a>
@@ -91,11 +91,11 @@
     <div class="ledger" id="ledger">
       <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../">The painting</a></li><li aria-current="page">Learn</li></ol></nav>
       <div class="ledger-intro home-intro">
-        <p class="lead">Free courses in finance and accounting, business analytics and marketing, written to a university standard. Each lesson teaches from first principles, works examples step by step and gives you practice with feedback; each course has labs, tests and a project. 17 courses are complete. Seven courses are written and independently reviewed, with final testing under way. The other 14 are planned, and marked as such.</p>
+        <p class="lead">Free courses in finance and accounting, business analytics and marketing, written to a university standard. Each lesson teaches from first principles, works examples step by step and gives you practice with feedback; each course has labs, tests and a project. 17 courses are complete. Eight courses are written and independently reviewed, with final testing under way. The other 13 are planned, and marked as such.</p>
         <form class="study-search" role="search" id="study-search" action="#" onsubmit="return false">
           <label class="field-label" for="search-input">Search lessons, terms and formulas</label>
           <div class="search-row"><input class="input" id="search-input" type="search" autocomplete="off" placeholder="e.g. accrual, outliers, break-even" aria-describedby="search-hint" aria-controls="search-results"><span class="search-count" id="search-count" aria-live="polite"></span></div>
-          <p class="field-hint" id="search-hint">242 lessons, 2085 glossary terms and 980 formulas, plus every course in the catalogue.</p>
+          <p class="field-hint" id="search-hint">253 lessons, 2169 glossary terms and 1022 formulas, plus every course in the catalogue.</p>
           <ul class="search-results" id="search-results" role="list" hidden></ul>
         </form>
       </div>
@@ -114,8 +114,8 @@
         <ul class="school-cards" role="list"><li class="school-card school-card--finance">
             <a class="sc-link" href="finance/"><img src="../assets/img/flower-finance-160.webp" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="sc-name">Finance & Accounting</span></a>
             <p class="sc-blurb">Record transactions, prepare and read financial statements, value money over time, and make investment and financing decisions.</p>
-            <p class="sc-count">13 of 14 courses open</p>
-            <ul class="sc-ready" role="list"><li><a href="finance/f00/"><b>F00</b> Foundations of Finance</a></li><li><a href="finance/f01/"><b>F01</b> Introduction to Financial Accounting</a></li><li><a href="finance/f02/"><b>F02</b> Financial Statement Preparation</a></li><li><a href="finance/f03/"><b>F03</b> Financial Statement Analysis</a></li><li><a href="finance/f04/"><b>F04</b> Mathematics of Finance</a></li><li><a href="finance/f05/"><b>F05</b> Corporate Finance</a></li><li><a href="finance/f06/"><b>F06</b> Investment Analysis</a></li><li><a href="finance/f07/"><b>F07</b> Financial Modelling</a></li><li><a href="finance/f08/"><b>F08</b> Derivatives and Risk Management</a></li><li><a href="finance/f09/"><b>F09</b> Fixed Income and Credit</a></li><li><a href="finance/f10/"><b>F10</b> Valuation, Mergers and Restructuring</a></li><li><a href="finance/f11/"><b>F11</b> Alternative Investments</a></li><li><a href="finance/f12/"><b>F12</b> Managerial Accounting and Control</a></li></ul>
+            <p class="sc-count">14 of 14 courses open</p>
+            <ul class="sc-ready" role="list"><li><a href="finance/f00/"><b>F00</b> Foundations of Finance</a></li><li><a href="finance/f01/"><b>F01</b> Introduction to Financial Accounting</a></li><li><a href="finance/f02/"><b>F02</b> Financial Statement Preparation</a></li><li><a href="finance/f03/"><b>F03</b> Financial Statement Analysis</a></li><li><a href="finance/f04/"><b>F04</b> Mathematics of Finance</a></li><li><a href="finance/f05/"><b>F05</b> Corporate Finance</a></li><li><a href="finance/f06/"><b>F06</b> Investment Analysis</a></li><li><a href="finance/f07/"><b>F07</b> Financial Modelling</a></li><li><a href="finance/f08/"><b>F08</b> Derivatives and Risk Management</a></li><li><a href="finance/f09/"><b>F09</b> Fixed Income and Credit</a></li><li><a href="finance/f10/"><b>F10</b> Valuation, Mergers and Restructuring</a></li><li><a href="finance/f11/"><b>F11</b> Alternative Investments</a></li><li><a href="finance/f12/"><b>F12</b> Managerial Accounting and Control</a></li><li><a href="finance/f13/"><b>F13</b> Financial Markets, Institutions and Ethics</a></li></ul>
           </li><li class="school-card school-card--analytics">
             <a class="sc-link" href="analytics/"><img src="../assets/img/flower-analytics-160.webp" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="sc-name">Business Analytics & Data Science</span></a>
             <p class="sc-blurb">Prepare data you can trust, describe it, test ideas with statistics, and build models that predict and explain.</p>
@@ -168,8 +168,8 @@
       <section class="home-section" id="toolkit" aria-labelledby="toolkit-h">
         <h2 id="toolkit-h">Your toolkit</h2>
         <ul class="toolkit" role="list">
-          <li><a href="glossary/"><b>Glossary</b><span>2085 terms, searchable, each linked to the lesson that teaches it.</span></a></li>
-          <li><a href="formulas/"><b>Formulas</b><span>980 formulas with every symbol and unit defined.</span></a></li>
+          <li><a href="glossary/"><b>Glossary</b><span>2169 terms, searchable, each linked to the lesson that teaches it.</span></a></li>
+          <li><a href="formulas/"><b>Formulas</b><span>1022 formulas with every symbol and unit defined.</span></a></li>
           <li><a href="review/"><b>Review</b><span class="tk-review">Flashcards and the questions you missed, brought back when they’re due.</span></a></li>
           <li><a href="notebook/"><b>Notebook</b><span>Your notes and bookmarks, and moving your progress to another browser.</span></a></li>
           <li><a href="data-sources/"><b>Data sources</b><span>Where to get finance, analytics and marketing data: 45 sources, what each costs and how to get it.</span></a></li>
@@ -283,6 +283,6 @@
     </div>
   </footer>
   <!-- /chrome:footer -->
-  <script type="module" src="../assets/js/pages/study-home.js?v=50"></script>
+  <script type="module" src="../assets/js/pages/study-home.js?v=51"></script>
 </body>
 </html>

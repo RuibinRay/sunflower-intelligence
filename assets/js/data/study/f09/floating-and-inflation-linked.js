@@ -2,8 +2,8 @@
 // Figures from case.js: FRN and DERIVED.frn (Brightcup's floating-rate notes), CPI, LINKER, NOMINAL_MATCH and
 // DERIVED.linker (the government's 1.25% index-linked 2032 and its nominal twin), ANA_DEPOSIT and DERIVED.ana (Ana's
 // deposit savings). The 3-year quarterly fixed-rate comparison bond is lesson-only and fictional.
-import { FRN, CPI, LINKER, NOMINAL_MATCH, ANA_DEPOSIT, DERIVED as D } from './case.js?v=50';
-import * as FI from '../../../core/fixedincome.js?v=50';
+import { FRN, CPI, LINKER, NOMINAL_MATCH, ANA_DEPOSIT, DERIVED as D } from './case.js?v=51';
+import * as FI from '../../../core/fixedincome.js?v=51';
 
 const f = (x, d = 2) => x.toFixed(d).replace('-', '−');
 const pc = (x, d = 2) => (x * 100).toFixed(d).replace('-', '−');

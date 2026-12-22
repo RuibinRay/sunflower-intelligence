@@ -4,7 +4,7 @@
 // dated in the sentence that states them; the story's own rules are RULEBOOK, never “the 2031 US rules”.
 // Added here (no new case facts): the ratio with only the add-back removed, the room for new lending on each measure, and
 // the share of uninsured deposits that the liquidity test assumes will leave.
-import { COASTLINE as K, RULEBOOK as RB, LIQUIDITY as LQ, RULES as RU, CRISIS, CONDUCT, DERIVED as D } from './case.js?v=50';
+import { COASTLINE as K, RULEBOOK as RB, LIQUIDITY as LQ, RULES as RU, CRISIS, CONDUCT, DERIVED as D } from './case.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -33,7 +33,7 @@ export default {
   slug: 'financial-regulation',
   title: 'Financial regulation',
   blurb: 'Work out what problem each financial rule is meant to solve and what it costs: risk-weighted capital, the leverage backstop, liquidity, deposit insurance and moral hazard, resolution, and the unsettled question of how much capital banks should hold.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Identify the market failure that a financial rule is meant to address.',
     'Calculate risk-weighted assets, the common equity tier 1, total capital and leverage ratios, and the loan loss that would use up a bank’s room.',

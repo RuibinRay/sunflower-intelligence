@@ -2,8 +2,8 @@
 // insurance-and-pooling-risk.ex.js. Figures from case.js: BREAKWATER, CLAIM, POOL_SD_ONE and DERIVED.insurance, computed with
 // core/institutions.js; the 40 simulated years are CLAIM_POOLS in data.js (random loss sizes, so their spread differs a little
 // from the one-size table). No new case facts. The order of the claim calculation is a term of Breakwater's policy.
-import { BREAKWATER as BW, CLAIM as C, DERIVED as D } from './case.js?v=50';
-import { CLAIM_POOLS as CP } from './data.js?v=50';
+import { BREAKWATER as BW, CLAIM as C, DERIVED as D } from './case.js?v=51';
+import { CLAIM_POOLS as CP } from './data.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -23,7 +23,7 @@ export default {
   slug: 'insurance-and-pooling-risk',
   title: 'Insurance and pooling risk',
   blurb: 'Build an insurance premium from its parts, see why a large pool makes losses predictable and when it does not, and work out what a real claim pays.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate an expected loss and build a premium from claims, expenses and margin.',
     'Explain how pooling independent risks reduces uncertainty per policy, and why shared causes limit it.',

@@ -4,8 +4,8 @@
 // described in our own words; every conclusion names the duty and the fact that triggers it.
 // Added here (no new case facts): Ana's money after the charge AND the bad year, the saving that would replace it, and the
 // rise the fund needs to recover its charge. The six triage scenarios in the first example are fictional and live only here.
-import { CONDUCT as CO, PEOPLE as P, ORGS, DERIVED as D } from './case.js?v=50';
-import { DERIVED as F04D } from '../f04/case.js?v=50';
+import { CONDUCT as CO, PEOPLE as P, ORGS, DERIVED as D } from './case.js?v=51';
+import { DERIVED as F04D } from '../f04/case.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -21,7 +21,7 @@ export default {
   slug: 'ethics-and-professional-standards',
   title: 'Ethics and professional standards',
   blurb: 'When a client’s interest and yours part ways, what do you owe, and to whom? Separate law, professional code and conscience; apply duties to advice, inside information and trading; and follow a routine for deciding, acting and speaking up.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Distinguish what the law requires, what a professional code requires and what conscience asks.',
     'Compare an investment adviser’s fiduciary duty with a broker-dealer’s duties under Regulation Best Interest.',

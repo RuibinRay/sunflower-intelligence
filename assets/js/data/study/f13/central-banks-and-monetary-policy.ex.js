@@ -1,8 +1,8 @@
 // central-banks-and-monetary-policy.ex.js — F13 · Central banks and monetary policy: widgets, practice and the knowledge check.
 // Figures from case.js (POLICY, COASTLINE and DERIVED.policy), computed with core/institutions.js; taylor() works in PERCENT.
 // Every num item's `check` recomputes its answer by hand. Rates in the items are fictional unless the item gives a real date.
-import { POLICY as P, COASTLINE as K, DERIVED as D } from './case.js?v=50';
-import * as N from '../../../core/institutions.js?v=50';
+import { POLICY as P, COASTLINE as K, DERIVED as D } from './case.js?v=51';
+import * as N from '../../../core/institutions.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const r2 = (x) => Math.round(x * 100) / 100 + 0;
@@ -34,7 +34,7 @@ export const widgets = {
           ['Compared with the actual range', off === 0 ? 'Inside it' : `${Math.abs(off).toFixed(2)} points ${off > 0 ? 'above' : 'below'} it`],
         ],
         note: rate < 0 ? 'The rule gives a rate below zero. Central banks can’t go far below zero, because people can hold cash instead; this is when they have turned to QE.' : 'Changing the neutral rate moves the answer one for one, and nobody can observe the neutral rate.',
-        chart: { kind: 'line', x: { label: 'Inflation (%)', values: xs },
+        chart: { kind: 'line', endLabels: false, x: { label: 'Inflation (%)', values: xs },
           series: [{ name: 'Rule at your neutral rate', values: xs.map((x) => r2(N.taylor({ inflation: x, gap: v.gap, neutral: v.rstar }))) },
             { name: 'Rule at a 2% neutral rate', values: xs.map((x) => r2(N.taylor({ inflation: x, gap: v.gap, neutral: 2 }))) },
             { name: 'Rate equal to inflation', values: xs }],

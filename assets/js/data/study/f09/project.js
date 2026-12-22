@@ -4,8 +4,8 @@
 // government bonds offered, immunises them with two bonds, tests both under the case's shifts and twists, weighs
 // Brightcup's new notes and Kestrel's bonds, and writes a memo to Hollis. Every figure is computed below from case.js
 // and the engine, and checked by `verify`. The stage tools are built here on the engine, not taken from the lessons.
-import { TRUST, TRUST_BONDS, TRUST_DERIVED as TD, CURVE, SPOTS, FORWARDS as FWD, SCENARIOS, NOTES, DERIVED as D, BOND, DEFAULT_TABLE, RECOVERY, SPREADS } from './case.js?v=50';
-import * as FI from '../../../core/fixedincome.js?v=50';
+import { TRUST, TRUST_BONDS, TRUST_DERIVED as TD, CURVE, SPOTS, FORWARDS as FWD, SCENARIOS, NOTES, DERIVED as D, BOND, DEFAULT_TABLE, RECOVERY, SPREADS } from './case.js?v=51';
+import * as FI from '../../../core/fixedincome.js?v=51';
 
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${n(Math.abs(x), d)}`;

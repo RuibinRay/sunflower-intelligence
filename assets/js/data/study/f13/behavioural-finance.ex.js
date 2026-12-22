@@ -2,8 +2,8 @@
 // Figures from case.js (PROSPECT, CURLEW, ACCOUNT_ROWS and DERIVED), recomputed with core/institutions.js. Every num item's
 // `check` recomputes its answer by hand. The simulated accounts carry DATA_NOTES.accounts wherever they appear. All people and
 // funds in the exercises are fictional; the bias definitions are printed in the items that need them.
-import { PROSPECT as PR, CURLEW as CU, DATA_NOTES, DERIVED as D } from './case.js?v=50';
-import * as N from '../../../core/institutions.js?v=50';
+import { PROSPECT as PR, CURLEW as CU, DATA_NOTES, DERIVED as D } from './case.js?v=51';
+import * as N from '../../../core/institutions.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -50,7 +50,7 @@ export const widgets = {
           ['Expected value of the bet at that prize', m0((win - v.stake) / 2)],
         ],
         note: v.lambda === 1 ? 'With no loss aversion, a fair coin with equal stakes is acceptable at every curvature.' : 'The 2024 review’s mean for loss aversion was 1.955; try 1.95. The parameters are averages or medians from studies, not facts about any one person.',
-        chart: { kind: 'line', x: { label: 'Gain or loss ($)', values: xs.map((x) => Math.round(x * 10) / 10) },
+        chart: { kind: 'line', endLabels: false, x: { label: 'Gain or loss ($)', values: xs.map((x) => Math.round(x * 10) / 10) },
           series: [{ name: 'Value felt', values: xs.map((x) => r2(at(x))) }, { name: 'No loss aversion', values: xs.map((x) => r2(N.ptValue(x, { ...params, lambda: 1 }))) }],
           y: { label: 'Value', format: 'num' } },
       };
@@ -80,7 +80,7 @@ export const widgets = {
           ['Result ÷ cash posted', `${s1(result / (s.cash - CU.shares * CU.price) * 100)}%`],
         ],
         note: out ? 'The estimate of value was right, and the trade lost money (this assumes it buys back at the peak). More cash would have moved the margin-call price up.' : result <= 0 ? 'Curlew was right about the value and never faced a call, but the borrowing fee took the whole gain or more.' : 'Curlew survived the peak. More cash makes that likelier but spreads the same gain over more money.',
-        chart: { kind: 'line', x: { label: 'Share price ($)', values: prices },
+        chart: { kind: 'line', endLabels: false, x: { label: 'Share price ($)', values: prices },
           series: [{ name: 'Equity (% of the shares’ value)', values: prices.map((p) => r1(s.ratioAt(p) * 100)) }, { name: 'Maintenance requirement', values: prices.map(() => CU.maintenance * 100) }],
           y: { label: '%', format: 'num' } },
       };

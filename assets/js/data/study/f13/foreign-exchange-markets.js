@@ -3,7 +3,7 @@
 // DERIVED.fx, computed with core/institutions.js. Facts defined here because the case lacks them (all fictional): the
 // dollar price Officine Varese offers for the same machines (VARESE_USD) and the €1 million swap in “Spot, forward and
 // swap”. Real figures: BIS (30 September 2025; 15 June 2026), New York Fed (2025) and IMF (30 April 2026), dated in the text.
-import { FX, RATE_CONVENTION, DERIVED as D } from './case.js?v=50';
+import { FX, RATE_CONVENTION, DERIVED as D } from './case.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const fx = (x, d) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -34,7 +34,7 @@ export default {
   slug: 'foreign-exchange-markets',
   title: 'Foreign-exchange markets',
   blurb: 'Read a currency quote, deal on the right side of it, work out cross rates and forward rates, and decide how Lantern should pay a €42,000 bill due in six months.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Convert between currencies, naming the base currency and the side of the quote on which the customer deals.',
     'Calculate a cross rate with its bid and ask, and test whether a triangular trade earns anything after spreads.',

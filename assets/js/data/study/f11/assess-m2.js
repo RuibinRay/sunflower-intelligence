@@ -1,7 +1,7 @@
 // assess-m2.js — F11 module 2 test: Private markets (private-equity, venture-capital, private-credit). No hints; full
 // solutions shown on review. Thornbury Growth Partners, Harrowgate Cables, Ravensworth Robotics, Kestrel Health, Fenby
 // Lending and every figure about them are fictional and introduced here.
-import * as AL from '../../../core/alts.js?v=50';
+import * as AL from '../../../core/alts.js?v=51';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f2 = (x) => x.toFixed(2);

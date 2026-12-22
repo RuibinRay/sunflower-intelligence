@@ -1,7 +1,7 @@
 // assess-diagnostic.js — F12 placement diagnostic: one item for each lesson of the four modules, plus the route that
 // says which modules a student can skip. No hints; full solutions shown on review. Every business and figure here is
 // fictional and introduced here. Answers come from core/managerial.js; each `check` is separate hand arithmetic.
-import * as M from '../../../core/managerial.js?v=50';
+import * as M from '../../../core/managerial.js?v=51';
 
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${n(Math.abs(x), d)}`;

@@ -4,8 +4,8 @@
 // core/institutions.js. The orders are what-ifs sent to that book. No new case facts. Two small illustrations live only
 // here and are labelled invented: a broker paid for order flow (PF) and an order sent in three parts (SPLIT).
 // Real-world facts: source dossier EC-1 to EC-7, opened 22 December 2026, each dated in the sentence that uses it.
-import { HARBOURLINE31 as H, CLEARING as CL, DERIVED as D } from './case.js?v=50';
-import * as N from '../../../core/institutions.js?v=50';
+import { HARBOURLINE31 as H, CLEARING as CL, DERIVED as D } from './case.js?v=51';
+import * as N from '../../../core/institutions.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -52,7 +52,7 @@ export default {
   slug: 'exchanges-dealers-and-clearing',
   title: 'Exchanges, dealers and clearing',
   blurb: 'Follow a share purchase from the button to ownership. Fill an order from the order book, measure what it really cost, see who is paid along the way, and learn how clearing, netting and settlement turn millions of promises into a few payments, and what happens when someone cannot pay.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Read an order book and calculate the average price of a market or limit order that uses several price levels.',
     'Measure the cost of a trade with the effective spread, and separate price impact from the realised spread.',

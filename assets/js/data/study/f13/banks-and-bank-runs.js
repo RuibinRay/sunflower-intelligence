@@ -3,7 +3,7 @@
 // computed with core/institutions.js. This lesson uses equity ÷ assets and that one stated CET1 figure only: risk-weighted
 // capital and the marked ratio belong to “Financial regulation”. No new case facts. Everything about Coastline and Gull Rock is
 // fictional; the facts about Silicon Valley Bank and Northern Rock come from the references.
-import { COASTLINE as K, EPISODE as E, RUN, DEPOSIT_INSURANCE as DI, DERIVED as D } from './case.js?v=50';
+import { COASTLINE as K, EPISODE as E, RUN, DEPOSIT_INSURANCE as DI, DERIVED as D } from './case.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -35,7 +35,7 @@ export default {
   slug: 'banks-and-bank-runs',
   title: 'Banks and bank runs',
   blurb: 'Read a bank’s balance sheet and income statement, measure its margin, and work out how a week of withdrawals can bring down a profitable bank, and what stops it.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Classify the main items on a bank’s balance sheet and explain why a deposit is the bank’s debt.',
     'Calculate a bank’s net interest margin, return on equity and equity-to-assets ratio.',

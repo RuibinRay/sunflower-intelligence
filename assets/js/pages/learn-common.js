@@ -1,10 +1,10 @@
 // learn-common.js — what the Learn page and the lesson pages share: the learner's state (kept in this browser
 // only), the question card, and small helpers. One store, so an answer in a lesson counts in Practise too.
-import { $$, h } from '../core/dom.js?v=50';
-import * as F from '../core/format.js?v=50';
-import { mulberry32 } from '../core/rng.js?v=50';
-import * as L from '../core/learn.js?v=50';
-import { SKILLS, ITEMS } from '../data/learn-items.js?v=50';
+import { $$, h } from '../core/dom.js?v=51';
+import * as F from '../core/format.js?v=51';
+import { mulberry32 } from '../core/rng.js?v=51';
+import * as L from '../core/learn.js?v=51';
+import { SKILLS, ITEMS } from '../data/learn-items.js?v=51';
 
 export const KEY = 'si:learn';
 export const DAY = 86400000;

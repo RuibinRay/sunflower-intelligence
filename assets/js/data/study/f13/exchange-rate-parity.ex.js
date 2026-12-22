@@ -1,8 +1,8 @@
 // exchange-rate-parity.ex.js — F13 · Exchange-rate parity: widgets, practice and the knowledge check.
 // Figures from case.js (FX, DERIVED.parity), recomputed with core/institutions.js. Every num item's `check` recomputes its
 // answer by hand. The sterling, franc and sandwich figures and every business other than Lantern are fictional and live here.
-import { FX, DERIVED as D } from './case.js?v=50';
-import * as N from '../../../core/institutions.js?v=50';
+import { FX, DERIVED as D } from './case.js?v=51';
+import * as N from '../../../core/institutions.js?v=51';
 
 const round = (x, d = 4) => Math.round(x * 10 ** d) / 10 ** d;
 const pct = (x, d = 2) => `${x < -1e-9 ? '−' : x > 1e-9 ? '+' : ''}${Math.abs(x * 100).toFixed(d)}%`;

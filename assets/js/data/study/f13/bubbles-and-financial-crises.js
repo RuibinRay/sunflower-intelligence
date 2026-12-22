@@ -4,7 +4,7 @@
 // so the round-by-round losses in the bank example are computed here from the claims. Real events: every source was opened
 // on 22 December 2026. The Inquiry Commission's figures (40 to 1; under 3%) were checked against PBS's quotation of the
 // report, because digits are lost when text is extracted from the PDF. No new case facts.
-import { CRISIS as CR, DERIVED as D } from './case.js?v=50';
+import { CRISIS as CR, DERIVED as D } from './case.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -39,7 +39,7 @@ export default {
   slug: 'bubbles-and-financial-crises',
   title: 'Bubbles and financial crises',
   blurb: 'Why a small fall in prices sometimes stays small and sometimes becomes a crisis: bubbles and why they are hard to call, leverage, forced selling and contagion, what happened from 2007 to 2009 and the rival explanations of it, and the case for and against bailouts.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain what a bubble is, why it is hard to identify in time, and how credit feeds a boom.',
     'Calculate how leverage magnifies a price change, and what fall in price wipes out the equity.',

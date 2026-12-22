@@ -4,8 +4,8 @@
 // (SIMULATED), computed with core/institutions.js. No new case facts. Two things live only here: RESEARCH, an invented
 // research budget, and BUILT, the process that generated the series, copied from tools/study/f13-data.py.
 // Real-world facts: source dossier ME-1 to ME-6, opened 22 December 2026, each dated in the sentence that uses it.
-import { HARBOURLINE31 as H, HARBOURLINE_SERIES as S, DATA_NOTES, LUCK, DERIVED as D } from './case.js?v=50';
-import { FUND_LUCK as FL } from './data.js?v=50';
+import { HARBOURLINE31 as H, HARBOURLINE_SERIES as S, DATA_NOTES, LUCK, DERIVED as D } from './case.js?v=51';
+import { FUND_LUCK as FL } from './data.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -36,7 +36,7 @@ export default {
   slug: 'market-efficiency',
   title: 'Market efficiency',
   blurb: 'When news breaks, how fast and how fully does a price move, and how would you know? Predict a price move from the surprise in the news, run an event study by hand, ask whether the result is bigger than ordinary noise, and see why the verdict depends on what you call normal.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain what the efficient markets hypothesis claims in each of its three forms, and what it does not claim.',
     'Calculate the price move that news should cause when part of it was already expected.',
