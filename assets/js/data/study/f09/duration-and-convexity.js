@@ -3,8 +3,8 @@
 // (key-rate durations), SCENARIOS (parallel, steepener, flattener), NOTES and DERIVED.notes (Brightcup’s callable notes,
 // effective duration and convexity by the price-to-worst approximation). The Harrow College endowment in the applied
 // example is fictional and lesson-only: $4 million each in the 2-year and 10-year bonds and $2 million in the strip.
-import { BOND, SPOTS, SCENARIOS, NOTES, DERIVED as D } from './case.js?v=51';
-import * as FI from '../../../core/fixedincome.js?v=51';
+import { BOND, SPOTS, SCENARIOS, NOTES, DERIVED as D } from './case.js?v=52';
+import * as FI from '../../../core/fixedincome.js?v=52';
 
 const pc = (x, d = 2) => (x * 100).toFixed(d).replace('-', '−');
 const f = (x, d = 2) => x.toFixed(d).replace('-', '−');

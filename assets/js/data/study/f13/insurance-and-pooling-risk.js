@@ -2,8 +2,8 @@
 // insurance-and-pooling-risk.ex.js. Figures from case.js: BREAKWATER, CLAIM, POOL_SD_ONE and DERIVED.insurance, computed with
 // core/institutions.js; the 40 simulated years are CLAIM_POOLS in data.js (random loss sizes, so their spread differs a little
 // from the one-size table). No new case facts. The order of the claim calculation is a term of Breakwater's policy.
-import { BREAKWATER as BW, CLAIM as C, DERIVED as D } from './case.js?v=51';
-import { CLAIM_POOLS as CP } from './data.js?v=51';
+import { BREAKWATER as BW, CLAIM as C, DERIVED as D } from './case.js?v=52';
+import { CLAIM_POOLS as CP } from './data.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

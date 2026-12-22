@@ -7,9 +7,9 @@
 // NORTHFIELD_PACING and PROJECT_DERIVED (project only), DERIVED.northfield and MARKET_INDEX (shared), data.js
 // PROJECT_CALDER_II (SIMULATED). The fund flows are rebuilt here so the tools can mark down the unsold companies; the
 // rebuild reproduces PROJECT_DERIVED (verify rows). Checks use hand-written arithmetic, not the engine.
-import { CALDER, FUND_III, NORTHFIELD_PACING as NP, PROJECT_DERIVED as PD, DERIVED, MARKET_INDEX, REPORTING_DATE } from './case.js?v=51';
-import { PROJECT_CALDER_II } from './data.js?v=51';
-import * as AL from '../../../core/alts.js?v=51';
+import { CALDER, FUND_III, NORTHFIELD_PACING as NP, PROJECT_DERIVED as PD, DERIVED, MARKET_INDEX, REPORTING_DATE } from './case.js?v=52';
+import { PROJECT_CALDER_II } from './data.js?v=52';
+import * as AL from '../../../core/alts.js?v=52';
 
 const sum = (a) => a.reduce((s, x) => s + x, 0);
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });

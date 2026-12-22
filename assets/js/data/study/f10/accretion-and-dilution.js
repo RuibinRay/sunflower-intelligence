@@ -5,7 +5,7 @@
 // and half, with 2030 and run-rate synergies, breakeven synergies, leverage). The engine (core/deals.js
 // accretionDilution) leaves Morrow & Pike's own debt in place and ignores the amortisation of acquired intangibles; the
 // lesson says so. Every number is computed here and restated in `checks` by an independent route.
-import { DEAL, MORROW, HARBOUR, MARKET, TAX, DERIVED as D } from './case.js?v=51';
+import { DEAL, MORROW, HARBOUR, MARKET, TAX, DERIVED as D } from './case.js?v=52';
 
 const usd = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const m1 = (x) => usd(x, 1);

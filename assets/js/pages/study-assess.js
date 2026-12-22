@@ -1,11 +1,11 @@
 // study-assess.js — module tests, the diagnostic and the final assessment. Questions come from
 // data/study/<course>/<file>.js (`items`, each tagged with the lesson it tests; the diagnostic also exports `route`).
-import { initSite } from '../core/site.js?v=51';
-import { $, h } from '../core/dom.js?v=51';
-import * as P from '../study/progress.js?v=51';
-import { renderQuiz } from '../study/exercises.js?v=51';
-import { initOutline, paintOutline, pct, storageWarning, scrollersFocusable } from '../study/common.js?v=51';
-import { MAP } from '../data/study/map.js?v=51';
+import { initSite } from '../core/site.js?v=52';
+import { $, h } from '../core/dom.js?v=52';
+import * as P from '../study/progress.js?v=52';
+import { renderQuiz } from '../study/exercises.js?v=52';
+import { initOutline, paintOutline, pct, storageWarning, scrollersFocusable } from '../study/common.js?v=52';
+import { MAP } from '../data/study/map.js?v=52';
 
 initSite();
 initOutline();
@@ -23,7 +23,7 @@ function record() {
 record();
 
 let mod;
-try { mod = await import(`../data/study/${course}/${file}.js?v=51`); } catch (e) { console.error(e); }
+try { mod = await import(`../data/study/${course}/${file}.js?v=52`); } catch (e) { console.error(e); }
 const root$ = $('#assess-root');
 if (!mod?.items?.length) {
   root$.replaceChildren(h('p', { class: 'note' }, 'The questions didn’t load. Reload the page to try again.'));

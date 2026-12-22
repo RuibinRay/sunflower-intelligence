@@ -12,8 +12,8 @@
 // price of about $10.34, not $8.53; the study names no cause. The share prices are SIMULATED and chosen, and say so.
 // Bank rules are the course’s simple rulebook; US law is as in force in December 2026, for teaching. Checks are hand
 // arithmetic.
-import { SANDERLING as S, SANDERLING_SERIES as DAYS, PROJECT_DERIVED as PD, RULEBOOK as RB, sanderlingRun } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { SANDERLING as S, SANDERLING_SERIES as DAYS, PROJECT_DERIVED as PD, RULEBOOK as RB, sanderlingRun } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const sum = (a) => a.reduce((s, x) => s + x, 0);
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });

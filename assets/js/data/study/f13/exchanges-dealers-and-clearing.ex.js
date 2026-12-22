@@ -2,8 +2,8 @@
 // (answer keys live here). The widget walks case.js’s Harbourline book with core/institutions.js. The exercises use
 // fictional companies (Pennant Tools, Quarry Lane Books) and members (P, Q, R; K to N) that exist only here; every num
 // item’s `check` recomputes its answer by hand from the numbers in the prompt.
-import { HARBOURLINE31 as H, DERIVED as D } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { HARBOURLINE31 as H, DERIVED as D } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

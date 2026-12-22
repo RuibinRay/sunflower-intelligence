@@ -1,7 +1,7 @@
 // standard-costing.ex.js — F12 · Standard costing: widgets, practice and the knowledge check (answer keys live here).
 // Lantern figures from case.js (GREEN, STANDARDS, ACTUAL_2030, DERIVED.actual); every num item's `check` recomputes
 // its answer by hand from the figures its prompt gives. Businesses other than Lantern are fictional.
-import { GREEN, STANDARDS, ACTUAL_2030 as AC, DERIVED as D } from './case.js?v=51';
+import { GREEN, STANDARDS, ACTUAL_2030 as AC, DERIVED as D } from './case.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

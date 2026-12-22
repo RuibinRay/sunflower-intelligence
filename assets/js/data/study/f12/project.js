@@ -15,8 +15,8 @@
 //     the workshop turned away. The bay is judged on what it added, the same test as the contract's;
 //   - 2031 prices and costs are taken as the 2030 budget's; a second stand ($12,000 of assets, $2,400 a year) is supposed.
 // Income tax and loan interest are left out throughout, and the student is told so. Checks are hand arithmetic.
-import { BRIGHTWATER as BW, PROJECT_DERIVED as PD } from './case.js?v=51';
-import * as M from '../../../core/managerial.js?v=51';
+import { BRIGHTWATER as BW, PROJECT_DERIVED as PD } from './case.js?v=52';
+import * as M from '../../../core/managerial.js?v=52';
 
 const sum = (a) => a.reduce((s, x) => s + x, 0);
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });

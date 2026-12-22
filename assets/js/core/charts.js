@@ -1,7 +1,7 @@
 // charts.js — small SVG chart kit. Thin marks, hairline grid, hover + keyboard tooltips, table twins.
 // Colours come from CSS classes (see tools.css) so light and night rooms share one code path.
-import { s, h } from './dom.js?v=51';
-import * as F from './format.js?v=51';
+import { s, h } from './dom.js?v=52';
+import * as F from './format.js?v=52';
 
 export function niceTicks(min, max, count = 5) {
   if (!Number.isFinite(min) || !Number.isFinite(max)) return { ticks: [], min: 0, max: 1, step: 1 };
@@ -230,9 +230,16 @@ export function scatter(container, { points, curves = [], band, height = 320, xL
   return { ...fr, x, y };
 }
 
+/** Do the names at the line ends fit: each ends before `right`, and no two closer than a line of text? If not, lineChart
+ *  redraws without them; the legend below the chart already names every line. ends: [{x, y, width}] in plot pixels. */
+export const endLabelsFit = (ends, right, gap = 13) => ends.every((e) => e.x + e.width <= right)
+  && ends.every((e, i) => ends.slice(i + 1).every((o) => Math.abs(e.y - o.y) >= gap));
+
 /** Multi-series line chart with a snapping crosshair. xs: numbers; series: [{name, values, cls}] */
-export function lineChart(container, { xs, series, height = 260, xLabel, yLabel, xFormat = (v) => F.auto(v), yFormat = (v) => F.auto(v), label, highlightX, yDomain, endLabels = true, xTicks, band } = {}) {
+export function lineChart(container, opts = {}) {
+  const { xs, series, height = 260, xLabel, yLabel, xFormat = (v) => F.auto(v), yFormat = (v) => F.auto(v), label, highlightX, yDomain, endLabels = true, xTicks, band } = opts;
   const fr = frame(container, { height, label, margin: { r: endLabels ? 96 : 16 } });
+  const ends = [];
   const all = series.flatMap((se) => se.values).concat(band ? [...band.lo, ...band.hi] : []).filter(Number.isFinite);
   const nx = niceTicks(Math.min(...xs), Math.max(...xs), Math.min(xs.length, Math.max(3, Math.floor(fr.iw / 70))));
   const ny = niceTicks(yDomain ? yDomain[0] : Math.min(...all), yDomain ? yDomain[1] : Math.max(...all), 5);
@@ -252,8 +259,13 @@ export function lineChart(container, { xs, series, height = 260, xLabel, yLabel,
     const d = se.values.map((v, i) => (Number.isFinite(v) ? `${i && Number.isFinite(se.values[i - 1]) ? 'L' : 'M'}${x(xs[i]).toFixed(1)},${y(Math.min(ny.max, v)).toFixed(1)}` : '')).join('');
     fr.g.append(s('path', { d, class: `curve ${se.cls}` }));
     const li = se.values.length - 1;
-    if (endLabels && Number.isFinite(se.values[li])) fr.g.append(s('text', { x: x(xs[li]) + 8, y: y(Math.min(ny.max, se.values[li])) + 4, class: 'end-label' }, se.name));
+    if (endLabels && Number.isFinite(se.values[li])) {
+      const at = { x: x(xs[li]) + 8, y: y(Math.min(ny.max, se.values[li])) + 4 }, el = s('text', { ...at, class: 'end-label' }, se.name);
+      fr.g.append(el);
+      ends.push({ ...at, width: el.getComputedTextLength() || se.name.length * 7 });   // 0 while the chart is hidden: estimate
+    }
   });
+  if (ends.length && !endLabelsFit(ends, fr.width - fr.m.l)) return lineChart(container, { ...opts, endLabels: false });
   const cross = s('line', { y1: 0, y2: fr.ih, class: 'crosshair' }); cross.style.display = 'none';
   const markers = series.map((se) => { const c = s('circle', { r: 4.5, class: `dot ${se.cls}` }); c.style.display = 'none'; fr.g.append(c); return c; });
   fr.g.append(cross);

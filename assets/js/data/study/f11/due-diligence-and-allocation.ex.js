@@ -1,8 +1,8 @@
 // due-diligence-and-allocation.ex.js — F11 · Due diligence and portfolio allocation: widgets, practice and the knowledge
 // check. Figures from case.js (NORTHFIELD, CREDIT_PACING, DERIVED.northfield and DERIVED.pacing; all fictional); every
 // num item's `check` recomputes its answer.
-import { NORTHFIELD, CREDIT_PACING, DERIVED as D } from './case.js?v=51';
-import * as AL from '../../../core/alts.js?v=51';
+import { NORTHFIELD, CREDIT_PACING, DERIVED as D } from './case.js?v=52';
+import * as AL from '../../../core/alts.js?v=52';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);

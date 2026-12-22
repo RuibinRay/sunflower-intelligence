@@ -1,8 +1,8 @@
 // bubbles-and-financial-crises.ex.js — F13 · Bubbles and financial crises: widgets, practice and the knowledge check.
 // Figures from case.js (CRISIS), recomputed with core/institutions.js. cascade().losses are final losses, and are labelled so.
 // Every num item's `check` recomputes its answer by hand. Households, funds, banks and firms in the exercises are fictional.
-import { CRISIS as CR } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { CRISIS as CR } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

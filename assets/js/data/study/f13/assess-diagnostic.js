@@ -1,7 +1,7 @@
 // assess-diagnostic.js — F13 placement check: one item per lesson, 11 in all, with no hints. It routes a student past
 // modules 2, 3 and 4; module 1 is where every student starts. Every business and figure here is fictional and introduced
 // here. Answers come from core/institutions.js or the constants below; each `check` is separate hand arithmetic.
-import * as N from '../../../core/institutions.js?v=51';
+import * as N from '../../../core/institutions.js?v=52';
 
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${n(Math.abs(x), d)}`;

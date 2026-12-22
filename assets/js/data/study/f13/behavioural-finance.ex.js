@@ -2,8 +2,8 @@
 // Figures from case.js (PROSPECT, CURLEW, ACCOUNT_ROWS and DERIVED), recomputed with core/institutions.js. Every num item's
 // `check` recomputes its answer by hand. The simulated accounts carry DATA_NOTES.accounts wherever they appear. All people and
 // funds in the exercises are fictional; the bias definitions are printed in the items that need them.
-import { PROSPECT as PR, CURLEW as CU, DATA_NOTES, DERIVED as D } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { PROSPECT as PR, CURLEW as CU, DATA_NOTES, DERIVED as D } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

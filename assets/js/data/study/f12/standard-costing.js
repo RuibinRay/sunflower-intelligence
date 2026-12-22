@@ -4,8 +4,8 @@
 // roastery's level-2 report). Every variance is recomputed below by hand from ACTUAL_2030 and restated in `checks`.
 // The journal entries use the F12 chart (113, 117, 201, 210, 511, 513, 514, 516, 517). The pasta maker and the
 // furniture workshop in the examples are fictional and live only here.
-import { GREEN, PRODUCTS, FORMATS, STANDARDS, ACTUAL_2030 as AC, BUDGET_2030 as B, WHOLESALE_TERMS as WT, costCard, DERIVED as D } from './case.js?v=51';
-import * as M from '../../../core/managerial.js?v=51';
+import { GREEN, PRODUCTS, FORMATS, STANDARDS, ACTUAL_2030 as AC, BUDGET_2030 as B, WHOLESALE_TERMS as WT, costCard, DERIVED as D } from './case.js?v=52';
+import * as M from '../../../core/managerial.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

@@ -1,12 +1,12 @@
 // home.js — the homepage: frames the painting, places the five doorways, runs the living painting,
 // and opens a room through the chosen flower. Works without WebGL (still image + CSS) and without JS (plain links).
-import meta from '../../painting/meta.js?v=51';
-import { ROOMS, byId } from '../data/rooms.js?v=51';
-import { LivingPainting } from './painting.js?v=51';
-import { initSite } from '../core/site.js?v=51';
-import { leave, reset as resetPortal } from '../core/portal.js?v=51';
-import { $, $$, h, reducedMotion } from '../core/dom.js?v=51';
-import { initScenes } from './scenes.js?v=51';
+import meta from '../../painting/meta.js?v=52';
+import { ROOMS, byId } from '../data/rooms.js?v=52';
+import { LivingPainting } from './painting.js?v=52';
+import { initSite } from '../core/site.js?v=52';
+import { leave, reset as resetPortal } from '../core/portal.js?v=52';
+import { $, $$, h, reducedMotion } from '../core/dom.js?v=52';
+import { initScenes } from './scenes.js?v=52';
 
 initSite();
 

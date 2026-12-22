@@ -1,8 +1,8 @@
 // banks-and-bank-runs.ex.js — F13 · Banks and bank runs: widgets, practice and the knowledge check.
 // Figures from case.js (COASTLINE, EPISODE, RUN, DEPOSIT_INSURANCE and DERIVED), computed with core/institutions.js. Every num
 // item's `check` recomputes its answer by hand. Fulmar Bank and the named depositors are fictional and used only here.
-import { COASTLINE as K, EPISODE as E, RUN, DEPOSIT_INSURANCE as DI, DERIVED as D, runOutcome } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { COASTLINE as K, EPISODE as E, RUN, DEPOSIT_INSURANCE as DI, DERIVED as D, runOutcome } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

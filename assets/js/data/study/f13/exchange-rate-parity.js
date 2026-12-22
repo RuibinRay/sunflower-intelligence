@@ -3,8 +3,8 @@
 // with core/institutions.js. No new case facts. Real evidence, dated in the text: Du, Tepper and Verdelhan (2018); the
 // average of older studies as reported by Frydman and Goldberg (2002); Zigraiova et al. (2021); Taylor and Taylor (2004);
 // the Big Mac index of July 2026 (a secondary copy). Carry-trade returns are profit per dollar invested.
-import { FX, DERIVED as D } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { FX, DERIVED as D } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

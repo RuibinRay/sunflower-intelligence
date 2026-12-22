@@ -4,8 +4,8 @@
 // returns) and DERIVED (riverside, calloway, smoothing.re). Every figure is recomputed below by hand (own annuity
 // payment, amortisation loop and IRR by bisection) and restated in `checks`. The apartment block in the simple example
 // is fictional and defined here. No new case facts.
-import { RIVERSIDE as RV, ASHGROVE, CALLOWAY as CW, REAL_ESTATE_HOLDINGS as REH, NORTHFIELD, SERIES, QSERIES, QUARTERS, DERIVED as D } from './case.js?v=51';
-import * as AL from '../../../core/alts.js?v=51';
+import { RIVERSIDE as RV, ASHGROVE, CALLOWAY as CW, REAL_ESTATE_HOLDINGS as REH, NORTHFIELD, SERIES, QSERIES, QUARTERS, DERIVED as D } from './case.js?v=52';
+import * as AL from '../../../core/alts.js?v=52';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

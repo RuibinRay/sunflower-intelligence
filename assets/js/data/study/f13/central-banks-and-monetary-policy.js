@@ -2,7 +2,7 @@
 // central-banks-and-monetary-policy.ex.js. Figures from case.js: POLICY (the story's fictional 2031 rates), COASTLINE and
 // DERIVED.policy, computed with core/institutions.js. taylor() takes and returns PERCENT (2.9 = 2.9%); everything else is a
 // decimal. No new case facts. Real rates are the ones in force in December 2026 and are always printed with their dates.
-import { POLICY as P, COASTLINE as K, DERIVED as D } from './case.js?v=51';
+import { POLICY as P, COASTLINE as K, DERIVED as D } from './case.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

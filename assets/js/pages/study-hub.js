@@ -1,6 +1,6 @@
 // study-hub.js — Learn pages without progress of their own (the labs hub and the curriculum).
-import { initSite } from '../core/site.js?v=51';
-import { scrollersFocusable } from '../study/common.js?v=51';
+import { initSite } from '../core/site.js?v=52';
+import { scrollersFocusable } from '../study/common.js?v=52';
 
 initSite();
 scrollersFocusable();

@@ -4,9 +4,9 @@
 // cafés); F07's FORECAST for the reconciliation table. Every figure is recomputed below by hand from the case's inputs
 // (own production, purchases, cost-card and cash loops) and restated in `checks`. The fictional businesses in the
 // examples are defined here. No new case facts.
-import { BUDGET_2030 as B, PRODUCTS, GREEN, FORMATS, STANDARDS, KILNWORTH_2030 as K, PRICES_2030 as P, WHOLESALE_TERMS as WT, ROASTERY, EQUIPMENT_LOAN as EL, CASH_2030 as C, CAFES, SHOP_ABC, TAX_RATE, DERIVED as D } from './case.js?v=51';
-import { FORECAST as F07 } from '../f07/case.js?v=51';
-import * as M from '../../../core/managerial.js?v=51';
+import { BUDGET_2030 as B, PRODUCTS, GREEN, FORMATS, STANDARDS, KILNWORTH_2030 as K, PRICES_2030 as P, WHOLESALE_TERMS as WT, ROASTERY, EQUIPMENT_LOAN as EL, CASH_2030 as C, CAFES, SHOP_ABC, TAX_RATE, DERIVED as D } from './case.js?v=52';
+import { FORECAST as F07 } from '../f07/case.js?v=52';
+import * as M from '../../../core/managerial.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

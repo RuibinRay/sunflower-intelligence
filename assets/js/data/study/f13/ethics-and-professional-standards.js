@@ -4,8 +4,8 @@
 // described in our own words; every conclusion names the duty and the fact that triggers it.
 // Added here (no new case facts): Ana's money after the charge AND the bad year, the saving that would replace it, and the
 // rise the fund needs to recover its charge. The six triage scenarios in the first example are fictional and live only here.
-import { CONDUCT as CO, PEOPLE as P, ORGS, DERIVED as D } from './case.js?v=51';
-import { DERIVED as F04D } from '../f04/case.js?v=51';
+import { CONDUCT as CO, PEOPLE as P, ORGS, DERIVED as D } from './case.js?v=52';
+import { DERIVED as F04D } from '../f04/case.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

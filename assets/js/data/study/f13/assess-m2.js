@@ -2,7 +2,7 @@
 // behavioural-finance, bubbles-and-financial-crises). No hints; full solutions shown on review. Every share, fund, bank
 // and person here is fictional and introduced here, and every count is invented. Answers come from core/institutions.js
 // or the constants below; each `check` is separate hand arithmetic.
-import * as N from '../../../core/institutions.js?v=51';
+import * as N from '../../../core/institutions.js?v=52';
 
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${n(Math.abs(x), d)}`;

@@ -1,8 +1,8 @@
 // cost-volume-profit.ex.js — F12 · Cost-volume-profit analysis: widgets, practice and the knowledge check (answer keys
 // live here). Figures from case.js (DERIVED.cvp, DERIVED.indifference, DERIVED.budget, BUDGET_2030, costCard,
 // KILNWORTH_2030, TAX_RATE) and core/managerial.js; every num item's `check` recomputes its answer by hand.
-import { BUDGET_2030, KILNWORTH_2030, TAX_RATE, ROASTERY, costCard, DERIVED as D } from './case.js?v=51';
-import * as M from '../../../core/managerial.js?v=51';
+import { BUDGET_2030, KILNWORTH_2030, TAX_RATE, ROASTERY, costCard, DERIVED as D } from './case.js?v=52';
+import * as M from '../../../core/managerial.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US').replace(/^-/, '−');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/^-/, '−');

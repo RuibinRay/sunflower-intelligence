@@ -1,8 +1,8 @@
 // assess-final.js — F09 final test: 24 items across the three modules. No hints; full solutions shown on review.
 // Saltmarsh Utilities, Tovey Brothers, Quillon Power, Harrowgate Rail, the Fernhill auto-loan trust and every figure
 // about them are fictional and introduced here; the curve, spreads and recovery table are the F09 case's (fictional).
-import { SPOTS, DF, SPREADS, RECOVERY } from './case.js?v=51';
-import * as FI from '../../../core/fixedincome.js?v=51';
+import { SPOTS, DF, SPREADS, RECOVERY } from './case.js?v=52';
+import * as FI from '../../../core/fixedincome.js?v=52';
 
 const pct = (x, d = 2) => (x * 100).toFixed(d);
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;

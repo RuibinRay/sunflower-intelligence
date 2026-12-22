@@ -2,8 +2,8 @@
 // fund-structures-fees-and-carry, measuring-private-returns). No hints; full solutions shown on review. Every fund,
 // charity, wealth manager and figure in these items is fictional and introduced here, except Northfield’s $500 million
 // of unfunded commitments and the Harbourline benchmark’s 2018 venture quartiles, which are the case’s (also fictional).
-import { DERIVED, BENCHMARKS } from './case.js?v=51';
-import * as AL from '../../../core/alts.js?v=51';
+import { DERIVED, BENCHMARKS } from './case.js?v=52';
+import * as AL from '../../../core/alts.js?v=52';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f2 = (x) => x.toFixed(2);

@@ -2,9 +2,9 @@
 // Figures from case.js (BREAKWATER, CLAIM, DATA_NOTES and DERIVED.insurance) and data.js (CLAIM_POOLS, simulated), computed with
 // core/institutions.js. Every num item's `check` recomputes its answer by hand. Tern Street Bakery, Fell Insurance and the other
 // names are fictional and used only here. Every claim item states the order of the calculation, because it is a policy term.
-import { BREAKWATER as BW, DATA_NOTES, DERIVED as D } from './case.js?v=51';
-import { CLAIM_POOLS as CP } from './data.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { BREAKWATER as BW, DATA_NOTES, DERIVED as D } from './case.js?v=52';
+import { CLAIM_POOLS as CP } from './data.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const PO = BW.policy, I = D.insurance;

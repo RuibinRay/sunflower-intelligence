@@ -1,5 +1,5 @@
 // abtest.js — comparing two conversion rates, and planning how many visitors a test needs.
-import { normCdf, normQuantile } from './stats.js?v=51';
+import { normCdf, normQuantile } from './stats.js?v=52';
 
 /**
  * Two-proportion z-test (pooled standard error for the test, unpooled for the interval).
