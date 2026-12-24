@@ -1,6 +1,6 @@
 // margin-leverage-and-short-selling.ex.js — F08 · Margin, leverage and short selling: widgets, practice and the check.
 // Figures from case.js (OPT, MARGIN_RULES); every num item's `check` recomputes its answer.
-import { OPT as O, MARGIN_RULES as MR } from './case.js?v=44';
+import { OPT as O, MARGIN_RULES as MR } from './case.js?v=47';
 
 const usd = (x) => `${x < 0 ? '−' : ''}$${Math.round(Math.abs(x)).toLocaleString('en-US')}`;
 const pct = (x) => `${x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(1)}%`;
@@ -81,7 +81,7 @@ export const guided = [
   {
     id: 'f08-ml-g4', type: 'mc', kind: 'conceptual',
     prompt: 'Why can a short seller lose more than the money in the account?',
-    options: ['A share’s price can rise without limit', 'Because the broker charges interest on the sale proceeds', 'Because short sellers must also buy a put option', 'Because the borrowed shares must be returned within a day'],
+    options: ['A share’s price can rise without limit', 'The broker charges interest on the sale proceeds', 'Short sellers must also buy a put option', 'The borrowed shares must be returned within a day'],
     answer: 0,
     feedback: { 1: 'The proceeds are held as collateral; fees are small next to the price risk.', 2: 'A put is optional, and would limit the loss.', 3: 'Shares can usually be borrowed for long periods, subject to recall.' },
     hints: ['What is the most the price could rise to?'],

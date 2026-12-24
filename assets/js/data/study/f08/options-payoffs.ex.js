@@ -1,7 +1,7 @@
 // options-payoffs.ex.js — F08 · Calls, puts, payoffs and profits: widgets, practice and the knowledge check.
 // Figures from case.js (OPT, QUOTES, CAP, COFFEE); every num item's `check` recomputes its answer.
-import { OPT as O, QUOTES as Q, CAP, capPerKg, COFFEE as K } from './case.js?v=44';
-import { optionPayoff } from '../../../core/derivatives.js?v=44';
+import { OPT as O, QUOTES as Q, CAP, capPerKg, COFFEE as K } from './case.js?v=47';
+import { optionPayoff } from '../../../core/derivatives.js?v=47';
 
 const usd = (x, d = 2) => `${x < 0 ? '−' : ''}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
 const xs = Array.from({ length: 13 }, (_, i) => 30 + 2 * i);
@@ -79,7 +79,7 @@ export const guided = [
   {
     id: 'f08-op-g4', type: 'mc', kind: 'conceptual',
     prompt: 'Which position can lose an unlimited amount?',
-    options: ['Writing a call without owning the share', 'Buying a put option on a share', 'Buying a call option on a share', 'Writing a put option on a share'],
+    options: ['Writing a call option on a share you do not own', 'Buying a put option on a share', 'Buying a call option on a share', 'Writing a put option on a share'],
     answer: 0,
     feedback: { 1: 'A buyer loses at most the premium.', 2: 'A buyer loses at most the premium.', 3: 'The put writer’s loss is limited: the share cannot fall below zero.' },
     hints: ['Which payoff has no upper limit on what one side may owe?'],
@@ -162,7 +162,7 @@ export const check = [
   {
     id: 'f08-op-k6', type: 'mc', kind: 'conceptual',
     prompt: 'Why does an at-the-money option have a positive price although its intrinsic value is zero?',
-    options: ['It may end in the money before expiry', 'Because exchanges set a minimum price for every option', 'Because its writer must be paid interest', 'Because intrinsic value is measured at expiry, not now'],
+    options: ['Because it may still end in the money before expiry', 'Because exchanges set a minimum price for every option', 'Because its writer must be paid interest', 'Because intrinsic value is measured at expiry, not now'],
     answer: 0,
     feedback: { 1: 'Prices come from trading, not minimums.', 2: 'The premium pays for the right, not for interest.', 3: 'Intrinsic value is measured at today’s price.' },
     solution: 'All of its price is time value: the chance that the price moves in its favour before expiry.',

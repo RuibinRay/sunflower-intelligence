@@ -85,7 +85,7 @@ const ALL = [
     topics: ['Income statements: gross profit, EBIT, EBITDA and net income', 'Balance sheets', 'Cash flow statements (direct and indirect methods)', 'Statements of changes in equity', 'Revenue recognition basics', 'Cost of goods sold', 'Operating expenses', 'Depreciation and amortisation', 'Inventory accounting', 'Accounts receivable and payable', 'Working capital', 'Retained earnings', 'How the four statements connect', 'US GAAP versus IFRS'],
   }),
   C({
-    id: 'f03', school: 'finance', code: 'F03', level: 'intermediate', status: 'complete', requires: ['f02'], recommends: ['f04'],
+    id: 'f03', school: 'finance', code: 'F03', level: 'intermediate', status: 'complete', requires: ['f02'],
     title: 'Financial Statement Analysis',
     blurb: 'Read a company through its statements: trends, common-size statements, ratios, DuPont analysis and distress scores.',
     topics: ['Horizontal analysis and trends', 'Vertical analysis', 'Common-size statements', 'Growth and margin ratios', 'Liquidity ratios: current and quick', 'Solvency and leverage ratios', 'Efficiency ratios: asset and inventory turnover', 'Return on assets and return on equity', 'DuPont analysis', 'Financial health analysis', 'Altman Z-score and its limits', 'Industry benchmarking', 'Reading footnotes and MD&A', 'Cases: growth with cash burn, reinvestment over reported profit, aggressive accounting'],
@@ -181,7 +181,7 @@ const ALL = [
     related: [{ plate: 'stocks' }, { plate: 'bonds' }, { tool: 'finance/stocks/', label: 'Stock analysis' }, { tool: 'finance/markets/', label: 'Bonds and options' }],
   }),
   C({
-    id: 'f07', school: 'finance', code: 'F07', level: 'advanced', status: 'in-progress', requires: ['f02', 'f05'], recommends: ['f03', 'b03'],
+    id: 'f07', school: 'finance', code: 'F07', level: 'advanced', status: 'reviewed', requires: ['f02', 'f05'], recommends: ['f03', 'b03'],
     title: 'Financial Modelling',
     blurb: 'Build, check and use a three-statement model: history set up from the accounts, forecasts from drivers, working capital, capital spending and debt schedules, a balance sheet that balances, a DCF valuation, scenarios and a model another person can trust.',
     topics: ['Spreadsheet modelling principles: inputs, formulas, colour conventions', 'Setting up the history: condensing, normalising and drivers', 'Reading an annual report (Form 10-K) for a model', 'Revenue forecasting', 'Expense forecasting', 'Working capital schedules', 'Capital spending and depreciation schedules', 'Debt schedules', 'Three-statement models', 'DCF valuation models', 'Scenario modelling', 'Sensitivity analysis', 'Financial dashboards', 'Model validation and error checking'],
@@ -199,11 +199,11 @@ const ALL = [
       { n: 2, title: 'The three statements', lessons: ['working-capital-and-capex', 'debt-schedules', 'linking-the-statements'] },
       { n: 3, title: 'Valuation and review', lessons: ['dcf-model', 'scenarios-and-sensitivity', 'model-review-and-presentation'] },
     ],
-    project: { title: 'Lantern’s five-year model for Coastline Bank', blurb: 'Build the model Coastline asks for before lending Lantern $60,000: five years of linked statements from the 2026–2027 accounts, the second kitchen and Cold Brew, the loan and its covenant, a valuation, and the scenarios a credit committee will ask about.' },
+    project: { title: 'Lantern’s five-year model for Coastline Bank', blurb: 'Run Coastline Bank’s own cautious case through Lantern’s five-year model before it lends: check the history and the run rate, set the committee case in the forecast, test the $60,000 and $80,000 loans against the covenant and find the smallest loan that passes, compare the value with the base case, and write the credit committee a one-page recommendation.' },
     related: [{ tool: 'finance/valuation/', label: 'Valuation' }, { tool: 'finance/company-valuation/', label: 'Company Valuation Studio' }, { tool: 'finance/company-intelligence/', label: 'Company Intelligence' }],
   }),
   C({
-    id: 'f08', school: 'finance', code: 'F08', level: 'advanced', status: 'in-progress', requires: ['f05', 'f06'], recommends: ['f04', 'f07'],
+    id: 'f08', school: 'finance', code: 'F08', level: 'advanced', status: 'reviewed', requires: ['f05', 'f06'], recommends: ['f04', 'f07'],
     title: 'Derivatives and Risk Management',
     blurb: 'Forwards, futures, swaps and options: how they are priced by no arbitrage, and how a business or a portfolio uses them to hedge and to measure risk.',
     topics: ['Why firms manage risk', 'Forwards and futures: payoffs, margin and marking to market', 'Pricing forwards by no arbitrage: cost of carry', 'Interest-rate and currency swaps', 'Options: calls, puts, payoffs and profits', 'Put–call parity', 'Binomial option pricing', 'Black–Scholes–Merton and the Greeks', 'Hedging with futures and options: hedge ratios and basis risk', 'Margin, leverage and short selling', 'Value at Risk and expected shortfall', 'Stress testing and backtesting'],
@@ -225,10 +225,25 @@ const ALL = [
     related: [{ plate: 'options' }, { plate: 'mrisk' }, { tool: 'finance/risk/', label: 'Risk management' }, { tool: 'finance/markets/', label: 'Bonds and options' }],
   }),
   C({
-    id: 'f09', school: 'finance', code: 'F09', level: 'advanced', requires: ['f04', 'f06'],
+    id: 'f09', school: 'finance', code: 'F09', level: 'advanced', status: 'reviewed', requires: ['f04', 'f06'], recommends: ['f05', 'f08'],
     title: 'Fixed Income and Credit',
     blurb: 'Price and analyse bonds beyond the basics: the yield curve, duration and convexity, credit risk and spreads, and the securitised products built from loans.',
     topics: ['Bond features, indentures and covenants', 'Yield measures: yield to maturity, current yield, yield to call', 'Spot rates, forward rates and the yield curve', 'Theories of the term structure', 'Duration and convexity', 'Immunisation and liability matching', 'Credit risk: default probability, loss given default, expected loss', 'Credit ratings and credit spreads', 'Floating-rate notes and inflation-linked bonds', 'Mortgage-backed and asset-backed securities', 'Bond portfolio strategies'],
+    case: 'lantern',
+    outcomes: [
+      'Read a bond’s terms and indenture, including its seniority, call schedule and covenants, and explain what each protects.',
+      'Calculate a bond’s yield to maturity, current yield, yield to call and yield to worst, and its clean and dirty prices between coupon dates.',
+      'Build spot and forward curves from bond prices by bootstrapping, price bonds on them, and explain the yield curve’s shape with the theories of the term structure.',
+      'Measure a bond’s or a portfolio’s interest-rate risk with duration, convexity and DV01, and immunise or cash-flow match a set of liabilities.',
+      'Price floating-rate notes and inflation-linked bonds, and read breakeven inflation from the gap between nominal and real yields.',
+      'Measure credit risk with default probabilities, loss given default, expected loss and spreads, and explain how securitised products and their tranches share out prepayments and losses.',
+    ],
+    modules: [
+      { n: 1, title: 'Bonds and the yield curve', lessons: ['bond-features-and-covenants', 'yield-measures', 'spot-and-forward-rates', 'term-structure-theories'] },
+      { n: 2, title: 'Interest-rate risk', lessons: ['duration-and-convexity', 'immunisation', 'floating-and-inflation-linked', 'bond-portfolio-strategies'] },
+      { n: 3, title: 'Credit and securitisation', lessons: ['credit-risk', 'ratings-and-spreads', 'securitisation'] },
+    ],
+    project: { title: 'The Avery Trust’s bond portfolio', blurb: 'Hollis Avery moves his $150,000 of bonds into a trust that must pay $40,000 a year from 2032 to 2035: value the payments on the spot curve, cash-flow match them with government bonds, immunise instead and test the plan against parallel and twisting moves in rates, weigh Brightcup’s new notes for extra yield against their expected loss, and recommend a portfolio in a memo to Hollis.' },
     related: [{ plate: 'bonds' }, { plate: 'credit' }, { tool: 'finance/markets/', label: 'Bonds and options' }],
   }),
   C({
@@ -630,18 +645,19 @@ const ALL = [
 /**
  * The suggested study order in each school, written for someone starting out: general before specialised,
  * and every course after the courses it requires (tools/study-check.mjs checks this). School pages, the
- * curriculum and the prerequisite maps list courses in this order; the codes are labels, not the order.
- *   Finance:   what finance is → recording (F01) → full statements (F02) → the maths of money over time (F04)
- *              → reading statements (F03) → corporate decisions (F05) → investments (F06) → modelling → advanced.
- *   Analytics: what analytics is → clean data → the spreadsheet → databases → statistics → charts
- *              → correlation → regression → machine learning, forecasting, optimisation → experiments (capstone).
- *   Marketing: fundamentals → the 4Ps → research → segmentation and positioning → brand and product → pricing
- *              → services → digital → customer analytics → strategy → marketing analytics → integrated plan (capstone).
+ * curriculum and the prerequisite maps list courses in this order, which is the order of their codes, so a
+ * student sees F00, F01, F02 … counting up. A course with no prerequisite later in the list may be taken earlier.
+ *   Finance:   what finance is → recording (F01) → full statements (F02) → reading statements (F03) → the maths
+ *              of money over time (F04) → corporate decisions (F05) → investments (F06) → modelling (F07)
+ *              → derivatives (F08) → fixed income, valuation, alternatives (F09–F11) → managerial accounting,
+ *              markets and ethics (F12, F13).
+ *   Analytics: B01 to B12; every course comes after the ones it requires.
+ *   Marketing: M01 to M12; every course comes after the ones it requires.
  */
 export const ORDER = [
-  'f00', 'f01', 'f02', 'f04', 'f03', 'f05', 'f12', 'f06', 'f13', 'f07', 'f08', 'f09', 'f10', 'f11',
-  'b01', 'b02', 'b03', 'b07', 'b04', 'b10', 'b05', 'b06', 'b08', 'b09', 'b11', 'b12',
-  'm01', 'm02', 'm04', 'm05', 'm10', 'm09', 'm03', 'm07', 'm06', 'm11', 'm08', 'm12',
+  'f00', 'f01', 'f02', 'f03', 'f04', 'f05', 'f06', 'f07', 'f08', 'f09', 'f10', 'f11', 'f12', 'f13',
+  'b01', 'b02', 'b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b11', 'b12',
+  'm01', 'm02', 'm03', 'm04', 'm05', 'm06', 'm07', 'm08', 'm09', 'm10', 'm11', 'm12',
 ];
 export const COURSES = ORDER.map((id) => ALL.find((c) => c.id === id));
 if (COURSES.some((c) => !c) || COURSES.length !== ALL.length) throw new Error('catalog: ORDER must list every course exactly once');
@@ -659,7 +675,7 @@ export const PATHS = [
   },
   {
     id: 'intermediate', name: 'Intermediate', blurb: 'You know the basics of accounting, spreadsheets and marketing. Build analysis and decision skills.',
-    courses: ['f02', 'f04', 'f03', 'b02', 'b04', 'b05', 'b06', 'm02', 'm04', 'm05', 'm06', 'f05'],
+    courses: ['f02', 'f03', 'f04', 'b02', 'b04', 'b05', 'b06', 'm02', 'm04', 'm05', 'm06', 'f05'],
   },
   {
     id: 'advanced', name: 'Advanced', blurb: 'Comfortable with statistics and corporate finance. Go on to investments, modelling, machine learning and strategy.',

@@ -1,8 +1,10 @@
 // model-review-and-presentation.ex.js — F07 · Model review and presentation: widgets, practice and the knowledge check
 // (answer keys live here). The error explorer plants errors in case.js's MODEL; every num item's `check` recomputes.
-import { MODEL as M, OPENING as O } from './case.js?v=44';
+import { MODEL as M, OPENING as O } from './case.js?v=47';
 
 const R = M.rows;
+const d0 = (x) => Math.round(x).toLocaleString('en-US');
+const roundGap = Math.round(R[0].totalAssets) - Math.round(R[0].totalLiabs) - Math.round(R[0].equity);
 const cum = (f) => R.map((r, t) => R.slice(0, t + 1).reduce((s, x, i) => s + f(x, i), 0));
 const ERRORS = [
   { name: 'No error', check: R.map(() => 0), why: 'The model as built: every check is zero.' },
@@ -67,9 +69,10 @@ export const guided = [
 export const independent = [
   {
     id: 'f07-mr-i1', type: 'num', kind: 'numerical',
-    prompt: 'Total assets are $359,774, total liabilities $241,249 and equity $118,526. What does the balance check show?',
-    answer: -1, check: () => 359774 - 241249 - 118526, unit: '$', places: 0, tol: 0.5,
-    solution: '359,774 − 241,249 − 118,526 = −1: a rounding difference from figures shown to the dollar. In the model itself (unrounded) the check is exactly zero.',
+    prompt: `At the end of 2028 Lantern’s model shows total assets of $${d0(R[0].totalAssets)}, total liabilities of $${d0(R[0].totalLiabs)} and equity of $${d0(R[0].equity)}. What does the balance check show?`,
+    answer: 0, check: () => R[0].totalAssets - R[0].totalLiabs - R[0].equity, unit: '$', places: 0, tol: 1.5,
+    wrong: [{ value: Math.round(R[0].equity), say: 'The check subtracts both liabilities and equity from assets.' }],
+    solution: `${d0(R[0].totalAssets)} − ${d0(R[0].totalLiabs)} − ${d0(R[0].equity)} = ${roundGap === 0 ? '0' : `${String(roundGap).replace('-', '−')}, which is only rounding to the dollar`}: the statements tie. The unrounded model is exactly zero; a difference of $1 from rounding is not an error, but anything larger is.`,
   },
   {
     id: 'f07-mr-i2', type: 'mc', kind: 'applied',

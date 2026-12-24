@@ -1,11 +1,11 @@
 // margin-leverage-and-short-selling.js — F08 · Margin, leverage and short selling. Content only; exercises are in
 // margin-leverage-and-short-selling.ex.js. Figures from case.js: OPT (Brightcup at $42.00), MARGIN_RULES (Regulation T's
 // 50% initial margin and FINRA's minimum maintenance margins; an 8% broker loan rate, fictional), COFFEE.futures and QUOTES.
-import { OPT as O, MARGIN_RULES as MR, COFFEE as K, QUOTES as Q } from './case.js?v=44';
+import { OPT as O, MARGIN_RULES as MR, COFFEE as K, QUOTES as Q, bs } from './case.js?v=47';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const pc = (x, d = 1) => `${(x * 100).toFixed(d)}%`;
+const pc = (x, d = 1) => `${x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(d)}%`;
 const n = O.holding, S = O.S, V = n * S, E = V * MR.initial, L = V - E, interest = L * MR.loanRate;
 const callPrice = L / (n * (1 - MR.maintenance));
 const endUp = S * 1.1, endDown = S * 0.9;
@@ -15,12 +15,13 @@ const shortAcct = V * (1 + MR.initial), shortCall = shortAcct / (n * (1 + MR.sho
 const fee = 0.01, feeHalf = V * fee / 2, shortGain36 = (S - 36) * n - feeHalf, shortLoss50 = (50 - S) * n + feeHalf;
 const futLev = K.futures.size * K.futures.price / K.futures.initial;
 const callAt50 = (50 - 42 - Q[42].call) / Q[42].call;
+const Q42delta = bs(42, 'call').delta;   // Black–Scholes delta of the $42 call
 
 export default {
   slug: 'margin-leverage-and-short-selling',
   title: 'Margin, leverage and short selling',
   blurb: 'Borrowing to invest magnifies gains and losses, and a broker that lends will demand more cash when prices move the wrong way. Buy Brightcup shares on margin, find the price that brings a margin call, sell short and see why the loss has no limit, and compare the leverage in margin accounts, futures and options.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate the equity, margin ratio and return of a position bought on margin, and the price at which a margin call comes.',
     'Explain how leverage magnifies returns, and calculate the return on equity from the return on the asset and the cost of borrowing.',
@@ -41,11 +42,11 @@ export default {
     { p: 'The investor’s equity is the value of the shares less the loan, and the margin ratio is equity divided by the value of the shares. As the price falls, the loan stays fixed, so equity falls faster than the price.' },
     { math: String.raw`\text{Margin} = \frac{\text{Value of shares} - \text{Loan}}{\text{Value of shares}}` },
     { h: 'The margin call' },
-    { p: `Brokers require the margin to stay above a <g>maintenance margin</g>; FINRA’s minimum for shares bought on margin is ${pc(MR.maintenance, 0)}, and many brokers ask for more. If the margin falls below it, the broker makes a margin call, and the investor must add cash or securities, or the broker sells the shares. The price that triggers the call solves (nP − L) ÷ nP = m:` },
+    { p: `Brokers require the margin to stay above a <g>maintenance margin</g>; FINRA’s minimum for shares bought on margin is ${pc(MR.maintenance, 0)}, and many brokers ask for more. If the margin falls below it, the broker makes a margin call, and the investor must add cash or securities, or the broker sells the shares. Unlike a futures call, which restores the initial margin, a call on shares requires only enough to bring the margin back to the maintenance level, though brokers may ask for more. The price that triggers the call solves (nP − L) ÷ nP = m:` },
     { math: String.raw`P^* = \frac{L}{n\,(1 - m)}` },
     { p: `For Hollis, P* = ${$(L)} ÷ (${$(n)} × ${(1 - MR.maintenance).toFixed(2)}) = $${$2(callPrice)}. If Brightcup falls ${pc(1 - callPrice / S, 1)}, from $${$2(S)} to $${$2(callPrice)}, his equity is $${$(n * callPrice - L)}, a quarter of the $${$(n * callPrice)} the shares are then worth, and his broker calls.` },
     { h: 'Leverage magnifies returns' },
-    { p: `Over a year, with interest of ${pc(MR.loanRate, 0)} on the $${$(L)} loan ($${$(interest)}), a 10% rise to $${$2(endUp)} leaves Hollis with equity of $${$(eqUp)}: a return of ${pc(rUp)} on his $${$(E)}. A 10% fall to $${$2(endDown)} leaves $${$(eqDown)}: ${pc(rDown)}. The shares moved 10% either way; his money moved ${pc(rUp)} and ${pc(rDown)}. He needs Brightcup above $${$2(breakEven)} just to cover the interest.` },
+    { p: `Over a year, with interest of ${pc(MR.loanRate, 0)} on the $${$(L)} loan ($${$(interest)}), a 10% rise to $${$2(endUp)} leaves Hollis with equity of $${$(eqUp)}: a return of ${pc(rUp)} on his $${$(E)}. A 10% fall to $${$2(endDown)} leaves $${$(eqDown)}: ${pc(rDown)}. The shares moved 10% either way; his money moved ${pc(rUp)} and ${pc(rDown)}. He needs Brightcup above $${$2(breakEven)} just to cover the interest (ignoring the $${$2(0.85)} dividend Brightcup pays in ${O.dividendMonth}).` },
     { math: String.raw`r_E = \frac{V\,r_A - L\,i}{E} = r_A + \frac{L}{E}\,(r_A - i)` },
     { p: 'This is the same arithmetic as the financial leverage of F05: borrowing adds to the return on equity whenever the asset earns more than the interest rate, and subtracts from it when it earns less. With half the cost borrowed, the equity moves twice as far as the asset, and the interest is a drag in every outcome.' },
   ],
@@ -65,7 +66,7 @@ export default {
     { h: 'The other side: lending shares' },
     { p: 'The shares a short seller borrows come from somewhere. Pension funds, index funds and insurers lend shares from their portfolios through securities lending programmes, receiving cash or other securities as collateral and a fee. The lender keeps the economic exposure to the share: it is paid the equivalent of any dividends, and can recall the shares. For index funds the fees are a small but steady source of income that helps keep their charges low. For Hollis, it means that the shares in his margin account may be lent out by his broker, as most margin agreements allow.' },
     { h: 'Why short selling matters' },
-    { p: 'Short selling lets investors who think a share is overpriced act on that view, and so helps prices reflect bad news as well as good. Short sellers have exposed accounting frauds, and the reverse cash-and-carry trades of lesson 3 and the reversals of lesson 6 need short sales to work. Regulators have at times restricted it during crises, and studies of those bans generally found that markets became less liquid and prices less informative. Index futures and put options give much the same exposure as a short sale without borrowing shares.' },
+    { p: 'Short selling lets investors who think a share is overpriced act on that view, and so helps prices reflect bad news as well as good. The reverse cash-and-carry trades of lesson 3 and the reversals of lesson 6 need short sales to work. Most regulators banned or restricted short selling during the 2007–2009 crisis; Beber and Pagano (2013), comparing the bans across countries, found that they harmed liquidity, slowed price discovery and, except perhaps for US financial shares, failed to support prices. Index futures and put options give much the same exposure as a short sale without borrowing shares.' },
     { h: 'Leverage across instruments' },
     { table: {
       caption: 'Leverage in the positions of this course (approximate)',
@@ -78,11 +79,11 @@ export default {
       ],
       align: ['l', 'r', 'r', 'r'],
     } },
-    { p: `Leverage is not only about the ratio. A margin loan or a futures position can lose more than the cash committed, and brings margin calls along the way. A bought option can lose only its premium, but loses it all if the share does not move: the call that returns ${pc(callAt50, 0)} if Brightcup reaches $50 returns −100% if it ends below $42.` },
+    { p: `The option’s exposure is counted here at the full value of the shares; weighted by its delta of about 0.58, the call behaves like about $${$(Q42delta * V)} of shares, some ${(Q42delta * V / (Q[42].call * n)).toFixed(1)} times the premium. Leverage is not only about the ratio. A margin loan or a futures position can lose more than the cash committed, and brings margin calls along the way. A bought option can lose only its premium, but loses it all if the share does not move: the call that returns ${pc(callAt50, 0)} if Brightcup reaches $50 returns −100% if it ends below $42.` },
     { h: 'How margins are set' },
     { p: 'The fixed percentages of Regulation T and FINRA are minimums for ordinary retail accounts. Futures exchanges set margins from the risk of each contract, as lesson 2 showed, and change them as volatility changes. Larger investors may qualify for portfolio margin, which sets the requirement from the worst loss the whole account could suffer in a set of price scenarios, so that hedged positions need less margin than the same positions held separately. The logic is the stress testing of the next lesson: margin is the cash needed to cover a bad day.' },
     { h: 'Margin calls and liquidity spirals' },
-    { p: 'Margin calls turn falling prices into forced selling. When prices fall, leveraged investors receive calls; those who cannot pay must sell; their sales push prices down further, bringing more calls. Lenders also tend to raise margins when markets are volatile, which forces more selling just when buyers are scarce. This feedback, a liquidity spiral, has deepened many market falls, from 1929, when shares bought with small margins were sold off as prices collapsed, to the collapse of the hedge fund Long-Term Capital Management in 1998 and the crisis of 2008. Lesson 2’s energy companies in 2022 faced the same mechanism in futures markets. For any leveraged position the question is not only “what if I am wrong?” but “can I meet the calls while I wait to be right?”' },
+    { p: 'Margin calls turn falling prices into forced selling. When prices fall, leveraged investors receive calls; those who cannot pay must sell; their sales push prices down further, bringing more calls. Lenders also tend to raise margins when markets are volatile, which forces more selling just when buyers are scarce. Brunnermeier and Pedersen (2009) show how this feedback, a liquidity spiral, can make funding and market liquidity dry up together, and report that futures margins rose during the market crises of 1987, 1990 and 1998. Lesson 2’s energy companies in 2022 faced the same mechanism in futures markets. For any leveraged position the question is not only “what if I am wrong?” but “can I meet the calls while I wait to be right?”' },
   ],
   formulas: [
     { id: 'ml-call', name: 'Margin call price, long position',
@@ -140,10 +141,10 @@ export default {
     { title: 'Ignoring the cash needed to survive', html: 'A leveraged position that would be right in the end can still be closed at a loss by margin calls along the way.' },
   ],
   application: [
-    { p: 'Margin lending is a large business for brokers, and its total is watched as a gauge of investors’ appetite for risk: it tends to peak near market tops. Professional investors usually borrow more cheaply and on different terms, through prime brokers, and often take leverage through derivatives instead: futures, swaps that pay the return on a share, and options. Regulators set minimum margins for retail accounts, and exchanges and clearing houses set them for futures and options, raising them when markets become volatile.' },
-    { p: 'Leverage taken through derivatives can be hard for lenders to see. In 2021 Archegos Capital, a private investment office, built very large positions in a few shares through swaps with several banks, each of which saw only its own part. When the shares fell, Archegos could not meet the margin calls, and the banks sold the shares they held as hedges into a falling market; together they lost billions of dollars. It is the liquidity spiral again, made worse by leverage no single lender could measure.' },
+    { p: 'Margin lending is a large business for brokers. Professional investors usually borrow more cheaply and on different terms, through prime brokers, and often take leverage through derivatives instead: futures, swaps that pay the return on a share, and options. Regulators set minimum margins for retail accounts, and exchanges and clearing houses set them for futures and options, raising them when markets become volatile.' },
+    { p: 'Leverage taken through derivatives can be hard for lenders to see. In 2021 Archegos Capital Management built very large positions in a few shares through total return swaps bought on margin from several banks. According to the SEC’s complaint (April 2022), it misled those banks about its exposure and concentration; when its most concentrated shares fell in March 2021, it could not meet the margin calls, and its counterparties suffered billions of dollars of credit losses. It is the liquidity spiral again, made worse by leverage no single lender could measure.' },
     { p: 'For a business, the lesson carries over to any borrowing secured on assets whose value moves. A loan with a covenant tied to a market value, like a margin loan, can demand cash at the worst time. Ana’s caution about Coastline’s current-ratio covenant in F07 is the same instinct.' },
-    { case: `Ana tells Hollis that a margin call would come at $${$2(callPrice)}, a fall Brightcup could easily make in a bad year, and that his ${$(n)} existing shares are already hedged with puts. He buys 500 more shares for cash instead. His friend switches from a short sale to buying puts: the most he can lose is the premium. Both now want to know how much the whole portfolio could lose, which is the subject of the last lesson.` },
+    { case: `Ana tells Hollis that a margin call would come at $${$2(callPrice)}, a fall Brightcup could make in a bad year, and that his ${$(n)} existing shares are already hedged with puts. He decides against buying more shares. His friend switches from a short sale to buying puts: the most he can lose is the premium. Both now want to know how much the whole portfolio could lose, which is the subject of the last lesson.` },
   ],
   summary: [
     'A margin purchase borrows part of the cost; equity = value of shares − loan; margin = equity ÷ value.',
@@ -160,8 +161,11 @@ export default {
     { term: 'Liquidity spiral', def: 'A feedback loop in which falling prices bring margin calls, forced sales push prices down further, and higher margins force more sales.' },
   ],
   references: [
-    { text: 'FINRA. “Purchasing on Margin, Risks Involved with Trading in a Margin Account”. FINRA Investor Insights.', url: 'https://www.finra.org/investors/insights/margin-accounts' },
-    { text: 'Brunnermeier, M. K. &amp; Pedersen, L. H. (2009). Market liquidity and funding liquidity. <i>The Review of Financial Studies</i>, 22(6), 2201–2238.', url: 'https://doi.org/10.1093/rfs/hhn098' },
+    { text: 'FINRA. Rule 4210, “Margin Requirements”. FINRA Rules.', url: 'https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210', checked: '2026-12-12' },
+    { text: 'Board of Governors of the Federal Reserve System. Regulation T, 12 CFR § 220.12, “Supplement: margin requirements” (Legal Information Institute copy).', url: 'https://www.law.cornell.edu/cfr/text/12/220.12', checked: '2026-12-12' },
+    { text: 'Brunnermeier, M. K. &amp; Pedersen, L. H. (2009). Market liquidity and funding liquidity. <i>The Review of Financial Studies</i>, 22(6), 2201–2238.', url: 'https://doi.org/10.1093/rfs/hhn098', checked: '2026-12-12' },
+    { text: 'Beber, A. &amp; Pagano, M. (2013). Short-selling bans around the world: Evidence from the 2007–09 crisis. <i>The Journal of Finance</i>, 68(1), 343–381.', url: 'https://doi.org/10.1111/j.1540-6261.2012.01802.x', checked: '2026-12-12' },
+    { text: 'US Securities and Exchange Commission (27 April 2022). “SEC Charges Archegos and its Founder with Massive Market Manipulation Scheme”. Press release 2022-70.', url: 'https://www.sec.gov/newsroom/press-releases/2022-70', checked: '2026-12-12' },
   ],
   checks: [
     { what: 'Cost', value: V, shown: 42000 },
@@ -195,5 +199,9 @@ export default {
     { what: 'Call premium', value: Q[42].call * n, shown: 3990, tol: 0.5 },
     { what: 'Call leverage', value: V / (Q[42].call * n), shown: 10.5, tol: 0.05 },
     { what: 'Call return', value: callAt50 * 100, shown: 101, tol: 0.5 },
+    { what: 'Call delta', value: Q42delta, shown: 0.58, tol: 0.005 },
+    { what: 'Delta exposure', value: Q42delta * V, shown: 24490, tol: 0.5 },
+    { what: 'Delta leverage', value: Q42delta * V / (Q[42].call * n), shown: 6.1, tol: 0.05 },
+    { what: 'Dividend a share', value: 0.85, shown: 0.85 },
   ],
 };

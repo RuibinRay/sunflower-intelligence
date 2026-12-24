@@ -1,10 +1,11 @@
 // hedging-with-derivatives.js — F08 · Hedging with derivatives. Content only; exercises are in hedging-with-derivatives.ex.js.
 // Figures from case.js: COFFEE (the fictional futures and the volatility and correlation estimates), DERIVED.hedge and
 // brightcupContracts, BRIGHTCUP_COFFEE, BASIS, BOOK, BOOK_BETA and INDEX_FUTURES (Hollis's investments), QUOTES.
-import { COFFEE as K, DERIVED as D, BRIGHTCUP_COFFEE as BC, BASIS as B, BOOK, BOOK_VALUE, BOOK_BETA, BOOK_BETAS, INDEX_FUTURES as IF, QUOTES as Q, OPT as O } from './case.js?v=44';
+import { COFFEE as K, DERIVED as D, BRIGHTCUP_COFFEE as BC, BASIS as B, BOOK, BOOK_VALUE, BOOK_BETA, BOOK_BETAS, INDEX_FUTURES as IF, QUOTES as Q, OPT as O } from './case.js?v=47';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const s2 = (x) => `${x < 0 ? '−' : ''}${$2(Math.abs(x))}`;   // signed, with a real minus sign
 const r4 = (x) => x.toFixed(4);
 const pc = (x, d = 1) => `${(x * 100).toFixed(d)}%`;
 const { h, effectiveness } = D.hedge, sS = K.sdRoasted, sF = K.sdFutures, rho = K.rho;
@@ -12,13 +13,13 @@ const resid = (hr) => Math.sqrt(sS ** 2 + hr ** 2 * sF ** 2 - 2 * hr * rho * sS 
 const nNaive = BC.quarterValue / D.contractValue, nMin = Math.round(D.brightcupContracts);
 const basis0 = B.spot0 - B.fut0, basis1 = B.spot1 - B.fut1, gain = B.fut0 - B.fut1, effective = B.spot1 + gain;
 const fv = IF.level * IF.multiplier, nIndex = BOOK_BETA * BOOK_VALUE / fv, betaAfter = BOOK_BETA - fv / BOOK_VALUE;
-const collar = Q[40].put - Q[46].call;
+const collar = Q[40].put - Q[46].call, betaAfter2 = BOOK_BETA - 2 * fv / BOOK_VALUE;
 
 export default {
   slug: 'hedging-with-derivatives',
   title: 'Hedging with derivatives',
   blurb: 'A hedge rarely matches the exposure perfectly. Work out how many futures contracts minimise the risk when the futures track a related price, measure what the hedge leaves behind, follow basis risk through a grower’s hedge, change a portfolio’s market exposure with index futures, and choose between futures and options.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate the minimum-variance hedge ratio and the number of futures contracts for a hedge, and the share of risk the hedge removes.',
     'Explain basis risk, and calculate the effective price a hedger locks in when the basis changes.',
@@ -42,7 +43,7 @@ export default {
     { math: String.raw`h^* = \rho\,\frac{\sigma_S}{\sigma_F}` },
     { p: `For Brightcup, h* = ${rho.toFixed(2)} × ${sS.toFixed(2)} ÷ ${sF.toFixed(2)} = ${r4(h)}. Each futures contract covers ${$(K.futures.size)} kg at $${$2(K.futures.price)}, $${$(D.contractValue)} of coffee, so the number of contracts is:` },
     { math: String.raw`N^* = h^*\,\frac{V_A}{V_F} = ${r4(h)} \times \frac{${$(BC.quarterValue).replace(/,/g, '{,}')}}{${$(D.contractValue).replace(/,/g, '{,}')}} = ${D.brightcupContracts.toFixed(2)}` },
-    { p: `Brightcup buys ${nMin} contracts. (It buys because it is exposed to a rise in the price it pays.) The share of the variance the hedge removes, its <g>hedge effectiveness</g>, is ρ² = ${pc(effectiveness, 2)}.` },
+    { p: `Brightcup buys ${nMin} contracts. (It buys because it is exposed to a rise in the price it pays.) Valuing the contract at the futures price, rather than counting kilograms, also adjusts for the daily settlement of futures gains and losses; Hull calls this <i>tailing the hedge</i>. The share of the variance the hedge removes, its <g>hedge effectiveness</g>, is ρ² = ${pc(effectiveness, 2)}.` },
     { table: {
       caption: 'Risk left in next quarter’s coffee bill ($6.0 million), one standard deviation (dollars)',
       head: ['Hedge', 'Contracts', 'Standard deviation of the hedged cost'],
@@ -59,17 +60,17 @@ export default {
   theory: [
     { h: 'Basis risk in a single hedge' },
     { p: 'Even a hedge on the right commodity carries basis risk, because the hedger usually closes the futures before delivery, and the gap between spot and futures prices on that day is not known in advance. The basis is the spot price less the futures price.' },
-    { p: `A growers’ cooperative sells futures at $${$2(B.fut0)} when the spot price is $${$2(B.spot0)} (basis ${$2(basis0)}), to protect the price of a crop it will sell in a few months. When it sells the crop, the spot price is $${$2(B.spot1)} and the futures $${$2(B.fut1)} (basis ${$2(basis1)}). It sells the crop for $${$2(B.spot1)} and gains ${$2(B.fut0)} − ${$2(B.fut1)} = $${$2(gain)} a kg on the futures, an effective price of $${$2(effective)}.` },
+    { p: `A growers’ cooperative sells futures at $${$2(B.fut0)} when the spot price is $${$2(B.spot0)} (basis ${s2(basis0)}), to protect the price of a crop it will sell in a few months. When it sells the crop, the spot price is $${$2(B.spot1)} and the futures $${$2(B.fut1)} (basis ${s2(basis1)}). It sells the crop for $${$2(B.spot1)} and gains ${$2(B.fut0)} − ${$2(B.fut1)} = $${$2(gain)} a kg on the futures, an effective price of $${$2(effective)}.` },
     { math: String.raw`\text{Effective price} = S_1 + (F_0 - F_1) = F_0 + b_1` },
-    { p: `The effective price is the futures price when the hedge was set plus the basis when it is lifted: ${$2(B.fut0)} + (${$2(basis1)}) = $${$2(effective)}. The futures locked in $${$2(B.fut0)}; the only uncertainty left is the closing basis. Here the basis weakened by ${$2(basis0 - basis1)}, costing the seller ${$2(basis0 - basis1)} a kg against what it might have expected. A buyer would have gained from the same change. Basis risk is usually much smaller than the price risk it replaces, which is why hedgers accept it.` },
+    { p: `The effective price is the futures price when the hedge was set plus the basis when it is lifted: ${$2(B.fut0)} + (${s2(basis1)}) = $${$2(effective)}. The futures locked in $${$2(B.fut0)}; the only uncertainty left is the closing basis. Here the basis weakened by ${$2(basis0 - basis1)}, costing the seller ${$2(basis0 - basis1)} a kg against what it might have expected. A buyer would have gained from the same change. Basis risk is usually much smaller than the price risk it replaces, which is why hedgers accept it.` },
     { h: 'Hedging a share portfolio with index futures' },
     { p: `Hollis’s book is $${$(BOOK.brightcup)} in Brightcup, $${$(BOOK.market)} in the Harbourline market fund and $${$(BOOK.bonds)} in a bond fund. Using F06’s betas (Brightcup 1.05, the bond fund ${BOOK_BETAS.bonds.toFixed(2)} on the simulated data, the market fund 1 by definition), the book’s beta is ${r4(BOOK_BETA)}: it moves about ${(BOOK_BETA * 100).toFixed(0)} cents for each dollar the market moves, per dollar invested.` },
     { p: `A fictional index futures contract on the Harbourline index is worth ${$(IF.level)} points × $${IF.multiplier} = $${$(fv)}. Selling index futures lowers the book’s beta without selling any investments. To remove the market exposure entirely:` },
     { math: String.raw`N = \beta_P\,\frac{V_P}{F \times m}` },
-    { p: `N = ${r4(BOOK_BETA)} × ${$(BOOK_VALUE)} ÷ ${$(fv)} = ${nIndex.toFixed(2)} contracts. Contracts are whole, so Hollis could sell one, cutting his beta to ${r4(BOOK_BETA)} − ${$(fv)} ÷ ${$(BOOK_VALUE)} = ${r4(betaAfter)}, or two, which would take it slightly below zero. To move to a target beta β*, sell (β<sub>P</sub> − β*) × V<sub>P</sub> ÷ (F × m) contracts. An index hedge removes market risk only: the risk specific to Brightcup, the part of its movements that the market does not explain, stays with him.` },
+    { p: `N = ${r4(BOOK_BETA)} × ${$(BOOK_VALUE)} ÷ ${$(fv)} = ${nIndex.toFixed(2)} contracts. Contracts are whole, so Hollis could sell one, cutting his beta to ${r4(BOOK_BETA)} − ${$(fv)} ÷ ${$(BOOK_VALUE)} = ${r4(betaAfter)}, or two, which would take it to −${(-betaAfter2).toFixed(2)}, about as far below zero as one contract leaves it above. To move to a target beta β*, sell (β<sub>P</sub> − β*) × V<sub>P</sub> ÷ (F × m) contracts. An index hedge removes market risk only: the risk specific to Brightcup, the part of its movements that the market does not explain, stays with him.` },
     { h: 'Futures, forwards or options?' },
     { p: 'The choice of instrument depends on what the hedger is willing to give up. Forwards and futures fix the price: they remove the bad outcomes and the good ones, and cost nothing up front beyond margin. Options remove only the bad outcomes, and cost a premium. A <g>collar</g> sits between them: it buys a put and pays for it by writing a call, setting both a floor and a ceiling.' },
-    { p: `Hollis could collar his Brightcup shares by buying the $40 put at $${$2(Q[40].put)} and writing the $46 call at $${$2(Q[46].call)}. The call brings in more than the put costs: a net credit of $${$2(-collar)} a share, $${$(-collar * O.holding)} on ${$(O.holding)} shares. On ${O.expiry} his shares are worth between $${$(40 * O.holding)} and $${$(46 * O.holding)}, whatever Brightcup does. He gives up gains above $46 to pay for protection below $40.` },
+    { p: `Hollis could have collared his Brightcup shares instead of buying puts alone: buying the $40 put at $${$2(Q[40].put)} and writing the $46 call at $${$2(Q[46].call)}. The call brings in more than the put costs: a net credit of $${$2(-collar)} a share, $${$(-collar * O.holding)} on ${$(O.holding)} shares. On ${O.expiry} his shares and options together are worth between $${$(40 * O.holding)} and $${$(46 * O.holding)} (plus the $${$(-collar * O.holding)} credit), whatever Brightcup does. He gives up gains above $46 to pay for protection below $40.` },
     { table: {
       caption: 'Choosing a hedge',
       head: ['', 'Forward', 'Futures', 'Option', 'Collar'],
@@ -121,8 +122,8 @@ export default {
       steps: [
         `Futures gain: ${$2(B.fut0)} − ${$2(B.fut1)} = ${$2(gain)} a kg.`,
         `Effective price: ${$2(B.spot1)} + ${$2(gain)} = ${$2(effective)}.`,
-        `Check: F<sub>0</sub> + b<sub>1</sub> = ${$2(B.fut0)} + (${$2(basis1)}) = ${$2(effective)}.`,
-        `The basis moved from ${$2(basis0)} to ${$2(basis1)}, a weakening of ${$2(basis0 - basis1)}.`,
+        `Check: F<sub>0</sub> + b<sub>1</sub> = ${$2(B.fut0)} + (${s2(basis1)}) = ${$2(effective)}.`,
+        `The basis moved from ${s2(basis0)} to ${s2(basis1)}, a weakening of ${$2(basis0 - basis1)}.`,
       ],
       answer: `$${$2(effective)} a kg.`,
       interpretation: `Without the hedge the cooperative would have received $${$2(B.spot1)}; the hedge recovered most of the fall, less the basis change.` },
@@ -150,8 +151,8 @@ export default {
   application: [
     { p: 'Airlines are the classic cross hedgers: jet fuel has few liquid futures, so many airlines hedge with crude oil or heating oil futures and options, and accept the basis risk between them. Food companies hedge grains with futures on the nearest traded grade; exporters hedge currencies with forwards; fund managers adjust their market exposure with index futures rather than selling shares, which would take longer and cost more. In each case the questions in this lesson are asked: which contract tracks the exposure best, how many contracts, and what risk remains.' },
     { p: 'Hedging can also fail spectacularly when the hedge and the exposure differ in timing or in cash. A company that hedges long-dated supply contracts with short-dated futures, rolling them over each month, can face large margin calls when prices fall, while its gains on the supply contracts arrive only over years. The economics may be sound and the company may still run out of cash, as lesson 2 warned. Good hedging programmes plan for the cash needed in the worst months, not only for the average outcome.' },
-    { p: 'Accounting matters as well. Under hedge accounting (ASC 815 in US GAAP, IFRS 9 elsewhere) a company must document the hedge relationship and show that the hedge is expected to be effective; the ratio and correlation in this lesson are the evidence. Ineffective portions of a hedge go to profit as they arise.' },
-    { case: `Brightcup buys ${nMin} contracts, and Hollis sells one index contract for the three months until Brightcup’s results, bringing his beta to about ${r4(betaAfter)}. Ana notes that both hedges need cash for margin, and that Hollis’s hedge is now partly leverage in reverse. The next lesson looks at margin and leverage directly, and at the short sales that index futures make unnecessary.` },
+    { p: 'Accounting matters as well. Under hedge accounting (ASC 815 in US GAAP, IFRS 9 elsewhere) a company must document the hedge relationship and show that the hedge is expected to be effective; the ratio and correlation in this lesson are the evidence. Under IFRS 9 the ineffective part of a cash-flow hedge goes to profit as it arises; US GAAP (since ASU 2017-12) records the whole change in a highly effective cash-flow hedge in other comprehensive income.' },
+    { case: `Brightcup buys ${nMin} contracts, and Hollis considers selling one index contract for the three months until Brightcup’s results, which would bring his beta to about ${r4(betaAfter)}. Ana notes that both hedges need cash for margin: a short futures position, like a borrowed one, can call for cash at an awkward time. The next lesson looks at margin and leverage directly, and at the short sales that index futures make unnecessary.` },
   ],
   summary: [
     'In a cross hedge the minimum-variance hedge ratio is h* = ρσ<sub>S</sub>/σ<sub>F</sub>; the contracts are h* × V<sub>A</sub> ÷ V<sub>F</sub>.',
@@ -170,7 +171,7 @@ export default {
   ],
   references: [
     { text: 'Hull, J. C. (2022). <i>Options, Futures, and Other Derivatives</i> (11th ed.), chapter 3, “Hedging strategies using futures”. Pearson.' },
-    { text: 'Ederington, L. H. (1979). The hedging performance of the new futures markets. <i>The Journal of Finance</i>, 34(1), 157–170.', url: 'https://doi.org/10.1111/j.1540-6261.1979.tb02077.x' },
+    { text: 'Ederington, L. H. (1979). The hedging performance of the new futures markets. <i>The Journal of Finance</i>, 34(1), 157–170.', url: 'https://doi.org/10.1111/j.1540-6261.1979.tb02077.x', checked: '2026-12-12' },
   ],
   checks: [
     { what: 'h*', value: h, shown: 0.5667, tol: 0.00005 },
@@ -196,6 +197,7 @@ export default {
     { what: 'Futures value', value: fv, shown: 250000 },
     { what: 'N index', value: nIndex, shown: 1.49, tol: 0.005 },
     { what: 'Beta after', value: betaAfter, shown: 0.2431, tol: 0.00005 },
+    { what: 'Beta after two', value: betaAfter2, shown: -0.26, tol: 0.005 },
     { what: 'Half beta', value: BOOK_BETA / 2, shown: 0.3716, tol: 0.00005 },
     { what: 'N half', value: BOOK_BETA / 2 * BOOK_VALUE / fv, shown: 0.74, tol: 0.005 },
     { what: 'Collar credit', value: -collar, shown: 0.19, tol: 0.005 },

@@ -2,7 +2,7 @@
 // Lantern's figures come from case.js (HISTORY from F02/F03, ASSUME from F05 and Ana's estimates). The faulty model in
 // the challenging example is invented for teaching and labelled. Real-world claims (the ICAEW Financial Modelling
 // Code, the FAST Standard's four letters, Excel's reference behaviour) are cited in `references`.
-import { HISTORY, ASSUME } from './case.js?v=44';
+import { HISTORY, ASSUME } from './case.js?v=47';
 
 const H = HISTORY[2027];
 const g = ASSUME.online.growth;
@@ -13,7 +13,7 @@ export default {
   slug: 'modelling-principles',
   title: 'Modelling principles',
   blurb: 'A financial model is a machine for answering one question about the future, and someone else has to trust its answers. Learn how to lay out inputs, calculations and outputs, build the timeline, write one formula per row, and follow the conventions that let a lender check your work.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Explain what a financial model is, and define the decision and the outputs it must serve before building anything.',
     'Design a model with inputs, calculations and outputs kept apart, and each assumption in one labelled cell.',
@@ -28,7 +28,7 @@ export default {
   ],
   case: 'lantern',
   concept: [
-    { case: `It is February 2028. Lantern Coffee Co. has two years of accounts behind it, revenue of $${H.revenue.toLocaleString('en-US')} in 2027, and three things starting this spring: a second kitchen on 1 April, the canned Cold Brew, and a new $60,000 term loan from Coastline Bank to pay for the kitchen. Coastline’s credit officer has one more request before the loan is signed. She wants a five-year forecast, 2028 to 2032, showing that Lantern can make the monthly payments and keep its current ratio at 1.2 or more, the condition written into the loan. Ana has a spreadsheet of the 2027 figures and a head full of plans. This course turns them into a model the bank can rely on.` },
+    { case: `It is February 2028. Lantern Coffee Co. has two years of accounts behind it, revenue of $${H.revenue.toLocaleString('en-US')} in 2027, and three things starting this spring: a second kitchen on 1 April, the canned Cold Brew, and a new $60,000 term loan from Coastline Bank to help pay for the kitchen. Coastline’s credit officer has one more request before the loan is signed. She wants a five-year forecast, 2028 to 2032, showing that Lantern can make the monthly payments and keep its current ratio at 1.2 or more, the condition written into the loan. Ana has a spreadsheet of the 2027 figures and a head full of plans. This course turns them into a model the bank can rely on.` },
     { p: 'This first lesson is about how a model is built, before any forecasting. A model that gives the right answer once but cannot be checked, changed or explained is of little use to Coastline, because the credit officer’s job is to ask “what if?” and see what happens.' },
     { h: 'What a financial model is' },
     { p: 'A <g>financial model</g> is a set of linked calculations that represents a business’s finances and answers questions about its future. Its parts are assumptions about the future (how fast sales grow, what things cost, what the loan’s interest rate is), the arithmetic that turns those assumptions into forecast statements, and the results someone will act on. A <g>three-statement model</g>, the kind this course builds, forecasts the income statement, the balance sheet and the cash flow statement together, linked so that a change in one assumption flows through all three.' },
@@ -43,7 +43,7 @@ export default {
     } },
     { p: 'Keeping them apart has three practical benefits. Each assumption sits in one cell, so changing it once changes it everywhere: when Coastline asks what happens if online sales grow 5% a year instead of 12%, Ana changes one cell, not forty. Inputs can be listed in one place with their sources, so a reader can judge them. And a reader can follow any result back to the inputs that drive it, which is how a model is checked.' },
     { h: 'Time runs across the page' },
-    { p: 'A model’s periods run across the columns and its line items down the rows. Lantern’s model has one column for each year: 2026 and 2027 are actual results, marked A, and 2028 to 2032 are estimates, marked E. Every column covers the same length of time, here a calendar year ending 31 December, and its heading says which. Periods that are not all the same length (a 10-month first year, say) are a common source of silent errors, because a growth rate applied to a short year understates everything that follows.' },
+    { p: 'A model’s periods run across the columns and its line items down the rows. Lantern’s model has one column for each year: 2026 and 2027 are actual results, marked A, and 2028 to 2032 are estimates, marked E. Every forecast column covers the same length of time, here a calendar year ending 31 December, and its heading says which. Periods that are not all the same length (a 10-month first year, say) are a common source of silent errors, because a growth rate applied to a short year understates everything that follows. Lantern’s first actual column, 2026A, is itself only ten months (it started trading on 1 March 2026), which the next lesson flags.' },
     { p: 'Lantern has exactly that problem. Its two cafés opened on 1 March 2027 and traded for ten months, so their 2027 sales of $236,000 are not a year’s sales. Before growing them, the model <g>annualises</g> them: <m>236{,}000 \\times 12 \\div 10 = 283{,}200</m> dollars a year. The opposite problem arises when something starts part-way through a forecast year. The second kitchen opens on 1 April 2028, so it trades for nine months of 2028. A model handles this with a <g>flag</g>, a row that says whether (1 or 0), or for how many months, the kitchen is open in each period, multiplied into every kitchen line. Change the opening date and every kitchen figure moves with it.' },
     { h: 'One row, one formula' },
     { p: 'In a well-built model every forecast cell in a row holds the same formula, copied across. Online revenue for 2028 is last year’s online revenue grown by the 2028 growth rate; online revenue for 2029 is the 2028 figure grown by the 2029 rate; and so on. Written once with the right references and filled to the right, the formula is identical in structure in every column, so checking one cell checks the row.' },
@@ -86,7 +86,7 @@ export default {
     ] },
     { h: 'Errors by design, and how to avoid them' },
     { p: 'Most model errors are not arithmetic mistakes but structural ones: a hard-coded number, a reference that moved when it should not have, a total that misses a row, a part year treated as a full one. They are prevented more by layout than by care. One input in one place means there is nothing to forget to update. One formula per row means one cell to check per row. A check row that must always be zero, such as total assets minus total liabilities and equity, turns a silent error into a visible one. Module 3 returns to reviewing a model in detail.' },
-    { p: 'One structural trap deserves a warning now. Interest on a loan depends on the loan’s balance, and if a model also lets the balance depend on interest (by borrowing to pay it, say), the formulas form a loop: a circular reference. Spreadsheets can iterate to a solution, but circular models are fragile and hard to check. Module 2 avoids the loop by charging interest on the balance at the start of each year, a common simplification that this course states wherever it is used.' },
+    { p: 'One structural trap deserves a warning now. Interest on a loan depends on the loan’s balance, and if a model also lets the balance depend on interest (by borrowing to pay it, say), the formulas form a loop: a circular reference. Spreadsheets can iterate to a solution, but circular models are fragile and hard to check. Module 2 avoids the loop by charging the line of credit’s interest on its balance at the start of each year, a common simplification that this course states wherever it is used.' },
     { callout: 'note', title: 'A model is not a forecast of the truth', html: 'Every number in Lantern’s forecast years is a consequence of Ana’s assumptions, not a prediction that will come true. A model’s value is that it makes the assumptions explicit, shows their consequences consistently, and lets anyone change them. Treat its outputs as “what follows if”, and test them with <g>scenario analysis</g> before relying on them.' },
   ],
   formulas: [
@@ -104,7 +104,7 @@ export default {
       tex: String.raw`\text{Amount}_t = \text{Annual amount}_t \times \dfrac{\text{Months open}_t}{12}`,
       where: [[String.raw`\text{Months open}_t`, 'How many months of year t the activity runs (a flag row: 0 to 12)', 'months'], [String.raw`\text{Annual amount}_t`, 'What the activity would bring in or cost in a full year', '$']],
       assumptions: 'The activity runs evenly through the months it is open.',
-      note: 'The second kitchen: open 9 months of 2028, 12 of each later year.' },
+      note: 'The second kitchen: open 9 months of 2028, 12 of each later year. Later years blend two of F05’s project years, which the forecasts lesson calendarises.' },
   ],
   examples: [
     { level: 'simple', title: 'Turning a typed forecast into a driven one', fictional: true,
@@ -130,7 +130,7 @@ export default {
     { level: 'applied', title: 'Designing the model Coastline asked for', fictional: false,
       setup: 'Coastline wants to know whether Lantern can pay the $60,000 loan and keep its current ratio at 1.2 or more at every year end from 2028 to 2032. Plan the model before building it: the outputs, the calculations they need, the inputs, and the timeline.',
       steps: [
-        'Outputs, from the question: the loan’s balance and payments each year; cash at each year end; the current ratio at each year end (Coastline tests it every quarter end; an annual model shows the year ends, and module 2 looks at the quarters between); the forecast income statement, balance sheet and cash flow statement that produce them; and a check that the balance sheet balances.',
+        'Outputs, from the question: the loan’s balance and payments each year; cash at each year end; the current ratio at each year end (Coastline tests it every quarter end; an annual model shows the year ends only, so the quarters between need a separate check); the forecast income statement, balance sheet and cash flow statement that produce them; and a check that the balance sheet balances.',
         'Calculations, working back: the current ratio needs current assets and current liabilities, so the model needs a working capital schedule and the current portion of each loan; cash needs a cash flow statement; the loan needs a debt schedule; profit needs revenue and cost forecasts; depreciation needs a capital spending schedule.',
         'Inputs: the 2026 and 2027 accounts (history); for each revenue line, a driver and a growth or price assumption; cost shares and fixed costs; days of receivables, inventory and payables; capital spending and asset lives; the loan’s amount, rate and term (Coastline’s term sheet); the tax rate; and Ana’s pay and dividend plans.',
         'Timeline: seven yearly columns, 2026A and 2027A then 2028E to 2032E, years ending 31 December. A months-open row for the second kitchen holds 9 in 2028 and 12 after, so the kitchen’s first-year revenue is $150,000 × 9 ÷ 12 = $112,500 in 2028.',

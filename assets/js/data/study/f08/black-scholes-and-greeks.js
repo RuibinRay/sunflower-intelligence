@@ -1,12 +1,13 @@
 // black-scholes-and-greeks.js — F08 · Black–Scholes–Merton and the Greeks. Content only; exercises are in
 // black-scholes-and-greeks.ex.js. Figures from case.js: OPT (Brightcup at $42.00, 30% volatility, six months, continuous
 // rate ln 1.045) and bs (core/fin.js's Black–Scholes with the case's inputs); impliedVol from core/fin.js.
-import { OPT as O, bs, QUOTES as Q } from './case.js?v=44';
-import { impliedVol } from '../../../core/fin.js?v=44';
+import { OPT as O, bs, QUOTES as Q } from './case.js?v=47';
+import { impliedVol } from '../../../core/fin.js?v=47';
+import { binomial } from '../../../core/derivatives.js?v=47';
 
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const $ = (x) => Math.round(x).toLocaleString('en-US');
-const r4 = (x) => x.toFixed(4);
+const r4 = (x) => (x < 0 ? '−' : '') + Math.abs(x).toFixed(4);
 const S = O.S, K = 42, c = bs(K, 'call'), p = bs(K, 'put');
 const Nd1 = c.delta, Nd2 = c.probITM, pvK = K * Math.exp(-O.r * O.T);
 const up1 = bs(K, 'call', { S: 43 }), approx = c.price + c.delta + 0.5 * c.gamma;
@@ -17,12 +18,13 @@ const put40 = bs(40, 'put'), hollisDelta = O.holding * (1 + put40.delta);
 const dayLater = bs(K, 'call', { T: O.T - 1 / 365 }).price;
 const withYield = bs(K, 'call', { q: 0.02 }).price;
 const last = bs(K, 'call', { T: 7 / 365 });
+const tree500 = binomial({ S, K, T: O.T, r: O.r, sigma: O.sigma, steps: 500, type: 'call' }).price;
 
 export default {
   slug: 'black-scholes-and-greeks',
   title: 'Black–Scholes–Merton and the Greeks',
   blurb: 'As a binomial tree’s steps shrink, its price becomes a formula: Black–Scholes–Merton. Price Brightcup’s options with it, read what each term means, measure how the price responds to the share, time, volatility and interest rates (the Greeks), hedge a written option with delta, and find the volatility the market’s price implies.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Calculate European call and put prices with the Black–Scholes–Merton formula, and interpret N(d₁) and N(d₂).',
     'State the model’s assumptions and explain which matter most in practice.',
@@ -36,9 +38,9 @@ export default {
   ],
   case: 'lantern',
   concept: [
-    { case: `The binomial tree priced the $42 Brightcup call at $${$2(c.price)} with hundreds of steps. Hollis wants to understand the formula the tree was heading for, and two practical things: how much his $40 puts protect him if Brightcup moves a little, and whether the exchange’s prices are telling him something about how risky the market thinks Brightcup is.` },
+    { case: `The binomial tree priced the $42 Brightcup call at $${$2(tree500)} with 500 steps, closing in on $${$2(c.price)}. Hollis wants to understand the formula the tree was heading for, and two practical things: how much his $40 puts protect him if Brightcup moves a little, and whether the exchange’s prices are telling him something about how risky the market thinks Brightcup is.` },
     { h: 'The formula' },
-    { p: 'In 1973 Fischer Black and Myron Scholes, with Robert Merton, showed that if a share’s price moves continuously with constant volatility, a written option can be hedged continuously with the share, and the hedged position must earn the risk-free rate. The price that makes that true is the <g>Black–Scholes–Merton model</g>. For a European call and put on a share that pays no dividend before expiry:' },
+    { p: 'In 1973 Fischer Black and Myron Scholes, and separately Robert Merton, showed that if a share’s price moves continuously with constant volatility, a written option can be hedged continuously with the share, and the hedged position must earn the risk-free rate. The price that makes that true is the <g>Black–Scholes–Merton model</g>. For a European call and put on a share that pays no dividend before expiry:' },
     { math: String.raw`c = S_0\,N(d_1) - K e^{-rT} N(d_2) \qquad p = K e^{-rT} N(-d_2) - S_0\,N(-d_1)` },
     { math: String.raw`d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)\,T}{\sigma\sqrt{T}} \qquad d_2 = d_1 - \sigma\sqrt{T}` },
     { p: 'N(·) is the cumulative standard normal distribution, which Excel gives as <x>NORM.S.DIST(x, TRUE)</x>. The inputs are the five things the tree needed: the share price, the strike, the time to expiry in years, the continuously compounded risk-free rate and the volatility. As in the tree, the share’s expected return does not appear.' },
@@ -64,13 +66,13 @@ export default {
         ['Delta (Δ)', 'A $1 rise in the share', r4(c.delta), r4(p.delta)],
         ['Gamma (Γ)', 'A $1 rise in the share, in delta', r4(c.gamma), r4(p.gamma)],
         ['Vega', 'A 1-point rise in volatility (30% to 31%)', r4(c.vega / 100), r4(p.vega / 100)],
-        ['Theta (Θ)', 'One day passing', r4(c.theta / 365), r4(p.theta / 365)],
+        ['Theta (Θ)', 'One calendar day passing (÷ 365)', r4(c.theta / 365), r4(p.theta / 365)],
         ['Rho (ρ)', 'A 1-point rise in the interest rate', r4(c.rho / 100), r4(p.rho / 100)],
       ],
       align: ['l', 'l', 'r', 'r'],
       note: 'Delta of a call is N(d₁), of a put N(d₁) − 1. Gamma and vega are the same for a call and a put with the same strike and expiry.',
     } },
-    { p: '<b>Delta</b> runs from 0 to 1 for a call and from −1 to 0 for a put: near 0 for options far out of the money, near ±1 deep in the money, and about ±0.5 at the money. <b>Gamma</b> measures how fast delta changes; it is largest for at-the-money options close to expiry, where a small move can switch the option from worthless to valuable. <b>Vega</b> is positive for both calls and puts: more volatility means more chance of a large payoff, and the option’s downside is capped. <b>Theta</b> is usually negative: time value drains away as expiry approaches, faster at the end. <b>Rho</b> is positive for calls, since a higher rate lowers the present value of the strike the call holder pays, and negative for puts.' },
+    { p: `<b>Delta</b> runs from 0 to 1 for a call and from −1 to 0 for a put: near 0 for options far out of the money, near ±1 deep in the money, and near ±0.5 at the money: a call’s a little above 0.5 (here ${r4(c.delta)}) and a put’s a little below 0.5 in size, since d<sub>1</sub> is positive at the money when the rate is positive. <b>Gamma</b> measures how fast delta changes; it is largest for at-the-money options close to expiry, where a small move can switch the option from worthless to valuable. <b>Vega</b> is positive for both calls and puts: more volatility means more chance of a large payoff, and the option’s downside is capped. <b>Theta</b> is usually negative: time value drains away as expiry approaches, faster at the end. <b>Rho</b> is positive for calls, since a higher rate lowers the present value of the strike the call holder pays, and negative for puts.` },
     { h: 'Time decay' },
     { p: `Theta says how much value an option loses as a day passes with nothing else changing. The $42 call is worth $${r4(c.price)} today and $${r4(dayLater)} tomorrow at the same share price: $${r4(c.price - dayLater)} lost overnight, close to its theta of ${r4(c.theta / 365)}. Time decay is not steady. An at-the-money option loses its time value slowly at first and fast at the end: with a week to go, the same call would be worth $${$2(last.price)} and losing $${r4(-last.theta / 365)} a day. Writers of options collect this decay; buyers pay it, and need the share to move enough, and soon enough, to make up for it.` },
     { h: 'Using delta and gamma' },
@@ -80,13 +82,13 @@ export default {
     { p: `A dealer who sells Hollis ${O.holding / O.contract} contracts of the $42 call (${$(O.holding)} options) is short ${$(O.holding)} × ${r4(c.delta)} = ${hedgeShares} deltas. It buys ${hedgeShares} Brightcup shares, so that a small move in the share leaves its position unchanged. If Brightcup rises to $43, the call’s delta rises to ${r4(up1.delta)}, and the dealer must buy ${hedgeShares43 - hedgeShares} more shares to stay hedged; if Brightcup falls, it sells. A delta-hedged dealer always buys after rises and sells after falls, and loses a little on each adjustment. Those losses are what the option’s time value pays for: a dealer earns theta and pays for gamma, and when the share moves as much as the volatility in the price assumed, the two balance.` },
     { p: `Delta also measures Hollis’s position. His ${$(O.holding)} shares have a delta of ${$(O.holding)}. The ${$(O.holding)} $40 puts he bought each have a delta of ${r4(put40.delta)}, so together his holding behaves like ${$(hollisDelta)} shares for small moves: the puts have removed about a third of his exposure today, and they remove more as Brightcup falls towards $40 and the puts’ deltas move towards −1.` },
     { h: 'Dividends: Merton’s extension' },
-    { p: `Merton extended the formula to a share that pays a continuous dividend yield q: replace S<sub>0</sub> with S<sub>0</sub>e<sup>−qT</sup> throughout, including inside d<sub>1</sub>, because the option holder does not receive the dividends that the share pays. The same change prices options on share indexes (q is the index’s dividend yield), on currencies (q is the foreign interest rate, as in interest-rate parity) and, with q = r, on futures. If Brightcup paid a 2% yield continuously, its $42 call would be worth $${$2(withYield)} instead of $${$2(c.price)}.` },
+    { p: `Merton extended the formula to a share that pays a continuous dividend yield q: replace S<sub>0</sub> with S<sub>0</sub>e<sup>−qT</sup> throughout, including inside d<sub>1</sub>, because the option holder does not receive the dividends that the share pays. The same change prices options on share indexes (q is the index’s dividend yield), on currencies (q is the foreign interest rate, as in interest-rate parity) and, with q = r and the futures price in place of S<sub>0</sub>, on futures. If Brightcup paid a 2% yield continuously, its $42 call would be worth $${$2(withYield)} instead of $${$2(c.price)}.` },
     { math: String.raw`c = S_0 e^{-qT} N(d_1) - K e^{-rT} N(d_2),\qquad d_1 = \frac{\ln(S_0/K) + (r - q + \sigma^2/2)T}{\sigma\sqrt{T}}` },
     { h: 'Implied volatility' },
     { p: `Four of the five inputs can be observed: the share price, the strike, the time and the interest rate. Volatility cannot; it has to be estimated, and different people estimate it differently. So traders turn the formula round. Given an option’s market price, they solve for the volatility that makes the formula give that price: the <g>implied volatility</g>. If the $42 Brightcup call traded at $4.50 instead of $${$2(Q[42].call)}, its implied volatility would be ${(iv * 100).toFixed(1)}%. The call’s vega tells roughly how far: the $${$2(4.5 - c.price)} difference ÷ ${r4(c.vega / 100)} a point ≈ ${((4.5 - c.price) / (c.vega / 100)).toFixed(1)} points above 30%.` },
     { p: `Option prices are therefore quoted and compared as implied volatilities, which are comparable across strikes, expiries and shares in a way that dollar prices are not. A volatility of 25% would price the call at $${$2(s25)}, 35% at $${$2(s35)}. When traders say options are expensive, they mean their implied volatility is high relative to the volatility they expect.` },
     { h: 'The volatility smile' },
-    { p: 'If the model were exactly right, every option on Brightcup with the same expiry would have the same implied volatility. In real markets it varies with the strike. For share indexes, puts with low strikes usually have higher implied volatilities than options near the money, a pattern called the <g>volatility smile</g> (or skew). It shows that the market prices large falls as more likely than a normal distribution with constant volatility allows, a lesson many traders took from the crash of October 1987. The model survives as a quoting convention, with a different volatility for each strike and expiry.' },
+    { p: 'If the model were exactly right, every option on Brightcup with the same expiry would have the same implied volatility. In real markets it varies with the strike. For share indexes, puts with low strikes usually have higher implied volatilities than options near the money, a pattern called the <g>volatility smile</g> (or skew). It shows that the market prices large falls as more likely than a normal distribution with constant volatility allows; in US index options the pattern became pronounced after the crash of October 1987 (Rubinstein, 1994). The model survives as a quoting convention, with a different volatility for each strike and expiry.' },
   ],
   formulas: [
     { id: 'bs-call', name: 'Black–Scholes–Merton call and put',
@@ -116,7 +118,7 @@ export default {
       setup: `A dealer writes 1,000 Brightcup $42 calls at $${$2(c.price)}. Find its hedge, and what it must do if Brightcup rises to $43.`,
       steps: [
         `Delta of each call: N(d<sub>1</sub>) = ${r4(c.delta)}; the dealer is short ${$(O.holding)} × ${r4(c.delta)} ≈ ${hedgeShares} deltas.`,
-        `Hedge: buy ${hedgeShares} shares for ${hedgeShares} × 42.00 = $${$(hedgeShares * 42)}, financed partly by the $${$(O.holding * c.price)} of premiums.`,
+        `Hedge: buy ${hedgeShares} shares for ${hedgeShares} × 42.00 = $${$(hedgeShares * 42)}, financed partly by the $${$(O.holding * Q[42].call)} of premiums.`,
         `At $43 the delta is ${r4(up1.delta)}: ${hedgeShares43} shares are needed, so buy ${hedgeShares43 - hedgeShares} more.`,
         `Check with gamma: ${r4(c.gamma)} × $1 × 1,000 ≈ ${Math.round(c.gamma * 1000)} shares.`,
       ],
@@ -144,7 +146,7 @@ export default {
     { title: 'Using the formula for American puts or dividend-paying shares', html: 'The basic formula is for European options on shares with no dividends before expiry. Use a tree for American puts, and adjust the share price or use a dividend yield for dividends.' },
   ],
   application: [
-    { p: 'The Black–Scholes–Merton model, and models built on it, are used every day to quote options as implied volatilities, to calculate the Greeks that traders and risk managers watch, and to value options in company accounts. Scholes and Merton received the Nobel memorial prize in economics in 1997 for the work (Black had died in 1995). Index options markets publish volatility indexes built from option prices, such as the Cboe’s VIX for the S&amp;P 500, which the press calls a “fear gauge” because implied volatility rises when investors pay up for protection.' },
+    { p: 'The Black–Scholes–Merton model, and models built on it, are used every day to quote options as implied volatilities, to calculate the Greeks that traders and risk managers watch, and to value options in company accounts. Scholes and Merton received the 1997 Nobel memorial prize in economic sciences for the work (Black had died in 1995). Index options markets publish volatility indexes built from option prices, such as Cboe’s VIX, a measure of the market’s expectation of near-term volatility taken from S&amp;P 500 index option prices. It is often called a “fear gauge” because implied volatility rises when investors pay up for protection.' },
     { p: 'Option pricing reaches well beyond options markets. Merton saw that a company’s shareholders hold, in effect, a call on the company’s assets with a strike equal to its debt: if the assets end worth less than the debt, the shareholders walk away and the lenders take the assets. That insight underlies models that banks and rating agencies use to estimate the probability that a company defaults, which F09 returns to. Warrants, convertible bonds and executive share options are all priced with versions of the formula.' },
     { p: 'The Greeks are also how risk is reported for whole books of options. A dealer adds the deltas, gammas and vegas of thousands of positions and sets limits on each: how much the book can lose if the market moves 1%, or if volatility rises a point. The final module applies the same thinking to whole portfolios, with Value at Risk.' },
     { case: `Ana sums up for Hollis: the $42 call at $${$2(Q[42].call)} is what a 30% volatility implies; his ${$(O.holding)} $40 puts cut his exposure from ${$(O.holding)} share-equivalents to about ${$(hollisDelta)} today, and more if Brightcup falls; and each day that passes costs the puts about $${$2(-put40.theta / 365 * O.holding)} of time value in total. He decides the insurance is worth that until Brightcup’s results in February.` },
@@ -161,7 +163,7 @@ export default {
     { term: 'Black–Scholes–Merton model', def: 'The model that prices European options on an asset whose price follows a lognormal process with constant volatility, by continuous delta hedging: c = S<sub>0</sub>N(d<sub>1</sub>) − Ke<sup>−rT</sup>N(d<sub>2</sub>).' },
     { term: 'Gamma', def: 'The change in an option’s delta for a $1 change in the price of the underlying; the curvature of the option’s value.' },
     { term: 'Vega', def: 'The change in an option’s value for a one-point change in volatility.' },
-    { term: 'Theta', def: 'The change in an option’s value as time passes, usually quoted for one day; usually negative for an option holder.' },
+    { term: 'Theta', def: 'The change in an option’s value as time passes, usually quoted for one calendar day (the annual figure ÷ 365); usually negative for an option holder.' },
     { term: 'Rho', def: 'The change in an option’s value for a one-point change in the risk-free interest rate.' },
     { term: 'Implied volatility', def: 'The volatility that, put into an option pricing model, gives the option’s market price.' },
     { term: 'Volatility smile', def: 'The pattern of implied volatilities that differ by strike for options with the same expiry, contrary to the constant volatility the Black–Scholes–Merton model assumes. Also called the volatility skew.' },
@@ -169,6 +171,9 @@ export default {
   references: [
     { text: 'Black, F. &amp; Scholes, M. (1973). The pricing of options and corporate liabilities. <i>Journal of Political Economy</i>, 81(3), 637–654.', url: 'https://doi.org/10.1086/260062' },
     { text: 'Merton, R. C. (1973). Theory of rational option pricing. <i>The Bell Journal of Economics and Management Science</i>, 4(1), 141–183.', url: 'https://doi.org/10.2307/3003143' },
+    { text: 'Rubinstein, M. (1994). Implied binomial trees. <i>The Journal of Finance</i>, 49(3), 771–818.' },
+    { text: 'Nobel Prize Outreach. The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 1997. NobelPrize.org.' },
+    { text: 'Cboe Global Markets. “VIX Volatility Products”.', url: 'https://www.cboe.com/tradable_products/vix/', checked: '2026-12-12' },
   ],
   checks: [
     { what: 'Continuous rate', value: O.r * 100, shown: 4.402, tol: 0.0005 },
@@ -196,7 +201,8 @@ export default {
     { what: 'Hedge shares at 43', value: hedgeShares43 - hedgeShares, shown: 43 },
     { what: 'Gamma shares', value: c.gamma * 1000, shown: 44, tol: 0.5 },
     { what: 'Hedge cost', value: hedgeShares * 42, shown: 24486 },
-    { what: 'Premiums', value: O.holding * c.price, shown: 3985, tol: 0.5 },
+    { what: 'Premiums', value: O.holding * Q[42].call, shown: 3990, tol: 0.5 },
+    { what: 'Tree 500', value: tree500, shown: 3.98, tol: 0.005 },
     { what: 'Put 40 delta', value: put40.delta, shown: -0.33, tol: 0.00005 },
     { what: 'Hollis delta', value: hollisDelta, shown: 670, tol: 0.5 },
     { what: 'IV', value: iv * 100, shown: 34.4, tol: 0.05 },

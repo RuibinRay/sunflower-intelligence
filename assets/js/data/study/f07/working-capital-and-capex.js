@@ -1,7 +1,8 @@
 // working-capital-and-capex.js — F07 · Working capital and capital spending. Content only; exercises are in
 // working-capital-and-capex.ex.js. Every figure comes from case.js: OPENING (F03's 31 December 2027 balance sheet),
 // WC (Ana's days and shares), ASSETS (F02/F03's assets and F05's new ones), MODEL (the linked forecast).
-import { OPENING as O, WC, ASSETS, depIn, MODEL as M, YEARS } from './case.js?v=44';
+import { OPENING as O, WC, ASSETS, depIn, MODEL as M, YEARS, LAW_FIRM as LF } from './case.js?v=47';
+import { PERIODS as F03P } from '../f03/case.js?v=47';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const F = M.F, R = M.rows;
@@ -13,12 +14,16 @@ const ar28inv = invoiced[0] * WC.dso / 365, ar28cb = F.coldBrew[0] * WC.coldBrew
 const dep28 = ASSETS.map((a) => [a.name, depIn(a, 2028)]).filter(([, d]) => d > 0);
 const nbv27 = O.ppeCost - O.accDep;
 const days = (bal, flow) => bal / flow * 365;
+const f03Dso = (F03P[2026].receivables + F03P[2027].receivables) / 2 / F03P[2027].creditSales * 365;   // F03: 37.2 days
+const trainingAr28 = F.training[0] * WC.dso / 365;              // the training part of 2028's receivables
+const lfFreed = Math.round(LF.assetAvoided2028 / 100) * 100;    // "about $31,700"
+
 
 export default {
   slug: 'working-capital-and-capex',
   title: 'Working capital and capital spending',
   blurb: 'EBITDA is not cash. Two schedules explain most of the gap: working capital, the cash tied up in customers who have not paid and stock not yet sold, and capital spending, the cash that buys the equipment depreciation later spreads over the years. Build both for Lantern.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Forecast receivables, inventory, payables and other working capital balances from days and shares, each measured against the right driver.',
     'Calculate the change in working capital and explain its effect on cash.',
@@ -38,7 +43,7 @@ export default {
     { p: 'A business that sells on credit records revenue when it delivers, but collects the cash later; until then, the money sits in receivables. It buys stock before selling it, so cash sits in inventory. On the other side, it buys from suppliers on credit, so their money sits in payables, and some customers pay in advance, so theirs sits in unearned revenue. The difference is <g>operating working capital</g>: the cash the business has tied up in its day-to-day operations. When working capital grows, cash is used; when it shrinks, cash is released, even if profit is unchanged.' },
     { p: 'Growth is the usual cause. If Lantern’s catering doubles, so do the invoices waiting to be paid at any moment. That is why fast-growing businesses can be profitable and still run short of cash, the problem F00 and F05 both warned about, and why a lender wants to see working capital forecast line by line rather than ignored.' },
     { h: 'Forecasting balances in days' },
-    { p: `Each balance is forecast from the flow it comes from, measured in days. <g>Days sales outstanding</g> says how many days of credit sales are waiting to be collected; <g>days inventory outstanding</g>, how many days of cost of goods sit in stock; <g>days payables outstanding</g>, how many days of purchases are owed to suppliers. F03 measured them on Lantern’s 2027 accounts. Ana rounds them into assumptions:` },
+    { p: `Each balance is forecast from the flow it comes from, measured in days. <g>Days sales outstanding</g> says how many days of credit sales are waiting to be collected; <g>days inventory outstanding</g>, how many days of cost of goods sit in stock; <g>days payables outstanding</g>, how many days of purchases are owed to suppliers. Ana measures them on Lantern’s 31 December 2027 balance sheet from F03, against simpler flows than F03 used (F03 measured ${f03Dso.toFixed(1)} days of receivables on invoiced credit sales only), and rounds them into assumptions:` },
     { table: {
       caption: 'Lantern’s working capital drivers',
       head: ['Balance', 'Measured against', '2027 actual', 'Assumption 2028–2032'],
@@ -51,7 +56,7 @@ export default {
         ['Unearned revenue', 'Total revenue', `${(O.unearned / 577860 * 100).toFixed(2)}%`, `${(WC.unearnedShare * 100).toFixed(1)}%`],
         ['Income taxes payable', 'The year’s tax expense', `${(O.taxPayable / 7477 * 100).toFixed(1)}%`, `${(WC.taxPayableShare * 100).toFixed(0)}%`],
         ['Supplies and prepaid insurance', '—', `$${$(O.prepaid)}`, `held at $${$(WC.prepaid)}`],
-        ['Contract asset (the law firm’s catering contract)', '—', `$${$(O.contractAsset)}`, 'collected in 2028'],
+        ['Contract asset (the law firm’s catering contract)', '—', `$${$(O.contractAsset)}`, 'collected 31 March 2028; then billed monthly'],
       ],
       align: ['l', 'l', 'r', 'r'],
       note: 'Measured on 2027’s balances and flows from F03. Café and online sales are paid at once by card, so they create no receivables: only invoiced revenue does.',
@@ -77,17 +82,17 @@ export default {
       align: ['l', 'r', 'r', 'r', 'r', 'r', 'r'],
       note: 'Interest payable is left to the debt schedule (lesson 5), and cash and the line of credit to the linked statements (lesson 6).',
     } },
-    { p: `Working capital falls by $${$(-dNwc[0])} in 2028, releasing cash, although receivables nearly triple. The reason is the one-off: the $${$(O.contractAsset)} contract asset, revenue Lantern earned in 2027 under a year’s catering contract with a law firm that pays in one sum at the end of the contract year, is collected when the firm pays on 31 March 2028. Without it working capital would have risen. From 2029 the schedule settles into a pattern: a rise of $${$(dNwc[1])} in 2029 as sales grow, then small changes as growth slows. A lender reads 2028’s release with care: it is real cash, but it will not happen again.` },
+    { p: `Working capital falls by $${$(-dNwc[0])} in 2028, releasing cash, although receivables nearly triple. The reason is the one-off: the $${$(O.contractAsset)} contract asset, revenue Lantern earned in 2027 under the first year of a three-year catering contract with a law firm that paid each year’s fee in one sum at the end of the contract year, is collected when the firm pays on 31 March 2028; from April the firm is invoiced monthly, so the balance is not rebuilt. Without it working capital would have risen. From 2029 the schedule settles into a pattern: a rise of $${$(dNwc[1])} in 2029 as sales grow, then small changes as growth slows. A lender reads 2028’s release with care: it is real cash, but it will not happen again.` },
     { callout: 'key', title: 'The sign that trips everyone', html: 'An increase in a working capital <i>asset</i> (receivables, inventory) uses cash; an increase in a working capital <i>liability</i> (payables, unearned revenue) provides cash. In the cash flow statement, the change in operating working capital is subtracted from profit: a positive change means cash went into the business.' },
     { h: 'Choosing the right driver for each balance' },
-    { p: 'Most errors in working capital forecasts come from measuring a balance against the wrong flow. Receivables come only from sales customers have not paid for yet, so they are measured against invoiced revenue: catering, training and the second kitchen’s wholesale bakery, and Cold Brew separately because grocers take longer to pay. Measuring them against total revenue would dilute the days with card sales that are never owed, and the forecast would go wrong as soon as the mix changed. Inventory and payables are measured against cost of goods sold, because stock is carried at cost and suppliers are paid at cost. Wages payable follow the wage bill, unearned revenue the revenue that customers pay for in advance (training places, subscriptions, catering deposits), and taxes payable the year’s tax charge.' },
+    { p: `Most errors in working capital forecasts come from measuring a balance against the wrong flow. Receivables come only from sales customers have not paid for yet, so they are measured against invoiced revenue: catering (including the law firm’s monthly invoices from April 2028), the second kitchen’s wholesale bakery and, for simplicity, training (most training places are in fact paid in advance, so this overstates 2028’s receivables by up to $${$(trainingAr28)}, about ${Math.round(trainingAr28 / R[0].receivables * 100)}% of the total), and Cold Brew separately because grocers take longer to pay. Measuring them against total revenue would dilute the days with card sales that are never owed, and the forecast would go wrong as soon as the mix changed. Inventory and payables are measured against cost of goods sold, because stock is carried at cost and suppliers are paid at cost. Wages payable follow the wage bill, unearned revenue the revenue that customers pay for in advance (training places, subscriptions, catering deposits), and taxes payable the year’s tax charge.` },
     { p: 'Year-end balances can also mislead in a seasonal business. If Lantern’s catering peaked every December, its receivables at 31 December would be higher than in a typical month, and days measured at the year end would overstate the cash tied up during most of the year. A monthly model would catch that; an annual model can only use year-end balances consistently and note the risk. Lantern’s year-end is not unusually busy, so year-end days are a fair measure.' },
     { h: 'From days to the cash conversion cycle' },
     { p: 'The three days measures combine into the <g>cash conversion cycle</g>: days of inventory plus days of receivables minus days of payables. It is roughly how long a dollar spent on stock takes to come back as cash from a customer. For Lantern the measure needs care, because its receivables and its inventory belong to different lines (invoiced customers against goods sold in the cafés and online), so a single cycle for the whole business mixes unlike things. In a model it is more useful line by line, and as a check on the assumptions: a forecast whose cycle shortens sharply, without new payment terms or a change in how stock is bought, is manufacturing cash on paper.' },
     { h: 'One-off balances' },
-    { p: 'Some balances at the start of a forecast will not recur and should not be grown with sales. Lantern’s contract asset is one: nine months of a year’s catering for a law firm, recognised as Lantern delivered it in 2027, but paid in one sum of $41,120 only when the contract year ends on 31 March 2028. No contract on those terms is planned again. The model therefore takes the balance to zero in 2028 instead of forecasting it in days. Other common examples are a large customer deposit received just before the year end, a tax refund due, or a one-time prepayment. Each needs its own line, run off on its own timetable, and a note saying why.' },
+    { p: `Some balances at the start of a forecast will not recur and should not be grown with sales. Lantern’s contract asset is one. The law firm’s catering contract runs for three years from 1 April 2027, and as first agreed each year’s fee is paid in one sum when the contract year ends: nine months of the first year, recognised as Lantern delivered it in 2027, is paid with the year’s fee of $${$(LF.fee1)} on 31 March 2028. Ana’s plan is that from April 2028 the firm is invoiced monthly, on 30-day terms, for the two remaining contract years. The contract asset is therefore collected on 31 March 2028 and not rebuilt: the firm’s revenue stays in catering, and its monthly invoices are in receivables with the rest of invoiced revenue. The change frees about $${$(lfFreed)} at the end of 2028 (nine months of the second year’s fee), and a little more a year later, that would otherwise wait until March: renegotiating when customers are billed is a working capital lever, as real as collecting faster. The model therefore takes the balance to zero in 2028 instead of forecasting it in days. Other common examples are a large customer deposit received just before the year end, a tax refund due, or a one-time prepayment. Each needs its own line, run off on its own timetable, and a note saying why.` },
     { h: 'Working capital and the covenant' },
-    { p: 'Most working capital lines are also current assets and current liabilities, so they feed straight into Coastline’s covenant, the current ratio of at least 1.2. That ties the working capital assumptions to the bank’s question in ways that are easy to miss. Faster collection lowers receivables and raises cash by the same amount, leaving current assets unchanged; but if the cash is then used to repay the line of credit, current liabilities fall too and the ratio improves. Paying suppliers more slowly raises payables, a current liability, and so lowers the ratio, even though it helps cash. Unearned revenue does the same: customers paying in advance is good for cash and bad for the current ratio. A model built with each balance on its own line lets Ana see these effects before Coastline does, and lesson 6 tests the covenant year by year once the statements are linked.' },
+    { p: 'Most working capital lines are also current assets and current liabilities, so they feed straight into Coastline’s covenant, the current ratio of at least 1.2. That ties the working capital assumptions to the bank’s question in ways that are easy to miss. Faster collection lowers receivables and raises cash by the same amount, leaving current assets unchanged; but if the cash is then used to repay the line of credit, both sides fall by the same amount, which lifts a ratio that is above 1. Paying suppliers more slowly raises payables and keeps the same amount of cash, so both sides rise together, which pulls a ratio above 1 towards 1: with Lantern near the 1.2 limit that lowers it, even though it helps cash. Unearned revenue works the same way: customers paying in advance is good for cash and pulls the current ratio towards 1. A model built with each balance on its own line lets Ana see these effects before Coastline does, and lesson 6 tests the covenant year by year once the statements are linked.' },
     { h: 'The fixed asset schedule' },
     { p: 'Capital spending is the cash paid for long-lived assets; depreciation spreads their cost over the years they are used. The model keeps them in a <g>fixed asset schedule</g>: one row per asset or group, its cost, the month it comes into use, its monthly depreciation and its life, and below them the totals for each year. Lantern’s schedule has the five groups of assets it owned at the end of 2027 (F02 and F03), the three it buys in 2028 (F05), and Ana’s allowance for replacements.' },
     { table: {
@@ -100,9 +105,9 @@ export default {
     } },
     { p: `The assets bought in April 2028 are depreciated for nine months that year: the kitchen’s equipment, <m>60{,}000 \\div 84 \\times 9 = ${$(depIn(ASSETS.find((a) => a.capex === 2028), 2028))}</m> dollars. Property and equipment then roll forward: the net book value at the start of the year, plus capital spending, less depreciation, gives the net book value at the end. For 2028: <m>${$(nbv27).replace(',', '{,}')} + ${$(M.capex[0]).replace(',', '{,}')} - ${$(M.dep[0]).replace(',', '{,}')} = ${$(R[0].ppeNet).replace(',', '{,}')}</m>.` },
     { h: 'Testing the capital spending' },
-    { p: `Three checks catch most capital spending errors. First, compare it with depreciation over several years: a business that spends far less than its depreciation is letting its assets run down, and its forecast margins will not last. Ana’s first draft allowed $10,000 a year for replacements against depreciation of over $40,000; she raised it to $25,000 a year from 2029. Second, look at asset lives: Lantern’s café fit-out and espresso machines are fully depreciated by early 2032, when the café leases come up for renewal, so the model adds a refit of $54,000 in March 2032. Third, ask whether the plan needs assets the schedule leaves out: a third kitchen, more delivery vans. Capital spending of $${$(M.capex[0])} in 2028, $${$(M.capex[1])} a year from 2029 and $${$(M.capex[4])} in 2032 is lumpy, as real capital spending is.` },
+    { p: `Three checks catch most capital spending errors. First, compare it with depreciation over several years: a business that spends far less than its depreciation is letting its assets run down, and its forecast margins will not last. Ana’s first draft allowed $10,000 a year for replacements against depreciation of over $40,000; she raised it to $25,000 a year from 2029. Even that is below depreciation, partly because much of the depreciation is on the new kitchen and the fridges, which need no replacing within five years; a reviewer should still ask about the gap. Second, look at asset lives: Lantern’s café fit-out and espresso machines are fully depreciated by early 2032, when the café leases come up for renewal, so the model adds a refit of $54,000 in March 2032. Third, ask whether the plan needs assets the schedule leaves out: a third kitchen, more delivery vans. Capital spending of $${$(M.capex[0])} in 2028, $${$(M.capex[1])} a year from 2029 and $${$(M.capex[4])} in 2032 is lumpy, as real capital spending is.` },
     { h: 'Book depreciation, tax depreciation and leases' },
-    { p: 'The model depreciates every asset straight line, for its accounts and for its tax, which is a simplification. F05 used the US tax system’s MACRS schedules, which deduct more in the early years; the difference would create a deferred tax liability on Lantern’s balance sheet. For a small model the effect is small and is left out, and the lessons say so. The cafés’ leases are kept as a <g>right-of-use asset</g> and an equal <g>lease liability</g> that run down together, because their payments are level; their cost stays in occupancy, as in 2027. The second kitchen’s rent is treated as an expense when paid, another stated simplification.' },
+    { p: 'The model depreciates every asset straight line, for its accounts and for its tax, which is a simplification. F05 used the US tax system’s MACRS schedules, which deduct more in the early years; the difference would create a deferred tax liability on Lantern’s balance sheet. For a small model the effect is small and is left out, and the lessons say so. The cafés’ leases are kept as a <g>right-of-use asset</g> and an equal <g>lease liability</g> that run down together, because their payments are level; their cost stays in occupancy, as in 2027, which is US GAAP’s operating-lease treatment (ASC 842); under IFRS 16 the same leases would be charged as depreciation and interest, below EBITDA. The second kitchen’s five-year lease would also belong on the balance sheet under both standards; the model expenses its rent when paid, another stated simplification.' },
   ],
   formulas: [
     { id: 'wc-days', name: 'A working capital balance from days',
@@ -193,6 +198,11 @@ export default {
     { what: 'Capex 2029', value: M.capex[1], shown: 25000 },
     { what: 'Capex 2032', value: M.capex[4], shown: 79000 },
     { what: 'DSO 2027', value: days(O.receivables, inv27), shown: 25.3, tol: 0.05 },
+    { what: 'F03 DSO on invoiced credit sales', value: f03Dso, shown: 37.2, tol: 0.05 },
+    { what: 'Training part of 2028 receivables', value: F.training[0] * 25 / 365, shown: Math.round(trainingAr28), tol: 0.5 },
+    { what: 'Training share of 2028 receivables (%)', value: trainingAr28 / R[0].receivables * 100, shown: 11, tol: 0.5 },
+    { what: 'Law firm first-year fee', value: 40000 * 1.028, shown: 41120, tol: 0.005 },
+    { what: 'Law firm asset avoided at end 2028 (nine months of year 2)', value: 40000 * 1.028 ** 2 * 9 / 12, shown: 31700, tol: 50 },
     { what: 'DIO 2027', value: days(O.inventory, 163125), shown: 21.2, tol: 0.05 },
     { what: 'DPO 2027', value: days(O.payables, 163125), shown: 20.8, tol: 0.05 },
     { what: 'Wage days 2027', value: days(O.wagesPayable, 161400), shown: 9.7, tol: 0.05 },
@@ -204,10 +214,10 @@ export default {
     { what: 'Receivables 2028', value: R[0].receivables, shown: 30094, tol: 0.5 },
     { what: 'Inventory 2028', value: R[0].inventory, shown: 12330, tol: 0.5 },
     { what: 'NWC 2027', value: nwc27, shown: 26956 },
-    { what: 'NWC 2028', value: nwcs[0], shown: 11737, tol: 0.5 },
-    { what: 'Change in NWC 2028', value: dNwc[0], shown: -15219, tol: 0.5 },
-    { what: 'Change in NWC 2029', value: dNwc[1], shown: 6216, tol: 0.5 },
-    { what: 'Without contract asset', value: dNwc[0] + O.contractAsset, shown: 15621, tol: 0.5 },
+    { what: 'NWC 2028', value: nwcs[0], shown: 11726, tol: 0.5 },
+    { what: 'Change in NWC 2028', value: dNwc[0], shown: -15230, tol: 0.5 },
+    { what: 'Change in NWC 2029', value: dNwc[1], shown: 6233, tol: 0.5 },
+    { what: 'Without contract asset', value: dNwc[0] + O.contractAsset, shown: 15610, tol: 0.5 },
     { what: 'Increase in receivables', value: R[0].receivables - O.receivables, shown: 19396, tol: 0.5 },
     { what: 'Rough rise in receivables', value: R[0].receivables - O.receivables, shown: 19400, tol: 5 },
     { what: 'Existing assets dep', value: 2400 + 4800 + 3600 + 4800 + 7200, shown: 22800 },

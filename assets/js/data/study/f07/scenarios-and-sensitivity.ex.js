@@ -1,8 +1,17 @@
 // scenarios-and-sensitivity.ex.js — F07 · Scenarios and sensitivity: widgets, practice and the knowledge check (answer
 // keys live here). The explorer runs case.js's whole linked model through scenario(); every num item's `check` recomputes.
-import { scenario, SCENARIO_RESULTS as S } from './case.js?v=44';
+import { scenario, SCENARIO_RESULTS as S, dcf, MODEL as M, VALUATION as V } from './case.js?v=47';
 
 const f0 = (x) => (Math.round(x) + 0).toLocaleString('en-US');
+const r2 = (x) => x.toFixed(2);
+// The same runs the lesson uses: the tornado's Cold Brew and online bars, slow growth on an $80,000 loan, and the
+// smallest term loan with which the base case passes every year (bisection, as in the lesson).
+const cansLo = scenario({ cans: 0.75 }).ratios[0], cansHi = scenario({ cans: 1.25 }).ratios[0];
+const onlLo = scenario({ online: 0.5 }).ratios[0], onlHi = scenario({ online: 1.5 }).ratios[0];
+const slow80 = scenario({ online: 0.5, cafeGrowth: 0.02, cans: 0.75, termAmount: 80000 });
+// the two-way table's centre row (WACC 11.16%) at 1.5% and 3.5% long-run growth, as the lesson's table shows them
+const gLo = Math.round(dcf(M, { ...V, terminalGrowth: 0.015 }).equity), gHi = Math.round(dcf(M, { ...V, terminalGrowth: 0.035 }).equity);
+const needBase = (() => { let lo = 60000, hi = 400000; for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (scenario({ termAmount: mid }).passes) hi = mid; else lo = mid; } return Math.round(hi); })();
 
 export const widgets = {
   'sc-explorer': {
@@ -48,7 +57,7 @@ export const guided = [
   },
   {
     id: 'f07-sc-g3', type: 'mc', kind: 'applied',
-    prompt: 'A three-month delay to the second kitchen barely changes Lantern’s 2028 current ratio (1.01 either way). Why?',
+    prompt: `A three-month delay to the second kitchen barely changes Lantern’s 2028 current ratio (${r2(S.base.ratios[0]) === r2(S.late.ratios[0]) ? `${r2(S.base.ratios[0])} either way` : `${r2(S.base.ratios[0])} on time, ${r2(S.late.ratios[0])} late`}). Why?`,
     options: ['The kitchen’s costs start later along with its sales', 'The model ignores the kitchen until 2029 in every case', 'Kitchen revenue is paid in advance, so it is unearned revenue', 'The term loan is drawn only when the kitchen opens'],
     answer: 0,
     feedback: { 1: 'The model includes the kitchen from its opening month.', 2: 'Kitchen sales are invoiced, not prepaid.', 3: 'The loan is drawn on 31 March in every scenario.' },
@@ -77,9 +86,9 @@ export const independent = [
   },
   {
     id: 'f07-sc-i2', type: 'num', kind: 'numerical',
-    prompt: 'In a tornado chart for the 2028 current ratio, Cold Brew volume moves it from 0.87 to 1.18, and online growth from 0.94 to 1.10. What is the swing for Cold Brew volume?',
-    answer: 0.31, check: () => 1.18 - 0.87, unit: '', places: 2, tol: 0.005,
-    solution: '1.18 − 0.87 = 0.31; online growth swings 0.16, so Cold Brew volume goes higher on the chart.',
+    prompt: `In a tornado chart for the 2028 current ratio, Cold Brew volume moves it from ${r2(cansLo)} to ${r2(cansHi)}, and online growth from ${r2(onlLo)} to ${r2(onlHi)}. What is the swing for Cold Brew volume?`,
+    answer: +(+r2(cansHi) - +r2(cansLo)).toFixed(2), check: () => +r2(cansHi) - +r2(cansLo), unit: '', places: 2, tol: 0.005,
+    solution: `${r2(cansHi)} − ${r2(cansLo)} = ${(+r2(cansHi) - +r2(cansLo)).toFixed(2)}; online growth swings ${(+r2(onlHi) - +r2(onlLo)).toFixed(2)}, so Cold Brew volume goes higher on the chart.`,
   },
   {
     id: 'f07-sc-i3', type: 'num', kind: 'numerical',
@@ -97,9 +106,9 @@ export const independent = [
   },
   {
     id: 'f07-sc-i5', type: 'num', kind: 'numerical',
-    prompt: 'With an $80,000 term loan, Lantern’s slow-growth current ratios are 0.94 (2028) and 1.01 (2029). A stepped covenant sets minimums of 0.9 for 2028 and 1.0 for 2029. By how many points of ratio does 2029 clear its minimum?',
-    answer: 0.01, check: () => 1.01 - 1.0, unit: '', places: 2, tol: 0.003,
-    solution: '1.01 − 1.0 = 0.01: it passes, with almost no headroom; Ana should tell Coastline so.',
+    prompt: `With an $80,000 term loan, Lantern’s slow-growth current ratios are ${r2(slow80.ratios[0])} (2028) and ${r2(slow80.ratios[1])} (2029). A stepped covenant sets minimums of 0.9 for 2028 and 1.0 for 2029. By how many points of ratio does 2029 clear its minimum?`,
+    answer: +(+r2(slow80.ratios[1]) - 1).toFixed(2), check: () => +r2(slow80.ratios[1]) - 1.0, unit: '', places: 2, tol: 0.003,
+    solution: `${r2(slow80.ratios[1])} − 1.0 = ${(+r2(slow80.ratios[1]) - 1).toFixed(2)}: it passes, with little headroom; Ana should tell Coastline so.`,
   },
 ];
 
@@ -114,9 +123,9 @@ export const check = [
   },
   {
     id: 'f07-sc-k2', type: 'num', kind: 'numerical',
-    prompt: 'The base case passes the covenant every year with a term loan of at least $76,481. Ana asks for $80,000. How much headroom, in dollars, is that above the break-even loan?',
-    answer: 3519, check: () => 80000 - 76481, unit: '$', places: 0, tol: 1,
-    solution: '80,000 − 76,481 = 3,519 dollars.',
+    prompt: `The base case passes the covenant every year with a term loan of at least $${f0(needBase)}. Ana asks for $80,000. How much headroom, in dollars, is that above the break-even loan?`,
+    answer: 80000 - needBase, check: () => 80000 - needBase, unit: '$', places: 0, tol: 1,
+    solution: `80,000 − ${f0(needBase)} = ${f0(80000 - needBase)} dollars.`,
   },
   {
     id: 'f07-sc-k3', type: 'mc', kind: 'applied',
@@ -128,9 +137,9 @@ export const check = [
   },
   {
     id: 'f07-sc-k4', type: 'num', kind: 'numerical',
-    prompt: 'In a two-way table, Lantern’s equity value is $557,475 at an 11.16% WACC with 1.5% growth and $695,855 with 3.5% growth. How much does the two-point change in long-run growth add?',
-    answer: 138380, check: () => 695855 - 557475, unit: '$', places: 0, tol: 1,
-    solution: '695,855 − 557,475 = 138,380 dollars.',
+    prompt: `In a two-way table, Lantern’s equity value is $${f0(gLo)} at an 11.16% WACC with 1.5% growth and $${f0(gHi)} with 3.5% growth. How much does the two-point change in long-run growth add?`,
+    answer: gHi - gLo, check: () => gHi - gLo, unit: '$', places: 0, tol: 1,
+    solution: `${f0(gHi)} − ${f0(gLo)} = ${f0(gHi - gLo)} dollars.`,
   },
   {
     id: 'f07-sc-k5', type: 'mc', kind: 'conceptual',

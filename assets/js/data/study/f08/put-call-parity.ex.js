@@ -1,7 +1,7 @@
 // put-call-parity.ex.js — F08 · Put–call parity: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (OPT, QUOTES); every num item's `check` recomputes its answer.
-import { OPT as O, QUOTES as Q } from './case.js?v=44';
-import { parityGap } from '../../../core/derivatives.js?v=44';
+import { OPT as O, QUOTES as Q } from './case.js?v=47';
+import { parityGap } from '../../../core/derivatives.js?v=47';
 
 const disc = Math.exp(-O.r * O.T);
 const usd = (x, d = 2) => `${x < 0 ? '−' : ''}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
@@ -81,14 +81,14 @@ export const independent = [
     id: 'f08-pc-i3', type: 'classify', kind: 'conceptual',
     prompt: 'Which combination builds each synthetic position (all options with strike K and the same expiry)?',
     items: ['A long forward at K', 'A long put', 'A long share', 'A long call'],
-    categories: ['Long call + short put', 'Long call + short share + deposit of PV(K)', 'Long call + short put + deposit of PV(K)', 'Long put + long share − borrowing of PV(K)'],
+    categories: ['Long call + short put', 'Long call + short share + deposit of PV(K)', 'Long call + short put + deposit of PV(K)', 'Long put + long share, borrowing PV(K)'],
     answer: [0, 1, 2, 3],
     solution: 'From c + Ke<sup>−rT</sup> = p + S<sub>0</sub>: c − p is a forward; p = c − S + PV(K); S = c − p + PV(K); c = p + S − PV(K).',
   },
   {
     id: 'f08-pc-i4', type: 'mc', kind: 'conceptual',
     prompt: 'Why is it never optimal to exercise an American call early on a share that pays no dividend?',
-    options: ['The call can always be sold for more than S − K', 'Because the exchange forbids exercise before the expiry date', 'Because the share price always rises before expiry', 'Because the call’s time value is always zero'],
+    options: ['Because the call can always be sold for more than S − K', 'Because the exchange forbids exercise before the expiry date', 'Because the share price always rises before expiry', 'Because the call’s time value is always zero'],
     answer: 0,
     feedback: { 1: 'American options can be exercised early; the question is whether it pays.', 2: 'Prices can fall; the argument does not depend on a forecast.', 3: 'Time value is positive before expiry, which is part of the reason.' },
     solution: 'Its price is at least S − Ke<sup>−rT</sup>, which exceeds the S − K that exercise yields; selling beats exercising.',
@@ -139,7 +139,7 @@ export const check = [
   {
     id: 'f08-pc-k6', type: 'mc', kind: 'conceptual',
     prompt: 'Why might an American put be exercised early?',
-    options: ['Deep in the money, interest on the strike can outweigh the time value', 'Because puts lose all their value after half their life', 'Because the put’s writer can demand early exercise', 'Because parity requires puts to be exercised before calls'],
+    options: ['Because, deep in the money, interest on the strike can outweigh the time value', 'Because puts lose all their value after half their life', 'Because the put’s writer can demand early exercise', 'Because parity requires puts to be exercised before calls'],
     answer: 0,
     feedback: { 1: 'Time value falls gradually, not to zero halfway.', 2: 'Only the holder decides to exercise.', 3: 'Parity says nothing about the order of exercise.' },
     solution: 'Exercising brings in K now; if little time value is left, the interest on K can be worth more than keeping the option.',

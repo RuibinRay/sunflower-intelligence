@@ -1,6 +1,6 @@
 // why-firms-hedge.ex.js — F08 · Why firms hedge: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (COFFEE, ebitda2029, DEBT_SERVICE_2029); every num item's `check` recomputes its answer.
-import { COFFEE as K, DERIVED as D, ebitda2029, DEBT_SERVICE_2029 as DS } from './case.js?v=44';
+import { COFFEE as K, DERIVED as D, ebitda2029, DEBT_SERVICE_2029 as DS } from './case.js?v=47';
 
 const $ = (x) => `$${Math.round(x).toLocaleString('en-US')}`;
 
@@ -58,11 +58,11 @@ export const guided = [
   {
     id: 'f08-wh-g4', type: 'mc', kind: 'conceptual',
     prompt: 'Why, in markets with no taxes, no distress costs and no trading costs, does a fairly priced hedge not make a firm more valuable?',
-    options: ['It changes the spread of outcomes, not their average', 'Because hedging contracts are always overpriced by the banks that sell them', 'Because a hedge always loses money in the end', 'Because firms in such markets have no risks to hedge'],
+    options: ['It changes the spread of outcomes, not the firm’s value', 'Hedging contracts are always overpriced by the banks that sell them', 'A hedge always loses money in the end', 'Firms in such markets have no risks to hedge'],
     answer: 0,
-    feedback: { 1: 'The argument assumes fair prices; overpricing is a separate cost.', 2: 'A hedge gains in some outcomes and loses in others; at a fair price the average is about zero.', 3: 'The risks are there; the point is that investors can bear or hedge them as cheaply as the firm.' },
-    hints: ['What does a fair forward cost to enter, and what is its expected payoff?'],
-    solution: 'A fair hedge has an expected payoff of about zero, and investors can reduce the risk themselves at the same cost (by hedging or diversifying), so they will not pay more for a hedged firm.',
+    feedback: { 1: 'The argument assumes fair prices; overpricing is a separate cost.', 2: 'A hedge gains in some outcomes and loses in others; at a fair price it adds no value.', 3: 'The risks are there; the point is that investors can bear or hedge them as cheaply as the firm.' },
+    hints: ['What is a fair forward worth on the day it is agreed, and could investors reduce the risk themselves?'],
+    solution: 'A fair hedge is worth zero when it is agreed: any gap between the fixed price and the expected price is fair pay for the risk passed on. Investors can reduce the risk themselves at the same cost (by hedging or diversifying), so they will not pay more for a hedged firm.',
   },
 ];
 
@@ -82,11 +82,11 @@ export const independent = [
   {
     id: 'f08-wh-i3', type: 'classify', kind: 'conceptual',
     prompt: 'Is each position a hedge or speculation?',
-    items: ['A café that agrees today to buy next year’s coffee at a fixed price', 'An investor with no business in coffee who buys coffee futures expecting prices to rise', 'An exporter paid in euros who agrees today to sell those euros for dollars in six months', 'A café that buys fixed-price coffee for three times the amount it uses'],
+    items: ['A café that agrees today to buy next year’s coffee at a fixed price', 'An investor with no business in coffee who buys coffee futures expecting prices to rise', 'An exporter paid in euros who agrees today to sell those euros for dollars in six months', 'A café that, having fixed the price of all the coffee it uses, buys the same amount again at a fixed price'],
     categories: ['Hedge', 'Speculation'],
     answer: [0, 1, 0, 1],
-    feedback: { 3: 'Only the coffee it uses is a hedge; the rest is a position that gains or loses on its own.' },
-    solution: 'A position is a hedge when it offsets a risk its holder already has. The investor has no coffee risk to offset, and the café buying three times its needs is hedged on a third and speculating on the rest.',
+    feedback: { 3: 'Its needs are already covered; the second purchase offsets no risk and gains or loses on its own.' },
+    solution: 'A position is a hedge when it offsets a risk its holder already has. The investor has no coffee risk to offset, and the café’s second fixed-price purchase comes after its needs are already covered, so it is a position in its own right.',
   },
   {
     id: 'f08-wh-i4', type: 'num', kind: 'numerical',
@@ -102,6 +102,13 @@ export const independent = [
     answer: 0,
     feedback: { 1: 'That ignores the half passed on to customers.', 2: 'Half of $2,400 is $1,200, not a quarter.', 3: 'Passing costs on reduces the exposure; it cannot double it.' },
     solution: '2,400 kg × $1 × (1 − 0.5) = $1,200. Hedging the full $2,400 would over-hedge.',
+  },
+  {
+    id: 'f08-wh-i6', type: 'num', kind: 'numerical',
+    prompt: 'A US importer owes €250,000 in three months and has not hedged. By how much does its dollar cost rise if the euro rises from $1.0800 to $1.1100 ($)?',
+    answer: 7500, check: () => 250000 * (1.11 - 1.08), unit: '$', places: 0, tol: 1,
+    wrong: [{ value: 2500, say: 'That is the exposure for each $0.01 a euro. The euro rose by $0.03.' }],
+    solution: 'Exposure: €250,000 × $0.01 = $2,500 for each cent a euro. A rise of $0.03 costs 250,000 × 0.03 = $7,500 more.',
   },
 ];
 
@@ -146,6 +153,7 @@ export const check = [
     id: 'f08-wh-k6', type: 'num', kind: 'applied',
     prompt: `With all 2,400 kg fixed at $37.50, what is Lantern’s 2029 debt-service cover (EBITDA ÷ debt service of ${$(DS)})? Give two decimals.`,
     answer: Math.round(ebitda2029(36, 1) / DS * 100) / 100, check: () => (D.ebitda2029 - 3600) / DS, unit: '×', places: 2, tol: 0.01,
+    wrong: [{ value: Math.round(D.ebitda2029 / DS * 100) / 100, say: 'That is cover at the plan’s $36.00. The fixed price adds 2,400 × $1.50 = $3,600 to the bill: take it off EBITDA first.' }],
     solution: `EBITDA ${$(ebitda2029(36, 1))} ÷ ${$(DS)} = ${(ebitda2029(36, 1) / DS).toFixed(2)} times, at any coffee price.`,
   },
 ];

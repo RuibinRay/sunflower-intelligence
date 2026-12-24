@@ -1,12 +1,14 @@
 // linking-the-statements.ex.js — F07 · Linking the statements: widgets, practice and the knowledge check (answer keys
 // live here). Figures from case.js (MODEL, OPENING, FINANCE); every num item's `check` recomputes its answer.
-import { MODEL as M, OPENING as O, FINANCE as FIN } from './case.js?v=44';
+import { MODEL as M, OPENING as O, FINANCE as FIN } from './case.js?v=47';
 
 const R0 = M.rows[0], L = M.loans;
 const otherCA = R0.currentAssets - R0.cash;                         // receivables, inventory, prepaid at 31 December 2028
 const otherCL = R0.currentLiabsCovenant - R0.loc - R0.currentDebt;    // payables, wages, interest owed, unearned, tax
 const dueShare = L.term[1].principal / L.term[0].end;                 // share of the term loan's balance repaid in 2029
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
+const dOwed0 = R0.interestPayable - O.interestPayable;                      // change in interest owed in 2028 (a fall is negative)
+const taxable29 = Math.max(0, M.rows[1].ebt - R0.nol);
 
 /** The 2028 covenant, first-order: extra long-term borrowing, capital spending deferred to 2029, and the minimum cash. */
 export function covenant2028({ extra = 0, deferred = 0, minCash = FIN.minCash } = {}) {
@@ -20,7 +22,7 @@ export function covenant2028({ extra = 0, deferred = 0, minCash = FIN.minCash } 
 export const widgets = {
   'ls-covenant': {
     type: 'formula', title: 'Coastline’s covenant at 31 December 2028 (first-order effects)',
-    intro: 'The base case is a current ratio of 1.01. Try each lever on its own.',
+    intro: `The base case is a current ratio of ${R0.currentRatio.toFixed(2)}. Try each lever on its own.`,
     inputs: [
       { id: 'minCash', label: 'Minimum cash balance', min: 5000, max: 45000, step: 1000, value: 15000, fmt: 'money' },
       { id: 'extra', label: 'Extra term loan (five years)', min: 0, max: 40000, step: 1000, value: 0, fmt: 'money' },
@@ -62,7 +64,7 @@ export const guided = [
     prompt: 'A model’s balance check shows $8,000 in the first forecast year. The year’s increase in inventory is $4,000. What is the most likely cause?',
     options: ['The inventory change has the wrong sign in cash flow', 'Inventory was left out of the balance sheet altogether', 'Depreciation has been added back twice in the cash flow statement', 'The opening balance sheet is wrong'],
     answer: 0,
-    feedback: { 1: 'Leaving out a $4,000 balance would usually show a difference of about that size, not twice it.', 2: 'That would show a difference equal to the year’s depreciation, which is not $4,000 or $8,000 here.', 3: 'Then the check would be wrong in the opening column too.' },
+    feedback: { 1: 'Leaving inventory out would show a difference equal to the whole inventory balance, not twice the year’s change.', 2: 'That would show a difference equal to the year’s depreciation, which is not $4,000 or $8,000 here.', 3: 'Then the check would be wrong in the opening column too.' },
     hints: ['A difference of twice an amount often means that amount went the wrong way.'],
     solution: 'A $4,000 item with the wrong sign moves the check by $8,000: twice the amount. Look first at how the inventory change enters operating cash flow.',
   },
@@ -96,7 +98,7 @@ export const independent = [
     prompt: 'To meet a current-ratio covenant of 1.2, a manager proposes drawing an extra $20,000 on the line of credit and holding it as cash at the year end. Current assets are $59,000 and current liabilities $58,000. What happens to the ratio?',
     options: ['It barely moves: both sides rise by $20,000', 'It rises to well above 1.2, because cash is a current asset', 'It falls below 1, because borrowing always weakens a balance sheet', 'It is unchanged, because the line of credit is not a liability'],
     answer: 0,
-    feedback: { 1: 'Cash rises, but so does the line of credit, a current liability: (59 + 20) ÷ (58 + 20) = 1.01.', 2: 'The ratio rises slightly toward 1 from above, not below.', 3: 'A drawn line of credit is a current liability.' },
+    feedback: { 1: 'Cash rises, but so does the line of credit, a current liability: (59 + 20) ÷ (58 + 20) = 1.01.', 2: 'The ratio moves slightly toward 1 but stays above it: 79 ÷ 78 = 1.01.', 3: 'A drawn line of credit is a current liability.' },
     solution: '(59,000 + 20,000) ÷ (58,000 + 20,000) = 1.01: short-term borrowing cannot repair a current ratio.',
   },
   {
@@ -108,8 +110,8 @@ export const independent = [
   {
     id: 'f07-ls-i5', type: 'order', kind: 'conceptual',
     prompt: 'Put the model’s calculations for a forecast year in the order they are done.',
-    items: ['Revenue, costs and EBITDA', 'Working capital balances and depreciation', 'Interest and repayments on the fixed-term loans', 'Net income, after tax and any loss carried forward', 'Cash before the line of credit', 'The line of credit drawn or repaid, and closing cash', 'The balance sheet and its check'],
-    solution: 'Operations, then schedules, then fixed loans, then net income, then cash before the revolver, then the revolver, then the balance sheet. Each step uses only earlier results, which keeps the model free of loops.',
+    items: ['Revenue, costs and EBITDA', 'The schedules: working capital, depreciation, and the fixed-term loans’ interest and repayments', 'Net income, after tax and any loss carried forward', 'Cash before the line of credit', 'The line of credit drawn or repaid, and closing cash', 'The balance sheet and its check'],
+    solution: 'Operations, then the schedules (working capital, fixed assets and fixed loans, in any order among themselves), then net income, then cash before the revolver, then the revolver, then the balance sheet. Each step uses only earlier results, which keeps the model free of loops.',
   },
 ];
 
@@ -124,29 +126,29 @@ export const check = [
   },
   {
     id: 'f07-ls-k2', type: 'num', kind: 'numerical',
-    prompt: 'Net income is −$19,292 (a loss), depreciation $35,979, working capital assets fall $8,589, working capital liabilities rise $6,630 and interest owed falls $453. What is operating cash flow?',
-    answer: 31453, check: () => -19292 + 35979 + 8589 + 6630 - 453, unit: '$', places: 0, tol: 1,
-    solution: '−19,292 + 35,979 + 8,589 + 6,630 − 453 = 31,453 dollars: Lantern’s 2028.',
+    prompt: `Net income is −$${f0(-R0.netIncome)} (a loss), depreciation $${f0(R0.dep)}, working capital assets fall $${f0(-R0.dNwcAssets)}, working capital liabilities rise $${f0(R0.dNwcLiabs)} and interest owed falls $${f0(-dOwed0)}. What is operating cash flow?`,
+    answer: Math.round(R0.cfo), check: () => R0.netIncome + R0.dep - R0.dNwcAssets + R0.dNwcLiabs + dOwed0, unit: '$', places: 0, tol: 1,
+    solution: `−${f0(-R0.netIncome)} + ${f0(R0.dep)} + ${f0(-R0.dNwcAssets)} + ${f0(R0.dNwcLiabs)} − ${f0(-dOwed0)} = ${f0(R0.cfo)} dollars: Lantern’s 2028.`,
   },
   {
     id: 'f07-ls-k3', type: 'num', kind: 'numerical',
-    prompt: 'Lantern’s 2028 loss is $19,292 and its 2029 pre-tax profit is $37,297. At 25%, what is its 2029 tax?',
-    answer: 4501, check: () => 0.25 * (37297 - 19292), unit: '$', places: 0, tol: 1,
-    solution: '25% × (37,297 − 19,292) = 25% × 18,005 = 4,501 dollars.',
+    prompt: `Lantern’s 2028 loss is $${f0(R0.nol)} and its 2029 pre-tax profit is $${f0(M.rows[1].ebt)}. At 25%, what is its 2029 tax?`,
+    answer: Math.round(0.25 * taxable29), check: () => 0.25 * (M.rows[1].ebt - R0.nol), unit: '$', places: 0, tol: 1,
+    solution: `25% × (${f0(M.rows[1].ebt)} − ${f0(R0.nol)}) = 25% × ${f0(taxable29)} = ${f0(0.25 * taxable29)} dollars.`,
   },
   {
     id: 'f07-ls-k4', type: 'mc', kind: 'applied',
-    prompt: 'Lantern’s current ratio is 1.01 at the end of 2028 against a covenant of 1.2. Which plan would actually fix it?',
+    prompt: `Lantern’s current ratio is ${R0.currentRatio.toFixed(2)} at the end of 2028 against a covenant of 1.2. Which plan would actually fix it?`,
     options: ['More long-term borrowing, or deferred 2028 spending', 'Draw more on the line of credit and hold the cash at the year end', 'Pay suppliers more slowly so that payables rise at the year end', 'Report the lease liabilities as current liabilities instead'],
     answer: 0,
-    feedback: { 1: 'The line is a current liability: both sides rise together.', 2: 'Payables are current liabilities: the ratio gets worse.', 3: 'Adding lease liabilities would lower the ratio, and the covenant excludes them anyway.' },
+    feedback: { 1: 'The line is a current liability: both sides rise together.', 2: 'Payables are current liabilities: both sides rise together, which pulls the ratio towards 1, away from 1.2.', 3: 'Adding lease liabilities would lower the ratio, and the covenant excludes them anyway.' },
     solution: 'Only long-term money or less spending raises current assets more than current liabilities.',
   },
   {
     id: 'f07-ls-k5', type: 'num', kind: 'numerical',
-    prompt: 'Current liabilities are $58,382 and the covenant requires a current ratio of at least 1.2. What must current assets be, at least?',
-    answer: 70058.4, check: () => 1.2 * 58382, unit: '$', places: 0, tol: 1,
-    solution: '1.2 × 58,382 = 70,058 dollars.',
+    prompt: `Current liabilities are $${f0(R0.currentLiabsCovenant)} and the covenant requires a current ratio of at least 1.2. What must current assets be, at least?`,
+    answer: Math.round(1.2 * Math.round(R0.currentLiabsCovenant) * 10) / 10, check: () => 1.2 * Math.round(R0.currentLiabsCovenant), unit: '$', places: 0, tol: 1,
+    solution: `1.2 × ${f0(R0.currentLiabsCovenant)} = ${f0(1.2 * Math.round(R0.currentLiabsCovenant))} dollars.`,
   },
   {
     id: 'f07-ls-k6', type: 'multi', kind: 'conceptual',

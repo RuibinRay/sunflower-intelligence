@@ -3,6 +3,7 @@
 // lessons' figures at their defaults.
 // Run: node tests/f08.test.mjs
 import * as C from '../assets/js/data/study/f08/case.js';
+import { MODEL as F07M } from '../assets/js/data/study/f07/case.js';
 import * as DV from '../assets/js/core/derivatives.js';
 import { widgets as WH } from '../assets/js/data/study/f08/why-firms-hedge.ex.js';
 import { widgets as FF } from '../assets/js/data/study/f08/forwards-and-futures.ex.js';
@@ -34,7 +35,19 @@ for (const p of [24, 30, 36, 43.2, 54, 60]) {
   ok(near(C.ebitda2029(p, 0.5), (C.ebitda2029(p, 0) + C.ebitda2029(p, 1)) / 2), `a half hedge is halfway at $${p}`);
 }
 const wh = WH['wh-coffee'].compute({ p: 43.2, h: 0 });
-ok(wh.headline.value === `$${Math.round(D.ebitda2029Up20).toLocaleString('en-US')}`, 'coffee widget at its defaults shows the lesson’s $67,413');
+ok(wh.headline.value === `$${Math.round(D.ebitda2029Up20).toLocaleString('en-US')}`, `coffee widget at its defaults shows the lesson’s $${Math.round(D.ebitda2029Up20).toLocaleString('en-US')}`);
+// The distress story names Coastline's stepped covenant (1.0 at the end of 2029, on the $80,000 loan F07 proposed): debt
+// service is still covered at $54 coffee, the current ratio only just clears 1.0, and a price a little above that breaks it.
+const CV = C.COVENANT_2029;
+ok(CV.step === 1.0 && C.FINANCING.termLoan === 80_000, 'story: the 2029 step is 1.0 on the $80,000 loan');
+ok(C.currentRatio2029(54) >= CV.step && C.currentRatio2029(54) < 1.1, 'story: at $54 the 2029 current ratio only just clears 1.0');
+ok(near(C.currentRatio2029(CV.breakPrice), CV.step, 1e-6) && C.currentRatio2029(CV.breakPrice + 0.05) < CV.step, 'story: the break price is where the ratio crosses 1.0');
+ok(Math.round(CV.breakPrice) === 56 && Math.round(CV.ebitdaAtBreak / 1000) === 38, 'story: about $56 a kg, EBITDA about $38,000');
+for (const p of [30, 36, 43.2, 50, 54, 58]) ok(C.currentRatio2029(p) >= C.currentRatio2029(p + 1), `the 2029 current ratio falls as coffee rises at $${p}`);
+const r29 = C.f07With2029Hit(0).rows[1];
+ok(r29.currentRatio > C.currentRatio2029(54), 'story: the lost profit is lost cash: the stress lowers the current ratio');
+ok(C.ebitda2029(54, 0) / C.DEBT_SERVICE_2029 > 1.2, 'story: at $54 debt service is still covered more than 1.2 times; the strain shows in the current ratio');
+ok(near(r29.ebitda, F07M.rows[1].ebitda, 1e-9), 'the loan size does not change F07’s EBITDA');
 
 // ---------------------------------------------------------------- lesson 2: forwards and the margin account
 ok(near(D.euroBank, 1.092) && near(D.euroBankCost, 41_496), 'Coastline’s quote: $1.0920, $41,496 for €38,000');

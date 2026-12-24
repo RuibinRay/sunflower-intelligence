@@ -1,11 +1,10 @@
 // assess-m3.js — F08 module 3 test: Managing risk (hedging-with-derivatives, margin-leverage-and-short-selling,
 // value-at-risk-and-stress-tests). No hints; full solutions shown on review. Copperline Foods, Westbay Pension Fund and
 // all their figures are fictional and introduced here.
-import { hedgeRatio, contractsNeeded } from '../../../core/derivatives.js?v=44';
-import { kupiec } from '../../../core/risk.js?v=44';
+import { hedgeRatio, contractsNeeded } from '../../../core/derivatives.js?v=47';
+import { kupiec } from '../../../core/risk.js?v=47';
 
 const h = hedgeRatio({ rho: 0.9, sdSpot: 0.025, sdFutures: 0.03 }).h;
-const losses = [3.1, 2.8, 2.6, 2.4, 2.2, 1.9, 1.8, 1.7];   // the 8 worst daily losses in 100 days, % of value
 
 export const items = [
   {
@@ -18,11 +17,15 @@ export const items = [
     solution: 'h* = 0.90 × 0.025 ÷ 0.030 = 0.75; N* = 0.75 × 3,000,000 ÷ 60,000 = 37.5, so 37 or 38 contracts.',
   },
   {
-    id: 'f08-m3-2', lesson: 'hedging-with-derivatives', type: 'num', kind: 'numerical',
-    prompt: 'Copperline bought soybean-oil futures at $2.40 a gallon. When it buys the oil, the spot price is $2.70 and the futures $2.66. What price has it effectively paid ($ a gallon)?',
-    answer: 2.44, check: () => 2.7 - (2.66 - 2.4), unit: '$', places: 2, tol: 0.005,
-    wrong: [{ value: 2.4, say: 'The futures price at the start is locked in only if the basis closes at zero; here it is +0.04.' }],
-    solution: 'It pays 2.70 and gains 2.66 − 2.40 = 0.26 on the futures: 2.70 − 0.26 = $2.44 = F₀ + closing basis (2.40 + 0.04).',
+    id: 'f08-m3-14', lesson: 'hedging-with-derivatives', type: 'steps', kind: 'applied',
+    prompt: 'Copperline buys soybean-oil futures at $0.48 a pound to fix the cost of oil it will buy in two months. From past seasons it expects the basis (spot − futures) to be −$0.02 on the day it buys the oil and closes the futures.',
+    steps: [
+      { id: 'f08-m3-14a', type: 'num', kind: 'applied', prompt: 'What cost does Copperline expect to lock in ($ a pound)?', answer: 0.46, check: () => 0.48 - 0.02, unit: '$', places: 2, tol: 0.005,
+        wrong: [{ value: 0.48, say: 'The futures price is locked in only if the basis closes at zero. The effective cost is F₀ plus the closing basis.' }, { value: 0.5, say: 'Check the sign: the effective cost is F₀ + b₁, and b₁ is negative here.' }] },
+      { id: 'f08-m3-14b', type: 'num', kind: 'applied', prompt: 'If the basis instead closes at +$0.03, what is its effective cost ($ a pound)?', answer: 0.51, check: () => 0.48 + 0.03, unit: '$', places: 2, tol: 0.005,
+        wrong: [{ value: 0.45, say: 'Check the sign: a buyer’s effective cost is F₀ + b₁, so a stronger (higher) basis raises it.' }, { value: 0.46, say: 'That is the cost at the basis it expected, not the basis that occurred.' }] },
+    ],
+    solution: 'A long hedger pays S₁ and gains F₁ − F₀, so its cost is S₁ − (F₁ − F₀) = F₀ + b₁. Expected: 0.48 − 0.02 = $0.46. Actual: 0.48 + 0.03 = $0.51. The basis strengthened by $0.05, which costs a buyer $0.05 a pound: the futures removed the price risk but not the basis risk.',
   },
   {
     id: 'f08-m3-3', lesson: 'hedging-with-derivatives', type: 'num', kind: 'numerical',
@@ -31,12 +34,15 @@ export const items = [
     solution: '(1.1 − 0.5) × 8,000,000 ÷ 260,000 = 18.46, so about 18 contracts.',
   },
   {
-    id: 'f08-m3-4', lesson: 'hedging-with-derivatives', type: 'mc', kind: 'applied',
-    prompt: 'Westbay wants protection against a fall in its shares over the next year, will pay no premium, and accepts giving up gains above 8%. Which hedge fits?',
-    options: ['Sell index futures for the whole portfolio', 'A collar: buy index puts, write calls 8% higher', 'Buy index puts and nothing else', 'Write index puts to earn income'],
-    answer: 1,
-    feedback: { 0: 'Futures remove the gains as well as the losses, not only those above 8%.', 2: 'Puts alone cost a premium.', 3: 'Written puts add to losses in a fall.' },
-    solution: 'The calls written pay for the puts bought: a floor below and a cap 8% above, at little or no net cost.',
+    id: 'f08-m3-15', lesson: 'hedging-with-derivatives', type: 'steps', kind: 'applied',
+    prompt: 'Westbay collars its index fund for a year at no net cost: it buys index puts struck 5% below today’s level and writes index calls struck 8% above, each covering the whole fund. Ignore dividends.',
+    steps: [
+      { id: 'f08-m3-15a', type: 'num', kind: 'applied', prompt: 'If the index rises 15%, what return does the collared fund earn (%)?', answer: 8, check: () => Math.min(Math.max(15, -5), 8), unit: '%', places: 1, tol: 0.05,
+        wrong: [{ value: 15, say: 'The written calls pay away every gain above the 8% strike.' }, { value: 7, say: 'The calls take only the rise above 8%: 15 − (15 − 8) = 8%.' }] },
+      { id: 'f08-m3-15b', type: 'num', kind: 'applied', prompt: 'If the index falls 20%, what return does the collared fund earn (%)?', answer: -5, check: () => Math.min(Math.max(-20, -5), 8), unit: '%', places: 1, tol: 0.05,
+        wrong: [{ value: -20, say: 'The puts pay the fall below the 5% floor.' }, { value: 15, say: 'That is the puts’ payoff, 15% of the fund. Add it to the 20% fall: −20% + 15% = −5%.' }] },
+    ],
+    solution: 'The collar keeps the fund’s return between −5% and +8%. Up 15%: the calls pay away 7%, leaving 8%. Down 20%: the puts pay 15%, leaving −5%. With no net premium, the price of the floor is the gain given up above 8%.',
   },
   {
     id: 'f08-m3-5', lesson: 'margin-leverage-and-short-selling', type: 'num', kind: 'numerical',
@@ -45,10 +51,23 @@ export const items = [
     solution: 'Loan 400 × 75 × 40% = 12,000. P* = 12,000 ÷ (400 × 0.70) = $42.86.',
   },
   {
-    id: 'f08-m3-7', lesson: 'margin-leverage-and-short-selling', type: 'num', kind: 'numerical',
-    prompt: 'A trader sells 800 shares short at $30 and buys them back three months later at $26. The borrowing fee is 2% a year on the sale value; no dividend is paid. What is the profit ($)?',
-    answer: 3080, check: () => (30 - 26) * 800 - 800 * 30 * 0.02 * 0.25, unit: '$', places: 0, tol: 1,
-    solution: 'Gain (30 − 26) × 800 = 3,200; fee 24,000 × 2% × ¼ = 120; profit $3,080.',
+    id: 'f08-m3-16', lesson: 'margin-leverage-and-short-selling', type: 'num', kind: 'applied',
+    prompt: 'An investor wants a 20% return on her own money over the next year. She will borrow 40% of the cost of her shares from her broker at 6%. What return must the shares earn for her to reach her target (%)? Ignore dividends.',
+    answer: 14.4, check: () => (0.2 + (0.4 / 0.6) * 0.06) / (1 + 0.4 / 0.6) * 100, unit: '%', places: 1, tol: 0.05,
+    wrong: [
+      { value: 12, say: 'That is 20% × 60%, which ignores the interest on the loan. Solve r<sub>E</sub> = r<sub>A</sub> + (L/E)(r<sub>A</sub> − i) for r<sub>A</sub>.' },
+      { value: 20, say: 'With borrowing, the shares need to earn less than her target: leverage magnifies their return.' },
+      { value: 9.6, say: 'Check the leverage ratio: L/E = 0.4 ÷ 0.6, not 0.4 ÷ 1.' },
+    ],
+    solution: 'r<sub>E</sub> = r<sub>A</sub> + (L/E)(r<sub>A</sub> − i) with L/E = 0.4 ÷ 0.6 = 2/3: 0.20 = r<sub>A</sub>(1 + 2/3) − (2/3)(0.06), so r<sub>A</sub> = (0.20 + 0.04) ÷ (5/3) = 14.4%.',
+  },
+  {
+    id: 'f08-m3-17', lesson: 'margin-leverage-and-short-selling', type: 'mc', kind: 'conceptual',
+    prompt: 'A short seller’s account holds the sale proceeds plus her margin deposit, and its cash balance does not change when the share price moves. Why does a rise in the price still bring her closer to a margin call?',
+    options: ['Buying the shares back costs more, so equity falls', 'The broker charges interest that grows with the price', 'The sale proceeds must be paid to the lender as it rises', 'The maintenance margin is raised whenever the price rises'],
+    answer: 0,
+    feedback: { 1: 'A borrowing fee is charged, but it is small and is not what drives the margin ratio.', 2: 'The proceeds stay in the account as collateral until the position is closed.', 3: 'The maintenance percentage is fixed by the rules and the broker; it is the equity that falls.' },
+    solution: 'Her equity is the account less the cost of buying back nP. As P rises, nP rises and equity falls, so (A − nP) ÷ nP drops towards the maintenance margin: a call comes at P* = A ÷ n(1 + m<sub>s</sub>).',
   },
   {
     id: 'f08-m3-8', lesson: 'value-at-risk-and-stress-tests', type: 'num', kind: 'numerical',
@@ -56,13 +75,6 @@ export const items = [
     answer: Math.round(2.326 * 0.009 * Math.sqrt(10) * 5e6), check: () => 2.326 * 0.009 * Math.sqrt(10) * 5e6, unit: '$', places: 0, tol: 2,
     wrong: [{ value: Math.round(2.326 * 0.009 * 10 * 5e6), say: 'With independent days the standard deviation grows with √10, not 10.' }],
     solution: `One day: 2.326 × 0.009 × 5,000,000 = 104,670; ten days: × √10 = $${Math.round(2.326 * 0.009 * Math.sqrt(10) * 5e6).toLocaleString('en-US')}.`,
-  },
-  {
-    id: 'f08-m3-9', lesson: 'value-at-risk-and-stress-tests', type: 'num', kind: 'numerical',
-    prompt: `Over 100 days, Copperline’s treasury portfolio had these eight worst daily losses, as % of its value: ${losses.join(', ')}. Using the worst 5 days, what is the 95% one-day expected shortfall (%)?`,
-    answer: 2.62, check: () => losses.slice(0, 5).reduce((s, x) => s + x, 0) / 5, unit: '%', places: 2, tol: 0.005,
-    wrong: [{ value: 2.2, say: 'That is the fifth-worst loss, near the VaR. Expected shortfall averages the tail.' }],
-    solution: '(3.1 + 2.8 + 2.6 + 2.4 + 2.2) ÷ 5 = 2.62%.',
   },
   {
     id: 'f08-m3-10', lesson: 'value-at-risk-and-stress-tests', type: 'mc', kind: 'applied',
@@ -73,9 +85,10 @@ export const items = [
     solution: 'Losses beat the VaR far more often than 1%: the model understates risk.',
   },
   {
-    id: 'f08-m3-11', lesson: 'value-at-risk-and-stress-tests', type: 'num', kind: 'numerical',
-    prompt: 'Westbay stress-tests a scenario: shares fall 30% and interest rates rise 1 percentage point. It holds $2,000,000 of shares and $1,000,000 of bonds with a duration of 6 (ignore convexity). What is the total loss ($)?',
+    id: 'f08-m3-11', lesson: 'value-at-risk-and-stress-tests', type: 'num', kind: 'applied',
+    prompt: 'Westbay stress-tests a scenario: shares fall 30% and interest rates rise 1 percentage point. It holds $2,000,000 of shares and $1,000,000 of bonds with a modified duration of 6 (ignore convexity). What is the total loss ($)?',
     answer: 660000, check: () => 2e6 * 0.3 + 1e6 * 6 * 0.01, unit: '$', places: 0, tol: 1,
+    wrong: [{ value: 540000, say: 'Rising rates lower bond prices: the bonds lose 60,000 too, they do not gain.' }, { value: 6600000, say: 'Check the units: a 1 percentage point rise is Δy = 0.01, so the bonds lose 6 × 0.01 = 6% of $1,000,000.' }],
     solution: 'Shares 600,000; bonds 1,000,000 × 6 × 1% = 60,000; total $660,000.',
   },
   {
@@ -89,7 +102,7 @@ export const items = [
   {
     id: 'f08-m3-13', lesson: 'hedging-with-derivatives', type: 'mc', kind: 'conceptual',
     prompt: 'Why does a minimum-variance cross hedge usually leave some risk, however many contracts are used?',
-    options: ['The futures and the exposure are not perfectly correlated', 'Because exchanges limit how many contracts one firm may hold', 'Because futures prices never move by more than the spot price', 'Because margin calls cancel part of every gain on the futures'],
+    options: ['The futures and the exposure are not perfectly correlated', 'Exchanges limit how many contracts any one firm may hold at once', 'Futures prices never move by more than the spot price does', 'Margin calls cancel part of every gain made on the futures'],
     answer: 0,
     feedback: { 1: 'Position limits exist but are not why risk remains.', 2: 'Futures can move more than spot; that is why h* can be below 1.', 3: 'Margin moves cash in time; it does not change the gain.' },
     solution: 'The risk left is σ<sub>S</sub>√(1 − ρ²): with ρ below 1, part of the exposure moves independently of the futures.',

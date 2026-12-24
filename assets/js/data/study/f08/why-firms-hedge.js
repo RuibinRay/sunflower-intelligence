@@ -1,7 +1,8 @@
 // why-firms-hedge.js — F08 · Why firms hedge. Content only; exercises are in why-firms-hedge.ex.js. Every figure comes from
 // case.js: COFFEE (Kilnworth's price, its fixed-price offer and Ana's forecast), ebitda2029 (F07's base-case EBITDA with
-// the coffee bill changed), DEBT_SERVICE_2029 (F07's 2029 interest and scheduled principal) and EURO.
-import { COFFEE as K, EURO as E, DERIVED as D, ebitda2029, DEBT_SERVICE_2029 as DS } from './case.js?v=44';
+// the coffee bill changed), DEBT_SERVICE_2029 (F07's 2029 interest and scheduled principal on the $80,000 loan Coastline
+// accepted), FINANCING and COVENANT_2029 (the stepped covenant and the coffee price that would break its 2029 step) and EURO.
+import { COFFEE as K, EURO as E, DERIVED as D, ebitda2029, DEBT_SERVICE_2029 as DS, FINANCING as FIN, COVENANT_2029 as CV, currentRatio2029 } from './case.js?v=47';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -13,12 +14,16 @@ const expCost = K.kgRoasted * (K.forwardPerKg - K.expected2029);   // the hedge'
 const distress = { prob: 0.10, cost: 20_000 };
 const expDistress = distress.prob * distress.cost;
 const half = ebitda2029(43.2, 0.5);
+const dscr = D.ebitda2029 / DS;                                  // 2.95: almost three times
+const breakPrice = Math.round(CV.breakPrice);                   // about $56 a kg
+const breakEbitda = Math.round(CV.ebitdaAtBreak / 1000) * 1000;   // about $38,000
+const ratioAt54 = currentRatio2029(54);
 
 export default {
   slug: 'why-firms-hedge',
   title: 'Why firms hedge',
   blurb: 'A business is exposed to prices it does not control: what it pays for its materials, the exchange rate on what it buys abroad, the interest rate on its loans. Measure Lantern’s exposure to the price of coffee, see what a fixed-price contract does to it, and work out when removing a risk adds value and when it only costs money.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Identify a business’s exposures to commodity prices, exchange rates and interest rates, and measure each as the change in cash flow for a change in the price.',
     'Explain what a derivative is and name the four basic contracts: forwards, futures, swaps and options.',
@@ -33,14 +38,15 @@ export default {
   ],
   case: 'lantern',
   concept: [
-    { case: `It is September 2028. Lantern’s second kitchen is open, Coastline’s loan is drawn and Hollis Avery owns 30% of the company. Ana’s five-year model (F07) shows 2029 EBITDA of $${$(D.ebitda2029)}, enough to pay the year’s debt service of $${$(DS)} three times over. But the model takes one thing for granted: what Lantern pays Kilnworth Roasting for coffee. Lantern buys about ${$(K.kgRoasted)} kg of roasted coffee a year at $${$2(K.spotPerKg)} a kg, a bill of $${$(D.coffeeCost)}. Kilnworth has just written to say that green coffee prices have been rising, and offers to fix its price for every delivery in 2029 at $${$2(K.forwardPerKg)} a kg if Lantern signs by the end of October. At the same time Ana has ordered two espresso machines from ${E.maker}, €${$(E.amount)} payable on delivery on ${E.due}. She has to decide whether to fix these prices now or take her chances.` },
+    { case: `It is September 2028. Lantern’s second kitchen is open and Hollis Avery owns 30% of the company. Coastline accepted Ana’s proposal from F07: an $${$(FIN.termLoan)} term loan, now drawn, with a stepped covenant that Lantern’s current ratio be at least ${FIN.covenant[0].toFixed(1)} at the end of 2028, ${FIN.covenant[1].toFixed(1)} at the end of 2029 and ${FIN.covenant[2].toFixed(1)} after. Ana’s five-year model shows 2029 EBITDA of $${$(D.ebitda2029)}, enough to pay the year’s debt service of $${$(DS)} almost three times over. But the model takes one thing for granted: what Lantern pays Kilnworth Roasting for coffee. Lantern buys about ${$(K.kgRoasted)} kg of roasted coffee a year at $${$2(K.spotPerKg)} a kg, a bill of $${$(D.coffeeCost)}. Kilnworth has just written to say that green coffee prices have been rising, and offers to fix its price for every delivery in 2029 at $${$2(K.forwardPerKg)} a kg if Lantern signs by the end of October. At the same time Ana has ordered two espresso machines from ${E.maker}, €${$(E.amount)} payable on delivery on ${E.due}. She has to decide whether to fix these prices now or take her chances.` },
     { h: 'Exposure: how much a price moves the business' },
     { p: 'A business faces many risks, but some come from prices set in markets it cannot influence: the price of what it buys or sells, the exchange rate on payments in another currency, the interest rate on floating-rate debt. A <g>risk exposure</g> measures how much a cash flow, or earnings, changes when one of those prices changes. It turns a vague worry (“coffee is getting dearer”) into a number that can be compared with the business’s capacity to bear it.' },
     { p: `Lantern’s exposure to coffee is simple to measure. Every $1 a kg added to Kilnworth’s price costs ${$(perDollar)} × $1 = $${$(perDollar)} a year, and F07’s forecast assumed the cost of goods stays at 2027’s share of sales, which in effect assumes the price stays where it is. The exposure is $${$(perDollar)} of EBITDA for each $1 a kg, for as long as Lantern cannot pass the change on in its own prices.` },
     { math: String.raw`\text{EBITDA}_{2029}(P) = \text{EBITDA}_{\text{plan}} - Q\,(P - P_0)` },
     { p: `Here <i>Q</i> is ${$(K.kgRoasted)} kg, <i>P</i><sub>0</sub> the $${$2(K.spotPerKg)} the plan assumes and <i>P</i> the price Lantern actually pays. A 20% rise, to $43.20 a kg, takes EBITDA from $${$(D.ebitda2029)} to $${$(unhedged[2])}. A 50% rise, to $54, takes it to $${$(unhedged[3])}. Coffee prices can move that much in a year or two, because harvests in a few producing countries depend on the weather.` },
+    { p: `The same measure works for the other two kinds of price. Lantern’s euro bill is an exposure too: each $0.01 rise in the dollar price of a euro adds €${$(E.amount)} × $0.01 = $${$(E.amount * 0.01)} to what the espresso machines cost. And a business with $100,000 of floating-rate debt pays $100,000 × 1% = $${$(100_000 * 0.01)} more interest a year for each percentage point its rate rises.` },
     { h: 'A contract that fixes the price' },
-    { p: `Kilnworth’s offer is a <g>forward contract</g> in everything but name: an agreement today to buy a set quantity at a set price on set future dates. If Lantern signs, its 2029 coffee bill is ${$(K.kgRoasted)} × $${$2(K.forwardPerKg)} = $${$(D.coffeeAtForward)} whatever happens to the market, and its EBITDA is $${$(hedged)} in every case.` },
+    { p: `Kilnworth’s offer is a <g>forward contract</g> in everything but name: an agreement today on the price of future deliveries. (Strictly, a forward also fixes the quantity; Kilnworth’s offer covers whatever Lantern orders, which it expects to be about ${$(K.kgRoasted)} kg.) If Lantern signs, its 2029 coffee bill is ${$(K.kgRoasted)} × $${$2(K.forwardPerKg)} = $${$(D.coffeeAtForward)} whatever happens to the market, and its EBITDA is $${$(hedged)} in every case.` },
     { table: {
       caption: 'Lantern’s 2029 EBITDA at different coffee prices (dollars)',
       head: ['Kilnworth’s 2029 price a kg', '$30.00', '$36.00', '$43.20', '$54.00'],
@@ -66,7 +72,7 @@ export default {
   ],
   theory: [
     { h: 'When hedging cannot add value' },
-    { p: 'Start with a world without frictions, the one Modigliani and Miller used for capital structure (F05): no taxes, no costs of financial distress, everyone able to trade at the same prices. In that world hedging cannot make a firm more valuable. A forward at a fair price costs nothing to enter and has an expected payoff of about zero, so it changes the spread of outcomes but not their average. And if shareholders want less coffee risk, they can hedge it themselves, or hold Lantern in a diversified portfolio where coffee prices hardly matter. What investors can do for themselves at the same cost, they will not pay a firm to do for them.' },
+    { p: 'Start with a world without frictions, the one Modigliani and Miller used for capital structure (F05): no taxes, no costs of financial distress, everyone able to trade at the same prices. In that world hedging cannot make a firm more valuable. A forward at a fair price costs nothing to enter and is worth zero: any gap between the forward price and the expected future price is fair pay for the risk passed on, not a loss of value. It changes the spread of outcomes, not the firm’s value. And if shareholders want less coffee risk, they can hedge it themselves, or hold Lantern in a diversified portfolio where coffee prices hardly matter. What investors can do for themselves at the same cost, they will not pay a firm to do for them.' },
     { p: 'The argument also shows how to measure what a hedge costs. The cost is not the difference between the fixed price and today’s price. It is the difference between the fixed price and the price expected when the coffee is bought, because that is what Lantern gives up on average.' },
     { math: String.raw`\text{Expected cost of the hedge} = Q\,\big(F - \mathbb{E}[P_T]\big)` },
     { p: `Ana’s best guess of Kilnworth’s 2029 price, from its recent increases, is $${$2(K.expected2029)} a kg. On that view the fixed price costs ${$(K.kgRoasted)} × ($${$2(K.forwardPerKg)} − $${$2(K.expected2029)}) = $${$(expCost)} a year in expected terms, not the $${$(D.coffeeAtForward - D.coffeeCost)} that comparing it with today’s $${$2(K.spotPerKg)} suggests. Kilnworth charges something to carry the risk Lantern is passing to it, and that charge is the price of the insurance.` },
@@ -79,7 +85,7 @@ export default {
       '<b>Taxes.</b> When losses earn no immediate tax credit, a firm with volatile profits pays more tax on average than one with steady profits of the same average. Smoothing taxable income can lower the expected tax bill.',
       '<b>Owners and managers who cannot diversify.</b> Ana has most of her wealth in Lantern. The diversified investor of the frictionless argument does not describe her, and a risk she cannot spread is worth paying something to remove.',
     ] },
-    { p: `Ana puts rough numbers on the first reason. If coffee rose by half or more, EBITDA would fall to about $${$(unhedged[3])} and, with the kitchen’s first year still uncertain, she thinks there is roughly a ${(distress.prob * 100).toFixed(0)}% chance that 2029 would then end with Lantern needing a waiver from Coastline, new terms and some postponed spending, costing perhaps $${$(distress.cost)}. The expected cost of distress the hedge removes is ${distress.prob.toFixed(2)} × $${$(distress.cost)} = $${$(expDistress)}, more than the $${$(expCost)} the hedge is expected to cost. These are judgements, not facts, but writing them down makes the decision one that can be argued with.` },
+    { p: `Ana puts rough numbers on the first reason. With the kitchen’s first year still uncertain, she thinks there is roughly a ${(distress.prob * 100).toFixed(0)}% chance, all told, that coffee rises by more than half, above about $${breakPrice} a kg, taking EBITDA below about $${$(breakEbitda)}. (A rise of exactly half, to $54, would leave the current ratio at ${ratioAt54.toFixed(2)}, only just clear.) 2029 would then end with Lantern below the ${CV.step.toFixed(1)} current ratio Coastline’s stepped covenant requires at the end of 2029, because the lost profit is lost cash, and needing a waiver, new terms and some postponed spending, costing perhaps $${$(distress.cost)}. The expected cost of distress the hedge removes is ${distress.prob.toFixed(2)} × $${$(distress.cost)} = $${$(expDistress)}, more than the $${$(expCost)} the hedge is expected to cost. These are judgements, not facts, but writing them down makes the decision one that can be argued with.` },
     { math: String.raw`\text{Hedge if}\quad \Pr(\text{distress}) \times \text{Cost of distress avoided} > Q\,\big(F - \mathbb{E}[P_T]\big)` },
     { h: 'How much to hedge' },
     { p: `Hedging is not all or nothing. The <g>hedge ratio</g> is the share of the exposure covered. If Lantern fixed the price for half its coffee, EBITDA at $43.20 would be $${$(half)}, halfway between the unhedged $${$(unhedged[2])} and the fully hedged $${$(hedged)}. Many firms hedge a high share of the next year’s needs, which they know well, and less of later years, which are less certain. Hedging more than the exposure, or for a quantity the business may not need, is no longer a hedge: the excess is a position that gains or loses on its own.` },
@@ -93,7 +99,7 @@ export default {
       rows: [
         ['Obligation or right', 'Obligation', 'Obligation', 'Obligation', 'Right for the buyer'],
         ['Traded', 'Privately', 'On an exchange', 'Privately (often cleared)', 'Both'],
-        ['Paid up front', 'Nothing', 'Margin (returned)', 'Nothing', 'The premium'],
+        ['Paid up front', 'Nothing', 'Margin (returned, less any losses)', 'Nothing', 'The premium'],
         ['Settled', 'At maturity', 'Every day', 'At each payment date', 'At exercise'],
         ['Risk the other side fails', 'Yes', 'Small (clearing house)', 'Yes, reduced by collateral', 'Yes if private'],
       ],
@@ -180,29 +186,37 @@ export default {
   ],
   checks: [
     { what: 'Coffee bill', value: D.coffeeCost, shown: 86400 },
-    { what: 'EBITDA 2029', value: D.ebitda2029, shown: 84693, tol: 0.5 },
-    { what: 'Debt service 2029', value: DS, shown: 24553, tol: 0.5 },
+    { what: 'EBITDA 2029', value: D.ebitda2029, shown: 85176, tol: 0.5 },
+    { what: 'Debt service 2029', value: DS, shown: 28845, tol: 0.5 },
+    { what: 'Debt-service cover 2029 (almost three)', value: dscr, shown: 2.95, tol: 0.005 },
+    { what: 'Covenant 2029 step', value: CV.step, shown: 1.0 },
+    { what: 'Price that breaks the 2029 step', value: CV.breakPrice, shown: 56, tol: 0.5 },
+    { what: 'EBITDA at that price', value: CV.ebitdaAtBreak, shown: 38000, tol: 500 },
+    { what: 'Current ratio at $54', value: ratioAt54, shown: 1.06, tol: 0.005 },
+    { what: 'A rise of more than half', value: CV.breakPrice / K.spotPerKg - 1, shown: 0.55, tol: 0.01 },
     { what: 'Exposure', value: perDollar, shown: 2400 },
-    { what: 'EBITDA at $30', value: unhedged[0], shown: 99093, tol: 0.5 },
-    { what: 'EBITDA at $43.20', value: unhedged[2], shown: 67413, tol: 0.5 },
-    { what: 'EBITDA at $54', value: unhedged[3], shown: 41493, tol: 0.5 },
-    { what: 'Hedged EBITDA', value: hedged, shown: 81093, tol: 0.5 },
+    { what: 'EBITDA at $30', value: unhedged[0], shown: 99576, tol: 0.5 },
+    { what: 'EBITDA at $43.20', value: unhedged[2], shown: 67896, tol: 0.5 },
+    { what: 'EBITDA at $54', value: unhedged[3], shown: 41976, tol: 0.5 },
+    { what: 'Hedged EBITDA', value: hedged, shown: 81576, tol: 0.5 },
     { what: 'Bill at the fixed price', value: D.coffeeAtForward, shown: 90000 },
     { what: 'Loss at $30 from fixing', value: unhedged[0] - hedged, shown: 18000, tol: 0.5 },
     { what: 'Fixed vs $30 bill', value: K.kgRoasted * (K.forwardPerKg - 30), shown: 18000 },
     { what: 'Expected cost', value: expCost, shown: 1200 },
     { what: 'Cost against today', value: D.coffeeAtForward - D.coffeeCost, shown: 3600 },
     { what: 'Expected distress', value: expDistress, shown: 2000 },
-    { what: 'Half hedged at 43.20', value: half, shown: 74253, tol: 0.5 },
+    { what: 'Half hedged at 43.20', value: half, shown: 74736, tol: 0.5 },
     { what: '20% rise', value: D.coffeeUp20, shown: 17280 },
     { what: 'Share of EBITDA', value: D.coffeeUp20 / D.ebitda2029 * 100, shown: 20, tol: 0.5 },
     { what: '60% hedged cost at 43.20', value: K.kgRoasted * (0.6 * 37.5 + 0.4 * 43.2), shown: 95472, tol: 0.5 },
-    { what: '60% hedged EBITDA at 43.20', value: ebitda2029(43.2, 0.6), shown: 75621, tol: 0.5 },
+    { what: '60% hedged EBITDA at 43.20', value: ebitda2029(43.2, 0.6), shown: 76104, tol: 0.5 },
     { what: '60% hedged cost at 30', value: K.kgRoasted * 34.5, shown: 82800 },
-    { what: '60% hedged EBITDA at 30', value: ebitda2029(30, 0.6), shown: 88293, tol: 0.5 },
+    { what: '60% hedged EBITDA at 30', value: ebitda2029(30, 0.6), shown: 88776, tol: 0.5 },
     { what: '60% range', value: ebitda2029(30, 0.6) - ebitda2029(43.2, 0.6), shown: 12672, tol: 0.5 },
     { what: 'Unhedged range', value: unhedged[0] - unhedged[2], shown: 31680, tol: 0.5 },
     { what: 'Net advantage', value: expDistress - expCost, shown: 800 },
     { what: 'Pass-through half', value: perDollar / 2, shown: 1200 },
+    { what: 'Euro exposure per cent', value: E.amount * 0.01, shown: 380 },
+    { what: 'Floating-rate exposure per point', value: 100_000 * 0.01, shown: 1000 },
   ],
 };

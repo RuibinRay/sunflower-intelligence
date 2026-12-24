@@ -1,6 +1,7 @@
 // working-capital-and-capex.ex.js — F07 · Working capital and capital spending: widgets, practice and the knowledge
 // check (answer keys live here). Figures from case.js (OPENING, WC, MODEL); every num item's `check` recomputes.
-import { OPENING as O, WC, MODEL as M } from './case.js?v=44';
+import { OPENING as O, WC, MODEL as M } from './case.js?v=47';
+const $ = (x) => Math.round(x).toLocaleString('en-US');
 
 const F = M.F, R = M.rows;
 const COLS = ['D', 'E', 'F', 'G', 'H'];
@@ -127,7 +128,7 @@ export const independent = [
   {
     id: 'f07-wc-i5', type: 'mc', kind: 'applied',
     prompt: 'A model forecasts capital spending of $5,000 a year for five years against depreciation of $40,000 a year, with steady margins. What should a reviewer conclude?',
-    options: ['Replacements are probably missing; the assets are running down', 'Nothing: capital spending and depreciation are unrelated to each other', 'The business is unusually efficient, so its margins should rise over time', 'Depreciation must be overstated and should be cut to $5,000 a year'],
+    options: ['Replacements are probably missing; the assets are slowly running down', 'Nothing: capital spending and depreciation are unrelated to each other', 'The business is unusually efficient, so its margins should rise over time', 'Depreciation must be overstated and should be cut to $5,000 a year'],
     answer: 0,
     feedback: { 1: 'Over time, capex roughly replaces what depreciation uses up; a large, lasting gap needs a reason.', 2: 'Spending little on assets usually means they wear out, not that the business is efficient.', 3: 'Depreciation follows the assets already owned; it cannot be cut to match a low budget.' },
     solution: 'Capex far below depreciation for years means assets wear out unreplaced. Either the plan needs replacements, or the margins will not last.',
@@ -138,7 +139,7 @@ export const check = [
   {
     id: 'f07-wc-k1', type: 'mc', kind: 'conceptual',
     prompt: 'Why can a profitable, fast-growing business run short of cash?',
-    options: ['Growth ties up cash in receivables and inventory before customers pay', 'Profit is calculated after tax but cash is counted before tax is paid', 'Depreciation is a cash payment that profit leaves out of its calculation', 'Growing businesses always pay their suppliers in advance, never on credit'],
+    options: ['Growth ties up cash in receivables and inventory before customers pay up', 'Profit is calculated after tax but cash is counted before tax is paid', 'Depreciation is a cash payment that profit leaves out of its calculation', 'Growing businesses always pay their suppliers in advance, never on credit'],
     answer: 0,
     feedback: { 1: 'Tax timing matters a little, but it is not why growth eats cash.', 2: 'Depreciation is not a cash payment; it is added back to profit to get cash flow.', 3: 'Most buy on credit; payables help, but usually less than receivables and stock grow.' },
     solution: 'Sales grow, so receivables and stock grow with them; that cash is paid out before it comes back.',
@@ -157,10 +158,10 @@ export const check = [
   },
   {
     id: 'f07-wc-k4', type: 'mc', kind: 'applied',
-    prompt: 'Lantern’s working capital falls by $15,219 in 2028, releasing cash, because the law firm pays a $30,840 contract asset. How should Coastline read it?',
-    options: ['As real cash that will not recur in later years', 'As proof that Lantern now collects from its customers faster than before', 'As a modelling error', 'As a reason to forecast the same release of cash in every later year'],
+    prompt: `Lantern’s working capital falls by $${$(nwc(O) - nwc(R[0]))} in 2028, releasing cash, because the law firm pays a $${$(O.contractAsset)} contract asset. How should Coastline read it?`,
+    options: ['As real cash that will not recur in later years', 'As proof that Lantern now collects from its customers faster than before', 'As a modelling error that should be corrected before the model is sent', 'As a reason to forecast the same release of cash in every later year'],
     answer: 0,
-    feedback: { 1: 'Receivables days are unchanged at 25; the release comes from one balance being collected.', 2: 'It can fall when a large balance is collected, as here.', 3: 'The contract asset is gone after 2028; there is nothing to release again.' },
+    feedback: { 1: 'Receivables days are unchanged at 25; the release comes from one balance being collected.', 2: 'It can fall when a large balance is collected, as here.', 3: 'From April 2028 the law firm is invoiced monthly, so the contract asset is not rebuilt: there is nothing to release again.' },
     solution: 'The cash is real but will not recur. A lender looks at what operations generate in a normal year.',
   },
   {

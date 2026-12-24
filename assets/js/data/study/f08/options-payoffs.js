@@ -1,10 +1,10 @@
 // options-payoffs.js — F08 · Calls, puts, payoffs and profits. Content only; exercises are in options-payoffs.ex.js.
 // Figures from case.js: OPT and QUOTES (fictional Brightcup options expiring 31 March 2029, priced at 30% volatility),
 // CAP and capPerKg (Kilnworth's price cap on 2029 coffee), COFFEE and ebitda2029.
-import { OPT as O, QUOTES as Q, CAP, capPerKg, COFFEE as K, DERIVED as D } from './case.js?v=44';
+import { OPT as O, QUOTES as Q, CAP, capPerKg, COFFEE as K, DERIVED as D } from './case.js?v=47';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
-const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const $2 = (x) => (x < 0 ? '−' : '') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const n = O.holding / O.contract;                                  // 10 contracts
 const putCost = Q[40].put * O.holding, floor = 40 * O.holding - putCost;
 const fallTo = 34, lossBare = (O.S - fallTo) * O.holding, lossHedged = (O.S - 40) * O.holding + putCost;
@@ -16,12 +16,13 @@ const prices = [30, 36, 43.2, 54];
 const bill = (perKg) => K.kgRoasted * perKg;
 const capWorst = D.ebitda2029 - (bill(CAP.strike + CAP.fee) - D.coffeeCost);
 const capVsFixed = K.forwardPerKg - CAP.fee;                       // below this list price the cap costs less than the fixed price
+const capGapAtForecast = K.expected2029 + CAP.fee - K.forwardPerKg;   // cap less fixed price, a kg, at Ana’s forecast
 
 export default {
   slug: 'options-payoffs',
   title: 'Calls, puts, payoffs and profits',
   blurb: 'An option gives the right, not the obligation, to buy or sell at a fixed price. Draw the payoffs and profits of calls and puts, see how Hollis Avery could protect his Brightcup shares or earn income from them, and compare a price cap on Lantern’s coffee with Kilnworth’s fixed price.',
-  status: 'draft',
+  status: 'reviewed',
   objectives: [
     'Define calls and puts, strike price, expiry, premium, and European and American exercise.',
     'Calculate the payoff and profit at expiry of long and short positions in calls and puts, and draw their diagrams.',
@@ -41,7 +42,7 @@ export default {
     { p: 'An <g>option</g> gives its holder the right, but not the obligation, to buy or sell an asset at a fixed price, the <g>strike price</g>, on or before a fixed date, its expiry. A <g>call option</g> is a right to buy; a <g>put option</g> is a right to sell. The holder pays the seller of the option, called its writer, a price for this right up front: the <g>option premium</g>. A <g>European option</g> can be exercised only at expiry; an <g>American option</g> at any time up to expiry. The diagrams in this lesson are for the value at expiry, where the two are the same.' },
     { p: 'Because the holder will use the right only when it pays to do so, a call’s payoff at expiry is the share price less the strike if that is positive, and zero otherwise; a put’s is the strike less the share price, or zero. The writer’s payoff is the negative of the holder’s: an option, like a forward, is a zero-sum contract once the premium is counted.' },
     { math: String.raw`\text{Call: } \max(S_T - K,\ 0) \qquad \text{Put: } \max(K - S_T,\ 0)` },
-    { p: `Options on shares are traded on exchanges in contracts of ${O.contract} shares, with premiums quoted a share. The case uses fictional European options on Brightcup expiring on ${O.expiry}, quoted as follows.` },
+    { p: `On US exchanges a standard option contract on a share covers ${O.contract} shares, with premiums quoted a share. Most exchange-traded options on individual US shares are American; the case uses fictional European options on Brightcup expiring on ${O.expiry}, which keeps the formulas of the next lessons exact. They are quoted as follows.` },
     { table: {
       caption: `Brightcup Coffee options, expiring ${O.expiry} (fictional quotes, $ a share; share price $42.00)`,
       head: ['Strike', ...O.strikes.map((k) => `$${k}`)],
@@ -82,8 +83,8 @@ export default {
         ['Long call', 'Buy a call', 'Unlimited', 'Lose the premium'],
         ['Long put', 'Buy a put', 'K − premium', 'Lose the premium'],
         ['Short call', 'Write a call', 'Keep the premium', 'Unlimited loss'],
-        ['Protective put', 'Share + long put', 'Unlimited', 'Fall to K, plus the premium'],
-        ['Covered call', 'Share − call', 'K + premium', 'Share falls (less the premium)'],
+        ['Protective put', 'Share + long put', 'Unlimited', 'Loss of S₀ − K plus the premium'],
+        ['Covered call', 'Share − call', 'K − S₀ + premium (called away)', 'Share falls (less the premium)'],
         ['Bull spread', 'Long call at K₁ − call at K₂', 'K₂ − K₁ − cost', 'Lose the cost'],
         ['Straddle', 'Call + put at K', 'Unlimited', 'Lose both premiums'],
       ],
@@ -107,7 +108,7 @@ export default {
       ],
       align: ['l', 'r', 'r', 'r', 'r'],
     } },
-    { p: `The cap limits the bill to $${$(bill(CAP.strike + CAP.fee))}, so 2029 EBITDA can fall no lower than $${$(capWorst)}, against $${$(D.ebitda2029 - (D.coffeeAtForward - D.coffeeCost))} for certain with the fixed price. In return, Lantern keeps most of the benefit if coffee falls: at $30 its bill is $${$(bill(capPerKg(30)))}, not $${$(D.coffeeAtForward)}. The cap costs less than the fixed price whenever the list price ends below $${$2(capVsFixed)}. The forward removes risk in both directions for no fee; the option removes only the bad side, and charges for it up front.` },
+    { p: `The cap limits the bill to $${$(bill(CAP.strike + CAP.fee))}, so 2029 EBITDA can fall no lower than $${$(capWorst)}, against $${$(D.ebitda2029 - (D.coffeeAtForward - D.coffeeCost))} for certain with the fixed price. In return, Lantern keeps most of the benefit if coffee falls: at $30 its bill is $${$(bill(capPerKg(30)))}, not $${$(D.coffeeAtForward)}. The cap costs less than the fixed price whenever the list price ends below $${$2(capVsFixed)}. The forward removes risk in both directions for no up-front fee; the option removes only the bad side, and charges for it up front. (Like the profits above, these bills ignore interest: the fee is paid now, the coffee in 2029.)` },
   ],
   formulas: [
     { id: 'op-payoff', name: 'Option payoffs at expiry',
@@ -154,7 +155,7 @@ export default {
         `Equal cost: P + 1.20 = 37.50, so P = ${$2(capVsFixed)}.`,
       ],
       answer: `At $43.20 the cap costs $${$(bill(capPerKg(43.2)) - D.coffeeAtForward)} more; at $30.00 it costs $${$(D.coffeeAtForward - bill(capPerKg(30)))} less. They break even at a list price of $${$2(capVsFixed)}.`,
-      interpretation: `Ana expects $${$2(K.expected2029)}, just above the break-even, so the cap is expected to cost a little more and leaves more risk. She keeps the fixed price, but the cap would suit a buyer who thinks a fall in prices is as likely as a rise.` },
+      interpretation: `At Ana’s forecast of $${$2(K.expected2029)} the cap would cost $${$2(capGapAtForecast)} a kg more than the fixed price. Allowing for the chance that coffee ends above $40, where the cap pays out, the expected gap is smaller, but the cap still leaves the cost a kg uncertain, anywhere up to $${$2(CAP.strike + CAP.fee)}, where the fixed price is certain. She keeps the fixed price, but the cap would suit a buyer who thinks a fall in prices is as likely as a rise.` },
   ],
   demo: [
     { widget: 'op-builder', intro: 'Choose a call or a put, long or short, and a strike from the Brightcup quotes. The chart shows the payoff and the profit at every price on 31 March.' },
@@ -191,7 +192,7 @@ export default {
     { term: 'American option', def: 'An option that can be exercised on any day up to and including its expiry date.' },
     { term: 'Payoff', def: 'What a derivative position is worth at expiry or maturity, before counting what was paid for it.' },
     { term: 'In the money', def: 'Describes an option that would pay off if exercised now: a call with strike below the price of the underlying, or a put with strike above it.' },
-    { term: 'Intrinsic value', def: 'What an option would pay if exercised now: max(S − K, 0) for a call, max(K − S, 0) for a put.' },
+    { term: 'Intrinsic value', def: 'What something is worth on its own terms rather than at its market price. For a share or business: an estimate of the present value of the cash it will produce, at a rate that rewards its risk. For an option: what it would pay if exercised now, max(S − K, 0) for a call and max(K − S, 0) for a put.' },
     { term: 'Time value', def: 'The part of an option’s price above its intrinsic value: what buyers pay for the chance of a better outcome before expiry.' },
     { term: 'Protective put', def: 'A holding of an asset together with a put option on it, which sets a floor under the holding’s value at the strike, less the premium.' },
     { term: 'Covered call', def: 'A holding of an asset together with a written call on it, which earns the premium and caps the holding’s value at the strike.' },
@@ -226,14 +227,16 @@ export default {
     { what: 'Straddle low', value: 42 - straddle, shown: 34.94 },
     { what: 'Straddle high', value: 42 + straddle, shown: 49.06 },
     { what: 'Cap max bill', value: bill(CAP.strike + CAP.fee), shown: 98880 },
-    { what: 'Cap worst EBITDA', value: capWorst, shown: 72213, tol: 0.5 },
-    { what: 'Fixed EBITDA', value: D.ebitda2029 - (D.coffeeAtForward - D.coffeeCost), shown: 81093, tol: 0.5 },
+    { what: 'Cap worst EBITDA', value: capWorst, shown: 72696, tol: 0.5 },
+    { what: 'Fixed EBITDA', value: D.ebitda2029 - (D.coffeeAtForward - D.coffeeCost), shown: 81576, tol: 0.5 },
     { what: 'Cap bill at 30', value: bill(capPerKg(30)), shown: 74880 },
     { what: 'Cap bill at 36', value: bill(capPerKg(36)), shown: 89280 },
     { what: 'Cap vs fixed break-even', value: capVsFixed, shown: 36.30 },
     { what: 'Cap more at 43.20', value: bill(capPerKg(43.2)) - D.coffeeAtForward, shown: 8880 },
     { what: 'Cap less at 30', value: D.coffeeAtForward - bill(capPerKg(30)), shown: 15120 },
     { what: 'Cap fee total', value: CAP.fee * K.kgRoasted, shown: 2880 },
+    { what: 'Cap less fixed at forecast', value: capGapAtForecast, shown: 0.70 },
+    { what: 'Cap most a kg', value: CAP.strike + CAP.fee, shown: 41.20 },
     { what: 'Contract cost', value: 100 * Q[42].call, shown: 399 },
     { what: 'Profit at 44', value: 200 - 100 * Q[42].call, shown: -199 },
     { what: 'Call return at 50', value: callAt50 / Q[42].call * 100, shown: 101, tol: 0.5 },
