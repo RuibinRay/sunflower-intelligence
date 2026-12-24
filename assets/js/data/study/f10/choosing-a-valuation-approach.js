@@ -3,8 +3,8 @@
 // undisturbed and 30 June prices), DEAL and LBO (the two offers) and DERIVED.morrow (the DCF on 30 June 2029, the bridge,
 // the value per share solved with the treasury-stock method, the market's figures). Every number is computed here and
 // restated in `checks`.
-import { MORROW, DEAL, LBO, DERIVED as D } from './case.js?v=50';
-import * as DL from '../../../core/deals.js?v=50';
+import { MORROW, DEAL, LBO, DERIVED as D } from './case.js?v=51';
+import * as DL from '../../../core/deals.js?v=51';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);

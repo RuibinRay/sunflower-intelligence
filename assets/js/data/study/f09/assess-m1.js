@@ -2,8 +2,8 @@
 // spot-and-forward-rates, term-structure-theories). No hints; full solutions shown on review. Larkspur Hotels, Calder
 // Rail, Orrin Telecom, Pinehollow County and every figure about them are fictional and introduced here; the government
 // curve is the case's (fictional) curve of 2 January 2029.
-import { SPOTS, DF, FORWARDS, LATER } from './case.js?v=50';
-import * as FI from '../../../core/fixedincome.js?v=50';
+import { SPOTS, DF, FORWARDS, LATER } from './case.js?v=51';
+import * as FI from '../../../core/fixedincome.js?v=51';
 
 const pct = (x, d = 2) => (x * 100).toFixed(d);
 const usd = (x, d = 0) => `$${x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;

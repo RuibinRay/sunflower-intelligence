@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Insurance and pooling risk · F13 · Sunflower Intelligence</title>
+  <meta name="description" content="Build an insurance premium from its parts, see why a large pool makes losses predictable and when it does not, and work out what a real claim pays.">
+  <meta name="theme-color" content="#192B49">
+  <link rel="canonical" href="https://ruibinray.github.io/sunflower-intelligence/learn/finance/f13/insurance-and-pooling-risk/">
+  <meta property="og:title" content="Insurance and pooling risk · F13 · Sunflower Intelligence">
+  <meta property="og:description" content="Build an insurance premium from its parts, see why a large pool makes losses predictable and when it does not, and work out what a real claim pays.">
+  <meta property="og:image" content="https://ruibinray.github.io/sunflower-intelligence/assets/img/og-image.jpg">
+  <link rel="icon" href="../../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <script>try{var p=JSON.parse(sessionStorage.getItem('si:portal')||'null');if(p&&Date.now()-p.t<6000&&p.url===location.pathname){document.documentElement.classList.add('is-arriving');document.documentElement.style.setProperty('--arrive',p.color)}}catch(e){}try{if(localStorage.getItem('si:outline')==='closed')document.documentElement.classList.add('outline-closed')}catch(e){}</script>
+  <link rel="preload" href="../../../../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/base.css?v=51">
+  <link rel="stylesheet" href="../../../../assets/css/rooms.css?v=51">
+  <link rel="stylesheet" href="../../../../assets/css/study.css?v=51">
+  <link rel="stylesheet" href="../../../../assets/vendor/katex/katex.min.css?v=51">
+</head>
+<body class="room room--learn room--sub room--study school--finance page--lesson" data-root="../../../../" data-course="f13" data-lesson="insurance-and-pooling-risk" data-module="1">
+  <a class="skip-link" href="#ledger">Skip to the lesson</a>
+  <!-- chrome:header -->
+  <header class="site-header">
+    <a class="wordmark" href="../../../../"><svg viewBox="-16 -16 32 32" aria-hidden="true"><defs><path id="wm-p" d="M0,-6.3C3,-8.6 2.8,-12.8 0,-15.4C-2.8,-12.8 -3,-8.6 0,-6.3Z" fill="#E8B923" stroke="#A97A0C" stroke-width=".6"/></defs><use href="#wm-p"/><use href="#wm-p" transform="rotate(27.7)"/><use href="#wm-p" transform="rotate(55.4)"/><use href="#wm-p" transform="rotate(83.1)"/><use href="#wm-p" transform="rotate(110.8)"/><use href="#wm-p" transform="rotate(138.5)"/><use href="#wm-p" transform="rotate(166.2)"/><use href="#wm-p" transform="rotate(193.8)"/><use href="#wm-p" transform="rotate(221.5)"/><use href="#wm-p" transform="rotate(249.2)"/><use href="#wm-p" transform="rotate(276.9)"/><use href="#wm-p" transform="rotate(304.6)"/><use href="#wm-p" transform="rotate(332.3)"/><circle r="6.6" fill="#5B3A12"/><circle r="6.6" fill="none" stroke="#C99216" stroke-width="1.3"/><circle r="2.6" fill="#3B240B"/></svg><span>Sunflower Intelligence</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Rooms">
+      <ul role="list">
+        <li><a href="../../../../finance/">Finance</a></li>
+        <li><a href="../../../../analytics/">Business analytics</a></li>
+        <li><a href="../../../../marketing/">Marketing</a></li>
+        <li><a href="../../../../learn/" aria-current="page">Learn</a></li>
+        <li><a href="../../../../models/" title="How I build the models">Models</a></li>
+        <li><a href="../../../../contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn search-btn" type="button" hidden aria-haspopup="dialog" aria-label="Search the site" title="Search the site">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn motion-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
+        <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="11.8" y="4" width="3.2" height="12" rx="1" fill="currentColor"/></svg>
+        <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M6 4.2v11.6c0 .7.8 1.1 1.4.7l8.6-5.8c.5-.3.5-1.1 0-1.4L7.4 3.5C6.8 3.1 6 3.5 6 4.2z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Rooms menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+  <!-- /chrome:header -->
+
+  <main>
+    
+    <header class="canvas canvas--sub canvas--course" id="course-canvas" aria-label="Course outline">
+      <div class="canvas-top">
+        <a class="canvas-room" href="../../../../learn/finance/"><img src="../../../../assets/img/flower-finance-160.webp" alt="" width="56" height="56"><span>Finance & Accounting</span></a>
+        <button class="outline-toggle" type="button" aria-expanded="true" aria-controls="course-outline"><span class="ot-open">Hide outline</span><span class="ot-closed">Show outline</span></button>
+      </div>
+      <p class="course-code">F13 · Intermediate</p>
+      <p class="course-name"><a href="../../../../learn/finance/f13/">Financial Markets, Institutions and Ethics</a></p>
+      <div class="course-meter" data-course="f13"><span class="cm-bar" aria-hidden="true"><span></span></span><span class="cm-text">11 lessons</span></div>
+      <nav class="outline" id="course-outline" aria-label="F13 lessons">
+        <ol class="o-list" role="list">
+          <li class="o-item o-test" data-test="f13/diagnostic"><a href="../../../../learn/finance/f13/diagnostic/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Diagnostic</span><span class="o-status visually-hidden"></span></a></li>
+          <li class="o-module"><details open><summary><span class="o-mod-n">Module 1</span> Financial institutions</summary><ol role="list"><li class="o-item o-lesson" data-lesson="f13/banks-and-bank-runs"><a href="../../../../learn/finance/f13/banks-and-bank-runs/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">1</span> Banks and bank runs</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/central-banks-and-monetary-policy"><a href="../../../../learn/finance/f13/central-banks-and-monetary-policy/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">2</span> Central banks and monetary policy</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/insurance-and-pooling-risk"><a href="../../../../learn/finance/f13/insurance-and-pooling-risk/" aria-current="page"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">3</span> Insurance and pooling risk</span><span class="o-status visually-hidden"></span></a><ul class="o-parts" role="list"><li><a href="#start">Before you start</a></li><li><a href="#idea">The idea</a></li><li><a href="#depth">In depth</a></li><li><a href="#formulas">Formulas</a></li><li><a href="#examples">Worked examples</a></li><li><a href="#explore">Explore</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#guided">Guided practice</a></li><li><a href="#own">On your own</a></li><li><a href="#practice">In practice</a></li><li><a href="#check">Knowledge check</a></li><li><a href="#summary">Summary</a></li></ul></li><li class="o-item o-test" data-test="f13/module-1-test"><a href="../../../../learn/finance/f13/module-1-test/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Module 1 test</span><span class="o-status visually-hidden"></span></a></li></ol></details></li><li class="o-module"><details><summary><span class="o-mod-n">Module 2</span> How markets work and behave</summary><ol role="list"><li class="o-item o-lesson" data-lesson="f13/exchanges-dealers-and-clearing"><a href="../../../../learn/finance/f13/exchanges-dealers-and-clearing/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">4</span> Exchanges, dealers and clearing</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/market-efficiency"><a href="../../../../learn/finance/f13/market-efficiency/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">5</span> Market efficiency</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/behavioural-finance"><a href="../../../../learn/finance/f13/behavioural-finance/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">6</span> Behavioural finance</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/bubbles-and-financial-crises"><a href="../../../../learn/finance/f13/bubbles-and-financial-crises/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">7</span> Bubbles and financial crises</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-test" data-test="f13/module-2-test"><a href="../../../../learn/finance/f13/module-2-test/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Module 2 test</span><span class="o-status visually-hidden"></span></a></li></ol></details></li><li class="o-module"><details><summary><span class="o-mod-n">Module 3</span> Currencies</summary><ol role="list"><li class="o-item o-lesson" data-lesson="f13/foreign-exchange-markets"><a href="../../../../learn/finance/f13/foreign-exchange-markets/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">8</span> Foreign-exchange markets</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/exchange-rate-parity"><a href="../../../../learn/finance/f13/exchange-rate-parity/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">9</span> Exchange-rate parity</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-test" data-test="f13/module-3-test"><a href="../../../../learn/finance/f13/module-3-test/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Module 3 test</span><span class="o-status visually-hidden"></span></a></li></ol></details></li><li class="o-module"><details><summary><span class="o-mod-n">Module 4</span> Rules and ethics</summary><ol role="list"><li class="o-item o-lesson" data-lesson="f13/financial-regulation"><a href="../../../../learn/finance/f13/financial-regulation/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">10</span> Financial regulation</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/ethics-and-professional-standards"><a href="../../../../learn/finance/f13/ethics-and-professional-standards/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">11</span> Ethics and professional standards</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-test" data-test="f13/module-4-test"><a href="../../../../learn/finance/f13/module-4-test/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Module 4 test</span><span class="o-status visually-hidden"></span></a></li></ol></details></li>
+          <li class="o-item o-test" data-test="f13/project"><a href="../../../../learn/finance/f13/project/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Project</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-test" data-test="f13/final"><a href="../../../../learn/finance/f13/final/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Final assessment</span><span class="o-status visually-hidden"></span></a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <div class="ledger" id="ledger">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../../../">The painting</a></li><li><a href="../../../../learn/">Learn</a></li><li><a href="../../../../learn/finance/">Finance</a></li><li><a href="../../../../learn/finance/f13/">F13</a></li><li aria-current="page">Insurance and pooling risk</li></ol></nav>
+      <header class="lesson-head">
+        <p class="lesson-kicker">F13 · Module 1, lesson 3 · Lesson 3 of 11</p>
+        <h1 class="lesson-title">Insurance and pooling risk</h1>
+        <p class="lead">Build an insurance premium from its parts, see why a large pool makes losses predictable and when it does not, and work out what a real claim pays.</p>
+        <div class="lesson-meta">
+          <span class="lm-time">About 65 minutes</span>
+          <span class="lm-status" id="lesson-status" aria-live="polite"></span>
+          <span class="lesson-tools">
+            <button class="tool-btn" type="button" id="bookmark-btn" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h9v14l-4.5-3.4L5.5 17z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Bookmark</span></button>
+            <button class="tool-btn" type="button" id="notes-btn" aria-expanded="false" aria-controls="notes-panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h12v13H4zM7 7.5h6M7 10.5h6M7 13.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Notes</span></button>
+          </span>
+        </div>
+      </header>
+
+
+      <section class="lesson-video" id="video" aria-labelledby="video-h">
+        <div class="lv-intro">
+          <h2 id="video-h">Lesson video</h2>
+          <p>About 22 minutes in 21 chapters: the whole lesson narrated in order, with every formula built up and every worked example taken step by step. Captions throughout; your browser can read it aloud.</p>
+          <button class="btn btn-primary" type="button" id="video-btn" data-src="../../../../assets/data/study/video/f13/insurance-and-pooling-risk.json" aria-controls="video-player">Watch the lesson video</button>
+        </div>
+        <div class="lv-player" id="video-player"></div>
+      </section>
+
+      <article class="lesson study-lesson" data-lesson="f13/insurance-and-pooling-risk">
+        <section class="lesson-part part-start" id="start" aria-labelledby="start-h">
+          <h2 id="start-h">Before you start</h2>
+          
+          <div class="start-grid">
+            <div class="start-objectives">
+              <h3>You will be able to</h3>
+              <ul class="objectives"><li>Calculate an expected loss and build a premium from claims, expenses and margin.</li><li>Explain how pooling independent risks reduces uncertainty per policy, and why shared causes limit it.</li><li>Calculate claims, expense and combined ratios and interpret a combined ratio above 100%.</li><li>Calculate a claim payment under a policy with a deductible and an insurance-to-value clause.</li><li>Distinguish adverse selection from moral hazard and match each to a remedy.</li></ul>
+            </div>
+            <div class="start-prereq">
+              <h3>Review first</h3>
+              <ul class="prereq-list"><li><a href="../../../../learn/finance/f00/finance-time-and-risk/">What finance is: money, time and risk</a> — You need risk and risk aversion.</li><li>Percentages and square roots. An average and a “typical distance from the average” are explained here.</li></ul>
+              <p class="case-line"><span class="fiction-tag">Fictional case</span> A fictional coffee business founded by Ana Lim. It starts as a catering and barista-training service, opens its own cafés and an online shop for beans, and plans a canned cold brew.</p>
+            </div>
+          </div>
+          <aside class="complete-card" id="complete-card" aria-labelledby="complete-h">
+            <h3 id="complete-h">To complete this lesson</h3>
+            <ul class="complete-list" role="list">
+              <li data-req="guided"><span class="req-mark" aria-hidden="true"></span>Work all four guided problems <span class="req-state">(not started)</span></li>
+              <li data-req="check"><span class="req-mark" aria-hidden="true"></span>Score at least 80% on the knowledge check <span class="req-state">(not taken)</span></li>
+            </ul>
+            <p class="mastery-line" id="mastery-line">Mastery is tracked separately, from your first answers to the questions on your own, the knowledge check and the tests, and from spaced review.</p>
+          </aside>
+        </section>
+        <section class="lesson-part part-idea" id="idea" aria-labelledby="idea-h">
+          <h2 id="idea-h">The idea</h2>
+          <div data-vb="0" class="case-block"><p class="case-tag">Fictional case</p><p>Lantern, Ana Lim’s company of two cafés, a second kitchen and a coffee roastery, pays Breakwater Mutual $1,500 a year to insure the contents of the roastery against fire. On 10 April 2031 chaff, the dry skin that comes off roasting beans, catches fire and does $18,400 of damage. Ana expects a cheque for that amount less the $2,500 the policy says Lantern bears. Breakwater pays $11,300. (Lantern, Breakwater and all their figures are fictional.)</p></div>
+<p data-vb="1">Two questions, then. How can a company promise to pay an average of $32,500 for a fire in return for $1,500? And why did it pay less than Ana expected?</p>
+<h3 data-vb="2">Paying more than the average loss</h3>
+<p data-vb="3">Suppose Breakwater’s records show that a roastery like Lantern’s has a 3% chance of a fire in a year, and that a fire costs $32,500 on average. The average cost per year, counting the many years without a fire, is 3% × $32,500 = $975. Lantern pays $1,500. On average it loses by insuring. (To keep the arithmetic simple, the premium sums in this lesson treat Breakwater as paying the whole cost of each fire. Because Lantern bears the first $2,500, the true average claim would be a little lower: 3% × $30,000 = $900.)</p>
+<p data-vb="4">It may still be a sensible purchase. A premium of $1,500 is a small, known cost. A fire costing $32,500 or more, in a bad year, could mean missed wages or a closed business. Preferring a certain cost to a gamble with a slightly lower average cost is <a class="g-term" href="../../../../learn/glossary/#g-risk-aversion">risk aversion</a>, and most people feel it when the gamble is large. When the possible loss is small, a cracked phone screen for example, the same argument is weak: you pay the insurer’s costs to avoid something you could afford.</p>
+<h3 data-vb="5">Pooling: the same risk, shared</h3>
+<p data-vb="6">Insurance does not prevent fires. It moves the cost of them from the few who have one to everyone who pays premiums. This is <a class="g-term" href="../../../../learn/glossary/#g-risk-pooling">risk pooling</a>, and it does more than share the cost out. It makes the cost <b>predictable</b>.</p>
+<p data-vb="7">Think of one policy. In most years it costs Breakwater nothing, and in a few it costs tens of thousands of dollars. The average is $975, but no single year looks like the average. Statisticians measure how far results typically lie from the average with the <i>standard deviation</i>. For one policy it is about $5,544, more than five times the average itself.</p>
+<p data-vb="8">Now take 10,000 such policies, where one fire has nothing to do with another. About 300 will have a fire, sometimes 280 and sometimes 325. The average claim cost <i>per policy</i> will be close to $975 every year. Its standard deviation is only $55. This is the <a class="g-term" href="../../../../learn/glossary/#g-law-of-large-number">law of large numbers</a> at work.</p>
+<aside data-vb="9" class="callout callout--key" aria-label="Key idea"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><div><p class="callout-title"><span class="visually-hidden">Key idea: </span>What pooling does and does not do</p><p>A larger pool does not make losses rarer or smaller. The <b>total</b> even becomes more uncertain in dollars. What shrinks is the uncertainty <b>per policy</b>, and that is what a premium has to cover.</p></div></aside>
+        </section>
+        <section class="lesson-part part-depth" id="depth" aria-labelledby="depth-h">
+          <h2 id="depth-h">In depth</h2>
+          <h3 data-vb="0">From expected loss to premium</h3>
+<p data-vb="1">The <a class="g-term" href="../../../../learn/glossary/#g-insurance-premium">insurance premium</a> must pay for claims, for running the company (staff, commissions, investigating claims) and for a margin that rewards the owners’ capital and leaves something for bad years. Breakwater spends 31% of each premium on expenses and aims for a 4% margin. So claims can take only 65% of it, and the premium is $975 ÷ 0.65 = $1,500.</p>
+<p data-vb="2">Breakwater is a mutual, so its owners are its policyholders. It still needs a margin, because its capital has to grow with its promises.</p>
+<h3 data-vb="3">How well did it do? The combined ratio</h3>
+<p data-vb="4">After the year ends, an insurer compares what it paid with what it earned. The <a class="g-term" href="../../../../learn/glossary/#g-claims-ratio">claims ratio</a> (often called the loss ratio) is claims ÷ premiums. The expense ratio is expenses ÷ premiums. Added together they are the <a class="g-term" href="../../../../learn/glossary/#g-combined-ratio">combined ratio</a>. Below 100%, insuring made money; above 100%, it lost money.</p>
+<div data-vb="5" class="table-scroll"><table class="data-table study-table"><caption>Breakwater Mutual’s results ($ millions; fictional)</caption><thead><tr><th scope="col"></th><th scope="col" class="is-num">2029</th><th scope="col" class="is-num">2030, a storm year</th></tr></thead><tbody><tr><th scope="row">Premiums</th><td class="is-num">48.00</td><td class="is-num">48.00</td></tr><tr><th scope="row">Claims</th><td class="is-num">31.20</td><td class="is-num">38.40</td></tr><tr><th scope="row">Expenses</th><td class="is-num">14.88</td><td class="is-num">14.88</td></tr><tr><th scope="row">Claims ratio</th><td class="is-num">65%</td><td class="is-num">80%</td></tr><tr><th scope="row">Expense ratio</th><td class="is-num">31%</td><td class="is-num">31%</td></tr><tr><th scope="row">Combined ratio</th><td class="is-num">96%</td><td class="is-num">111%</td></tr></tbody></table></div><p class="note">The expense ratio here is the insurer’s. An investment fund’s expense ratio is a different measure.</p>
+<p data-vb="6">A ratio of 111% does not mean that Breakwater is insolvent. Premiums arrive months or years before claims are paid, and the money is invested meanwhile. In 2030 investments earned $3.6 million, which covered part of the $5.28 million lost on insurance. The rest, $1.68 million, came out of its capital, which is there for years like this. In real life, US property and casualty insurers as a group had combined ratios of 102.5% in 2022 and 92.9% in 2025, according to the <a href="https://content.naic.org/sites/default/files/2025-ye-snapshot.pdf">National Association of Insurance Commissioners</a> (NAIC).</p>
+<h3 data-vb="7">When losses share a cause</h3>
+<p data-vb="8">The argument for pooling had a condition in it: one fire has nothing to do with another. A storm breaks that condition. It damages hundreds of buildings on the same night, and adding more buildings on the same coast adds more claims to the same bad year.</p>
+<p data-vb="9">The table compares the two cases. In the last two columns, policies are slightly linked: the correlation between any two of them is just 0.01, where 0 means unrelated and 1 means they always move together.</p>
+<div data-vb="10" class="table-scroll"><table class="data-table study-table"><caption>Uncertainty per policy, and the capital needed for a very bad year ($; fictional)</caption><thead><tr><th scope="col" class="is-num">Policies</th><th scope="col" class="is-num">Standard deviation, unrelated</th><th scope="col" class="is-num">Capital, unrelated</th><th scope="col" class="is-num">Standard deviation, linked</th><th scope="col" class="is-num">Capital, linked</th></tr></thead><tbody><tr><th scope="row" class="is-num">100</th><td class="is-num">554</td><td class="is-num">1,428</td><td class="is-num">782</td><td class="is-num">2,015</td></tr><tr><th scope="row" class="is-num">400</th><td class="is-num">277</td><td class="is-num">714</td><td class="is-num">619</td><td class="is-num">1,595</td></tr><tr><th scope="row" class="is-num">2,500</th><td class="is-num">111</td><td class="is-num">286</td><td class="is-num">565</td><td class="is-num">1,456</td></tr><tr><th scope="row" class="is-num">10,000</th><td class="is-num">55</td><td class="is-num">143</td><td class="is-num">557</td><td class="is-num">1,435</td></tr></tbody></table></div><p class="note">Capital per policy is 2.576 standard deviations: enough for all but about 1 year in 200, if results follow the bell-shaped normal distribution. For small pools, and for pools exposed to a rare storm, they do not, so treat these figures as rough.</p>
+<p data-vb="11">When losses are unrelated, each hundredfold increase in the pool cuts the uncertainty per policy to a tenth. When they are linked, it falls quickly at first and then stops at about $554, however large the pool grows. That is ten times the figure for 10,000 unrelated policies, from a correlation of one hundredth.</p>
+<p data-vb="12">The cost shows up in capital. With 2,500 unrelated policies Breakwater needs about $286 of capital behind each; with linked ones, about $1,456. The same $60 margin is a return of 21% on the first and 4% on the second, before investment income. This is one reason why cover for storms and floods costs much more than the average claim, and why some insurers leave an area altogether.</p>
+<p data-vb="13">One remedy is to spread the risk more widely than one company can. Insurers buy <a class="g-term" href="../../../../learn/glossary/#g-reinsurance">reinsurance</a>, which is insurance for insurers: a reinsurer in another country takes part of Breakwater’s storm losses and pools them with earthquakes in Japan and floods in Germany. Swiss Re, which sells reinsurance, estimates that natural catastrophes caused $220 billion of economic losses worldwide in 2025, of which $107 billion was insured.</p>
+<h3 data-vb="14">What the policy leaves with you</h3>
+<p data-vb="15">Policies rarely pay the whole of a loss. A <a class="g-term" href="../../../../learn/glossary/#g-deductible">deductible</a> is the first part of each loss, which the policyholder bears: $2,500 for Lantern. It removes small claims, which cost a lot to handle, and gives the policyholder a reason to be careful.</p>
+<p data-vb="16">The word <a class="g-term" href="../../../../learn/glossary/#g-coinsurance">coinsurance</a> has two meanings, and they are easy to confuse.</p>
+<dl data-vb="17" class="define"><div><dt>In health insurance</dt><dd>the share of a bill the <b>patient</b> pays after the deductible. With 20% coinsurance on a $1,000 bill above the deductible, the patient pays $200 and the insurer $800.</dd></div><div><dt>In property insurance</dt><dd>a requirement to insure for at least a stated share, often 80%, of what the property is <b>worth</b>. If you insure for less, claims are reduced in proportion. An “80% clause” does not mean that the insurer pays 80% of a loss.</dd></div></dl>
+<p data-vb="18">The second meaning explains Ana’s cheque. Replacing the roastery’s contents would cost $75,000, and the policy has an 80% clause, so Lantern should have insured them for at least $60,000. The sum insured had not kept up as the roastery grew: it was still $45,000, 75% of the requirement. The rule exists because most fires are small. Someone who insured for half the value would pay about half the premium and still be paid in full for almost every fire, at the expense of people who insured properly.</p>
+<aside data-vb="19" class="callout callout--warn" aria-label="Caution"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8 18 16.6H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4.2M10 14.4v.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><p class="callout-title"><span class="visually-hidden">Caution: </span>The order is a term of the policy</p><p>Under Breakwater’s policy the loss is first multiplied by the insurance carried ÷ the insurance required (never more than 1), and the deductible is then subtracted; the payment cannot exceed the sum insured. Other policies subtract the deductible first. When you work out a claim, look up the order in the policy itself.</p></div></aside>
+<h3 data-vb="20">Adverse selection: who buys</h3>
+<p data-vb="21">Breakwater cannot see everything that a customer knows. Suppose three-quarters of the bakeries in a town have sound wiring and cost $500 a year in claims, and a quarter have old, faulty wiring and cost $2,000. The owners know which they have. If Breakwater cannot tell them apart, it must charge everyone the average, $875 (ignoring expenses). To the low-risk ones the cover is worth at most $750, so they leave. Those who remain cost $2,000 each, and that becomes the price. Low-risk bakeries end up without insurance they would gladly have bought at a fair price.</p>
+<p data-vb="22">This is <a class="g-term" href="../../../../learn/glossary/#g-adverse-selection">adverse selection</a>: people who know they are riskier are more likely to buy. George Akerlof described it in 1970, using insurance for older people as one example. The problem comes from hidden <i>information</i>, before the contract is signed, so remedies work on information or on who takes part: inspections and questions, prices that depend on risk, a menu of deductibles that leads low-risk buyers to choose the high one, or requiring everyone to join.</p>
+<h3 data-vb="23">Moral hazard: how people behave once insured</h3>
+<p data-vb="24"><a class="g-term" href="../../../../learn/glossary/#g-moral-hazard">Moral hazard</a> comes afterwards. Once a loss falls on somebody else, there is less reason to prevent it. Suppose a yearly flue clean costs $60 and halves the chance of fire from 3% to 1.5%. It saves an average of 1.5% × $32,500 = $487.50 a year, so it is well worth doing. But the owner bears only the deductible (assume every fire costs more than that) and the insurer the rest. With a deductible of $2,500 the owner’s part of the saving is 1.5% × $2,500 = $37.50. That is less than the $60 cost, so the owner skips it, and the other $450 of saving is lost. With $5,000 the owner saves $75.00, and does it.</p>
+<p data-vb="25">Nobody in that example is dishonest. Fraud is a crime. Moral hazard is an ordinary response to incentives. Remedies change the incentives or the behaviour directly: deductibles, a share of each bill, discounts for proven safety measures, or a condition in the policy that the flue is cleaned.</p>
+<p data-vb="26">Remedies have costs too. In the RAND Health Insurance Experiment, which assigned about 2,750 American families to different plans between 1971 and 1982, families who had to pay 25% of their bills spent about 20% less on care than those whose care was free. For most people health was no worse, but the poorest and sickest did worse on some measures. A cost share reduces waste, and it also discourages some care that people need.</p>
+<h3 data-vb="27">What cannot easily be insured</h3>
+<p data-vb="28">Private insurance works best when losses are accidental, clear when they happen, mostly unrelated, and frequent enough to estimate, and when the premium is affordable. War, a nationwide pandemic closure or a new kind of cyber attack fails several of these tests at once. Governments sometimes step in as insurer of last resort. That can provide cover where the market does not. If it is priced below its cost, it can also encourage building where the risk is greatest.</p>
+        </section>
+        <section class="lesson-part part-formulas" id="formulas" aria-labelledby="formulas-h">
+          <h2 id="formulas-h">Formulas</h2>
+          <div class="formula-grid"><article class="formula-card" id="f-premium" aria-labelledby="f-premium-h">
+            <h3 id="f-premium-h">Premium from its parts</h3>
+            <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Premium</mtext><mo>=</mo><mfrac><mrow><mi>p</mi><mo>×</mo><mi>S</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>e</mi><mo>−</mo><mi>m</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Premium} = \dfrac{p \times S}{1 - e - m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">Premium</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">m</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+            <dl class="where"><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></dt><dd>Chance of a loss in the year</dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span></dt><dd>Average cost of a loss when it happens<span class="unit">$</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span></dt><dd>Expenses as a share of the premium</dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></dt><dd>Margin as a share of the premium</dd></div></dl>
+            <p class="assume"><b>Assumes.</b> At most one loss a year. Investment income is ignored.</p>
+          </article>
+          <article class="formula-card" id="f-pool-sd" aria-labelledby="f-pool-sd-h">
+            <h3 id="f-pool-sd-h">Uncertainty per policy in a pool</h3>
+            <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>σ</mi><mi>n</mi></msub><mo>=</mo><mi>σ</mi><msqrt><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>+</mo><mrow><mo fence="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo fence="true">)</mo></mrow><mi>ρ</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sigma_n = \sigma \sqrt{\dfrac{1}{n} + \left(1 - \dfrac{1}{n}\right)\rho}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.04em;vertical-align:-1.1561em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8839em;"><span class="svg-align" style="top:-5em;"><span class="pstrut" style="height:5em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">ρ</span></span></span><span style="top:-3.8439em;"><span class="pstrut" style="height:5em;"></span><span class="hide-tail" style="min-width:1.02em;height:3.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="3.08em" viewBox="0 0 400000 3240" preserveAspectRatio="xMinYMin slice"><path d="M473,2793
+c339.3,-1799.3,509.3,-2700,510,-2702 l0 -0
+c3.3,-7.3,9.3,-11,18,-11 H400000v40H1017.7
+s-90.5,478,-276.2,1466c-185.7,988,-279.5,1483,-281.5,1485c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2c0,-1.3,-5.3,-32,-16,-92c-50.7,-293.3,-119.7,-693.3,-207,-1200
+c0,-1.3,-5.3,8.7,-16,30c-10.7,21.3,-21.3,42.7,-32,64s-16,33,-16,33s-26,-26,-26,-26
+s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,104,
+606zM1001 80h400000v40H1017.7z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1561em;"><span></span></span></span></span></span></span></span></span></span></div>
+            <dl class="where"><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></dt><dd>Standard deviation of the average claim cost per policy<span class="unit">$</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span></dt><dd>Standard deviation for one policy<span class="unit">$</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></dt><dd>Number of policies</dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span></dt><dd>Correlation between any two policies</dd></div></dl>
+            <p class="assume"><b>Assumes.</b> All policies are alike.</p>
+            <p class="note">If the policies are unrelated, ρ = 0 and this is σ ÷ √n. As n grows it approaches σ × √ρ, not zero.</p>
+          </article>
+          <article class="formula-card" id="f-combined-ratio" aria-labelledby="f-combined-ratio-h">
+            <h3 id="f-combined-ratio-h">Combined ratio</h3>
+            <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Combined ratio</mtext><mo>=</mo><mfrac><mrow><mtext>Claims</mtext><mo>+</mo><mtext>Expenses</mtext></mrow><mtext>Premiums</mtext></mfrac></mrow><annotation encoding="application/x-tex">\text{Combined ratio} = \dfrac{\text{Claims} + \text{Expenses}}{\text{Premiums}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Combined ratio</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Premiums</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Claims</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">Expenses</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+            <dl class="where"><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Claims</mtext></mrow><annotation encoding="application/x-tex">\text{Claims}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Claims</span></span></span></span></span></dt><dd>Cost of claims for the year<span class="unit">$</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Expenses</mtext></mrow><annotation encoding="application/x-tex">\text{Expenses}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Expenses</span></span></span></span></span></dt><dd>The insurer’s running costs<span class="unit">$</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Premiums</mtext></mrow><annotation encoding="application/x-tex">\text{Premiums}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">Premiums</span></span></span></span></span></dt><dd>Premiums earned in the year<span class="unit">$</span></dd></div></dl>
+            <p class="assume"><b>Assumes.</b> Investment income is left out on purpose.</p>
+          </article>
+          <article class="formula-card" id="f-claim-payment" aria-labelledby="f-claim-payment-h">
+            <h3 id="f-claim-payment-h">Claim payment under Breakwater’s policy</h3>
+            <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Payment</mtext><mo>=</mo><mi>L</mi><mo>×</mo><mi>min</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mn>1</mn><mo separator="true">,</mo><mfrac><mi>I</mi><mrow><mi>c</mi><mo>×</mo><mi>V</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mo>−</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\text{Payment} = L \times \min\!\left(1, \dfrac{I}{c \times V}\right) - D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Payment</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mop">min</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span></span></span></span></span></div>
+            <dl class="where"><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></dt><dd>Loss<span class="unit">$</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span></span></span></span></dt><dd>Sum insured<span class="unit">$</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></dt><dd>Share of the value that must be insured</dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span></span></span></span></dt><dd>Value of the property at the time of the loss<span class="unit">$</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span></span></span></span></dt><dd>Deductible<span class="unit">$</span></dd></div></dl>
+            <p class="assume"><b>Assumes.</b> Never less than zero or more than the sum insured. The order is a term of this policy; others subtract the deductible first.</p>
+          </article></div>
+        </section>
+        <section class="lesson-part part-examples" id="examples" aria-labelledby="examples-h">
+          <h2 id="examples-h">Worked examples</h2>
+          <figure class="plate worked worked--simple" id="example-1" aria-labelledby="example-1-h">
+            <figcaption class="plate-cap" id="example-1-h">A first example: Where Lantern’s $1,500 goes</figcaption>
+            <p class="fiction-tag">Fictional figures</p>
+            <p class="plate-setup">Breakwater expects a fire at a roastery like Lantern’s with probability 3% a year, at an average cost of $32,500. Expenses take 31% of premiums and the target margin is 4%. Ignoring the deductible, what is the premium, and where does it go?</p>
+            <ol class="plate-steps">
+              <li><span>Expected claims: 0.03 × 32,500 = $975.</span></li>
+              <li><span>Share of the premium left for claims: 1 − 0.31 − 0.04 = 0.65.</span></li>
+              <li><span>Premium: 975 ÷ 0.65 = $1,500.</span></li>
+              <li><span>Expenses: 31% × 1,500 = $465. Margin: 4% × 1,500 = $60.</span></li>
+            </ol>
+            <p class="plate-result"><b>Answer.</b> $1,500: $975 for claims, $465 for expenses and $60 of margin.</p>
+            <p class="worked-meaning"><b>What it means.</b> On average Lantern pays $525 a year to be rid of the uncertainty. Whether that is good value depends on how badly a $32,500 loss would hurt, not on whether a fire happens.</p>
+          </figure>
+          <figure class="plate worked worked--challenging" id="example-2" aria-labelledby="example-2-h">
+            <figcaption class="plate-cap" id="example-2-h">A harder example: Lantern’s claim</figcaption>
+            <p class="fiction-tag">Fictional figures</p>
+            <p class="plate-setup">The fire caused $18,400 of damage. At the time, replacing all the insured contents would have cost $75,000. Lantern was insured for $45,000 under an 80% clause, with a $2,500 deductible. Breakwater’s policy scales the loss first and then subtracts the deductible. What does it pay, and what would it have paid if Lantern had been insured for enough?</p>
+            <ol class="plate-steps">
+              <li><span>Insurance required: 80% × 75,000 = $60,000.</span></li>
+              <li><span>Carried ÷ required: 45,000 ÷ 60,000 = 0.75.</span></li>
+              <li><span>Scaled loss: 18,400 × 0.75 = $13,800.</span></li>
+              <li><span>Less the deductible: 13,800 − 2,500 = $11,300. That is below the sum insured, so it is paid in full.</span></li>
+              <li><span>If insured for $60,000 or more, the ratio is 1: 18,400 − 2,500 = $15,900.</span></li>
+            </ol>
+            <p class="plate-result"><b>Answer.</b> Breakwater pays $11,300 and Lantern bears $7,100. Properly insured, it would have received $15,900.</p>
+            <p class="worked-meaning"><b>What it means.</b> Being under-insured cost Lantern $4,600 on a fire that was well below its sum insured. In return it had paid a lower premium: insuring for too little is a bet that there will be no fire. The fix would have been to raise the sum insured as the roastery grew.</p>
+          </figure>
+          <figure class="plate worked worked--applied" id="example-3" aria-labelledby="example-3-h">
+            <figcaption class="plate-cap" id="example-3-h">Applied: a business decision: A storm year and a pool that unravels</figcaption>
+            <p class="fiction-tag">Fictional figures</p>
+            <p class="plate-setup">Breakwater’s board has two worries. In 2030 premiums were $48.0 million, claims $38.4 million, expenses $14.88 million and investment income $3.6 million. And it is considering a policy for bakeries that charges everyone the same. Low-risk bakeries cost $500 and will pay up to $750; high-risk ones cost $2,000 and will pay up to $3,000. How bad was 2030, and does the single price work if 25% of bakeries are high-risk? If 10% are? (Ignore expenses on the new policy.)</p>
+            <ol class="plate-steps">
+              <li><span>2030 combined ratio: (38.4 + 14.88) ÷ 48.0 = 111%.</span></li>
+              <li><span>Result: 48.0 − 38.4 − 14.88 = −5.28 from insurance, plus 3.6 from investments, is −$1.68 million.</span></li>
+              <li><span>With 25% high-risk: the average cost is 0.75 × 500 + 0.25 × 2,000 = $875. That is more than $750, so low-risk bakeries leave and the price goes to $2,000.</span></li>
+              <li><span>With 10% high-risk: 0.90 × 500 + 0.10 × 2,000 = $650. That is less than $750, so everyone stays.</span></li>
+              <li><span>The single price survives while the average cost is at most $750: a high-risk share of up to (750 − 500) ÷ (2,000 − 500) = 16.7%.</span></li>
+            </ol>
+            <p class="plate-result"><b>Answer.</b> 2030 cost Breakwater $1.68 million after investment income. The single price fails with 25% high-risk, holds at 10%, and breaks at about 16.7%.</p>
+            <p class="worked-meaning"><b>What it means.</b> The first problem is bad luck with a shared cause, and capital and reinsurance deal with it. The second is a design fault that a bigger pool would not cure. The board could inspect bakeries, or offer a lower price with a high deductible, which low-risk owners would be more likely to choose.</p>
+          </figure>
+        </section>
+        <section class="lesson-part part-explore" id="explore" aria-labelledby="explore-h">
+          <h2 id="explore-h">Explore</h2>
+          <div class="widget-wrap">
+            <p class="widget-intro">Each line is the average claim cost per policy over 40 simulated years, for 2,500 policies. In one pool, losses are unrelated. In the other, about one year in ten is a storm year in which far more policies claim. Both have the same average in the long run. Compare the shapes, not the figures in the table above: the simulation uses different assumptions, which its note explains.</p>
+            <div class="widget" id="w-ip-years" data-widget="ip-years" data-type="chart"><p class="widget-loading">Loading the interactive…</p><noscript><p class="note">This interactive needs JavaScript.</p></noscript></div>
+          </div>
+          <div class="widget-wrap">
+            <p class="widget-intro">Increase the number of policies with the correlation at 0. Then set it to 0.01 and try again. How many policies does it take before adding more stops helping?</p>
+            <div class="widget" id="w-ip-pool" data-widget="ip-pool" data-type="formula"><p class="widget-loading">Loading the interactive…</p><noscript><p class="note">This interactive needs JavaScript.</p></noscript></div>
+          </div>
+        </section>
+        <section class="lesson-part part-mistakes" id="mistakes" aria-labelledby="mistakes-h">
+          <h2 id="mistakes-h">Common mistakes</h2>
+          <ul class="mistake-list" role="list">
+            <li class="mistake"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.2M10 14.2v.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Thinking that pooling makes losses rarer</h3><p>The same number of roasteries burn. Pooling changes who pays and how predictable the cost per policy is.</p></div></li>
+            <li class="mistake"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.2M10 14.2v.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Expecting a bigger pool to fix a shared risk</h3><p>If one storm can hit every building, more buildings mean a bigger bad year. With a correlation of only 0.01, uncertainty per policy never falls below about $554.</p></div></li>
+            <li class="mistake"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.2M10 14.2v.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Reading a combined ratio above 100% as insolvency</h3><p>It means that claims and expenses were more than premiums in that year. Investment income and capital come on top. Many years above 100% are a warning; one storm year is what the capital is for.</p></div></li>
+            <li class="mistake"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.2M10 14.2v.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Calling moral hazard fraud</h3><p>Lying on a claim form is fraud. Skipping a $60 flue clean because someone else bears most of the loss is moral hazard, and it needs a better contract rather than a prosecution.</p></div></li>
+            <li class="mistake"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.2M10 14.2v.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Insuring small losses you could afford</h3><p>Every premium includes expenses and margin, 35% of it in Breakwater’s case. Paying that to avoid a $200 loss is rarely worth it. A higher deductible on a big risk is often better value.</p></div></li>
+          </ul>
+        </section>
+        <section class="lesson-part part-guided" id="guided" aria-labelledby="guided-h">
+          <h2 id="guided-h">Guided practice</h2>
+          <p class="part-lead">Work through these with hints when you need them. Every hint and every worked solution is there to be used.</p>
+          <div class="ex-set" id="set-guided" data-set="guided" data-count="4" aria-label="Guided practice"><p class="ex-loading">Loading four questions…</p><noscript><p class="note">The practice questions need JavaScript.</p></noscript></div>
+        </section>
+        <section class="lesson-part part-own" id="own" aria-labelledby="own-h">
+          <h2 id="own-h">On your own</h2>
+          <p class="part-lead">No hints this time. Answer, check, and read the feedback; the solution appears once you have answered or if you ask for it. Your first answers count toward mastery.</p>
+          <div class="ex-set" id="set-independent" data-set="independent" data-count="6" aria-label="Practice on your own"><p class="ex-loading">Loading six questions…</p><noscript><p class="note">The practice questions need JavaScript.</p></noscript></div>
+        </section>
+        <section class="lesson-part part-practice" id="practice" aria-labelledby="practice-h">
+          <h2 id="practice-h">In practice</h2>
+          <h3 data-vb="0">Reviewing a policy once a year</h3>
+<p data-vb="1">After the fire, Ana writes a short list for every Lantern policy. What would it cost to replace everything today, and is the sum insured at least the share of that the policy requires? Which losses are excluded? How large a deductible could Lantern pay from cash next month without trouble? And has anything changed that the insurer should know about? The first question would have saved $4,600 in April, for a somewhat higher premium.</p>
+<h3 data-vb="2">Judging an insurer’s results</h3>
+<p data-vb="3">Read several years, not one. A combined ratio of 85% in a calm year may mean good judgement or only good weather. A company that shows 85%, 88% and then 140% has probably been selling storm cover too cheaply. Ask how much of its business is in one region, how much it reinsures, and how strong the reinsurer is. Reinsurance is a promise as well.</p>
+<h3 data-vb="4">If the insurer fails</h3>
+<p data-vb="5">Insurers can fail, usually after a catastrophe or years of prices that were too low. Policyholders in the US are not protected by federal deposit insurance. Each state has guaranty funds, which pay claims up to a limit set by state law, often $300,000 for property and casualty claims. That is one reason to look at an insurer’s financial strength as well as its price.</p>
+        </section>
+        <section class="lesson-part part-check" id="check" aria-labelledby="check-h">
+          <h2 id="check-h">Knowledge check</h2>
+          <p class="part-lead">Five questions, one attempt each, no hints. Score 80% or more to complete the lesson; you can take it again at any time.</p>
+          <div class="ex-set" id="set-check" data-set="check" data-count="5" aria-label="Knowledge check"><p class="ex-loading">Loading five questions…</p><noscript><p class="note">The practice questions need JavaScript.</p></noscript></div>
+        </section>
+        <section class="lesson-part part-summary" id="summary" aria-labelledby="summary-h">
+          <h2 id="summary-h">Summary</h2>
+          
+          <ul class="summary-list">
+            <li>A premium covers expected claims, expenses and a margin: $975 + $465 + $60 = $1,500 for Lantern.</li>
+            <li>Pooling unrelated risks leaves the average loss unchanged and makes the cost per policy predictable. Uncertainty per policy falls with the square root of the number of policies.</li>
+            <li>Losses with a shared cause do not average out. Insurers hold more capital against them and buy reinsurance.</li>
+            <li>Combined ratio = (claims + expenses) ÷ premiums. Above 100%, insurance itself lost money that year, before investment income.</li>
+            <li>Under-insurance reduces every claim. Under Breakwater’s policy, Lantern’s $18,400 loss paid $11,300.</li>
+            <li>Coinsurance means a patient’s share of the bill in health insurance and an insure-to-value requirement in property insurance.</li>
+            <li>Adverse selection is about who buys (hidden information). Moral hazard is about how people behave once insured.</li>
+          </ul>
+          <h3>Key formulas</h3>
+          <ul class="key-formulas"><li><a href="#f-premium">Premium from its parts</a></li><li><a href="#f-pool-sd">Uncertainty per policy in a pool</a></li><li><a href="#f-combined-ratio">Combined ratio</a></li><li><a href="#f-claim-payment">Claim payment under Breakwater’s policy</a></li></ul>
+          <h3>Terms introduced</h3>
+          <dl class="define glossary-mini"><div id="term-risk-pooling"><dt>Risk pooling</dt><dd>Combining many people’s risks so that the cost of losses is shared and the average cost per person becomes more predictable.</dd></div><div id="term-law-of-large-number"><dt>Law of large numbers</dt><dd>As an experiment is repeated more and more times, the relative frequency of an event tends to get closer to its probability, and the average of the results to the expected value.</dd></div><div id="term-insurance-premium"><dt>Insurance premium</dt><dd>The price of an insurance policy, which covers expected claims, the insurer’s expenses and a margin.</dd></div><div id="term-claims-ratio"><dt>Claims ratio</dt><dd>An insurer’s claims divided by its premiums. Insurers often call it the loss ratio.</dd></div><div id="term-combined-ratio"><dt>Combined ratio</dt><dd>An insurer’s claims plus expenses, divided by its premiums. Above 100%, its insurance business lost money before investment income.</dd></div><div id="term-deductible"><dt>Deductible</dt><dd>The part of each loss that the policyholder pays before the insurer pays anything.</dd></div><div id="term-coinsurance"><dt>Coinsurance</dt><dd>In health insurance, the share of a bill the patient pays after the deductible. In property insurance, a clause that reduces claims if the property is insured for less than a stated share of its value.</dd></div><div id="term-reinsurance"><dt>Reinsurance</dt><dd>Insurance bought by an insurer to pass on part of the risks it has taken.</dd></div><div id="term-adverse-selection"><dt>Adverse selection</dt><dd>The tendency of people who know they are riskier to buy more insurance, which raises the average cost and can drive out people with lower risk.</dd></div><div id="term-moral-hazard"><dt>Moral hazard</dt><dd>The tendency to take less care, or use more of a service, when someone else bears part of the cost.</dd></div></dl>
+          <h3 id="references">Sources</h3>
+          <ol class="ref-list">
+            <li>National Association of Insurance Commissioners. <i>Glossary of Insurance Terms</i> (combined ratio, coinsurance). Industry ratios are from the NAIC’s <i>2025 Annual Property &amp; Casualty</i> industry snapshot. <a href="https://content.naic.org/glossary-insurance-terms">content.naic.org/glossary-insurance-terms</a></li>
+            <li>Akerlof, G. A. (1970). The Market for “Lemons”: Quality Uncertainty and the Market Mechanism. <i>Quarterly Journal of Economics</i> 84(3). <a href="https://www.sfu.ca/~allen/Ackerlof.pdf">sfu.ca/~allen/Ackerlof.pdf</a></li>
+            <li>RAND Corporation. (2006). <i>The Health Insurance Experiment: A Classic RAND Study Speaks to the Current Health Care Reform Debate</i>, Research Brief RB-9174. <a href="https://www.rand.org/pubs/research_briefs/RB9174.html">rand.org/pubs/research_briefs/RB9174.html</a></li>
+            <li>Swiss Re Institute (19 March 2026). Press release on <i>sigma</i> 1/2026 (catastrophe losses in 2025). <a href="https://www.swissre.com/press-release/Wildfires-storms-floods-contribute-to-record-92-of-global-insured-losses-in-2025-says-Swiss-Re-Institute/7b39b1a5-b878-4a55-a5ff-bf5aa561a675">swissre.com/press-release/Wildfires-storms-floods-contribute…</a></li>
+            <li>Purdue Extension (2022). <i>Insuring Farm Assets to Value</i> (how a property coinsurance clause works). <a href="https://extension.purdue.edu/news/county/miami/2022/02/insuring-farm-assets-to-value.html">extension.purdue.edu/news/county/miami/2022/02/insuring-farm…</a></li>
+            <li>National Conference of Insurance Guaranty Funds. <i>Backgrounder</i> (state guaranty funds and their limits). <a href="https://www.ncigf.org/backgrounder">ncigf.org/backgrounder</a></li>
+          </ol>
+        </section>
+      </article>
+
+      <nav class="lesson-pager" aria-label="Previous and next">
+        <a class="pager-prev" href="../../../../learn/finance/f13/central-banks-and-monetary-policy/" rel="prev"><span>Previous · Lesson 2</span>Central banks and monetary policy</a>
+        <a class="pager-all" href="../../../../learn/finance/f13/">F13 overview</a>
+        <a class="pager-next" href="../../../../learn/finance/f13/module-1-test/" rel="next"><span>Next · Module 1</span>Module 1 test</a>
+      </nav>
+    </div>
+
+    <aside class="notes-panel" id="notes-panel" aria-labelledby="notes-title" hidden>
+      <div class="notes-head"><h2 id="notes-title">Your notes</h2><button class="icon-btn icon-btn-sm notes-close" type="button" aria-label="Close notes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      <label class="field-label" for="notes-text">Notes on “Insurance and pooling risk”</label>
+      <textarea class="textarea notes-text" id="notes-text" rows="12" placeholder="What do you want to remember? Questions to come back to?"></textarea>
+      <p class="field-hint" id="notes-status">Saved in this browser as you type.</p>
+      <p class="notes-more"><a href="../../../../learn/notebook/">All your notes and bookmarks</a></p>
+    </aside>
+  </main>
+
+  <!-- chrome:footer -->
+  <footer class="site-footer">
+    <h2>The other rooms</h2>
+    <ul class="rooms" role="list">
+      <li><a class="room-link" href="../../../../finance/" data-portal="#E8B923"><img src="../../../../assets/img/flower-finance-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Finance</strong><span>An obsession with yellow</span></span></a></li>
+      <li><a class="room-link" href="../../../../analytics/" data-portal="#192B49"><img src="../../../../assets/img/flower-analytics-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Business analytics</strong><span>The golden spiral</span></span></a></li>
+      <li><a class="room-link" href="../../../../marketing/" data-portal="#56632C"><img src="../../../../assets/img/flower-marketing-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Marketing</strong><span>Personal identity</span></span></a></li>
+      <li><a class="room-link" href="../../../../models/" data-portal="#252A31"><img src="../../../../assets/img/flower-models-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>How I build the models</strong><span>The cycle of life</span></span></a></li>
+      <li><a class="room-link" href="../../../../contact/" data-portal="#F6E7C1"><img src="../../../../assets/img/flower-contact-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Contact</strong><span>Gratitude and friendship</span></span></a></li>
+    </ul>
+    <nav class="sitemap" aria-label="Site map">
+      <div class="sitemap-col">
+        <h3><a href="../../../../finance/">Finance</a></h3>
+        <ul role="list">
+          <li><a href="../../../../finance/valuation/">Valuation</a></li>
+          <li><a href="../../../../finance/company-intelligence/">Company Intelligence</a></li>
+          <li><a href="../../../../finance/company-valuation/">Company Valuation Studio</a></li>
+          <li><a href="../../../../finance/investment/">Investment decisions</a></li>
+          <li><a href="../../../../finance/stocks/">Stock analysis</a></li>
+          <li><a href="../../../../finance/risk/">Risk management</a></li>
+          <li><a href="../../../../finance/markets/">Bonds and options</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><a href="../../../../analytics/">Business analytics</a></h3>
+        <ul role="list">
+          <li><a href="../../../../analytics/explore/">Explore your data</a></li>
+          <li><a href="../../../../analytics/supervised/">Supervised learning</a></li>
+          <li><a href="../../../../analytics/unsupervised/">Unsupervised learning</a></li>
+          <li><a href="../../../../analytics/forecast/">Forecasting</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><a href="../../../../marketing/">Marketing</a></h3>
+        <ul role="list">
+          <li><a href="../../../../marketing/segmentation/">Market segmentation</a></li>
+          <li><a href="../../../../marketing/map/">Market map</a></li>
+          <li><a href="../../../../marketing/pricing/">Pricing</a></li>
+          <li><a href="../../../../marketing/growth/">Growth and experiments</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col sitemap-col--wide">
+        <h3><a href="../../../../learn/" aria-current="true">Learn</a></h3>
+        <ul role="list">
+          <li><a href="../../../../learn/finance/">Finance & Accounting</a></li>
+          <li><a href="../../../../learn/analytics/">Business Analytics</a></li>
+          <li><a href="../../../../learn/marketing/">Marketing & Strategy</a></li>
+          <li><a href="../../../../learn/labs/">Labs</a></li>
+          <li><a href="../../../../learn/arcade/">Arcade</a></li>
+          <li><a href="../../../../learn/review/">Review</a></li>
+          <li><a href="../../../../learn/practise/">Skills check</a></li>
+          <li><a href="../../../../learn/glossary/">Glossary</a></li>
+          <li><a href="../../../../learn/formulas/">Formulas</a></li>
+          <li><a href="../../../../learn/notebook/">Notebook</a></li>
+          <li><a href="../../../../learn/data-sources/">Data sources</a></li>
+          <li><a href="../../../../learn/lessons/">Plates</a></li>
+          <li><a href="../../../../learn/curriculum/">Curriculum</a></li>
+          <li><a href="../../../../learn/model-guide/">Model guide</a></li>
+          <li><a href="../../../../learn/valuation-model/">Valuation model</a></li>
+          <li><a href="../../../../learn/forecasting-model/">Forecasting model</a></li>
+          <li><a href="../../../../learn/model-assistant/">Model assistant</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3>About</h3>
+        <ul role="list">
+          <li><a href="../../../../models/">How I build the models</a></li>
+          <li><a href="../../../../contact/">Contact</a></li>
+          <li><a href="../../../../">The painting</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="footer-meta">
+      <p><a href="../../../../">Back to the painting</a></p>
+      <p>Painting after Vincent van Gogh’s <i>Sunflowers</i> (1888–89), retouched for this site. Letters quoted from <a href="https://vangoghletters.org">vangoghletters.org</a>.</p>
+      <p>© <span data-year>2026</span> Ruibin Jin Yao</p>
+    </div>
+  </footer>
+  <!-- /chrome:footer -->
+  <script type="module" src="../../../../assets/js/pages/study-lesson.js?v=51"></script>
+</body>
+</html>

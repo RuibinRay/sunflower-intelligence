@@ -2,8 +2,8 @@
 // standard-costing). No hints; full solutions shown on review. The journal entry uses Lantern’s standard price for a
 // 1 kg bag (case.js) and an invented 2030 purchase; every other business and figure is fictional and introduced here.
 // Variances are asked for by size, with F or U given in words.
-import { FORMATS } from './case.js?v=50';
-import * as M from '../../../core/managerial.js?v=50';
+import { FORMATS } from './case.js?v=51';
+import * as M from '../../../core/managerial.js?v=51';
 
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${n(Math.abs(x), d)}`;

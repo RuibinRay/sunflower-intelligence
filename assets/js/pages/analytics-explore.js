@@ -1,13 +1,13 @@
 // analytics-explore.js — data quality, describe, correlate, regress. The loaded table is shared with the other analytics pages.
-import { initSite, syncRanges } from '../core/site.js?v=50';
-import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=50';
-import * as F from '../core/format.js?v=50';
-import * as S from '../core/stats.js?v=50';
-import { parseTable, audit, applyTransforms, isNumeric } from '../core/csv.js?v=50';
-import { sunflowerTrials, cafeWeeks, subscriberChurn } from '../core/rng.js?v=50';
-import { histogramChart, scatter, heatmap, tableTwin } from '../core/charts.js?v=50';
-import { fillSelect, chips, checkedIn } from '../core/ui.js?v=50';
-import { saveShared } from '../core/datasource.js?v=50';
+import { initSite, syncRanges } from '../core/site.js?v=51';
+import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=51';
+import * as F from '../core/format.js?v=51';
+import * as S from '../core/stats.js?v=51';
+import { parseTable, audit, applyTransforms, isNumeric } from '../core/csv.js?v=51';
+import { sunflowerTrials, cafeWeeks, subscriberChurn } from '../core/rng.js?v=51';
+import { histogramChart, scatter, heatmap, tableTwin } from '../core/charts.js?v=51';
+import { fillSelect, chips, checkedIn } from '../core/ui.js?v=51';
+import { saveShared } from '../core/datasource.js?v=51';
 
 initSite();
 

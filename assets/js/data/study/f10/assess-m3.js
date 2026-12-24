@@ -2,8 +2,8 @@
 // leveraged-buyouts, distress-and-restructuring). No hints; full solutions shown on review. Holbeck Foods, Mallard
 // Snacks, Garside Retail, Langdale Dairies, Calver Capital, Redmire Packaging, Hawes Outdoor, Brigham Hotels and every
 // figure about them are fictional and introduced here.
-import { TAX } from './case.js?v=50';
-import * as DL from '../../../core/deals.js?v=50';
+import { TAX } from './case.js?v=51';
+import * as DL from '../../../core/deals.js?v=51';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2);

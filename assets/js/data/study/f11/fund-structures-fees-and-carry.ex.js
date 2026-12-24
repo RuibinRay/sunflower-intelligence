@@ -1,8 +1,8 @@
 // fund-structures-fees-and-carry.ex.js — F11 · Fund structures, fees and carry: widgets, practice and the knowledge
 // check (answer keys live here). Figures from case.js (IRONBRIDGE, DERIVED.ironbridge) and core/alts.js; every num
 // item's `check` recomputes its answer.
-import { IRONBRIDGE, REPORTING_DATE, DERIVED as D } from './case.js?v=50';
-import * as AL from '../../../core/alts.js?v=50';
+import { IRONBRIDGE, REPORTING_DATE, DERIVED as D } from './case.js?v=51';
+import * as AL from '../../../core/alts.js?v=51';
 
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

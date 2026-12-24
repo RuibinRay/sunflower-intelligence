@@ -31,8 +31,8 @@
 //   spread over the work done this period.
 // Tested in tests/managerial.test.mjs against an independent Python implementation (tests/make_fixtures_managerial.py)
 // and against identities that must hold.
-import { ols, mean } from './stats.js?v=50';
-import { cashBudget } from './corpfin.js?v=50';
+import { ols, mean } from './stats.js?v=51';
+import { cashBudget } from './corpfin.js?v=51';
 
 export { cashBudget, ols, mean };
 

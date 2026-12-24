@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Central banks and monetary policy · F13 · Sunflower Intelligence</title>
+  <meta name="description" content="See how a central bank sets one overnight interest rate, how that rate reaches a bank, a bond and a café’s loan, and why sensible people disagree about where it should be.">
+  <meta name="theme-color" content="#192B49">
+  <link rel="canonical" href="https://ruibinray.github.io/sunflower-intelligence/learn/finance/f13/central-banks-and-monetary-policy/">
+  <meta property="og:title" content="Central banks and monetary policy · F13 · Sunflower Intelligence">
+  <meta property="og:description" content="See how a central bank sets one overnight interest rate, how that rate reaches a bank, a bond and a café’s loan, and why sensible people disagree about where it should be.">
+  <meta property="og:image" content="https://ruibinray.github.io/sunflower-intelligence/assets/img/og-image.jpg">
+  <link rel="icon" href="../../../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../../assets/img/apple-touch-icon.png">
+  <script>try{var p=JSON.parse(sessionStorage.getItem('si:portal')||'null');if(p&&Date.now()-p.t<6000&&p.url===location.pathname){document.documentElement.classList.add('is-arriving');document.documentElement.style.setProperty('--arrive',p.color)}}catch(e){}try{if(localStorage.getItem('si:outline')==='closed')document.documentElement.classList.add('outline-closed')}catch(e){}</script>
+  <link rel="preload" href="../../../../assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../../assets/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/css/base.css?v=51">
+  <link rel="stylesheet" href="../../../../assets/css/rooms.css?v=51">
+  <link rel="stylesheet" href="../../../../assets/css/study.css?v=51">
+  <link rel="stylesheet" href="../../../../assets/vendor/katex/katex.min.css?v=51">
+</head>
+<body class="room room--learn room--sub room--study school--finance page--lesson" data-root="../../../../" data-course="f13" data-lesson="central-banks-and-monetary-policy" data-module="1">
+  <a class="skip-link" href="#ledger">Skip to the lesson</a>
+  <!-- chrome:header -->
+  <header class="site-header">
+    <a class="wordmark" href="../../../../"><svg viewBox="-16 -16 32 32" aria-hidden="true"><defs><path id="wm-p" d="M0,-6.3C3,-8.6 2.8,-12.8 0,-15.4C-2.8,-12.8 -3,-8.6 0,-6.3Z" fill="#E8B923" stroke="#A97A0C" stroke-width=".6"/></defs><use href="#wm-p"/><use href="#wm-p" transform="rotate(27.7)"/><use href="#wm-p" transform="rotate(55.4)"/><use href="#wm-p" transform="rotate(83.1)"/><use href="#wm-p" transform="rotate(110.8)"/><use href="#wm-p" transform="rotate(138.5)"/><use href="#wm-p" transform="rotate(166.2)"/><use href="#wm-p" transform="rotate(193.8)"/><use href="#wm-p" transform="rotate(221.5)"/><use href="#wm-p" transform="rotate(249.2)"/><use href="#wm-p" transform="rotate(276.9)"/><use href="#wm-p" transform="rotate(304.6)"/><use href="#wm-p" transform="rotate(332.3)"/><circle r="6.6" fill="#5B3A12"/><circle r="6.6" fill="none" stroke="#C99216" stroke-width="1.3"/><circle r="2.6" fill="#3B240B"/></svg><span>Sunflower Intelligence</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Rooms">
+      <ul role="list">
+        <li><a href="../../../../finance/">Finance</a></li>
+        <li><a href="../../../../analytics/">Business analytics</a></li>
+        <li><a href="../../../../marketing/">Marketing</a></li>
+        <li><a href="../../../../learn/" aria-current="page">Learn</a></li>
+        <li><a href="../../../../models/" title="How I build the models">Models</a></li>
+        <li><a href="../../../../contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn search-btn" type="button" hidden aria-haspopup="dialog" aria-label="Search the site" title="Search the site">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn motion-btn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
+        <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="11.8" y="4" width="3.2" height="12" rx="1" fill="currentColor"/></svg>
+        <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M6 4.2v11.6c0 .7.8 1.1 1.4.7l8.6-5.8c.5-.3.5-1.1 0-1.4L7.4 3.5C6.8 3.1 6 3.5 6 4.2z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Rooms menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+  <!-- /chrome:header -->
+
+  <main>
+    
+    <header class="canvas canvas--sub canvas--course" id="course-canvas" aria-label="Course outline">
+      <div class="canvas-top">
+        <a class="canvas-room" href="../../../../learn/finance/"><img src="../../../../assets/img/flower-finance-160.webp" alt="" width="56" height="56"><span>Finance & Accounting</span></a>
+        <button class="outline-toggle" type="button" aria-expanded="true" aria-controls="course-outline"><span class="ot-open">Hide outline</span><span class="ot-closed">Show outline</span></button>
+      </div>
+      <p class="course-code">F13 · Intermediate</p>
+      <p class="course-name"><a href="../../../../learn/finance/f13/">Financial Markets, Institutions and Ethics</a></p>
+      <div class="course-meter" data-course="f13"><span class="cm-bar" aria-hidden="true"><span></span></span><span class="cm-text">11 lessons</span></div>
+      <nav class="outline" id="course-outline" aria-label="F13 lessons">
+        <ol class="o-list" role="list">
+          <li class="o-item o-test" data-test="f13/diagnostic"><a href="../../../../learn/finance/f13/diagnostic/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Diagnostic</span><span class="o-status visually-hidden"></span></a></li>
+          <li class="o-module"><details open><summary><span class="o-mod-n">Module 1</span> Financial institutions</summary><ol role="list"><li class="o-item o-lesson" data-lesson="f13/banks-and-bank-runs"><a href="../../../../learn/finance/f13/banks-and-bank-runs/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">1</span> Banks and bank runs</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/central-banks-and-monetary-policy"><a href="../../../../learn/finance/f13/central-banks-and-monetary-policy/" aria-current="page"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">2</span> Central banks and monetary policy</span><span class="o-status visually-hidden"></span></a><ul class="o-parts" role="list"><li><a href="#start">Before you start</a></li><li><a href="#idea">The idea</a></li><li><a href="#depth">In depth</a></li><li><a href="#formulas">Formulas</a></li><li><a href="#examples">Worked examples</a></li><li><a href="#explore">Explore</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#guided">Guided practice</a></li><li><a href="#own">On your own</a></li><li><a href="#practice">In practice</a></li><li><a href="#check">Knowledge check</a></li><li><a href="#summary">Summary</a></li></ul></li><li class="o-item o-lesson" data-lesson="f13/insurance-and-pooling-risk"><a href="../../../../learn/finance/f13/insurance-and-pooling-risk/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">3</span> Insurance and pooling risk</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-test" data-test="f13/module-1-test"><a href="../../../../learn/finance/f13/module-1-test/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Module 1 test</span><span class="o-status visually-hidden"></span></a></li></ol></details></li><li class="o-module"><details><summary><span class="o-mod-n">Module 2</span> How markets work and behave</summary><ol role="list"><li class="o-item o-lesson" data-lesson="f13/exchanges-dealers-and-clearing"><a href="../../../../learn/finance/f13/exchanges-dealers-and-clearing/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">4</span> Exchanges, dealers and clearing</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/market-efficiency"><a href="../../../../learn/finance/f13/market-efficiency/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">5</span> Market efficiency</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/behavioural-finance"><a href="../../../../learn/finance/f13/behavioural-finance/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">6</span> Behavioural finance</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/bubbles-and-financial-crises"><a href="../../../../learn/finance/f13/bubbles-and-financial-crises/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">7</span> Bubbles and financial crises</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-test" data-test="f13/module-2-test"><a href="../../../../learn/finance/f13/module-2-test/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Module 2 test</span><span class="o-status visually-hidden"></span></a></li></ol></details></li><li class="o-module"><details><summary><span class="o-mod-n">Module 3</span> Currencies</summary><ol role="list"><li class="o-item o-lesson" data-lesson="f13/foreign-exchange-markets"><a href="../../../../learn/finance/f13/foreign-exchange-markets/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">8</span> Foreign-exchange markets</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/exchange-rate-parity"><a href="../../../../learn/finance/f13/exchange-rate-parity/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">9</span> Exchange-rate parity</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-test" data-test="f13/module-3-test"><a href="../../../../learn/finance/f13/module-3-test/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Module 3 test</span><span class="o-status visually-hidden"></span></a></li></ol></details></li><li class="o-module"><details><summary><span class="o-mod-n">Module 4</span> Rules and ethics</summary><ol role="list"><li class="o-item o-lesson" data-lesson="f13/financial-regulation"><a href="../../../../learn/finance/f13/financial-regulation/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">10</span> Financial regulation</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-lesson" data-lesson="f13/ethics-and-professional-standards"><a href="../../../../learn/finance/f13/ethics-and-professional-standards/"><span class="o-mark" aria-hidden="true"></span><span class="o-text"><span class="o-n">11</span> Ethics and professional standards</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-test" data-test="f13/module-4-test"><a href="../../../../learn/finance/f13/module-4-test/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Module 4 test</span><span class="o-status visually-hidden"></span></a></li></ol></details></li>
+          <li class="o-item o-test" data-test="f13/project"><a href="../../../../learn/finance/f13/project/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Project</span><span class="o-status visually-hidden"></span></a></li><li class="o-item o-test" data-test="f13/final"><a href="../../../../learn/finance/f13/final/"><span class="o-mark" aria-hidden="true"></span><span class="o-text">Final assessment</span><span class="o-status visually-hidden"></span></a></li>
+        </ol>
+      </nav>
+    </header>
+
+    <div class="ledger" id="ledger">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../../../../">The painting</a></li><li><a href="../../../../learn/">Learn</a></li><li><a href="../../../../learn/finance/">Finance</a></li><li><a href="../../../../learn/finance/f13/">F13</a></li><li aria-current="page">Central banks and monetary policy</li></ol></nav>
+      <header class="lesson-head">
+        <p class="lesson-kicker">F13 · Module 1, lesson 2 · Lesson 2 of 11</p>
+        <h1 class="lesson-title">Central banks and monetary policy</h1>
+        <p class="lead">See how a central bank sets one overnight interest rate, how that rate reaches a bank, a bond and a café’s loan, and why sensible people disagree about where it should be.</p>
+        <div class="lesson-meta">
+          <span class="lm-time">About 65 minutes</span>
+          <span class="lm-status" id="lesson-status" aria-live="polite"></span>
+          <span class="lesson-tools">
+            <button class="tool-btn" type="button" id="bookmark-btn" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h9v14l-4.5-3.4L5.5 17z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Bookmark</span></button>
+            <button class="tool-btn" type="button" id="notes-btn" aria-expanded="false" aria-controls="notes-panel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h12v13H4zM7 7.5h6M7 10.5h6M7 13.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Notes</span></button>
+          </span>
+        </div>
+      </header>
+
+
+      <section class="lesson-video" id="video" aria-labelledby="video-h">
+        <div class="lv-intro">
+          <h2 id="video-h">Lesson video</h2>
+          <p>About 23 minutes in 21 chapters: the whole lesson narrated in order, with every formula built up and every worked example taken step by step. Captions throughout; your browser can read it aloud.</p>
+          <button class="btn btn-primary" type="button" id="video-btn" data-src="../../../../assets/data/study/video/f13/central-banks-and-monetary-policy.json" aria-controls="video-player">Watch the lesson video</button>
+        </div>
+        <div class="lv-player" id="video-player"></div>
+      </section>
+
+      <article class="lesson study-lesson" data-lesson="f13/central-banks-and-monetary-policy">
+        <section class="lesson-part part-start" id="start" aria-labelledby="start-h">
+          <h2 id="start-h">Before you start</h2>
+          
+          <div class="start-grid">
+            <div class="start-objectives">
+              <h3>You will be able to</h3>
+              <ul class="objectives"><li>Explain how a central bank keeps an overnight interest rate inside a range when banks hold ample reserves.</li><li>Record an asset purchase on the balance sheets of the central bank, a commercial bank and its customer.</li><li>Trace how a change in the policy rate reaches bank rates, bond prices, spending and inflation.</li><li>Calculate a real interest rate and a one-year bill price, and say which inflation figure you used.</li><li>Apply the Taylor rule and evaluate how far its answer depends on numbers nobody can observe.</li></ul>
+            </div>
+            <div class="start-prereq">
+              <h3>Review first</h3>
+              <ul class="prereq-list"><li><a href="../../../../learn/finance/f00/interest-and-inflation/">Interest and inflation</a> — You need nominal and real interest rates.</li><li><a href="../../../../learn/finance/f00/market-participants/">Market participants</a> — It introduces the Federal Reserve and commercial banks.</li><li>“Banks and bank runs” earlier in this module is helpful: it introduces Coastline Bank’s balance sheet.</li></ul>
+              <p class="case-line"><span class="fiction-tag">Fictional case</span> A fictional coffee business founded by Ana Lim. It starts as a catering and barista-training service, opens its own cafés and an online shop for beans, and plans a canned cold brew.</p>
+            </div>
+          </div>
+          <aside class="complete-card" id="complete-card" aria-labelledby="complete-h">
+            <h3 id="complete-h">To complete this lesson</h3>
+            <ul class="complete-list" role="list">
+              <li data-req="guided"><span class="req-mark" aria-hidden="true"></span>Work all four guided problems <span class="req-state">(not started)</span></li>
+              <li data-req="check"><span class="req-mark" aria-hidden="true"></span>Score at least 80% on the knowledge check <span class="req-state">(not taken)</span></li>
+            </ul>
+            <p class="mastery-line" id="mastery-line">Mastery is tracked separately, from your first answers to the questions on your own, the knowledge check and the tests, and from spaced review.</p>
+          </aside>
+        </section>
+        <section class="lesson-part part-idea" id="idea" aria-labelledby="idea-h">
+          <h2 id="idea-h">The idea</h2>
+          <div data-vb="0" class="case-block"><p class="case-tag">Fictional case</p><p>In spring 2031 Ana Lim is thinking about a credit line for Lantern, a small company with two cafés, a second kitchen and a coffee roastery. Coastline Bank offers up to $30,000 at a rate that moves with the central bank’s. In this story the central bank is holding its rate in a range of 4.50%–4.75%, inflation over the past year was 2.9%, and Ana’s newspaper is full of people who say the rate is far too high or far too low. (These 2031 figures are invented. They are not a forecast.)</p></div>
+<p data-vb="1">How does a committee’s decision about one overnight rate reach a café’s loan offer? And how would anyone know whether the committee has chosen well?</p>
+<h3 data-vb="2">What a central bank is for</h3>
+<p data-vb="3">A <b>central bank</b> is the bank for banks and the issuer of a country’s money. In the US it is the <a class="g-term" href="../../../../learn/glossary/#g-federal-reserve">Federal Reserve</a>. It does many jobs, including the lending in a panic that “Banks and bank runs” describes. This lesson is about one of them, <a class="g-term" href="../../../../learn/glossary/#g-monetary-policy">monetary policy</a>: influencing interest rates and financial conditions to steer inflation and employment.</p>
+<p data-vb="4">In the US, Congress sets the goals: maximum employment, stable prices and moderate long-term interest rates. The Federal Open Market Committee (FOMC) decides how to pursue them. It has chosen to define stable prices as inflation of 2% a year over the longer run, measured by the price index for personal consumption expenditures, and it reaffirmed that in January 2026. It gives no number for maximum employment, because it says that level cannot be measured directly and changes over time.</p>
+<p data-vb="5">Most rich countries let the central bank set rates without asking the government each time. The case for this independence is that a government facing an election is tempted to choose cheap borrowing now and inflation later. The case against giving it too much freedom is that unelected officials are making choices that help some people and hurt others. The usual compromise is that elected politicians set the goal, and the bank chooses the means and must explain itself in public.</p>
+<h3 data-vb="6">The rate it sets is an overnight rate</h3>
+<p data-vb="7">A central bank does not set mortgage rates or Coastline’s loan rates. It steers one very short rate, called the <a class="g-term" href="../../../../learn/glossary/#g-policy-rate">policy rate</a>. In the US this is the <i>federal funds rate</i>: what banks and a few other institutions charge each other to lend money overnight. The FOMC announces a target range for it.</p>
+<p data-vb="8">The money being lent is <a class="g-term" href="../../../../learn/glossary/#g-reserve-balance">reserve balances</a>: deposits that commercial banks hold at the central bank. Banks use them to pay each other. When Lantern’s customer pays by transfer from another bank, reserves move from that bank’s account to Coastline’s. Coastline held $78 million of reserves and cash at the end of 2030.</p>
+<aside data-vb="9" class="callout callout--key" aria-label="Key idea"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><div><p class="callout-title"><span class="visually-hidden">Key idea: </span>One rate, many consequences</p><p>The central bank controls an overnight rate very tightly. It <b>influences</b> all the rates that matter to households and firms, because lenders compare them with what they could earn safely overnight, now and in the future.</p></div></aside>
+        </section>
+        <section class="lesson-part part-depth" id="depth" aria-labelledby="depth-h">
+          <h2 id="depth-h">In depth</h2>
+          <h3 data-vb="0">How the rate is kept in its range</h3>
+<p data-vb="1">Suppose Coastline has spare reserves tonight. It can leave them at the central bank and earn <a class="g-term" href="../../../../learn/glossary/#g-interest-on-reserve-balance">interest on reserve balances</a>, 4.65% in the story. Would it lend them to another bank at 4%? No: it already has a better offer from the safest borrower there is. So this rate acts as a floor under what banks will accept.</p>
+<p data-vb="2">It is a slightly leaky floor. Some large lenders in the overnight market, such as the Federal Home Loan Banks and money market funds, are not allowed to earn that interest, so they accept a little less. For them the central bank offers a second facility, the overnight reverse repo, which pays 4.50% in the story. Banks also compete to borrow from these lenders and leave the money at the central bank for the higher rate, which pulls the market rate up towards that rate. From above, a bank that can borrow from the central bank at the discount rate of 4.75% has little reason to pay a lender much more. The market rate settles between them, at 4.58%.</p>
+<figure data-vb="3" class="study-figure"><div class="svg-wrap" role="img" aria-label="Four horizontal lines on a scale of interest rates. From the top: the discount rate at 4.75 percent, interest on reserve balances at 4.65, the market rate at 4.58 and the reverse repo rate at 4.50. The band from 4.50 to 4.75 is shaded as the target range."><svg aria-hidden="true" focusable="false" viewBox="0 0 660 200" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13"><rect x="70" y="70" width="150" height="100" fill="var(--series-1)" fill-opacity="0.12"/><line x1="70" y1="70" x2="220" y2="70" stroke="var(--series-3)" stroke-width="2.5"/><text x="60" y="74" text-anchor="end" fill="var(--ink)">4.75%</text><text x="232" y="74" fill="var(--ink)">Discount rate: what banks pay to borrow from the central bank</text><line x1="70" y1="110" x2="220" y2="110" stroke="var(--series-1)" stroke-width="2.5"/><text x="60" y="114" text-anchor="end" fill="var(--ink)">4.65%</text><text x="232" y="114" fill="var(--ink)">Interest on reserve balances: what banks earn there</text><line x1="70" y1="138" x2="220" y2="138" stroke="var(--ink)" stroke-width="2.5"/><text x="60" y="142" text-anchor="end" fill="var(--ink)">4.58%</text><text x="232" y="142" fill="var(--ink)">The market rate: what banks and others actually trade at</text><line x1="70" y1="170" x2="220" y2="170" stroke="var(--series-2)" stroke-width="2.5"/><text x="60" y="174" text-anchor="end" fill="var(--ink)">4.50%</text><text x="232" y="174" fill="var(--ink)">Reverse repo rate: what money funds can earn there</text><text x="145" y="192" text-anchor="middle" fill="var(--ink-3)">shaded: the target range</text></svg></div><figcaption>The rates that hold the market rate in its range. Fictional rates, spring 2031.</figcaption></figure>
+<p data-vb="4">To raise or lower the market rate, the central bank changes these rates it sets itself, and the market rate moves with them almost at once. It does not have to change the amount of reserves. This is called an <i>ample-reserves</i> system: banks hold so many reserves that adding or removing a few billion dollars hardly moves the rate.</p>
+<aside data-vb="5" class="callout callout--standards" aria-label="Standards"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h9l3 3v10H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 9h6M7 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="callout-title"><span class="visually-hidden">Standards: </span>The real rates, December 2026</p><p>On 9 December 2026 the FOMC raised its target range by a quarter of a point to 4.00–4.25%. From 10 December 2026 interest on reserve balances was 4.15%, the overnight reverse repo rate 4.00%, and the main discount rate (the primary credit rate) 4.25%. Look up today’s figures before using them.</p></div></aside>
+<h3 data-vb="6">Why the reserve multiplier no longer describes this</h3>
+<p data-vb="7">Many textbooks tell a different story. Banks must keep, say, 10% of deposits as reserves, so each new $100 of reserves lets the banking system create up to $1,000 of deposits, and the central bank controls lending by controlling reserves. Two facts make this a poor description of the US today. Reserve requirements have been <a href="https://www.federalreserve.gov/monetarypolicy/reservereq.htm"><b>zero</b></a> since 26 March 2020, so there is no required ratio to multiply by. And banks hold far more reserves than they need for payments, so a shortage of reserves is not what stops them lending.</p>
+<p data-vb="8">What does limit lending? Whether a creditworthy customer wants a loan at a rate that pays the bank for its funding and risk, and whether the bank has enough capital. When Coastline lends $30,000, it credits the borrower’s account: loan and deposit appear together. It needs reserves only when that money is spent at another bank, and it can get them at about the policy rate.</p>
+<h3 data-vb="9">Buying bonds: open market operations and QE</h3>
+<p data-vb="10">A central bank can also buy and sell bonds, called <a class="g-term" href="../../../../learn/glossary/#g-open-market-operation">open market operations</a>. Before 2008, when reserves were scarce, small daily purchases and sales were how the Fed hit its target. Today routine purchases mainly keep reserves ample. Buying longer-term bonds on a large scale, to push down long-term interest rates, is <a class="g-term" href="../../../../learn/glossary/#g-quantitative-easing">quantitative easing</a>, or QE.</p>
+<p data-vb="11">Follow the money. Suppose the central bank buys $50 million of Treasury bonds from a pension fund that banks with Coastline. It pays by adding $50 million to Coastline’s reserves, and Coastline adds $50 million to the fund’s deposit.</p>
+<div data-vb="12" class="table-scroll"><table class="data-table study-table"><caption>A $50 million purchase of bonds from a customer of Coastline ($ millions; fictional)</caption><thead><tr><th scope="col">Balance sheet</th><th scope="col">What it owns</th><th scope="col">What it owes</th></tr></thead><tbody><tr><th scope="row">Central bank</th><td>+50 Treasury bonds</td><td>+50 reserve balances</td></tr><tr><th scope="row">Coastline Bank</th><td>+50 reserve balances</td><td>+50 customer’s deposit</td></tr><tr><th scope="row">Pension fund</th><td>−50 Treasury bonds, +50 deposit</td><td>No change</td></tr></tbody></table></div>
+<p data-vb="13">Nobody has been given anything. The fund swapped a bond for a deposit of the same value. New reserves and a new deposit exist, so “creating money” is accurate, but it is not a gift, and nobody is richer except through any rise in bond prices. The effect is meant to come from what happens next: the fund looks for another long-term investment, bids up its price, and long-term interest rates fall.</p>
+<h3 data-vb="14">From the policy rate to a café</h3>
+<p data-vb="15">A rise in the policy rate works through several channels at once.</p>
+<ul data-vb="16" class="prose-list"><li><b>Bank rates.</b> Loans with variable rates cost more almost immediately, and new fixed-rate loans soon after. Rates on savings rise too, usually more slowly and by less.</li><li><b>Asset prices.</b> When yields rise, existing bonds fall in price. A bill that pays $1,000 in a year is worth $956.94 at 4.50% and $952.38 at 5.00%. Shares and houses often come under pressure for the same reason.</li><li><b>The exchange rate.</b> Higher rates at home tend to attract foreign money and raise the currency, which makes imports cheaper and exports dearer.</li><li><b>Expectations.</b> A ten-year rate depends heavily on where people think short rates will be over ten years. A believable statement can therefore move long rates before the policy rate changes at all.</li></ul>
+<p data-vb="17">Households and firms then spend less, firms find it harder to raise prices and hire more slowly, and inflation falls. This takes time, often a year or more, and nobody knows exactly how long. A committee is always setting today’s rate for an economy it cannot yet see.</p>
+<h3 data-vb="18">What matters is the real rate</h3>
+<p data-vb="19">Borrowing at 4.6% is expensive if prices are flat and cheap if they rise 6% a year. The <a class="g-term" href="../../../../learn/glossary/#g-real-interest-rate">real interest rate</a> is roughly the nominal rate less inflation. Using the middle of the story’s range, 4.625%, and last year’s inflation of 2.9%, it is about 1.7%. But a borrower cares about inflation over the life of the loan. With <i>expected</i> inflation of 2.4% it is about 2.2%. Both are correct answers to different questions, so say which inflation figure you used.</p>
+<h3 data-vb="20">A rule for the rate, and its limits</h3>
+<p data-vb="21">In 1993 John Taylor showed that a simple formula had matched the Fed’s decisions well over the previous few years. The <a class="g-term" href="../../../../learn/glossary/#g-taylor-rule">Taylor rule</a> starts from a neutral real rate, adds inflation, and then adds half of any excess of inflation over target and half of the <i>output gap</i>: how far the economy’s output is above or below the level it can sustain, in percent.</p>
+<p data-vb="22">Two details matter. First, inflation enters twice. If inflation rises by 1 point, the rule raises the rate by 1.5 points: 1 to keep the real rate where it was, and 0.5 to push it up. A rate that rose by less than inflation would be a <i>looser</i> policy. Second, the rule needs the <a class="g-term" href="../../../../learn/glossary/#g-neutral-rate">neutral rate</a>, the real rate that neither speeds the economy up nor slows it down. No one can observe it. It has to be estimated, and estimates differ.</p>
+<div data-vb="23" class="table-scroll"><table class="data-table study-table"><caption>The Taylor rule in the story: inflation 2.9%, output gap +0.5% (fictional)</caption><thead><tr><th scope="col" class="is-num">Neutral real rate assumed</th><th scope="col" class="is-num">Rate the rule gives</th><th scope="col">Against the actual range of 4.50%–4.75%</th></tr></thead><tbody><tr><th scope="row" class="is-num">0.5%</th><td class="is-num">4.10%</td><td>The actual rate is above the rule</td></tr><tr><th scope="row" class="is-num">1%</th><td class="is-num">4.60%</td><td>Inside the range</td></tr><tr><th scope="row" class="is-num">2% (Taylor’s 1993 value)</th><td class="is-num">5.60%</td><td>The actual rate is about a point below the rule</td></tr></tbody></table></div>
+<p data-vb="24">Same economy, same formula, and the committee is too tight, about right or too loose depending on one unobservable number. The output gap is an estimate as well, and is often revised years later. That is why Taylor himself described the rule as a guide to be used with judgement, not a formula to follow mechanically, and why the Fed publishes several rules and compares them.</p>
+<aside data-vb="25" class="callout callout--note" aria-label="Note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6.2v.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><p class="callout-title"><span class="visually-hidden">Note: </span>Did QE work?</p><p>The case for: when the policy rate was close to zero there was little left to cut, and bond purchases still lowered long-term rates. In a 2020 review Ben Bernanke, who ran the Fed when it began QE, cited a study that put the cumulative fall in the 10-year yield at more than 1.2 percentage points. The case against: the effect on jobs and output is much harder to measure than the effect on yields; gains in asset prices go first to people who own assets; and large holdings can be awkward to unwind. Even the evidence is debated. Fabo and co-authors <a href="https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2584~004629c8e7.en.pdf">compared 54 studies</a> and found that papers written by central bankers reported larger effects on output and inflation than papers by academics. That does not show who is right. It is a reason to check who is measuring.</p></div></aside>
+<h3 data-vb="26">Other central banks</h3>
+<p data-vb="27">The same ideas travel, with different names. The European Central Bank steers mainly with its <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html">deposit facility rate</a>, which was 2.50% on 22 December 2026, with a rise to 2.75% taking effect the next day. The Bank of England’s Bank Rate was held at 4% in December 2026 by a vote of five to four; the other four members wanted 4.25%. Both aim for inflation of 2%. A five-to-four vote among experts with the same data and the same target is a fair picture of how uncertain the job is.</p>
+        </section>
+        <section class="lesson-part part-formulas" id="formulas" aria-labelledby="formulas-h">
+          <h2 id="formulas-h">Formulas</h2>
+          <div class="formula-grid"><article class="formula-card" id="f-taylor-rule" aria-labelledby="f-taylor-rule-h">
+            <h3 id="f-taylor-rule-h">The Taylor rule</h3>
+            <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>i</mi><mo>=</mo><msup><mi>r</mi><mo lspace="0em" rspace="0em">∗</mo></msup><mo>+</mo><mi>π</mi><mo>+</mo><mn>0.5</mn><mtext> </mtext><mo stretchy="false">(</mo><mi>π</mi><mo>−</mo><msup><mi>π</mi><mo lspace="0em" rspace="0em">∗</mo></msup><mo stretchy="false">)</mo><mo>+</mo><mn>0.5</mn><mtext> </mtext><mi>y</mi></mrow><annotation encoding="application/x-tex">i = r^{*} + \pi + 0.5\,(\pi - \pi^{*}) + 0.5\,y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.822em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7387em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∗</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.5</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7387em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∗</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0.5</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span></span></div>
+            <dl class="where"><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></dt><dd>Policy rate the rule gives<span class="unit">%</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mo lspace="0em" rspace="0em">∗</mo></msup></mrow><annotation encoding="application/x-tex">r^{*}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∗</span></span></span></span></span></span></span></span></span></span></span></span></dt><dd>Neutral real rate<span class="unit">%</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span></span></dt><dd>Inflation over the past year<span class="unit">%</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>π</mi><mo lspace="0em" rspace="0em">∗</mo></msup></mrow><annotation encoding="application/x-tex">\pi^{*}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∗</span></span></span></span></span></span></span></span></span></span></span></span></dt><dd>Inflation target<span class="unit">%</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span></dt><dd>Output gap: output above (+) or below (−) its sustainable level<span class="unit">%</span></dd></div></dl>
+            <p class="assume"><b>Assumes.</b> Work in percents throughout: enter 2.9, not 0.029.</p>
+            <p class="note">The weights of 0.5 are Taylor’s 1993 choice. Other versions give the output gap a weight of 1.</p>
+          </article>
+          <article class="formula-card" id="f-real-rate" aria-labelledby="f-real-rate-h">
+            <h3 id="f-real-rate-h">Real interest rate</h3>
+            <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>≈</mo><mi>i</mi><mo>−</mo><mi>π</mi><mo separator="true">,</mo><mspace width="2em"/><mi>r</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>π</mi></mrow></mfrac><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r \approx i - \pi, \qquad r = \dfrac{1 + i}{1 + \pi} - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4831em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1059em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3365em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></div>
+            <dl class="where"><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span></span></dt><dd>Real interest rate</dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></dt><dd>Nominal interest rate, as a decimal</dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span></span></dt><dd>Inflation, past or expected, as a decimal</dd></div></dl>
+            <p class="assume"><b>Assumes.</b> State which inflation rate you used. The first form is close when both rates are small.</p>
+          </article>
+          <article class="formula-card" id="f-one-year-bill" aria-labelledby="f-one-year-bill-h">
+            <h3 id="f-one-year-bill-h">Price of a one-year bill</h3>
+            <div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mi>F</mi><mrow><mn>1</mn><mo>+</mo><mi>i</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">P = \dfrac{F}{1 + i}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">i</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+            <dl class="where"><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span></dt><dd>Price today<span class="unit">$</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span></span></span></span></dt><dd>Amount paid in one year<span class="unit">$</span></dd></div><div><dt><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></dt><dd>One-year interest rate, as a decimal</dd></div></dl>
+            <p class="assume"><b>Assumes.</b> One payment, one year from now, no risk of default.</p>
+          </article></div>
+        </section>
+        <section class="lesson-part part-examples" id="examples" aria-labelledby="examples-h">
+          <h2 id="examples-h">Worked examples</h2>
+          <figure class="plate worked worked--simple" id="example-1" aria-labelledby="example-1-h">
+            <figcaption class="plate-cap" id="example-1-h">A first example: One night’s arithmetic, and a bill</figcaption>
+            <p class="fiction-tag">Fictional figures</p>
+            <p class="plate-setup">A Federal Home Loan Bank will lend $50 million overnight at 4.58%. Coastline can leave the money at the central bank at 4.65%. What does Coastline earn in a night? (Money markets count a year as 360 days.) Separately, what does a one-year bill paying $1,000 cost if its rate is 4.75%, and if it rises to 5.00%?</p>
+            <ol class="plate-steps">
+              <li><span>The gap between the rates is 4.65% − 4.58% = 0.07%.</span></li>
+              <li><span>For one night on $50,000,000: 50,000,000 × 0.0007 ÷ 360 = $97.22.</span></li>
+              <li><span>The bill at 4.75%: 1,000 ÷ 1.0475 = $954.65.</span></li>
+              <li><span>At 5.00%: 1,000 ÷ 1.05 = $952.38, a fall of $2.27.</span></li>
+            </ol>
+            <p class="plate-result"><b>Answer.</b> $97.22 a night. The bill costs $954.65, falling to $952.38.</p>
+            <p class="worked-meaning"><b>What it means.</b> The first sum is tiny, but it carries almost no risk, and banks compete to earn it. Their borrowing keeps the market rate from falling far below interest on reserves. The second shows a rate change reaching the price of an asset the same day.</p>
+          </figure>
+          <figure class="plate worked worked--challenging" id="example-2" aria-labelledby="example-2-h">
+            <figcaption class="plate-cap" id="example-2-h">A harder example: What QE does to a commercial bank</figcaption>
+            <p class="fiction-tag">Fictional figures</p>
+            <p class="plate-setup">The central bank buys $50 million of bonds from a pension fund that banks with Coastline. Coastline has $1,400 million of assets and $105 million of equity. What changes on its balance sheet, and what happens to its equity as a share of assets?</p>
+            <ol class="plate-steps">
+              <li><span>The central bank credits Coastline’s reserve account, so assets rise by $50 million to $1,450 million.</span></li>
+              <li><span>Coastline credits the fund’s deposit account, so liabilities rise by $50 million too.</span></li>
+              <li><span>Equity is assets less liabilities. Both rose by the same amount, so it is still $105 million.</span></li>
+              <li><span>Equity as a share of assets: 105 ÷ 1,400 = 7.50% before, and 105 ÷ 1,450 = 7.24% after.</span></li>
+            </ol>
+            <p class="plate-result"><b>Answer.</b> Reserves and deposits each rise by $50 million, equity does not change, and equity ÷ assets falls from 7.50% to 7.24%.</p>
+            <p class="worked-meaning"><b>What it means.</b> Coastline did not ask for the reserves and is no richer. It simply has more very safe assets and more deposits. Banks must keep a minimum ratio of capital to total assets. If a bank is close to that minimum, QE can even make it a little less willing to lend, which is another way in which “more reserves, therefore more lending” goes wrong. (The official ratio counts capital slightly differently, so its figures are a little higher than these. It falls for the same reason. “Financial regulation”, later in this course, builds it.)</p>
+          </figure>
+          <figure class="plate worked worked--applied" id="example-3" aria-labelledby="example-3-h">
+            <figcaption class="plate-cap" id="example-3-h">Applied: a business decision: Is the rate right, and what would another point do?</figcaption>
+            <p class="fiction-tag">Fictional figures</p>
+            <p class="plate-setup">Inflation is 2.9%, the target 2% and the output gap +0.5%. What does the Taylor rule give with a neutral rate of 1%, and with 2%? Suppose the committee is persuaded by the second and raises rates by 1 point. What happens over a year to Coastline’s net interest income, and to Lantern?</p><div data-vb="0" class="table-scroll"><table class="data-table study-table"><caption>Coastline’s assets and debts whose rates change within a year ($ millions; fictional)</caption><thead><tr><th scope="col">Item</th><th scope="col" class="is-num">Amount</th><th scope="col" class="is-num">Share of a rate change passed on</th><th scope="col" class="is-num">Amount that reprices</th></tr></thead><tbody><tr><th scope="row">Reserves and variable-rate loans</th><td class="is-num">388</td><td class="is-num">100%</td><td class="is-num">388</td></tr><tr><th scope="row">Savings and money market deposits</th><td class="is-num">720</td><td class="is-num">40%</td><td class="is-num">288</td></tr><tr><th scope="row">Certificates of deposit</th><td class="is-num">190</td><td class="is-num">100%</td><td class="is-num">190</td></tr><tr><th scope="row">Advances</th><td class="is-num">60</td><td class="is-num">100%</td><td class="is-num">60</td></tr></tbody></table></div>
+            <ol class="plate-steps">
+              <li><span>Neutral rate 1%: 1 + 2.9 + 0.5 × (2.9 − 2) + 0.5 × 0.5 = 4.60%. With 2% it is one point higher, 5.60%.</span></li>
+              <li><span>Coastline’s debts that reprice: 288 + 190 + 60 = $538 million, against $388 million of assets.</span></li>
+              <li><span>One point on the difference: (388 − 538) × 1% = −$1.5 million a year, 3.4% of its net interest income of $43.6 million.</span></li>
+              <li><span>Lantern’s existing loans have fixed rates, so their payments do not change. The new $30,000 line, if fully drawn, would cost 30,000 × 1% = $300 a year more.</span></li>
+            </ol>
+            <p class="plate-result"><b>Answer.</b> 4.60% or 5.60%. A 1-point rise costs Coastline about $1.5 million in the first year and adds $300 a year to a fully drawn Lantern credit line.</p>
+            <p class="worked-meaning"><b>What it means.</b> “Higher rates are good for banks” depends on the bank. Coastline’s funding reprices faster than its loans, so it loses at first and recovers as old loans are replaced. For Ana, $300 is not the main worry. Customers whose own loans cost more, and who buy fewer coffees, may matter more.</p>
+          </figure>
+        </section>
+        <section class="lesson-part part-explore" id="explore" aria-labelledby="explore-h">
+          <h2 id="explore-h">Explore</h2>
+          <div class="widget-wrap">
+            <p class="widget-intro">Leave inflation and the output gap alone and move only the neutral rate from 0.5% to 2%. Then raise inflation by 1 point and check that the rule’s rate rises by 1.5 points and the real rate by 0.5.</p>
+            <div class="widget" id="w-cm-taylor" data-widget="cm-taylor" data-type="formula"><p class="widget-loading">Loading the interactive…</p><noscript><p class="note">This interactive needs JavaScript.</p></noscript></div>
+          </div>
+          <div class="widget-wrap">
+            <p class="widget-intro">How much of a rate rise would Coastline have to pass on to savers before the rise stopped helping it? Find the share at which its income does not change.</p>
+            <div class="widget" id="w-cm-bank" data-widget="cm-bank" data-type="formula"><p class="widget-loading">Loading the interactive…</p><noscript><p class="note">This interactive needs JavaScript.</p></noscript></div>
+          </div>
+        </section>
+        <section class="lesson-part part-mistakes" id="mistakes" aria-labelledby="mistakes-h">
+          <h2 id="mistakes-h">Common mistakes</h2>
+          <ul class="mistake-list" role="list">
+            <li class="mistake"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.2M10 14.2v.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>“The Fed sets mortgage rates”</h3><p>It steers an overnight rate. A long mortgage rate reflects expected short rates over many years, plus extra for risk and the lender’s costs. Long rates sometimes fall when the policy rate rises, because investors expect lower inflation later.</p></div></li>
+            <li class="mistake"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.2M10 14.2v.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>“0.5 on inflation is a weak response”</h3><p>Inflation appears twice in the rule. In all, 1 extra point of inflation adds 1.5 points to the rate, enough to raise the real rate.</p></div></li>
+            <li class="mistake"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.2M10 14.2v.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Treating QE as cash given to the public</h3><p>The seller gives up a bond worth the same as the deposit it receives. Sending cheques to households is a different policy: it is normally decided by a government and leaves the recipients richer.</p></div></li>
+            <li class="mistake"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.2M10 14.2v.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Quoting a real rate without saying which inflation</h3><p>Last year’s inflation gives 1.7% in the story and expected inflation 2.2%. Someone who wants to show that policy is loose can pick the first, and someone who wants to show it is tight can pick the second.</p></div></li>
+            <li class="mistake"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5v5.2M10 14.2v.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Multiplying reserves by 1 ÷ the reserve ratio</h3><p>The US ratio has been zero since March 2020. Banks lend when they find borrowers worth lending to and have the capital for it. They are not waiting for reserves.</p></div></li>
+          </ul>
+        </section>
+        <section class="lesson-part part-guided" id="guided" aria-labelledby="guided-h">
+          <h2 id="guided-h">Guided practice</h2>
+          <p class="part-lead">Work through these with hints when you need them. Every hint and every worked solution is there to be used.</p>
+          <div class="ex-set" id="set-guided" data-set="guided" data-count="4" aria-label="Guided practice"><p class="ex-loading">Loading four questions…</p><noscript><p class="note">The practice questions need JavaScript.</p></noscript></div>
+        </section>
+        <section class="lesson-part part-own" id="own" aria-labelledby="own-h">
+          <h2 id="own-h">On your own</h2>
+          <p class="part-lead">No hints this time. Answer, check, and read the feedback; the solution appears once you have answered or if you ask for it. Your first answers count toward mastery.</p>
+          <div class="ex-set" id="set-independent" data-set="independent" data-count="6" aria-label="Practice on your own"><p class="ex-loading">Loading six questions…</p><noscript><p class="note">The practice questions need JavaScript.</p></noscript></div>
+        </section>
+        <section class="lesson-part part-practice" id="practice" aria-labelledby="practice-h">
+          <h2 id="practice-h">In practice</h2>
+          <h3 data-vb="0">Reading a central bank’s announcement</h3>
+<p data-vb="1">An announcement is easier to read with four questions. What did the committee do to its range, and was that a surprise? Prices already include what people expected, so only a surprise should move them much. What did it say about the next decisions? What was the vote? And which of its goals did it say was at risk?</p>
+<h3 data-vb="2">What Ana should take from it</h3>
+<p data-vb="3">Ana cannot forecast the policy rate, and the table above shows that specialists cannot agree on where it should be today. The useful question is what Lantern could bear. A fully drawn $30,000 line costs $300 a year more for each point. Even a 3-point rise would add $900 a year, which Lantern could manage. On a $1 million variable-rate loan the same rise would cost $30,000 a year. Choosing between fixed and variable is a decision about how much of that risk to carry, not a bet on the next meeting.</p>
+<h3 data-vb="4">Judging a claim that policy is wrong</h3>
+<p data-vb="5">When a commentator says rates are “obviously” too high, ask which neutral rate, which measure of inflation, and how large an output gap they are assuming. If the conclusion flips when one of those moves by a point, it was an assumption rather than a finding. This does not make every view equally good. A rate far outside anything the reasonable assumptions produce does call for an explanation.</p>
+        </section>
+        <section class="lesson-part part-check" id="check" aria-labelledby="check-h">
+          <h2 id="check-h">Knowledge check</h2>
+          <p class="part-lead">Six questions, one attempt each, no hints. Score 80% or more to complete the lesson; you can take it again at any time.</p>
+          <div class="ex-set" id="set-check" data-set="check" data-count="6" aria-label="Knowledge check"><p class="ex-loading">Loading six questions…</p><noscript><p class="note">The practice questions need JavaScript.</p></noscript></div>
+        </section>
+        <section class="lesson-part part-summary" id="summary" aria-labelledby="summary-h">
+          <h2 id="summary-h">Summary</h2>
+          
+          <ul class="summary-list">
+            <li>A central bank steers an overnight rate. Other rates follow because lenders compare them with that rate, now and in the future.</li>
+            <li>With ample reserves, the rate is held in its range by the rates the central bank itself pays and charges, not by rationing reserves.</li>
+            <li>US reserve requirements have been zero since March 2020, so the textbook reserve multiplier does not describe current practice.</li>
+            <li>In QE the central bank swaps new reserves for bonds. Reserves and deposits rise, and nobody is given anything.</li>
+            <li>A rate change works through bank rates, asset prices, the exchange rate and expectations, with long and uncertain delays.</li>
+            <li>The Taylor rule raises the rate by 1.5 points for each point of inflation. In the story it gives 4.60% or 5.60%, depending on the neutral rate, which nobody can observe.</li>
+            <li>Always say which inflation rate a real rate uses, and print the date beside any current policy rate.</li>
+          </ul>
+          <h3>Key formulas</h3>
+          <ul class="key-formulas"><li><a href="#f-taylor-rule">The Taylor rule</a></li><li><a href="#f-real-rate">Real interest rate</a></li><li><a href="#f-one-year-bill">Price of a one-year bill</a></li></ul>
+          <h3>Terms introduced</h3>
+          <dl class="define glossary-mini"><div id="term-monetary-policy"><dt>Monetary policy</dt><dd>A central bank’s actions to influence interest rates and financial conditions in order to reach goals such as stable prices and high employment.</dd></div><div id="term-policy-rate"><dt>Policy rate</dt><dd>The short-term interest rate a central bank sets or steers. In the US it is a target range for the federal funds rate.</dd></div><div id="term-reserve-balance"><dt>Reserve balances</dt><dd>Deposits that commercial banks hold at the central bank and use to pay one another.</dd></div><div id="term-interest-on-reserve-balance"><dt>Interest on reserve balances</dt><dd>The interest a central bank pays banks on their reserve balances, which sets a floor under the rate at which banks will lend overnight. Abbreviated IORB in the US.</dd></div><div id="term-open-market-operation"><dt>Open market operations</dt><dd>A central bank’s purchases and sales of securities in the market.</dd></div><div id="term-quantitative-easing"><dt>Quantitative easing</dt><dd>Large-scale purchases of longer-term bonds by a central bank, paid for with new reserve balances, to lower longer-term interest rates. Abbreviated QE.</dd></div><div id="term-taylor-rule"><dt>Taylor rule</dt><dd>A formula that gives a policy rate from the neutral real rate, inflation, the inflation target and the output gap.</dd></div><div id="term-neutral-rate"><dt>Neutral rate</dt><dd>The real interest rate that neither stimulates nor slows the economy. It cannot be observed and must be estimated.</dd></div></dl>
+          <h3 id="references">Sources</h3>
+          <ol class="ref-list">
+            <li>Federal Open Market Committee (9 December 2026). <i>Implementation Note</i> (target range, interest on reserve balances, reverse repo and primary credit rates). <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm">federalreserve.gov/newsevents/pressreleases/monetary20261209…</a></li>
+            <li>Federal Open Market Committee (2026). <i>Statement on Longer-Run Goals and Monetary Policy Strategy</i>, reaffirmed effective 27 January 2026. <a href="https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.pdf">federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.…</a></li>
+            <li>Ihrig, J., Senyuz, Z. and Weinbach, G. C. (2020). Implementing Monetary Policy in an “Ample-Reserves” Regime: The Basics (Note 1 of 3). <i>FEDS Notes</i>, 1 July. For the zero requirement, see also the Federal Reserve’s “Reserve Requirements” page. <a href="https://www.federalreserve.gov/econres/notes/feds-notes/implementing-monetary-policy-in-an-ample-reserves-regime-the-basics-note-1-of-3-20200701.html">federalreserve.gov/econres/notes/feds-notes/implementing-mon…</a></li>
+            <li>Taylor, J. B. (1993). Discretion versus policy rules in practice. <i>Carnegie-Rochester Conference Series on Public Policy</i> 39. <a href="https://web.stanford.edu/~johntayl/Onlinepaperscombinedbyyear/1993/Discretion_versus_Policy_Rules_in_Practice.pdf">web.stanford.edu/~johntayl/Onlinepaperscombinedbyyear/1993/D…</a></li>
+            <li>Bernanke, B. S. (2020). <i>The New Tools of Monetary Policy</i>. Brookings Institution. Compare Fabo, B. et al. (2021), “Fifty shades of QE”, ECB Working Paper 2584. <a href="https://www.brookings.edu/articles/the-new-tools-of-monetary-policy/">brookings.edu/articles/the-new-tools-of-monetary-policy</a></li>
+            <li>Bank of England (December 2026). <i>Monetary Policy Summary and Minutes</i>. The European Central Bank’s rates are on its “Key ECB interest rates” page. <a href="https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026">bankofengland.co.uk/monetary-policy-summary-and-minutes/2026…</a></li>
+          </ol>
+        </section>
+      </article>
+
+      <nav class="lesson-pager" aria-label="Previous and next">
+        <a class="pager-prev" href="../../../../learn/finance/f13/banks-and-bank-runs/" rel="prev"><span>Previous · Lesson 1</span>Banks and bank runs</a>
+        <a class="pager-all" href="../../../../learn/finance/f13/">F13 overview</a>
+        <a class="pager-next" href="../../../../learn/finance/f13/insurance-and-pooling-risk/" rel="next"><span>Next · Lesson 3</span>Insurance and pooling risk</a>
+      </nav>
+    </div>
+
+    <aside class="notes-panel" id="notes-panel" aria-labelledby="notes-title" hidden>
+      <div class="notes-head"><h2 id="notes-title">Your notes</h2><button class="icon-btn icon-btn-sm notes-close" type="button" aria-label="Close notes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      <label class="field-label" for="notes-text">Notes on “Central banks and monetary policy”</label>
+      <textarea class="textarea notes-text" id="notes-text" rows="12" placeholder="What do you want to remember? Questions to come back to?"></textarea>
+      <p class="field-hint" id="notes-status">Saved in this browser as you type.</p>
+      <p class="notes-more"><a href="../../../../learn/notebook/">All your notes and bookmarks</a></p>
+    </aside>
+  </main>
+
+  <!-- chrome:footer -->
+  <footer class="site-footer">
+    <h2>The other rooms</h2>
+    <ul class="rooms" role="list">
+      <li><a class="room-link" href="../../../../finance/" data-portal="#E8B923"><img src="../../../../assets/img/flower-finance-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Finance</strong><span>An obsession with yellow</span></span></a></li>
+      <li><a class="room-link" href="../../../../analytics/" data-portal="#192B49"><img src="../../../../assets/img/flower-analytics-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Business analytics</strong><span>The golden spiral</span></span></a></li>
+      <li><a class="room-link" href="../../../../marketing/" data-portal="#56632C"><img src="../../../../assets/img/flower-marketing-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Marketing</strong><span>Personal identity</span></span></a></li>
+      <li><a class="room-link" href="../../../../models/" data-portal="#252A31"><img src="../../../../assets/img/flower-models-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>How I build the models</strong><span>The cycle of life</span></span></a></li>
+      <li><a class="room-link" href="../../../../contact/" data-portal="#F6E7C1"><img src="../../../../assets/img/flower-contact-160.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span><strong>Contact</strong><span>Gratitude and friendship</span></span></a></li>
+    </ul>
+    <nav class="sitemap" aria-label="Site map">
+      <div class="sitemap-col">
+        <h3><a href="../../../../finance/">Finance</a></h3>
+        <ul role="list">
+          <li><a href="../../../../finance/valuation/">Valuation</a></li>
+          <li><a href="../../../../finance/company-intelligence/">Company Intelligence</a></li>
+          <li><a href="../../../../finance/company-valuation/">Company Valuation Studio</a></li>
+          <li><a href="../../../../finance/investment/">Investment decisions</a></li>
+          <li><a href="../../../../finance/stocks/">Stock analysis</a></li>
+          <li><a href="../../../../finance/risk/">Risk management</a></li>
+          <li><a href="../../../../finance/markets/">Bonds and options</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><a href="../../../../analytics/">Business analytics</a></h3>
+        <ul role="list">
+          <li><a href="../../../../analytics/explore/">Explore your data</a></li>
+          <li><a href="../../../../analytics/supervised/">Supervised learning</a></li>
+          <li><a href="../../../../analytics/unsupervised/">Unsupervised learning</a></li>
+          <li><a href="../../../../analytics/forecast/">Forecasting</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3><a href="../../../../marketing/">Marketing</a></h3>
+        <ul role="list">
+          <li><a href="../../../../marketing/segmentation/">Market segmentation</a></li>
+          <li><a href="../../../../marketing/map/">Market map</a></li>
+          <li><a href="../../../../marketing/pricing/">Pricing</a></li>
+          <li><a href="../../../../marketing/growth/">Growth and experiments</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col sitemap-col--wide">
+        <h3><a href="../../../../learn/" aria-current="true">Learn</a></h3>
+        <ul role="list">
+          <li><a href="../../../../learn/finance/">Finance & Accounting</a></li>
+          <li><a href="../../../../learn/analytics/">Business Analytics</a></li>
+          <li><a href="../../../../learn/marketing/">Marketing & Strategy</a></li>
+          <li><a href="../../../../learn/labs/">Labs</a></li>
+          <li><a href="../../../../learn/arcade/">Arcade</a></li>
+          <li><a href="../../../../learn/review/">Review</a></li>
+          <li><a href="../../../../learn/practise/">Skills check</a></li>
+          <li><a href="../../../../learn/glossary/">Glossary</a></li>
+          <li><a href="../../../../learn/formulas/">Formulas</a></li>
+          <li><a href="../../../../learn/notebook/">Notebook</a></li>
+          <li><a href="../../../../learn/data-sources/">Data sources</a></li>
+          <li><a href="../../../../learn/lessons/">Plates</a></li>
+          <li><a href="../../../../learn/curriculum/">Curriculum</a></li>
+          <li><a href="../../../../learn/model-guide/">Model guide</a></li>
+          <li><a href="../../../../learn/valuation-model/">Valuation model</a></li>
+          <li><a href="../../../../learn/forecasting-model/">Forecasting model</a></li>
+          <li><a href="../../../../learn/model-assistant/">Model assistant</a></li>
+        </ul>
+      </div>
+      <div class="sitemap-col">
+        <h3>About</h3>
+        <ul role="list">
+          <li><a href="../../../../models/">How I build the models</a></li>
+          <li><a href="../../../../contact/">Contact</a></li>
+          <li><a href="../../../../">The painting</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="footer-meta">
+      <p><a href="../../../../">Back to the painting</a></p>
+      <p>Painting after Vincent van Gogh’s <i>Sunflowers</i> (1888–89), retouched for this site. Letters quoted from <a href="https://vangoghletters.org">vangoghletters.org</a>.</p>
+      <p>© <span data-year>2026</span> Ruibin Jin Yao</p>
+    </div>
+  </footer>
+  <!-- /chrome:footer -->
+  <script type="module" src="../../../../assets/js/pages/study-lesson.js?v=51"></script>
+</body>
+</html>

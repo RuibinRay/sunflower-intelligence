@@ -1,8 +1,8 @@
 // terminal-value.ex.js — F10 · Terminal value: widgets, practice and the knowledge check.
 // Figures from case.js (MORROW, MORROW_FORECAST, DERIVED.morrow's forecast, ROIC and terminal-value variants); every num
 // item's `check` recomputes its answer.
-import { MORROW, MORROW_FORECAST, DERIVED as D } from './case.js?v=50';
-import * as DL from '../../../core/deals.js?v=50';
+import { MORROW, MORROW_FORECAST, DERIVED as D } from './case.js?v=51';
+import * as DL from '../../../core/deals.js?v=51';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);

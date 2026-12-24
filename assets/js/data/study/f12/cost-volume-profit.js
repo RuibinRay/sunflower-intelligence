@@ -5,9 +5,9 @@
 // profit, margin of safety, operating leverage, the wholesale mix break-even and the indifference point with Kilnworth.
 // F05's roaster break-even is cited from that lesson. OpenStax is real and sourced. `checks` recompute every figure by
 // hand from the recipe, the formats and the prices.
-import { BUDGET_2030, KILNWORTH_2030, WHOLESALE_TERMS, ROASTERY, TAX_RATE, PRODUCTS, PEOPLE, DERIVED as D } from './case.js?v=50';
-import { ROASTER as F05_ROASTER } from '../f05/case.js?v=50';
-import * as M from '../../../core/managerial.js?v=50';
+import { BUDGET_2030, KILNWORTH_2030, WHOLESALE_TERMS, ROASTERY, TAX_RATE, PRODUCTS, PEOPLE, DERIVED as D } from './case.js?v=51';
+import { ROASTER as F05_ROASTER } from '../f05/case.js?v=51';
+import * as M from '../../../core/managerial.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US').replace(/^-/, '−');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/^-/, '−');

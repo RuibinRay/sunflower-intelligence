@@ -2,8 +2,8 @@
 // commodities-and-infrastructure). No hints; full solutions shown on review. Halsey Foods, Brannock Capital, Ferrybridge
 // Court, the office building and the metal futures are fictional and introduced here; Saltire’s exposures and
 // Northfield’s stake in it, and the Sedge Valley concession, are the case’s (also fictional).
-import { HEDGE_FUNDS, SEDGE_VALLEY } from './case.js?v=50';
-import * as AL from '../../../core/alts.js?v=50';
+import { HEDGE_FUNDS, SEDGE_VALLEY } from './case.js?v=51';
+import * as AL from '../../../core/alts.js?v=51';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f2 = (x) => x.toFixed(2);

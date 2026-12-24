@@ -6,8 +6,8 @@
 // sedgeValley, commodities). Every figure is recomputed below by hand (own decomposition, growing-annuity formula,
 // correlations and yearly compounding) and restated in `checks`. The one-year commodity outlook in the applied example
 // is an illustration built from the case's curve and the short rate, not a forecast. No new case facts.
-import { COFFEE as CF, SEDGE_VALLEY as SV, REAL_ASSETS_HOLDINGS as RAH, NORTHFIELD, SERIES, MONTHS, SHORT_RATE, DERIVED as D } from './case.js?v=50';
-import * as AL from '../../../core/alts.js?v=50';
+import { COFFEE as CF, SEDGE_VALLEY as SV, REAL_ASSETS_HOLDINGS as RAH, NORTHFIELD, SERIES, MONTHS, SHORT_RATE, DERIVED as D } from './case.js?v=51';
+import * as AL from '../../../core/alts.js?v=51';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

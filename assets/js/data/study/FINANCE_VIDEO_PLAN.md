@@ -11,7 +11,7 @@ The next layer, lesson by lesson, is an authored opening chapter: a script writt
 lesson's central moment with a custom stage visual. It replaces the generated chapter it retells, and every number
 it says is recomputed in its `checks`.
 
-**Now:** 91 lessons, 39 h 52 min of narration in all (about 26 minutes a lesson at 2.6 words a second). Authored openings written: 3 of 91.
+**Now:** 145 lessons, 61 h 57 min of narration in all (about 26 minutes a lesson at 2.6 words a second). Authored openings written: 3 of 145.
 
 **Stage visuals:**
 - `timeline`: Amounts on a dated line, moved one period at a time (built).
@@ -72,20 +72,6 @@ course by course in study order, F00 to F06; each new F07–F13 lesson ships wit
 | [Linking the statements](../../../../learn/finance/f02/linking-the-statements/) | 30 min | 16 | One transaction followed through all three statements at once. | bridge | planned |
 | [US GAAP and IFRS](../../../../learn/finance/f02/gaap-and-ifrs/) | 33 min | 16 | The same lease and the same inventory under US GAAP and IFRS, side by side. | bridge | planned |
 
-### F04 Mathematics of Finance
-
-| Lesson | Length | Chapters | Authored opening: the moment acted out | Visual | Script |
-|---|---|---|---|---|---|
-| [Simple and compound interest](../../../../learn/finance/f04/simple-and-compound-interest/) | 30 min | 21 | Simple and compound interest race for 30 years: interest on interest opens the gap. | growth | written |
-| [Effective annual rates](../../../../learn/finance/f04/effective-annual-rates/) | 25 min | 18 | One quoted 12% compounded yearly, monthly and daily: three effective rates. | growth | planned |
-| [Present and future value](../../../../learn/finance/f04/present-and-future-value/) | 33 min | 20 | Lantern’s $10,000 repayment moved back to today one quarter at a time. | timeline | written |
-| [Discounting cash flows](../../../../learn/finance/f04/discounting-cash-flows/) | 32 min | 19 | A note’s coupons and principal each discounted to today and stacked into one price. | timeline | planned |
-| [Annuities](../../../../learn/finance/f04/annuities/) | 35 min | 24 | The “0% interest” instalment plan: 24 payments discounted and compared with the cash price. | timeline | planned |
-| [Perpetuities and growth](../../../../learn/finance/f04/perpetuities-and-growth/) | 27 min | 19 | A payment that never stops still has a finite value: the shrinking discounted bars sum to C/(r − g). | growth | planned |
-| [Loan amortisation](../../../../learn/finance/f04/loan-amortisation/) | 31 min | 21 | Each payment split into interest and principal while the balance falls to zero. | growth | planned |
-| [Inflation and real returns](../../../../learn/finance/f04/inflation-and-real-returns/) | 31 min | 20 | Nominal growth and price growth drawn together; the real return is what is left. | growth | planned |
-| [Mortgages](../../../../learn/finance/f04/mortgages/) | 32 min | 20 | Two mortgage offers, points paid up front, and the balance after five years. | growth | planned |
-
 ### F03 Financial Statement Analysis
 
 | Lesson | Length | Chapters | Authored opening: the moment acted out | Visual | Script |
@@ -100,6 +86,20 @@ course by course in study order, F00 to F06; each new F07–F13 lesson ships wit
 | [Cash flow and earnings quality](../../../../learn/finance/f03/cash-flow-and-earnings-quality/) | 30 min | 19 | Profit rises while operating cash flow falls: the accruals that explain the gap. | bridge | planned |
 | [Distress scores](../../../../learn/finance/f03/distress-scores/) | 25 min | 17 | An Altman Z-score built term by term and placed in its zone. | tree | planned |
 | [Benchmarking and annual reports](../../../../learn/finance/f03/benchmarking-and-annual-reports/) | 23 min | 19 | Brightwater’s ratios set against its peers’ range, one ratio at a time. | curve | planned |
+
+### F04 Mathematics of Finance
+
+| Lesson | Length | Chapters | Authored opening: the moment acted out | Visual | Script |
+|---|---|---|---|---|---|
+| [Simple and compound interest](../../../../learn/finance/f04/simple-and-compound-interest/) | 30 min | 21 | Simple and compound interest race for 30 years: interest on interest opens the gap. | growth | written |
+| [Effective annual rates](../../../../learn/finance/f04/effective-annual-rates/) | 25 min | 18 | One quoted 12% compounded yearly, monthly and daily: three effective rates. | growth | planned |
+| [Present and future value](../../../../learn/finance/f04/present-and-future-value/) | 33 min | 20 | Lantern’s $10,000 repayment moved back to today one quarter at a time. | timeline | written |
+| [Discounting cash flows](../../../../learn/finance/f04/discounting-cash-flows/) | 32 min | 19 | A note’s coupons and principal each discounted to today and stacked into one price. | timeline | planned |
+| [Annuities](../../../../learn/finance/f04/annuities/) | 35 min | 24 | The “0% interest” instalment plan: 24 payments discounted and compared with the cash price. | timeline | planned |
+| [Perpetuities and growth](../../../../learn/finance/f04/perpetuities-and-growth/) | 27 min | 19 | A payment that never stops still has a finite value: the shrinking discounted bars sum to C/(r − g). | growth | planned |
+| [Loan amortisation](../../../../learn/finance/f04/loan-amortisation/) | 31 min | 21 | Each payment split into interest and principal while the balance falls to zero. | growth | planned |
+| [Inflation and real returns](../../../../learn/finance/f04/inflation-and-real-returns/) | 31 min | 20 | Nominal growth and price growth drawn together; the real return is what is left. | growth | planned |
+| [Mortgages](../../../../learn/finance/f04/mortgages/) | 32 min | 20 | Two mortgage offers, points paid up front, and the balance after five years. | growth | planned |
 
 ### F05 Corporate Finance
 
@@ -137,77 +137,106 @@ course by course in study order, F00 to F06; each new F07–F13 lesson ships wit
 | Lesson | Length | Chapters | Authored opening: the moment acted out | Visual | Script |
 |---|---|---|---|---|---|
 | [Modelling principles](../../../../learn/finance/f07/modelling-principles/) | 26 min | 18 | One input changes and every year downstream updates, while a hard-coded cell stays frozen and is caught. | timeline | planned |
-| [Setting up the history](../../../../learn/finance/f07/setting-up-the-history/) | 21 min | 18 | Reported 2027 EBITDA of $52,587 becomes the normalised $73,587, one labelled adjustment at a time. | bridge | planned |
-| [Revenue and cost forecasts](../../../../learn/finance/f07/revenue-and-cost-forecasts/) | 21 min | 18 | Six revenue lines stack into 2028’s total, then the EBITDA bridge shows Cold Brew’s launch dip. | bridge | planned |
-| [Working capital and capital spending](../../../../learn/finance/f07/working-capital-and-capex/) | 19 min | 20 | Sales grow and cash is tied up in receivables and inventory, day by day. | bridge | planned |
-| [Debt schedules](../../../../learn/finance/f07/debt-schedules/) | 19 min | 19 | Coastline’s $60,000 loan amortising month by month, with interest and the year-end balance. | growth | planned |
+| [Setting up the history](../../../../learn/finance/f07/setting-up-the-history/) | 22 min | 18 | Reported 2027 EBITDA of $52,587 becomes the normalised $73,587, one labelled adjustment at a time. | bridge | planned |
+| [Revenue and cost forecasts](../../../../learn/finance/f07/revenue-and-cost-forecasts/) | 24 min | 18 | Six revenue lines stack into 2028’s total, then the EBITDA bridge shows Cold Brew’s launch dip. | bridge | planned |
+| [Working capital and capital spending](../../../../learn/finance/f07/working-capital-and-capex/) | 21 min | 20 | Sales grow and cash is tied up in receivables and inventory, day by day. | bridge | planned |
+| [Debt schedules](../../../../learn/finance/f07/debt-schedules/) | 20 min | 19 | Coastline’s $60,000 loan amortising month by month, with interest and the year-end balance. | growth | planned |
 | [Linking the statements](../../../../learn/finance/f07/linking-the-statements/) | 19 min | 18 | One forecast year closes: profit flows to equity, cash flow to the balance sheet, and the check reads zero. | bridge | planned |
-| [A DCF model from the forecast](../../../../learn/finance/f07/dcf-model/) | 17 min | 18 | The model’s free cash flows discounted and summed into a value for Hollis Avery’s 30%. | timeline | planned |
-| [Scenarios and sensitivity](../../../../learn/finance/f07/scenarios-and-sensitivity/) | 17 min | 19 | The current ratio under base, slow-growth and late-kitchen scenarios against the 1.2 covenant line. | curve | planned |
-| [Model review and presentation](../../../../learn/finance/f07/model-review-and-presentation/) | 17 min | 18 | A reviewer’s checklist run over the model, each check turning from red to zero. | tree | planned |
+| [A DCF model from the forecast](../../../../learn/finance/f07/dcf-model/) | 18 min | 18 | The model’s free cash flows discounted and summed into a value for Hollis Avery’s 30%. | timeline | planned |
+| [Scenarios and sensitivity](../../../../learn/finance/f07/scenarios-and-sensitivity/) | 18 min | 19 | The current ratio under base, slow-growth and late-kitchen scenarios against the 1.2 covenant line. | curve | planned |
+| [Model review and presentation](../../../../learn/finance/f07/model-review-and-presentation/) | 18 min | 18 | A reviewer’s checklist run over the model, each check turning from red to zero. | tree | planned |
 
 ### F08 Derivatives and Risk Management
 
 | Lesson | Length | Chapters | Authored opening: the moment acted out | Visual | Script |
 |---|---|---|---|---|---|
-| [Why firms hedge](../../../../learn/finance/f08/why-firms-hedge/) | 20 min | 18 | Lantern’s 2029 EBITDA swings with the price of coffee, then flattens at $81,093 once the price is fixed at $37.50. | payoff | planned |
+| [Why firms hedge](../../../../learn/finance/f08/why-firms-hedge/) | 21 min | 18 | Lantern’s 2029 EBITDA swings with the price of coffee, then flattens at $81,093 once the price is fixed at $37.50. | payoff | planned |
 | [Forwards and futures](../../../../learn/finance/f08/forwards-and-futures/) | 20 min | 19 | A week of coffee settlement prices passes through the margin account, with a $750 call on day 2. | timeline | planned |
-| [Pricing by no arbitrage](../../../../learn/finance/f08/pricing-by-no-arbitrage/) | 18 min | 19 | Two routes to €38,000 on 31 March, a forward and a money-market hedge, arrive at the same $1.0905. | bridge | planned |
-| [Swaps](../../../../learn/finance/f08/swaps/) | 19 min | 20 | Brightcup’s floating payments cancel against the swap, leaving a fixed 5.98% whatever the benchmark does. | curve | planned |
+| [Pricing by no arbitrage](../../../../learn/finance/f08/pricing-by-no-arbitrage/) | 19 min | 19 | Two routes to €38,000 on 31 March, a forward and a money-market hedge, arrive at the same $1.0905. | bridge | planned |
+| [Swaps](../../../../learn/finance/f08/swaps/) | 20 min | 20 | Brightcup’s floating payments cancel against the swap, leaving a fixed 5.98% whatever the benchmark does. | curve | planned |
 | [Calls, puts, payoffs and profits](../../../../learn/finance/f08/options-payoffs/) | 19 min | 19 | Lantern’s coffee bill under no hedge, the fixed price and the $40 cap, drawn as three payoff lines that cross at $36.30. | payoff | planned |
-| [Put–call parity](../../../../learn/finance/f08/put-call-parity/) | 17 min | 20 | A call plus a deposit and a share plus a put pay the same at every price, so a $2.60 put leaves $0.48 on the table. | payoff | planned |
-| [Binomial pricing](../../../../learn/finance/f08/binomial-pricing/) | 17 min | 19 | Brightcup’s two-step tree filled in from the end, with the American put exercised early at the down node. | tree | planned |
+| [Put–call parity](../../../../learn/finance/f08/put-call-parity/) | 18 min | 20 | A call plus a deposit and a share plus a put pay the same at every price, so a $2.60 put leaves $0.48 on the table. | payoff | planned |
+| [Binomial pricing](../../../../learn/finance/f08/binomial-pricing/) | 18 min | 19 | Brightcup’s two-step tree filled in from the end, with the American put exercised early at the down node. | tree | planned |
 | [Black–Scholes–Merton and the Greeks](../../../../learn/finance/f08/black-scholes-and-greeks/) | 18 min | 20 | The call’s value curve above its payoff, with delta as its slope and the curve sinking towards the payoff as expiry nears. | curve | planned |
 | [Hedging with derivatives](../../../../learn/finance/f08/hedging-with-derivatives/) | 17 min | 18 | Risk left in Brightcup’s coffee bill traced against the hedge ratio, falling to its lowest at 0.57 and rising again at 1. | curve | planned |
-| [Margin, leverage and short selling](../../../../learn/finance/f08/margin-leverage-and-short-selling/) | 16 min | 20 | Brightcup falls month by month while Hollis’s margin shrinks twice as fast, until the $28 call. | timeline | planned |
-| [Value at Risk and stress tests](../../../../learn/finance/f08/value-at-risk-and-stress-tests/) | 16 min | 21 | Fifteen years of simulated months sorted into a histogram, the 5% tail shaded, then a stress scenario stepping past it. | growth | planned |
+| [Margin, leverage and short selling](../../../../learn/finance/f08/margin-leverage-and-short-selling/) | 17 min | 20 | Brightcup falls month by month while Hollis’s margin shrinks twice as fast, until the $28 call. | timeline | planned |
+| [Value at Risk and stress tests](../../../../learn/finance/f08/value-at-risk-and-stress-tests/) | 17 min | 21 | Fifteen years of simulated months sorted into a histogram, the 5% tail shaded, then a stress scenario stepping past it. | growth | planned |
 
-### F12 Managerial Accounting and Control (planned course)
+### F09 Fixed Income and Credit
 
-The numbers managers use inside the business: cost behaviour, product costing, budgets, variances and performance measures that steer decisions.
+| Lesson | Length | Chapters | Authored opening: the moment acted out | Visual | Script |
+|---|---|---|---|---|---|
+| [Bond features and covenants](../../../../learn/finance/f09/bond-features-and-covenants/) | 22 min | 18 | Brightcup’s $250 million of notes raise net debt from $590 million to $740 million once the cash is spent: 2.90 times EBITDA, under the 3.5 times incurrence line with $152.5 million to spare. | bridge | planned |
+| [Yield measures](../../../../learn/finance/f09/yield-measures/) | 23 min | 17 | The notes at 99.268 yield 6.35% to maturity and more to every call; yields fall to 5.25%, the price stops at $106.46 instead of $107.70, and the worst case becomes the 2037 par call. | curve | planned |
+| [Spot and forward rates](../../../../learn/finance/f09/spot-and-forward-rates/) | 21 min | 17 | Par yields of 4.00% to 4.83% bootstrapped one year at a time into spot rates up to 4.89% and forward rates up to 5.41%, then a bond quoted at $104.30 that its strips value at $104.78. | curve | planned |
+| [Term-structure theories](../../../../learn/finance/f09/term-structure-theories/) | 22 min | 15 | The 4.31% forward rate for 2030 set against what the one-year rate turned out to be a year later, 4.40%, under each theory’s reading of the upward slope. | curve | planned |
+| [Duration and convexity](../../../../learn/finance/f09/duration-and-convexity/) | 23 min | 18 | The 10-year 5.50% government bond at $105.27: the duration line (7.64) and the true price curve drawn together, the gap between them growing as yields move a point either way. | curve | planned |
+| [Immunisation and liability matching](../../../../learn/finance/f09/immunisation/) | 21 min | 18 | $40,000 due in three years, worth $35,277 today, covered by $21,560 of the 2-year bond and $13,717 of the 5-year; rates jump and the surplus never goes below zero. | timeline | planned |
+| [Floating-rate and inflation-linked bonds](../../../../learn/finance/f09/floating-and-inflation-linked/) | 21 min | 17 | Brightcup’s FRN resets to 4.95% each quarter and stays near par at $99.17, while the linker’s index ratio climbs to 1.098 and breakeven inflation of 2.58% sits under Ana’s 2.8%. | timeline | planned |
+| [Bond portfolio strategies](../../../../learn/finance/f09/bond-portfolio-strategies/) | 20 min | 16 | Riding the curve: each government bond’s return over a year if the curve stays put (4.30% to 5.22%), then the bear flattener a year later pulls the long bonds down to about 3.6%. | growth | planned |
+| [Credit risk](../../../../learn/finance/f09/credit-risk/) | 24 min | 19 | Coastline’s $168 million small-business book split into five segments, PD × LGD × exposure for each, adding up to $1.10 million of expected loss, with Lantern’s $69,821 loan contributing $503. | bridge | planned |
+| [Ratings and spreads](../../../../learn/finance/f09/ratings-and-spreads/) | 23 min | 18 | The notes’ 1.64% spread over the government curve split into the third of a point that BBB expected loss explains and the 1.3 points of premium left over. | bridge | planned |
+| [Securitisation](../../../../learn/finance/f09/securitisation/) | 22 min | 18 | Coastline’s $120 million pool paid down at PSA 100 and at PSA 300: the average life falls from 11.35 to 5.62 years, tranche A’s from 4.90 to 2.42, then an 8% loss wipes out the $6 million equity tranche and reaches the mezzanine. | growth | planned |
 
-1. *Costs and decisions:* Cost behaviour; Cost–volume–profit analysis; Relevant costs for decisions.
-2. *Product costing:* Job-order and process costing; Activity-based costing.
-3. *Planning and control:* The master budget; Flexible budgets and variances; Standard costing; Responsibility accounting and transfer pricing; The balanced scorecard.
+### F10 Valuation, Mergers and Restructuring
 
-Each lesson gets its generated video when it is written, and an authored opening in the same review pass.
+| Lesson | Length | Chapters | Authored opening: the moment acted out | Visual | Script |
+|---|---|---|---|---|---|
+| [Choosing a valuation approach](../../../../learn/finance/f10/choosing-a-valuation-approach/) | 27 min | 16 | Morrow & Pike’s enterprise value of $1,322.9 million walked down to equity of $1,193.9 million (debt, cash, the minority, the pension after tax, the associate), then options dilute it to $29.43 a share against $29.00 on the market. | bridge | planned |
+| [Free cash flow to the firm and to equity](../../../../learn/finance/f10/fcff-and-fcfe/) | 23 min | 17 | Free cash flow to the firm at the 9.11% WACC and free cash flow to equity at 9.78% arrive at the same $1,101.3 million of equity, and APV puts $73.5 million on the tax shields of a $300 million recapitalisation. | bridge | planned |
+| [Terminal value](../../../../learn/finance/f10/terminal-value/) | 20 min | 18 | Three terminal values for 2033: Gordon growth $1,488 million (8.7 times EBITDA), the market’s 10.3 times multiple $1,746 million (3.9% growth for ever), the value driver $1,218 million: from $25.07 to $33.56 a share. | bridge | planned |
+| [Young, cyclical and distressed companies](../../../../learn/finance/f10/young-cyclical-and-distressed/) | 21 min | 14 | Carrick Steel at a P/E of 6.9 on peak 2028 earnings and 12.5 on its cycle-average margin, then Kestrel’s shares valued as a call on its $520 million of assets: $100 million against debt of $920 million. | payoff | planned |
+| [Choosing and adjusting multiples](../../../../learn/finance/f10/choosing-and-adjusting-multiples/) | 30 min | 18 | Ten peers’ EV/EBITDA, adjusted for one-offs, leases and year ends, plotted against growth: the line 7.00 + 38.9 × growth explains 78% of the spread, and Morrow & Pike sits half a turn above it. | curve | planned |
+| [Sum of the parts](../../../../learn/finance/f10/sum-of-the-parts/) | 24 min | 17 | Harbour Street’s coffee, snacks and frozen meals worth $4,018 million less head office, 11.4% more than the market’s $3,558 million, until dis-synergies, stranded costs, separation and tax take $355.5 million of the break-up gain. | bridge | planned |
+| [Mergers and acquisitions](../../../../learn/finance/f10/mergers-and-acquisitions/) | 28 min | 20 | Harbour Street’s $38.00 offer is a 31.0% premium, $368.9 million; the synergies are worth $241.8 million, 65.5% of it, so the most it can pay is $34.57 and Ironbridge’s most is $32.08. | bridge | planned |
+| [Accretion and dilution](../../../../learn/finance/f10/accretion-and-dilution/) | 27 min | 21 | The same $38.00 paid three ways: in cash 2030 EPS rises 3.7%, half and half it falls 8.3%, in shares it falls 15.5% (Harbour’s P/E of 11.4 against 19.6 paid), and Morrow & Pike’s holders end up with 40% of Harbour. | bridge | planned |
+| [Leveraged buyouts](../../../../learn/finance/f10/leveraged-buyouts/) | 31 min | 21 | Ironbridge’s $32.00: $792 million of debt and $702.6 million of equity, the term loan swept down to $264 million, the equity out at $1,757 million: 20.1% a year and 2.50 times, mostly from EBITDA growth. | growth | planned |
+| [Distress and restructuring](../../../../learn/finance/f10/distress-and-restructuring/) | 29 min | 17 | Kestrel’s $522.5 million of reorganisation value poured down its claims: the ABL in full, the term loan 92.8%, F09’s notes and the suppliers 28.1%, the subordinated notes and the shareholders nothing. | tree | planned |
 
-### F13 Financial Markets, Institutions and Ethics (planned course)
+### F11 Alternative Investments
 
-How banks, insurers, exchanges and regulators work, why markets are efficient and when they are not, what behavioural finance adds, how currencies are priced, and the ethical standards of the profession.
+| Lesson | Length | Chapters | Authored opening: the moment acted out | Visual | Script |
+|---|---|---|---|---|---|
+| [What makes an investment alternative](../../../../learn/finance/f11/what-makes-an-investment-alternative/) | 22 min | 15 | Northfield’s $2.4 billion laid out by policy and by actual weight: buyouts 17.5% against a 15% target, private credit and real assets short, and $1,008 million of it in assets that cannot be sold in a week. | bridge | planned |
+| [Fund structures, fees and carry](../../../../learn/finance/f11/fund-structures-fees-and-carry/) | 23 min | 16 | Ironbridge Capital Partners IV’s gross proceeds poured down its waterfall: return of capital, the 8% preferred return, the GP’s catch-up, then 80/20, until the GP holds exactly 20% of the $1,768 million profit. | bridge | planned |
+| [Measuring private returns](../../../../learn/finance/f11/measuring-private-returns/) | 23 min | 15 | Northfield’s Ironbridge IV calls and distributions on a dated line: a J-curve, a net IRR of 11.4% and TVPI of 1.66, then the same flows put into the market index give a Kaplan–Schoar PME of 1.58. | timeline | planned |
+| [Private equity](../../../../learn/finance/f11/private-equity/) | 24 min | 18 | Ironbridge IV’s seven deals summed: $1,865 million in, $3,905.5 million out or marked, $1,506 million of the gain from EBITDA growth, $304.5 million from multiples and $230 million from paying down debt. | bridge | planned |
+| [Venture capital](../../../../learn/finance/f11/venture-capital/) | 24 min | 17 | Brewbox’s cap table round by round, then its payoff by exit value: at $20 million the preferred take everything, at $60 million every class converts and the founders’ 25% is worth $15 million. | payoff | planned |
+| [Private credit](../../../../learn/finance/f11/private-credit/) | 21 min | 16 | A Tern unitranche loan at the 3.85% benchmark plus 5.75%, bought at 98: a 10.38% yield, less a 1.225% expected loss, then levered once and paid for its fees: 9.22% to the investors. | bridge | planned |
+| [Hedge-fund strategies](../../../../learn/finance/f11/hedge-fund-strategies/) | 30 min | 18 | Kittiwake buys Morrow & Pike at $36.90 against Harbour Street’s $38.00: 4.0% if the deal completes, −16.3% if it breaks, and a price that says the market gives completion an 89.8% chance. | payoff | planned |
+| [Real estate](../../../../learn/finance/f11/real-estate/) | 23 min | 17 | Riverside Distribution Centre bought at a 5.5% cap rate: seven years of NOI and a sale at a 6% cap, unlevered 6.91%, then a 55% mortgage at 5.95% lifts it to 7.88% while year-one cash-on-cash falls to 3.28%. | growth | planned |
+| [Commodities and infrastructure](../../../../learn/finance/f11/commodities-and-infrastructure/) | 21 min | 15 | A coffee futures position rolled four times up a contango curve: spot −6.87%, roll yield −5.34%, collateral +3.97%, total −8.23% for the year. | growth | planned |
+| [Smoothed returns, survivorship and selection bias](../../../../learn/finance/f11/smoothed-returns-and-biases/) | 22 min | 17 | The Ashgrove property fund’s calm appraisal returns unsmoothed with ρ = 0.6: volatility doubles from 5.1% to 10.0% and the Sharpe ratio falls from 1.54 to 0.83. | curve | planned |
+| [Due diligence and portfolio allocation](../../../../learn/finance/f11/due-diligence-and-allocation/) | 28 min | 18 | Private credit’s weight year by year with and without new commitments: existing funds pay back and it fades towards zero, until $72 million a year brings it to 7% in year four. | curve | planned |
 
-1. *Institutions:* Banks and bank runs; Central banks and monetary policy; Insurance; Exchanges, brokers and clearing.
-2. *How markets behave:* Market efficiency; Behavioural finance; Bubbles and crises.
-3. *Currencies, rules and ethics:* Foreign exchange and interest-rate parity; Regulation; Ethics and professional standards.
+### F12 Managerial Accounting and Control
 
-Each lesson gets its generated video when it is written, and an authored opening in the same review pass.
+| Lesson | Length | Chapters | Authored opening: the moment acted out | Visual | Script |
+|---|---|---|---|---|---|
+| [Managerial accounting and cost concepts](../../../../learn/finance/f12/managerial-accounting-and-cost-concepts/) | 23 min | 15 | A kilogram of House Blend followed through the roastery’s accounts, green coffee to work in process to finished goods to cost of goods sold: $18.80 of variable cost and $12.60 of fixed overhead make its $31.40 full cost. | ledger | planned |
+| [Cost behaviour](../../../../learn/finance/f12/cost-behaviour/) | 20 min | 17 | Millbrook’s 24 months of operating cost against transactions: the burst pipe in its busiest month swings the high-low slope from $1.61 to $3.04 a transaction, while regression moves only from $1.91 to $2.50. | curve | planned |
+| [Cost-volume-profit analysis](../../../../learn/finance/f12/cost-volume-profit/) | 23 min | 17 | The roastery’s cost line, $63,000 fixed plus $15.94 a kg, crosses Kilnworth’s $37.50 at 2,921 kg; Lantern’s own 2,750 kg falls short, and wholesale carries it past to a break-even of 3,775 kg and a 24.5% margin of safety. | curve | planned |
+| [Job and process costing](../../../../learn/finance/f12/job-and-process-costing/) | 32 min | 19 | The Arts Society gala’s job cost sheet: $1,480 of food, 34 kitchen hours at $24 and overhead at $15 an hour make $2,806 against a $3,950 price; at the year end $900 of over-applied overhead is closed to cost of services. | ledger | planned |
+| [Activity-based costing](../../../../learn/finance/f12/activity-based-costing/) | 23 min | 17 | House Blend 250 g under one per-kg rate and under activity-based costing: order lines, free shipping and subscription parcels take its margin from 24.6% to 11.5%, the lowest of the shop’s coffees, as F02 found. | bridge | planned |
+| [Relevant costs for decisions](../../../../learn/finance/f12/relevant-costs-for-decisions/) | 22 min | 16 | Sumatra’s product-line statement shows a $1,676 loss after allocations, but dropping it saves only $1,100 of avoidable cost and gives up $9,870 of contribution and some shop traffic: Lantern would be $9,569 worse off. | bridge | planned |
+| [The master budget](../../../../learn/finance/f12/master-budget/) | 24 min | 20 | The 2030 budget quarter by quarter: 5,000 kg sold, green coffee bought six weeks ahead, the equipment loan at $807.23 a month, cash never below the $15,000 minimum and a current ratio of 2.22 against the covenant’s 1.2. | timeline | planned |
+| [Flexible budgets and variances](../../../../learn/finance/f12/flexible-budgets-and-variances/) | 23 min | 19 | The two cafés’ 2030 results split from the static budget: Harbourside’s extra transactions give a $6,751 favourable sales-volume variance and Millbrook’s road closure a $7,583 unfavourable one, while its barista hours stay a step too high. | tree | planned |
+| [Standard costing and variance analysis](../../../../learn/finance/f12/standard-costing/) | 23 min | 21 | The roastery’s 2030 variance tree: materials price $1,959 U and usage $860 U, labour rate $354 U and efficiency $585 U, fixed overhead spending $2,400 U, and a $3,780 favourable volume variance that saves nothing. | tree | planned |
+| [Responsibility centres and transfer pricing](../../../../learn/finance/f12/responsibility-centres-and-transfer-pricing/) | 28 min | 19 | The roastery as an investment centre: $20,926 of income on $79,000 of assets, ROI 26.5% = 12.2% margin × 2.17 turnover and residual income of $11,446 at 12%; priced at full cost instead, its transfers leave it $1,078 and Lantern’s profit unchanged. | equation | planned |
+| [Balanced scorecard and control systems](../../../../learn/finance/f12/balanced-scorecard-and-control-systems/) | 23 min | 19 | Lantern’s 2031 strategy map: training and a roaster certification lead to yield and cupping scores, then to wholesale accounts and loyal café customers, then to a roastery cost of $28.97 a kg against Kilnworth’s $37.50. | tree | planned |
 
-### F09 Fixed Income and Credit (planned course)
+### F13 Financial Markets, Institutions and Ethics
 
-Price and analyse bonds beyond the basics: the yield curve, duration and convexity, credit risk and spreads, and the securitised products built from loans.
-
-1. *Bond pricing:* Bond features and covenants; Yield measures; Spot and forward rates.
-2. *Interest-rate risk:* The yield curve and its theories; Duration; Convexity and immunisation.
-3. *Credit:* Default, recovery and expected loss; Ratings and spreads; Securitisation; Bond portfolio strategies.
-
-Each lesson gets its generated video when it is written, and an authored opening in the same review pass.
-
-### F10 Valuation, Mergers and Restructuring (planned course)
-
-Value a whole business with intrinsic and relative methods, then the deals that change companies: acquisitions, leveraged buyouts, distress and restructuring.
-
-1. *Valuing a business:* Choosing a valuation approach; Free cash flow to the firm and to equity; Terminal value; Young, cyclical and distressed companies.
-2. *Relative and sum-of-the-parts:* Choosing and adjusting multiples; Sum of the parts.
-3. *Deals and restructuring:* Mergers and acquisitions: synergies and premiums; Accretion, dilution and deal structure; Leveraged buyouts; Distress, bankruptcy and restructuring.
-
-Each lesson gets its generated video when it is written, and an authored opening in the same review pass.
-
-### F11 Alternative Investments (planned course)
-
-Private equity, venture capital, hedge funds, real estate, private credit and commodities: how each makes money, how its returns are measured, and what the reported numbers hide.
-
-1. *Private markets:* What makes an investment alternative; Fund structures, fees and carried interest; Private equity; Venture capital.
-2. *Measuring private returns:* IRR, multiples and public market equivalent; Smoothed returns and biases.
-3. *Other alternatives:* Hedge fund strategies; Real estate; Private credit, commodities and infrastructure; Due diligence and allocation.
-
-Each lesson gets its generated video when it is written, and an authored opening in the same review pass.
+| Lesson | Length | Chapters | Authored opening: the moment acted out | Visual | Script |
+|---|---|---|---|---|---|
+| [Banks and bank runs](../../../../learn/finance/f13/banks-and-bank-runs/) | 26 min | 21 | Coastline’s reserves through the March week: 78, 57, 23, 5 and then −1 on Thursday, at a bank with 11.25% capital; the same line with a $60 million discount-window loan never falls below 57. | timeline | planned |
+| [Central banks and monetary policy](../../../../learn/finance/f13/central-banks-and-monetary-policy/) | 23 min | 21 | The Taylor rule filled in with 2.9% inflation and a 0.5% output gap: a neutral rate of 1% gives 4.60%, inside the target range, and Taylor’s own 2% gives 5.60%, from a number nobody can observe. | equation | planned |
+| [Insurance and pooling risk](../../../../learn/finance/f13/insurance-and-pooling-risk/) | 22 min | 21 | Breakwater’s risk per policy as the pool grows from 100 to 10,000: $554 falls to $55 when losses are independent, but stops near $557 when they share even a 0.01 correlation. | curve | planned |
+| [Exchanges, dealers and clearing](../../../../learn/finance/f13/exchanges-dealers-and-clearing/) | 29 min | 19 | A 1,500-share order walks up Harbourline’s book, 400 at $58.26, 600 at $58.28 and 500 at $58.31: an effective spread of 8.93 cents against the quoted 4, split into 4.00 of price impact and 4.93 kept by the dealer. | bridge | planned |
+| [Market efficiency](../../../../learn/finance/f13/market-efficiency/) | 26 min | 18 | Harbourline’s contract is worth $3.00 a share; $1.20 was already in the price, so the news moves it $1.80. Then one simulated 21-day return is tested against two benchmarks: t is 1.51 with one and 2.07 with the other. | timeline | planned |
+| [Behavioural finance](../../../../learn/finance/f13/behavioural-finance/) | 24 min | 19 | Curlew shorts at $50 a share it values at $40: equity falls as the price rises and the margin call comes at $57.69, so being right about value is not enough. | payoff | planned |
+| [Bubbles and financial crises](../../../../learn/finance/f13/bubbles-and-financial-crises/) | 26 min | 21 | A fund with five times leverage meets a 5% fall: it sells $20 million, then 6.0, then 1.62, each sale moving the price, until 5% has become 7.7% and 35% of its equity is gone. | growth | planned |
+| [Foreign-exchange markets](../../../../learn/finance/f13/foreign-exchange-markets/) | 25 min | 20 | Lantern’s €42,000 bill at three November exchange rates, $44,520, $47,040 and $49,560, against the flat $47,510 that a forward fixes. | payoff | planned |
+| [Exchange-rate parity](../../../../learn/finance/f13/exchange-rate-parity/) | 25 min | 18 | Three parity values for one euro: $1.1088 from inflation since 2028, $1.1297 from interest rates, $1.3529 from the price of a flat white, each the answer to a different question. | tree | planned |
+| [Financial regulation](../../../../learn/finance/f13/financial-regulation/) | 30 min | 19 | Coastline’s capital, reported and marked to market: 11.25% of risk-weighted assets, less the losses on its bonds, leaves 7.66%, just above the 7% line. | bridge | planned |
+| [Ethics and professional standards](../../../../learn/finance/f13/ethics-and-professional-standards/) | 25 min | 18 | Castellan’s advice to Ana, checked fact by fact: a brokerage account, a retail customer, $49,236 needed in ten months and a fund that pays the firm 5.75%, so the recommendation fails the care obligation on the day it is made. | tree | planned |

@@ -8,9 +8,9 @@
 // businesses in the exercises are fictional and defined there. Narrative added here (fictional): the board's February
 // 2031 decision to report the roastery as an investment centre with Kilnworth-price transfers, residual income at the
 // 12% hurdle beside ROI, and Kwame's controllable cost report.
-import { BUDGET_2030, PERFORMANCE, PACKING_UPGRADE, KILNWORTH_2030, PRICES_2030, WHOLESALE_TERMS, CAFES, KITCHEN_2030, ROASTERY, TAX_RATE, costCard, DERIVED as D } from './case.js?v=50';
-import { DERIVED as F05 } from '../f05/case.js?v=50';
-import * as M from '../../../core/managerial.js?v=50';
+import { BUDGET_2030, PERFORMANCE, PACKING_UPGRADE, KILNWORTH_2030, PRICES_2030, WHOLESALE_TERMS, CAFES, KITCHEN_2030, ROASTERY, TAX_RATE, costCard, DERIVED as D } from './case.js?v=51';
+import { DERIVED as F05 } from '../f05/case.js?v=51';
+import * as M from '../../../core/managerial.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const s0 = (x) => `${Math.round(x) < 0 ? '−' : ''}${f0(Math.abs(x))}`;

@@ -1,8 +1,8 @@
 // measuring-private-returns.ex.js — F11 · Measuring private returns: widgets, practice and the knowledge check (answer
 // keys live here). Figures from case.js (IRONBRIDGE's deals, DERIVED's net flows, MARKET_INDEX, SIMULATED) and
 // core/alts.js; every num item's `check` recomputes its answer.
-import { IRONBRIDGE, MARKET_INDEX, REPORTING_DATE, DERIVED as D } from './case.js?v=50';
-import * as AL from '../../../core/alts.js?v=50';
+import { IRONBRIDGE, MARKET_INDEX, REPORTING_DATE, DERIVED as D } from './case.js?v=51';
+import * as AL from '../../../core/alts.js?v=51';
 
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pc = (x, d = 1) => (x * 100).toFixed(d);

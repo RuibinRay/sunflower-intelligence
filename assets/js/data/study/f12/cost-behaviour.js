@@ -3,8 +3,8 @@
 // utilities formula, rent), DERIVED.cafes (variable cost a transaction and the cost estimates) and CAFE_MONTHS, the
 // SIMULATED monthly café data for 2028–2029 with its planted burst-pipe month at Millbrook. High-low and least squares
 // come from core/managerial.js and are recomputed independently in `checks`. OpenStax and Microsoft are real and sourced.
-import { CAFES, CAFE_MONTHS, PEOPLE, DERIVED as D } from './case.js?v=50';
-import * as M from '../../../core/managerial.js?v=50';
+import { CAFES, CAFE_MONTHS, PEOPLE, DERIVED as D } from './case.js?v=51';
+import * as M from '../../../core/managerial.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US').replace(/^-/, '−');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/^-/, '−');

@@ -2,8 +2,8 @@
 // Figures from case.js: MARKET, MORROW, MORROW_FORECAST and DERIVED.morrow (the forecast, the DCF on 30 June 2029, ROIC,
 // the 2033 reinvestment rate and the terminal-value variants: Gordon, exit multiple and value driver). Every number is
 // computed here and restated in `checks`.
-import { MARKET, MORROW, MORROW_FORECAST, DEAL, DERIVED as D } from './case.js?v=50';
-import * as DL from '../../../core/deals.js?v=50';
+import { MARKET, MORROW, MORROW_FORECAST, DEAL, DERIVED as D } from './case.js?v=51';
+import * as DL from '../../../core/deals.js?v=51';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);

@@ -1,7 +1,7 @@
 // immunisation.ex.js — F09 · Immunisation and liability matching: widgets, practice and the knowledge check (answer keys here).
 // Figures from case.js (BOND, SPOTS, DERIVED.immunise); every num item's `check` recomputes its answer.
-import { BOND, SPOTS, SCENARIOS, DERIVED as D } from './case.js?v=50';
-import * as FI from '../../../core/fixedincome.js?v=50';
+import { BOND, SPOTS, SCENARIOS, DERIVED as D } from './case.js?v=51';
+import * as FI from '../../../core/fixedincome.js?v=51';
 
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
 const sgn = (x, d = 2) => `${x >= 0 ? '+' : '−'}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;

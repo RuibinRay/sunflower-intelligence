@@ -1,8 +1,8 @@
 // sum-of-the-parts.ex.js — F10 · Sum of the parts: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (HARBOUR, SEGMENTS, CORPORATE, ACTIVIST, DERIVED.harbour) and core/deals.js; companies named only
 // in an exercise are fictional and defined in it. Every num item's `check` recomputes.
-import { HARBOUR as H, SEGMENTS, CORPORATE, ACTIVIST as A, TAX, DERIVED as D } from './case.js?v=50';
-import * as DL from '../../../core/deals.js?v=50';
+import { HARBOUR as H, SEGMENTS, CORPORATE, ACTIVIST as A, TAX, DERIVED as D } from './case.js?v=51';
+import * as DL from '../../../core/deals.js?v=51';
 
 const S = D.harbour.sotp, B = D.harbour.breakUp;
 const seg = (id) => SEGMENTS.find((s) => s.id === id);

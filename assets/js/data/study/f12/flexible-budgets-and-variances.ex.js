@@ -1,7 +1,7 @@
 // flexible-budgets-and-variances.ex.js — F12 · Flexible budgets and variances: widgets, practice and the knowledge
 // check (answer keys live here). Lantern figures from case.js (CAFES, DERIVED.cafes.reports, DERIVED.actual.wholesaleSales);
 // every num item's `check` recomputes its answer by hand. Businesses other than Lantern are fictional.
-import { CAFES, ACTUAL_2030 as AC, PRICES_2030 as P, DERIVED as D } from './case.js?v=50';
+import { CAFES, ACTUAL_2030 as AC, PRICES_2030 as P, DERIVED as D } from './case.js?v=51';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
