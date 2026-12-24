@@ -1,14 +1,14 @@
 // finance-risk.js — market risk (Value at Risk, Expected Shortfall, backtest, stress) and credit risk (Altman Z).
-import { initSite, syncRanges, fillRange } from '../core/site.js?v=51';
-import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=51';
-import * as F from '../core/format.js?v=51';
-import * as S from '../core/stats.js?v=51';
-import { barChart, tableTwin, lineChart, scatter, histogramChart, lin } from '../core/charts.js?v=51';
-import { verdict, whenNear, afterPaint } from '../core/ui.js?v=51';
-import { parseTable, isNumeric } from '../core/csv.js?v=51';
-import { simulatedMarket } from '../core/finsim.js?v=51';
-import { returns } from '../core/portfolio.js?v=51';
-import * as RK from '../core/risk.js?v=51';
+import { initSite, syncRanges, fillRange } from '../core/site.js?v=52';
+import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=52';
+import * as F from '../core/format.js?v=52';
+import * as S from '../core/stats.js?v=52';
+import { barChart, tableTwin, lineChart, scatter, histogramChart, lin } from '../core/charts.js?v=52';
+import { verdict, whenNear, afterPaint } from '../core/ui.js?v=52';
+import { parseTable, isNumeric } from '../core/csv.js?v=52';
+import { simulatedMarket } from '../core/finsim.js?v=52';
+import { returns } from '../core/portfolio.js?v=52';
+import * as RK from '../core/risk.js?v=52';
 
 initSite();
 
@@ -129,8 +129,9 @@ function renderVar() {
   const order = METHODS.slice().sort((a, b) => one[b.key] - one[a.key]);
   order.forEach((m, k) => {
     const xv = x(-one[m.key]);
-    fr.g.append(s('line', { x1: xv, x2: xv, y1: -2, y2: fr.ih, class: `vline ${m.cls}` }),
-      s('text', { x: xv - 6, y: 10 + k * 15, 'text-anchor': 'end', class: 'pt-label' }, `${m.short} ${F.pct(-one[m.key], 1)}`));
+    const lab = s('text', { x: xv - 6, y: 10 + k * 15, 'text-anchor': 'end', class: 'pt-label' }, `${m.short} ${F.pct(-one[m.key], 1)}`);
+    fr.g.append(s('line', { x1: xv, x2: xv, y1: -2, y2: fr.ih, class: `vline ${m.cls}` }), lab);
+    if (lab.getComputedTextLength() > xv - 6) { lab.setAttribute('x', xv + 6); lab.setAttribute('text-anchor', 'start'); }   // no room before the axis
   });
   fr.svg.setAttribute('aria-label', `Histogram of ${ly(unit)} returns. One-${unit} VaR as a return: ${METHODS.map((m) => `${m.short} ${F.pct(-one[m.key], 2)}`).join(', ')}.`);
 }

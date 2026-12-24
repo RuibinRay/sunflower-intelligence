@@ -4,7 +4,7 @@
 // so the round-by-round losses in the bank example are computed here from the claims. Real events: every source was opened
 // on 22 December 2026. The Inquiry Commission's figures (40 to 1; under 3%) were checked against PBS's quotation of the
 // report, because digits are lost when text is extracted from the PDF. No new case facts.
-import { CRISIS as CR, DERIVED as D } from './case.js?v=51';
+import { CRISIS as CR, DERIVED as D } from './case.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

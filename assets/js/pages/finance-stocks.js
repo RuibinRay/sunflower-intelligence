@@ -1,12 +1,12 @@
 // finance-stocks.js — stock analysis: return and risk, CAPM beta and alpha, and the long-only efficient frontier.
-import { initSite, syncRanges } from '../core/site.js?v=51';
-import { $, $$, h, s, onResize, debounce } from '../core/dom.js?v=51';
-import * as F from '../core/format.js?v=51';
-import { lineChart, barChart, scatter, tableTwin } from '../core/charts.js?v=51';
-import { verdict, fillSelect, chips, checkedIn, whenNear, afterPaint } from '../core/ui.js?v=51';
-import { parseTable, isNumeric } from '../core/csv.js?v=51';
-import { simulatedMarket } from '../core/finsim.js?v=51';
-import { returns, riskReturn, drawdowns, sma, capm, rollingBeta, moments, minVariance, maxSharpe, frontier, portRet, portVar } from '../core/portfolio.js?v=51';
+import { initSite, syncRanges } from '../core/site.js?v=52';
+import { $, $$, h, s, onResize, debounce } from '../core/dom.js?v=52';
+import * as F from '../core/format.js?v=52';
+import { lineChart, barChart, scatter, tableTwin } from '../core/charts.js?v=52';
+import { verdict, fillSelect, chips, checkedIn, whenNear, afterPaint } from '../core/ui.js?v=52';
+import { parseTable, isNumeric } from '../core/csv.js?v=52';
+import { simulatedMarket } from '../core/finsim.js?v=52';
+import { returns, riskReturn, drawdowns, sma, capm, rollingBeta, moments, minVariance, maxSharpe, frontier, portRet, portVar } from '../core/portfolio.js?v=52';
 
 initSite();
 

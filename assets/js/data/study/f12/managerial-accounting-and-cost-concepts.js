@@ -7,11 +7,11 @@
 // (January 2030, a plan), and a fictional pottery's cost of goods manufactured. IAS 2 (through AASB 102, which carries
 // its paragraph numbers), ASC 330 (through RSM's summary), OpenStax and the IMA's definition are real and sourced.
 // Every number is computed here and restated in `checks`.
-import { PEOPLE, ROASTERY, GREEN, PRODUCTS, FORMATS, STANDARDS, KILNWORTH_2030, PRICES_2030, BUDGET_2030, costCard, DERIVED as D } from './case.js?v=51';
-import { DERIVED as F02D } from '../f02/case.js?v=51';
-import { FACTS as F03F } from '../f03/case.js?v=51';
-import { KITCHEN as F05_KITCHEN, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=51';
-import { FINANCING as F08_FINANCING } from '../f08/case.js?v=51';
+import { PEOPLE, ROASTERY, GREEN, PRODUCTS, FORMATS, STANDARDS, KILNWORTH_2030, PRICES_2030, BUDGET_2030, costCard, DERIVED as D } from './case.js?v=52';
+import { DERIVED as F02D } from '../f02/case.js?v=52';
+import { FACTS as F03F } from '../f03/case.js?v=52';
+import { KITCHEN as F05_KITCHEN, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=52';
+import { FINANCING as F08_FINANCING } from '../f08/case.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

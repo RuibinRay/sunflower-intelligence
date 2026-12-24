@@ -1,11 +1,11 @@
 // finance-valuation.js — cost of capital and discounted cash flow.
-import { initSite, syncRanges } from '../core/site.js?v=51';
-import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=51';
-import * as F from '../core/format.js?v=51';
-import { barChart, tableTwin, lineChart, scatter } from '../core/charts.js?v=51';
-import { verdict } from '../core/ui.js?v=51';
-import { wacc as costOfCapital } from '../core/fin.js?v=51';
-import { fcfGrowthDcf } from '../core/valuation.js?v=51';
+import { initSite, syncRanges } from '../core/site.js?v=52';
+import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=52';
+import * as F from '../core/format.js?v=52';
+import { barChart, tableTwin, lineChart, scatter } from '../core/charts.js?v=52';
+import { verdict } from '../core/ui.js?v=52';
+import { wacc as costOfCapital } from '../core/fin.js?v=52';
+import { fcfGrowthDcf } from '../core/valuation.js?v=52';
 initSite();
 
 // ================================================================ cost of capital

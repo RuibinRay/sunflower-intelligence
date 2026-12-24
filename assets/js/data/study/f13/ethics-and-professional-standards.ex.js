@@ -1,8 +1,8 @@
 // ethics-and-professional-standards.ex.js — F13 · Ethics and professional standards: widgets, practice and the knowledge
 // check (answer keys live here). Every ethics key follows from a duty stated in the prompt or taught in the lesson, with the
 // facts that trigger it; the person's capacity is always given. Every num item's `check` recomputes its answer by hand.
-import { CONDUCT as CO, DERIVED as D } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { CONDUCT as CO, DERIVED as D } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const BE = CO.beaumont;

@@ -2,8 +2,8 @@
 // floating-and-inflation-linked, bond-portfolio-strategies). No hints; full solutions shown on review. Thornbury
 // University, Marrow & Finch Insurance, Halden Pension Fund and every figure about them are fictional and introduced
 // here; bonds marked “case” are from the F09 case (fictional).
-import { SPOTS, DERIVED as D } from './case.js?v=51';
-import * as FI from '../../../core/fixedincome.js?v=51';
+import { SPOTS, DERIVED as D } from './case.js?v=52';
+import * as FI from '../../../core/fixedincome.js?v=52';
 
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
 const G10 = D.bonds.gov10;

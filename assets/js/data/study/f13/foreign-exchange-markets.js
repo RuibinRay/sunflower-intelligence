@@ -3,7 +3,7 @@
 // DERIVED.fx, computed with core/institutions.js. Facts defined here because the case lacks them (all fictional): the
 // dollar price Officine Varese offers for the same machines (VARESE_USD) and the €1 million swap in “Spot, forward and
 // swap”. Real figures: BIS (30 September 2025; 15 June 2026), New York Fed (2025) and IMF (30 April 2026), dated in the text.
-import { FX, RATE_CONVENTION, DERIVED as D } from './case.js?v=51';
+import { FX, RATE_CONVENTION, DERIVED as D } from './case.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const fx = (x, d) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });

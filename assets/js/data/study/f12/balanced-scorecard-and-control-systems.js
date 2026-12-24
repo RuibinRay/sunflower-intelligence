@@ -7,9 +7,9 @@
 // scorecard in the applied example is fictional and defined there. Narrative added here (fictional): Lantern's mission
 // line, its boundary rules (no coffee below 80 on the cupping table leaves the roastery; wholesale credit no longer than
 // 30 days), Kwame's and Farah's monthly reviews and the board's February 2031 choices about the scorecard and bonuses.
-import { PERFORMANCE, PACKING_UPGRADE, DERIVED as D } from './case.js?v=51';
-import { FORECAST as F07 } from '../f07/case.js?v=51';
-import * as M from '../../../core/managerial.js?v=51';
+import { PERFORMANCE, PACKING_UPGRADE, DERIVED as D } from './case.js?v=52';
+import { FORECAST as F07 } from '../f07/case.js?v=52';
+import * as M from '../../../core/managerial.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

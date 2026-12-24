@@ -2,8 +2,8 @@
 // No hints; full solutions shown on review. Northfield’s buyout returns (SIMULATED), its smoothing parameter, its
 // private and total assets and its stress-year liquidity are the case’s (fictional); the property fund, the hedge fund,
 // the $80 million commitment and every other figure are fictional and introduced here.
-import { QUARTERS, QSERIES, SMOOTHING, DERIVED } from './case.js?v=51';
-import * as AL from '../../../core/alts.js?v=51';
+import { QUARTERS, QSERIES, SMOOTHING, DERIVED } from './case.js?v=52';
+import * as AL from '../../../core/alts.js?v=52';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f2 = (x) => x.toFixed(2);

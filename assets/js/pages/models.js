@@ -1,10 +1,10 @@
 // models.js — the life cycle of a model (as a flower) and the overfitting lab.
-import { initSite } from '../core/site.js?v=51';
-import { $, $$, h, s, onResize, debounce } from '../core/dom.js?v=51';
-import * as F from '../core/format.js?v=51';
-import * as S from '../core/stats.js?v=51';
-import { curvePoints, mulberry32 } from '../core/rng.js?v=51';
-import { scatter, lineChart, tableTwin } from '../core/charts.js?v=51';
+import { initSite } from '../core/site.js?v=52';
+import { $, $$, h, s, onResize, debounce } from '../core/dom.js?v=52';
+import * as F from '../core/format.js?v=52';
+import * as S from '../core/stats.js?v=52';
+import { curvePoints, mulberry32 } from '../core/rng.js?v=52';
+import { scatter, lineChart, tableTwin } from '../core/charts.js?v=52';
 
 initSite();
 

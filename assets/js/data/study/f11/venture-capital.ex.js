@@ -1,8 +1,8 @@
 // venture-capital.ex.js — F11 · Venture capital: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (BREWBOX, LARKSPUR, DERIVED) and core/alts.js; every num item's `check` recomputes its answer.
 // Other start-ups and funds in the prompts are fictional and defined there.
-import { BREWBOX, LARKSPUR, DERIVED as D } from './case.js?v=51';
-import * as AL from '../../../core/alts.js?v=51';
+import { BREWBOX, LARKSPUR, DERIVED as D } from './case.js?v=52';
+import * as AL from '../../../core/alts.js?v=52';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

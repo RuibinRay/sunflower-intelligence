@@ -1,17 +1,17 @@
 // analytics-unsupervised.js — unsupervised learning: k-means, Ward hierarchical clustering and principal components,
 // all on one shared choice of columns.
-import { initSite, syncRanges } from '../core/site.js?v=51';
-import { $, $$, h, download, toCSV, onResize } from '../core/dom.js?v=51';
-import * as F from '../core/format.js?v=51';
-import * as S from '../core/stats.js?v=51';
-import { isNumeric } from '../core/csv.js?v=51';
-import { scatter, tableTwin, barChart } from '../core/charts.js?v=51';
-import { fillSelect, chips, checkedIn, splitRows, whenNear, afterPaint } from '../core/ui.js?v=51';
-import { dataSource } from '../core/datasource.js?v=51';
-import { subscriberChurn, sunflowerTrials } from '../core/rng.js?v=51';
-import { kmeans, silhouette, standardise } from '../core/classify.js?v=51';
-import { ward, cutTree, leafOrder, betweenShare, adjustedRand, pca, sampleIndices } from '../core/ml.js?v=51';
-import { dendrogram, screeChart, biplot } from '../core/ml-charts.js?v=51';
+import { initSite, syncRanges } from '../core/site.js?v=52';
+import { $, $$, h, download, toCSV, onResize } from '../core/dom.js?v=52';
+import * as F from '../core/format.js?v=52';
+import * as S from '../core/stats.js?v=52';
+import { isNumeric } from '../core/csv.js?v=52';
+import { scatter, tableTwin, barChart } from '../core/charts.js?v=52';
+import { fillSelect, chips, checkedIn, splitRows, whenNear, afterPaint } from '../core/ui.js?v=52';
+import { dataSource } from '../core/datasource.js?v=52';
+import { subscriberChurn, sunflowerTrials } from '../core/rng.js?v=52';
+import { kmeans, silhouette, standardise } from '../core/classify.js?v=52';
+import { ward, cutTree, leafOrder, betweenShare, adjustedRand, pca, sampleIndices } from '../core/ml.js?v=52';
+import { dendrogram, screeChart, biplot } from '../core/ml-charts.js?v=52';
 
 initSite();
 

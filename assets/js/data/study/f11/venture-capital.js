@@ -5,8 +5,8 @@
 // top-up, other exit values, the conversion thresholds) are run here with core/alts.js on the case's own inputs. The
 // VC-method example uses a second fictional start-up, Tansy Health, defined here (not a case fact). Every printed number
 // is restated in `checks`, most by an independent re-computation.
-import { BREWBOX, LARKSPUR, BENCHMARKS, DERIVED as D } from './case.js?v=51';
-import * as AL from '../../../core/alts.js?v=51';
+import { BREWBOX, LARKSPUR, BENCHMARKS, DERIVED as D } from './case.js?v=52';
+import * as AL from '../../../core/alts.js?v=52';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

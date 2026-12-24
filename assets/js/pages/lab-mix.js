@@ -1,12 +1,12 @@
 // lab-mix.js — the Marketing Mix Simulator page (learn/labs/mix/): the launch brief's tables, the full simulator,
 // saved plans compared side by side, and every assumption the model makes. Saved plans stay in this browser only
 // (localStorage 'si:lab-mix').
-import { initSite } from '../core/site.js?v=51';
-import { $, h, debounce, copyText } from '../core/dom.js?v=51';
-import * as F from '../core/format.js?v=51';
-import * as X from '../core/mixsim.js?v=51';
-import { mountSimulator, mountCompare, fmt, SHORT } from '../study/labs/mix-ui.js?v=51';
-import { scrollersFocusable } from '../study/common.js?v=51';
+import { initSite } from '../core/site.js?v=52';
+import { $, h, debounce, copyText } from '../core/dom.js?v=52';
+import * as F from '../core/format.js?v=52';
+import * as X from '../core/mixsim.js?v=52';
+import { mountSimulator, mountCompare, fmt, SHORT } from '../study/labs/mix-ui.js?v=52';
+import { scrollersFocusable } from '../study/common.js?v=52';
 
 initSite();
 

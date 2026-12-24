@@ -1,7 +1,7 @@
 // assess-m4.js — F12 module 4 test: Measuring performance (responsibility-centres-and-transfer-pricing,
 // balanced-scorecard-and-control-systems). No hints; full solutions shown on review. Every business and figure here is
 // fictional and introduced here; none of the items uses Lantern’s transfer prices or scorecard.
-import * as M from '../../../core/managerial.js?v=51';
+import * as M from '../../../core/managerial.js?v=52';
 
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${n(Math.abs(x), d)}`;

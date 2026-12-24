@@ -2,8 +2,8 @@
 // Coastline's figures come from case.js. Every num item's `check` recomputes its answer by hand. Banks other than Coastline
 // are fictional and live only here. The capital explorer adds one assumption of its own, stated on the page: bonds lose 5%
 // of their market value for each further point of yield.
-import { COASTLINE as K, RULEBOOK as RB, RULES as RU, DERIVED as D } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { COASTLINE as K, RULEBOOK as RB, RULES as RU, DERIVED as D } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

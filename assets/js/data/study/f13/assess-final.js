@@ -2,7 +2,7 @@
 // on review. Every bank, insurer, fund, dealer and person here is fictional and introduced here. Bank rules are the
 // course’s simple rulebook; US legal items describe the rules as in force in December 2026, for teaching. Answers come
 // from core/institutions.js or the constants below; each `check` is separate hand arithmetic.
-import * as N from '../../../core/institutions.js?v=51';
+import * as N from '../../../core/institutions.js?v=52';
 
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${n(Math.abs(x), d)}`;

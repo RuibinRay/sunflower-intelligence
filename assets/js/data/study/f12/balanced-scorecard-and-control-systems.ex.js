@@ -2,8 +2,8 @@
 // the knowledge check (answer keys live here). Figures from case.js (SCORECARD_2031 via DERIVED.scorecard) and
 // core/managerial.js (scorecard); every num item's `check` recomputes its answer by hand. The library and the other
 // businesses in the prompts are fictional and defined there.
-import { DERIVED as D } from './case.js?v=51';
-import * as M from '../../../core/managerial.js?v=51';
+import { DERIVED as D } from './case.js?v=52';
+import * as M from '../../../core/managerial.js?v=52';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const r2 = (x) => Math.round(x * 100) / 100;

@@ -21,13 +21,13 @@
 //
 // Lesson data and project data are kept apart: everything above the PROJECT ONLY line is for lessons, exercises and
 // assessments. SANDERLING and PROJECT_DERIVED (Sanderling Bancorp, April 2031) are the project's; lessons must not use them.
-import { HARBOURLINE_DAYS, CLAIM_POOLS, ACCOUNTS, ACCOUNT_COLUMNS, FUND_LUCK, SANDERLING_DAYS } from './data.js?v=51';
-import { HARBOURLINE as F00_HARBOURLINE } from '../f00/case.js?v=51';
-import { ANA_PLAN, DERIVED as F04D } from '../f04/case.js?v=51';
-import { EURO as F08_EURO } from '../f08/case.js?v=51';
-import { DERIVED as F09D } from '../f09/case.js?v=51';
-import { STANDARDS as F12_STANDARDS, ROASTERY as F12_ROASTERY } from '../f12/case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { HARBOURLINE_DAYS, CLAIM_POOLS, ACCOUNTS, ACCOUNT_COLUMNS, FUND_LUCK, SANDERLING_DAYS } from './data.js?v=52';
+import { HARBOURLINE as F00_HARBOURLINE } from '../f00/case.js?v=52';
+import { ANA_PLAN, DERIVED as F04D } from '../f04/case.js?v=52';
+import { EURO as F08_EURO } from '../f08/case.js?v=52';
+import { DERIVED as F09D } from '../f09/case.js?v=52';
+import { STANDARDS as F12_STANDARDS, ROASTERY as F12_ROASTERY } from '../f12/case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
 const sum = (a) => a.reduce((s, x) => s + x, 0);

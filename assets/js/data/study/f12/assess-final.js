@@ -2,7 +2,7 @@
 // Applewood Catering and every other business and figure here are fictional and introduced
 // here; the journal entry uses the course’s chart of accounts. Answers come from core/managerial.js; each `check` is
 // separate hand arithmetic. Variances are asked for by size, with F or U given in words.
-import * as M from '../../../core/managerial.js?v=51';
+import * as M from '../../../core/managerial.js?v=52';
 
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${n(Math.abs(x), d)}`;

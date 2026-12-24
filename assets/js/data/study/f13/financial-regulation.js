@@ -4,7 +4,7 @@
 // dated in the sentence that states them; the story's own rules are RULEBOOK, never “the 2031 US rules”.
 // Added here (no new case facts): the ratio with only the add-back removed, the room for new lending on each measure, and
 // the share of uninsured deposits that the liquidity test assumes will leave.
-import { COASTLINE as K, RULEBOOK as RB, LIQUIDITY as LQ, RULES as RU, CRISIS, CONDUCT, DERIVED as D } from './case.js?v=51';
+import { COASTLINE as K, RULEBOOK as RB, LIQUIDITY as LQ, RULES as RU, CRISIS, CONDUCT, DERIVED as D } from './case.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

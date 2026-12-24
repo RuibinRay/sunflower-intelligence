@@ -3,8 +3,8 @@
 // wherever they appear) and DERIVED (prospect, accounts, curlew, insurance), recomputed with core/institutions.js.
 // Real studies: every reference was opened on 22 December 2026. Tversky and Kahneman's 1992 paper was NOT opened: its
 // parameters are cited to the two pages that were (Birnbaum's calculator; Brown et al.'s working paper). No new case facts.
-import { PROSPECT as PR, CURLEW as CU, BREAKWATER as BW, ACCOUNT_ROWS, DATA_NOTES, DERIVED as D } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { PROSPECT as PR, CURLEW as CU, BREAKWATER as BW, ACCOUNT_ROWS, DATA_NOTES, DERIVED as D } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

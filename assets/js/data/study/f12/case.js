@@ -26,16 +26,16 @@
 // Lesson data and project data are kept apart: everything above the PROJECT ONLY line is for lessons, exercises and
 // assessments. BRIGHTWATER and PROJECT_DERIVED (Brightwater Bike Repair's workshop, January 2031) are the project's;
 // lessons must not use them.
-import { CAFE_MONTH_COLUMNS, CAFE_MONTHS as CAFE_ROWS, PROJECT_WORKSHOP_COLUMNS, PROJECT_WORKSHOP_MONTHS } from './data.js?v=51';
-import { CHART as F03_CHART, FACTS as F03F } from '../f03/case.js?v=51';
-import { DELIVERY as B01_DELIVERY } from '../b01/case.js?v=51';
-import { SHOP_MODEL as B03_SHOP } from '../b03/case.js?v=51';
-import { ROASTER as F05_ROASTER, ROASTERS as F05_ROASTERS, KITCHEN as F05_KITCHEN, TAX as F05_TAX, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=51';
-import { FORECAST as F07_FORECAST, ASSUME as F07_ASSUME, FINANCE as F07_FINANCE, scenario as f07Scenario } from '../f07/case.js?v=51';
-import { FINANCING as F08_FINANCING, COFFEE as F08_COFFEE } from '../f08/case.js?v=51';
-import { LOAN_REQUEST as BW_LOAN } from '../f03/brightwater.js?v=51';
-import * as M from '../../../core/managerial.js?v=51';
-import * as A from '../../../core/accounting.js?v=51';
+import { CAFE_MONTH_COLUMNS, CAFE_MONTHS as CAFE_ROWS, PROJECT_WORKSHOP_COLUMNS, PROJECT_WORKSHOP_MONTHS } from './data.js?v=52';
+import { CHART as F03_CHART, FACTS as F03F } from '../f03/case.js?v=52';
+import { DELIVERY as B01_DELIVERY } from '../b01/case.js?v=52';
+import { SHOP_MODEL as B03_SHOP } from '../b03/case.js?v=52';
+import { ROASTER as F05_ROASTER, ROASTERS as F05_ROASTERS, KITCHEN as F05_KITCHEN, TAX as F05_TAX, HOLLIS as F05_HOLLIS } from '../f05/case.js?v=52';
+import { FORECAST as F07_FORECAST, ASSUME as F07_ASSUME, FINANCE as F07_FINANCE, scenario as f07Scenario } from '../f07/case.js?v=52';
+import { FINANCING as F08_FINANCING, COFFEE as F08_COFFEE } from '../f08/case.js?v=52';
+import { LOAN_REQUEST as BW_LOAN } from '../f03/brightwater.js?v=52';
+import * as M from '../../../core/managerial.js?v=52';
+import * as A from '../../../core/accounting.js?v=52';
 
 const near = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
 const sum = (a) => a.reduce((s, x) => s + x, 0);

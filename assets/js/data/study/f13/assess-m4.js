@@ -3,7 +3,7 @@
 // Capital items use the course’s simple rulebook, modelled on the US standardised approach in force in 2026. Legal items
 // describe US rules as in force in December 2026, for teaching: the student refers a matter and never decides guilt.
 // Answers come from core/institutions.js or the constants below; each `check` is separate hand arithmetic.
-import * as N from '../../../core/institutions.js?v=51';
+import * as N from '../../../core/institutions.js?v=52';
 
 const n = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = (x, d = 0) => `${x < 0 ? '−' : ''}$${n(Math.abs(x), d)}`;

@@ -2,8 +2,8 @@
 // The event-study widget runs case.js’s harbourlineStudy on the SIMULATED Harbourline series and prints
 // DATA_NOTES.harbourline; the luck widget uses core/institutions.js. The companies, funds and figures in the exercises are
 // fictional and exist only here; every num item’s `check` recomputes its answer by hand from the numbers in the prompt.
-import { LUCK, DATA_NOTES, harbourlineStudy } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { LUCK, DATA_NOTES, harbourlineStudy } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const pc = (x, d = 2) => { const r = Number(Math.abs(x * 100).toFixed(d)); return `${x < 0 && r > 0 ? '−' : ''}${r.toFixed(d)}`; };

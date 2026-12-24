@@ -4,8 +4,8 @@
 // regular price) and DERIVED (kitchen, specialOrder, decaf, dropSumatra, q4Packing, cards), computed with core/managerial.js. No new case facts: the Q4
 // version of Cove's order combines SPECIAL_ORDER with Q4_PACKING's plan. The stationery maker in the simple example
 // is fictional and lives only here.
-import { KITCHEN_2030 as K, SPECIAL_ORDER as SO, DECAF, DROP_LINE as DL, Q4_PACKING as QP, ROASTERY, WHOLESALE_TERMS as WT, PRICES_2030 as PR, KILNWORTH_2030 as KW, FORMATS, STANDARDS, GREEN, BUDGET_2030 as BU, ACTUAL_2030 as AC, DERIVED as D } from './case.js?v=51';
-import * as M from '../../../core/managerial.js?v=51';
+import { KITCHEN_2030 as K, SPECIAL_ORDER as SO, DECAF, DROP_LINE as DL, Q4_PACKING as QP, ROASTERY, WHOLESALE_TERMS as WT, PRICES_2030 as PR, KILNWORTH_2030 as KW, FORMATS, STANDARDS, GREEN, BUDGET_2030 as BU, ACTUAL_2030 as AC, DERIVED as D } from './case.js?v=52';
+import * as M from '../../../core/managerial.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

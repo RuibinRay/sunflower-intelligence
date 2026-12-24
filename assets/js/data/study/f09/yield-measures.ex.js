@@ -1,7 +1,7 @@
 // yield-measures.ex.js — F09 · Yield measures: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (BRIGHTCUP_OLD, NOTES, DERIVED) and core/fixedincome.js; every num item's `check` recomputes.
-import { BRIGHTCUP_OLD as O, NOTES as N, DERIVED as D } from './case.js?v=51';
-import { yieldToWorst, horizonReturn, accrued, priceAtYield, flowsTo, yieldOfFlows } from '../../../core/fixedincome.js?v=51';
+import { BRIGHTCUP_OLD as O, NOTES as N, DERIVED as D } from './case.js?v=52';
+import { yieldToWorst, horizonReturn, accrued, priceAtYield, flowsTo, yieldOfFlows } from '../../../core/fixedincome.js?v=52';
 
 const r2 = (x) => Math.round(x * 100) / 100;
 const spec = { couponRate: N.couponRate, freq: 2, years: N.years };

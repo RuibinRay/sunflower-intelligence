@@ -5,8 +5,8 @@
 // stress-year liquidity test; pacing: the Takahashi–Alexander example and the private-credit plans). Two inputs are
 // defined in this lesson and are fictional: Northfield's capital-market assumptions (CMA) for the allocation example and
 // its rebalancing ranges (RANGE). Every number is computed here and restated in `checks`.
-import { NORTHFIELD, REAL_ESTATE_HOLDINGS, REAL_ASSETS_HOLDINGS, SHORT_RATE, ASHGROVE, HEDGE_FUNDS, TERN, IRONBRIDGE, CREDIT_PACING, QUARTERS, QSERIES, SERIES, SMOOTHING, DERIVED as D } from './case.js?v=51';
-import * as AL from '../../../core/alts.js?v=51';
+import { NORTHFIELD, REAL_ESTATE_HOLDINGS, REAL_ASSETS_HOLDINGS, SHORT_RATE, ASHGROVE, HEDGE_FUNDS, TERN, IRONBRIDGE, CREDIT_PACING, QUARTERS, QSERIES, SERIES, SMOOTHING, DERIVED as D } from './case.js?v=52';
+import * as AL from '../../../core/alts.js?v=52';
 
 const f = (x, d = 1) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 1) => (x * 100).toFixed(d);

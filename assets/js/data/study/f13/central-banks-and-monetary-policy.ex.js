@@ -1,8 +1,8 @@
 // central-banks-and-monetary-policy.ex.js — F13 · Central banks and monetary policy: widgets, practice and the knowledge check.
 // Figures from case.js (POLICY, COASTLINE and DERIVED.policy), computed with core/institutions.js; taylor() works in PERCENT.
 // Every num item's `check` recomputes its answer by hand. Rates in the items are fictional unless the item gives a real date.
-import { POLICY as P, COASTLINE as K, DERIVED as D } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { POLICY as P, COASTLINE as K, DERIVED as D } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const r2 = (x) => Math.round(x * 100) / 100 + 0;

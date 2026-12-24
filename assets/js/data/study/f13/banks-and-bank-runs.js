@@ -3,7 +3,7 @@
 // computed with core/institutions.js. This lesson uses equity ÷ assets and that one stated CET1 figure only: risk-weighted
 // capital and the marked ratio belong to “Financial regulation”. No new case facts. Everything about Coastline and Gull Rock is
 // fictional; the facts about Silicon Valley Bank and Northern Rock come from the references.
-import { COASTLINE as K, EPISODE as E, RUN, DEPOSIT_INSURANCE as DI, DERIVED as D } from './case.js?v=51';
+import { COASTLINE as K, EPISODE as E, RUN, DEPOSIT_INSURANCE as DI, DERIVED as D } from './case.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

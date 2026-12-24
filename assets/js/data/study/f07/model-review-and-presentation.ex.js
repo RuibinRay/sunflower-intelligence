@@ -1,6 +1,6 @@
 // model-review-and-presentation.ex.js — F07 · Model review and presentation: widgets, practice and the knowledge check
 // (answer keys live here). The error explorer plants errors in case.js's MODEL; every num item's `check` recomputes.
-import { MODEL as M, OPENING as O } from './case.js?v=51';
+import { MODEL as M, OPENING as O } from './case.js?v=52';
 
 const R = M.rows;
 const d0 = (x) => Math.round(x).toLocaleString('en-US');

@@ -2,9 +2,9 @@
 // Figures from case.js: EURO (spot, dollar and euro rates), DERIVED.euroForward and euroBank (Coastline's quote),
 // COFFEE.futures and storagePV (the fictional exchange coffee and its carrying costs); Brightcup's price and dividend
 // from F06's COMPANIES.
-import { EURO as E, COFFEE as K, DERIVED as D } from './case.js?v=51';
-import { COMPANIES } from '../f06/case.js?v=51';
-import { forwardPrice, fxForward, forwardValue } from '../../../core/derivatives.js?v=51';
+import { EURO as E, COFFEE as K, DERIVED as D } from './case.js?v=52';
+import { COMPANIES } from '../f06/case.js?v=52';
+import { forwardPrice, fxForward, forwardValue } from '../../../core/derivatives.js?v=52';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

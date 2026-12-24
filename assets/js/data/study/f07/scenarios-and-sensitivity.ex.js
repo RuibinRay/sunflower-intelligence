@@ -1,6 +1,6 @@
 // scenarios-and-sensitivity.ex.js — F07 · Scenarios and sensitivity: widgets, practice and the knowledge check (answer
 // keys live here). The explorer runs case.js's whole linked model through scenario(); every num item's `check` recomputes.
-import { scenario, SCENARIO_RESULTS as S, dcf, MODEL as M, VALUATION as V } from './case.js?v=51';
+import { scenario, SCENARIO_RESULTS as S, dcf, MODEL as M, VALUATION as V } from './case.js?v=52';
 
 const f0 = (x) => (Math.round(x) + 0).toLocaleString('en-US');
 const r2 = (x) => x.toFixed(2);

@@ -2,8 +2,8 @@
 // Figures from case.js (FX, DERIVED.fx), recomputed with core/institutions.js. Every num item's `check` recomputes its
 // answer by hand. Facts defined here (fictional): Coastline's yen forward of 137.80 and Kanda's dollar price of $15,300.
 // Businesses other than Lantern and its suppliers are fictional too.
-import { FX, DERIVED as D } from './case.js?v=51';
-import * as N from '../../../core/institutions.js?v=51';
+import { FX, DERIVED as D } from './case.js?v=52';
+import * as N from '../../../core/institutions.js?v=52';
 
 const f0 = (x) => Math.round(x).toLocaleString('en-US');
 const f2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

@@ -1,14 +1,14 @@
 // analytics-forecast.js — Holt-Winters forecasting, on an example series or a column of the table loaded under Explore.
-import { initSite, syncRanges } from '../core/site.js?v=51';
-import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=51';
-import * as F from '../core/format.js?v=51';
-import * as S from '../core/stats.js?v=51';
-import { parseTable, isNumeric } from '../core/csv.js?v=51';
-import { histogramChart, scatter, heatmap, tableTwin, lineChart, barChart } from '../core/charts.js?v=51';
-import { fillSelect, chips, checkedIn, splitRows, verdict } from '../core/ui.js?v=51';
-import { dataSource, loadShared } from '../core/datasource.js?v=51';
-import { monthlySales } from '../core/rng.js?v=51';
-import { holtWinters, backtest } from '../core/forecast.js?v=51';
+import { initSite, syncRanges } from '../core/site.js?v=52';
+import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=52';
+import * as F from '../core/format.js?v=52';
+import * as S from '../core/stats.js?v=52';
+import { parseTable, isNumeric } from '../core/csv.js?v=52';
+import { histogramChart, scatter, heatmap, tableTwin, lineChart, barChart } from '../core/charts.js?v=52';
+import { fillSelect, chips, checkedIn, splitRows, verdict } from '../core/ui.js?v=52';
+import { dataSource, loadShared } from '../core/datasource.js?v=52';
+import { monthlySales } from '../core/rng.js?v=52';
+import { holtWinters, backtest } from '../core/forecast.js?v=52';
 
 initSite();
 

@@ -4,7 +4,7 @@
 // DERIVED.notes (issue price, pro forma leverage, the 5.25% scenario), BOND (Westmere Water, Skyharbor Airlines, Kestrel
 // Retail) and RECOVERY. The City of Port Alder bond is defined here (fictional, lesson only). Real-world statements are
 // from the SEC, the Legal Information Institute's copy of 15 U.S.C. § 77jjj, FINRA and the MSRB, opened 18 December 2026.
-import { NOTES as N, BRIGHTCUP as B, BOND, RECOVERY as R, CURVE, DERIVED as D } from './case.js?v=51';
+import { NOTES as N, BRIGHTCUP as B, BOND, RECOVERY as R, CURVE, DERIVED as D } from './case.js?v=52';
 
 const pc = (x, d = 2) => (x * 100).toFixed(d);
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2), f3 = (x) => x.toFixed(3);
