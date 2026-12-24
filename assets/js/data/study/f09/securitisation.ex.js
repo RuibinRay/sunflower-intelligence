@@ -1,7 +1,7 @@
 // securitisation.ex.js — F09 · Securitisation: widgets, practice and the knowledge check (answer keys live here).
 // Figures from case.js (POOL, SEQUENTIAL, CREDIT_TRANCHES); every num item's `check` recomputes its answer.
-import { POOL, SEQUENTIAL, CREDIT_TRANCHES as CT } from './case.js?v=49';
-import * as FI from '../../../core/fixedincome.js?v=49';
+import { POOL, SEQUENTIAL, CREDIT_TRANCHES as CT } from './case.js?v=50';
+import * as FI from '../../../core/fixedincome.js?v=50';
 
 const usd = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const mn = (x, d = 1) => (x / 1e6).toFixed(d);

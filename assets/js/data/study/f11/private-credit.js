@@ -4,8 +4,8 @@
 // yield, expected loss, levered and unlevered fund returns, the floor case). Stress cases (the Federal Reserve note's
 // 33% recovery, a 0.5% base rate) are run here with core/alts.js on the case's own inputs. Every printed number is
 // restated in `checks`, most by an independent re-computation.
-import { TERN, NORTHFIELD, SHORT_RATE, DERIVED as D } from './case.js?v=49';
-import * as AL from '../../../core/alts.js?v=49';
+import { TERN, NORTHFIELD, SHORT_RATE, DERIVED as D } from './case.js?v=50';
+import * as AL from '../../../core/alts.js?v=50';
 
 const f0 = (x) => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 const f1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

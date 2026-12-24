@@ -1,6 +1,6 @@
 // Lesson: market attractiveness scores (log size, rescaling, weights), CAGR, and attractiveness against reach.
-import * as F from '../../core/format.js?v=49';
-import { rescale, cagr } from '../../core/market.js?v=49';
+import * as F from '../../core/format.js?v=50';
+import { rescale, cagr } from '../../core/market.js?v=50';
 
 const GDP = [50, 400, 2000], GROWTH = [6, 3, 1.5];
 const score = (gdp, growth, w, log = true) => {

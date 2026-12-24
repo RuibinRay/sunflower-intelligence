@@ -3,8 +3,8 @@
 // and clean prices), NOTES and DERIVED.notes (yields to call and to worst at the issue price and in the 5.25% scenario,
 // current yield, effective annual yield), BOND.westmere; horizon returns from core/fixedincome.js horizonReturn.
 // Real-world statements are from FINRA, MSRB Rule G-33 and 31 CFR Part 356 Appendix B, opened 18 December 2026.
-import { BRIGHTCUP_OLD as O, NOTES as N, NOTES_SCENARIO, BOND, CURVE, DERIVED as D } from './case.js?v=49';
-import { horizonReturn, bondEquivalent, priceAtYield, flowsTo, priceBetween } from '../../../core/fixedincome.js?v=49';
+import { BRIGHTCUP_OLD as O, NOTES as N, NOTES_SCENARIO, BOND, CURVE, DERIVED as D } from './case.js?v=50';
+import { horizonReturn, bondEquivalent, priceAtYield, flowsTo, priceBetween } from '../../../core/fixedincome.js?v=50';
 
 const pc = (x, d = 2) => (x * 100).toFixed(d);
 const f2 = (x) => x.toFixed(2), f3 = (x) => x.toFixed(3), f4 = (x) => x.toFixed(4);

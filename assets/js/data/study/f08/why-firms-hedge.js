@@ -2,7 +2,7 @@
 // case.js: COFFEE (Kilnworth's price, its fixed-price offer and Ana's forecast), ebitda2029 (F07's base-case EBITDA with
 // the coffee bill changed), DEBT_SERVICE_2029 (F07's 2029 interest and scheduled principal on the $80,000 loan Coastline
 // accepted), FINANCING and COVENANT_2029 (the stepped covenant and the coffee price that would break its 2029 step) and EURO.
-import { COFFEE as K, EURO as E, DERIVED as D, ebitda2029, DEBT_SERVICE_2029 as DS, FINANCING as FIN, COVENANT_2029 as CV, currentRatio2029 } from './case.js?v=49';
+import { COFFEE as K, EURO as E, DERIVED as D, ebitda2029, DEBT_SERVICE_2029 as DS, FINANCING as FIN, COVENANT_2029 as CV, currentRatio2029 } from './case.js?v=50';
 
 const $ = (x) => Math.round(x).toLocaleString('en-US');
 const $2 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

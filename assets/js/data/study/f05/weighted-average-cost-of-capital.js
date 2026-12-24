@@ -2,10 +2,10 @@
 // weighted-average-cost-of-capital.ex.js. Lantern’s WACC is DERIVED.targetWacc in case.js (target weights, TARGET_DV);
 // its 2027 book values come from f03/case.js. Wren Valley Storage, Fizzwell Drinks and Northmoor Group are fictional.
 // The post-financing WACC (DERIVED.wacc) belongs to the course project and is not used here.
-import { MARKET, PEERS, DEBT, TARGET_DV, TAX, WORKING_RATE, DERIVED, coldBrewFlows } from './case.js?v=49';
-import { PERIODS } from '../f03/case.js?v=49';
-import * as CF from '../../../core/corpfin.js?v=49';
-import { npv, irr } from '../../../core/invest.js?v=49';
+import { MARKET, PEERS, DEBT, TARGET_DV, TAX, WORKING_RATE, DERIVED, coldBrewFlows } from './case.js?v=50';
+import { PERIODS } from '../f03/case.js?v=50';
+import * as CF from '../../../core/corpfin.js?v=50';
+import { npv, irr } from '../../../core/invest.js?v=50';
 
 const { rf, mrp, smallFirm } = MARKET;
 const rD = DEBT.termLoan.rate, rDat = rD * (1 - TAX);

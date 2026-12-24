@@ -4,8 +4,8 @@
 // proposal, a forward reference only) and DERIVED.deal / DERIVED.morrow / DERIVED.lbo (the premium, the synergies' NPV, the
 // most Harbour Street can pay, Morrow & Pike's standalone DCF value from module 1). Every number is computed here and
 // restated in `checks` by an independent route.
-import { DEAL, MORROW, HARBOUR, LBO, TAX, DERIVED as D } from './case.js?v=49';
-import * as DL from '../../../core/deals.js?v=49';
+import { DEAL, MORROW, HARBOUR, LBO, TAX, DERIVED as D } from './case.js?v=50';
+import * as DL from '../../../core/deals.js?v=50';
 
 const usd = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const m1 = (x) => usd(x, 1);

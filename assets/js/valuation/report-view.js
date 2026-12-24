@@ -1,16 +1,16 @@
 // report-view.js — renders the generated report (valuation-report.js) on the page with its charts, and the export
 // bar: print to PDF, Markdown, every table as CSV (zipped), the model as an Excel workbook, the project as JSON.
-import { h, download } from '../core/dom.js?v=49';
-import * as F from '../core/format.js?v=49';
-import * as V from '../core/valuation.js?v=49';
-import * as IO from '../core/valuation-io.js?v=49';
-import { reportToMarkdown, reportTablesCSV } from '../core/valuation-report.js?v=49';
-import { barChart, lineChart, histogramChart, tableTwin } from '../core/charts.js?v=49';
-import { verdict } from '../core/ui.js?v=49';
-import { waterfall, football, heatGrid, riskMatrix, historyForecastBars } from './charts.js?v=49';
-import { state } from './state.js?v=49';
-import { btn } from './ui.js?v=49';
-import { inline } from './inline.js?v=49';
+import { h, download } from '../core/dom.js?v=50';
+import * as F from '../core/format.js?v=50';
+import * as V from '../core/valuation.js?v=50';
+import * as IO from '../core/valuation-io.js?v=50';
+import { reportToMarkdown, reportTablesCSV } from '../core/valuation-report.js?v=50';
+import { barChart, lineChart, histogramChart, tableTwin } from '../core/charts.js?v=50';
+import { verdict } from '../core/ui.js?v=50';
+import { waterfall, football, heatGrid, riskMatrix, historyForecastBars } from './charts.js?v=50';
+import { state } from './state.js?v=50';
+import { btn } from './ui.js?v=50';
+import { inline } from './inline.js?v=50';
 
 const fin = Number.isFinite;
 const slug = (s) => String(s || 'company').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

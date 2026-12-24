@@ -4,8 +4,8 @@
 // Skyharbor Airlines and Kestrel Retail: nominal and z-spreads), NOTES and DERIVED.notes (Brightcup's new notes: z-spread
 // against the BBB expected-loss model). Real-world statements about NRSROs come from the SEC pages in the references; the
 // rating counts are the SEC's figures for 31 December 2025. Every number is computed here and restated in `checks`.
-import { RATINGS, MIGRATION as M, DEFAULT_TABLE as DT, SPREADS, RECOVERY as RC, BOND, CURVE, SPOTS, NOTES, BRIGHTCUP, DERIVED as D } from './case.js?v=49';
-import * as FI from '../../../core/fixedincome.js?v=49';
+import { RATINGS, MIGRATION as M, DEFAULT_TABLE as DT, SPREADS, RECOVERY as RC, BOND, CURVE, SPOTS, NOTES, BRIGHTCUP, DERIVED as D } from './case.js?v=50';
+import * as FI from '../../../core/fixedincome.js?v=50';
 
 const pc = (x, d = 2) => (x * 100).toFixed(d);
 const bp = (x, d = 1) => (x * 1e4).toFixed(d);

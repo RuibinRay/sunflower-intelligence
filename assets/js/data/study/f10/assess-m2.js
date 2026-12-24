@@ -2,7 +2,7 @@
 // No hints; full solutions shown on review. Northmere Foods, Bransdale Roasters, Corran Packaging, Kirkby Brewing,
 // Amberley Holdings, Ludlow Brands and every figure about them are fictional and introduced here; the peer table and its regression line
 // are the case's (fictional).
-import { TAX, DERIVED as D } from './case.js?v=49';
+import { TAX, DERIVED as D } from './case.js?v=50';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2);

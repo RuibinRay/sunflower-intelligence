@@ -4,9 +4,9 @@
 // 18 December 2026: FRED series T10Y3M (daily, from 1982) and USREC (NBER-based recession months), the New York Fed's
 // recession-probability page, Estrella and Mishkin (1996), Engstrom and Sharpe (2018) and Bauer and Mertens (2022).
 // The FRED episode table and the model value for May 2023 are this lesson's own calculations from those series.
-import { CURVE, SPOTS, DF, FORWARDS, LATER, SCENARIOS, DERIVED as D } from './case.js?v=49';
-import { forwardRate } from '../../../core/fixedincome.js?v=49';
-import { normCdf } from '../../../core/stats.js?v=49';
+import { CURVE, SPOTS, DF, FORWARDS, LATER, SCENARIOS, DERIVED as D } from './case.js?v=50';
+import { forwardRate } from '../../../core/fixedincome.js?v=50';
+import { normCdf } from '../../../core/stats.js?v=50';
 
 const pc = (x, d = 2) => (x * 100).toFixed(d);
 const f2 = (x) => x.toFixed(2), f3 = (x) => x.toFixed(3), f4 = (x) => x.toFixed(4);

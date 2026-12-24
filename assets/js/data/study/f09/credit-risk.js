@@ -3,8 +3,8 @@
 // book's expected loss), DEFAULT_TABLE and DERIVED.bbb/ccc (the fictional agency's cumulative defaults, marginal PDs and
 // hazard rates), RECOVERY (fictional recovery by seniority), BOND.kestrel (priced with expected cash flows) and
 // DERIVED.notes.credit (Brightcup's new notes on the BBB hazard). Every number is computed here and restated in `checks`.
-import { LANTERN_LOAN as LL, COASTLINE_BOOK as BOOK, DEFAULT_TABLE as DT, RATINGS, RECOVERY as RC, BOND, SPOTS, DF, NOTES, DERIVED as D } from './case.js?v=49';
-import * as FI from '../../../core/fixedincome.js?v=49';
+import { LANTERN_LOAN as LL, COASTLINE_BOOK as BOOK, DEFAULT_TABLE as DT, RATINGS, RECOVERY as RC, BOND, SPOTS, DF, NOTES, DERIVED as D } from './case.js?v=50';
+import * as FI from '../../../core/fixedincome.js?v=50';
 
 const usd = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pc = (x, d = 2) => (x * 100).toFixed(d);
