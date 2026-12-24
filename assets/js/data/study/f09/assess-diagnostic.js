@@ -1,6 +1,6 @@
 // assess-diagnostic.js — F09 diagnostic: ten items across the three modules; `route` suggests where to start. The
 // issuers and figures here are fictional and introduced here.
-import * as FI from '../../../core/fixedincome.js?v=48';
+import * as FI from '../../../core/fixedincome.js?v=49';
 
 const pct = (x, d = 2) => (x * 100).toFixed(d);
 const p4 = FI.priceAtYield(FI.flowsTo({ couponRate: 0.06, freq: 1, years: 4 }), 0.05, 1);

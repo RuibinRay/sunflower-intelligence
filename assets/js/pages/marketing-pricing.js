@@ -1,11 +1,11 @@
 // marketing-pricing.js — price elasticity of demand.
-import { initSite, syncRanges } from '../core/site.js?v=48';
-import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=48';
-import * as F from '../core/format.js?v=48';
-import * as S from '../core/stats.js?v=48';
-import { parseTable, isNumeric } from '../core/csv.js?v=48';
-import { barChart, scatter, tableTwin, Tooltip, lineChart } from '../core/charts.js?v=48';
-import { priceTests } from '../core/rng.js?v=48';
+import { initSite, syncRanges } from '../core/site.js?v=49';
+import { $, $$, h, s, download, toCSV, onResize, debounce } from '../core/dom.js?v=49';
+import * as F from '../core/format.js?v=49';
+import * as S from '../core/stats.js?v=49';
+import { parseTable, isNumeric } from '../core/csv.js?v=49';
+import { barChart, scatter, tableTwin, Tooltip, lineChart } from '../core/charts.js?v=49';
+import { priceTests } from '../core/rng.js?v=49';
 initSite();
 
 const DAY = 86400000;

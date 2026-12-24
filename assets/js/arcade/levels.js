@@ -1,9 +1,9 @@
 // levels.js — the levels of the three teaching games, and the rules that judge them. No drawing here, so
 // tests/arcade.test.mjs can run every reference solution.
-import { parse, exec, countLines, PyError, show, fromJs, toJs } from './minipy.js?v=48';
-import { parseCss, styleTree } from './minicss.js?v=48';
-import { mulberry32 } from '../core/rng.js?v=48';
-import { query, sameResult } from './minisql.js?v=48';
+import { parse, exec, countLines, PyError, show, fromJs, toJs } from './minipy.js?v=49';
+import { parseCss, styleTree } from './minicss.js?v=49';
+import { mulberry32 } from '../core/rng.js?v=49';
+import { query, sameResult } from './minisql.js?v=49';
 
 // ================================================================ Py Quest (Python)
 // Maps are 10 x 7. '#' hedge, '~' pond, '.' grass, 'F' flower, 'H' hive. start = [x, y, facing].

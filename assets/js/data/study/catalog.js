@@ -269,10 +269,26 @@ const ALL = [
     related: [{ tool: 'finance/company-valuation/', label: 'Company Valuation Studio' }, { tool: 'finance/company-intelligence/', label: 'Company Intelligence' }],
   }),
   C({
-    id: 'f11', school: 'finance', code: 'F11', level: 'advanced', requires: ['f06'], recommends: ['f10'],
+    id: 'f11', school: 'finance', code: 'F11', level: 'advanced', status: 'reviewed', requires: ['f06'], recommends: ['f10'],
     title: 'Alternative Investments',
     blurb: 'Private equity, venture capital, hedge funds, real estate, private credit and commodities: how each makes money, how its returns are measured, and what the reported numbers hide.',
     topics: ['What makes an investment alternative', 'Fund structures: general and limited partners, fees and carried interest', 'Private equity: buyouts and value creation', 'Venture capital: stages, valuation and the power law', 'Measuring private returns: IRR, multiples and public market equivalent', 'Hedge fund strategies and their risks', 'Real estate: income, cap rates and leverage', 'Private credit', 'Commodities and infrastructure', 'Smoothed returns, survivorship and selection bias', 'Due diligence and portfolio allocation'],
+    case: 'lantern',
+    outcomes: [
+      'Explain what makes an investment alternative, and how limited partnerships, management fees, carried interest and distribution waterfalls turn a fund’s gross returns into its investors’ net returns.',
+      'Measure a private fund’s performance with IRR, TVPI, DPI and RVPI and with public market equivalents, and say what each measure hides.',
+      'Analyse buyout, venture and private-credit funds: value creation across a fund’s deals, the power law, staged financing and liquidation preferences, and unitranche loan yields and expected losses.',
+      'Analyse hedge-fund strategies, their fees, their exposures to market factors and their risks.',
+      'Value real estate, commodities and infrastructure: cap rates and leverage, the roll yield of a futures position, and contracted cash flows.',
+      'Correct reported returns for smoothing and bias, and run due diligence and an allocation to alternatives with commitment pacing.',
+    ],
+    modules: [
+      { n: 1, title: 'Private markets and how funds work', lessons: ['what-makes-an-investment-alternative', 'fund-structures-fees-and-carry', 'measuring-private-returns'] },
+      { n: 2, title: 'Private equity, venture capital and private credit', lessons: ['private-equity', 'venture-capital', 'private-credit'] },
+      { n: 3, title: 'Hedge funds and real assets', lessons: ['hedge-fund-strategies', 'real-estate', 'commodities-and-infrastructure'] },
+      { n: 4, title: 'Judging alternatives', lessons: ['smoothed-returns-and-biases', 'due-diligence-and-allocation'] },
+    ],
+    project: { title: 'Calder Ridge Fund III', blurb: 'Calder Ridge Partners is raising its third buyout fund and the Northfield University Endowment must decide whether to commit and how much: measure Funds I and II against the market and see how much of Fund II’s record is unrealised value and a subscription line, turn Fund III’s gross case into net returns through its waterfall, unsmooth Fund II’s reported returns, size a commitment with a pacing model so buyouts return to their target without overshooting, check liquidity, and write the investment committee memo.' },
   }),
   C({
     id: 'f12', school: 'finance', code: 'F12', level: 'intermediate', requires: ['f02'], recommends: ['f03'],

@@ -154,6 +154,19 @@ export const PLAN = {
     'leveraged-buyouts': { moment: 'Ironbridge’s $32.00: $792 million of debt and $702.6 million of equity, the term loan swept down to $264 million, the equity out at $1,757 million: 20.1% a year and 2.50 times, mostly from EBITDA growth.', visual: 'growth' },
     'distress-and-restructuring': { moment: 'Kestrel’s $522.5 million of reorganisation value poured down its claims: the ABL in full, the term loan 92.8%, F09’s notes and the suppliers 28.1%, the subordinated notes and the shareholders nothing.', visual: 'tree' },
   },
+  f11: {
+    'what-makes-an-investment-alternative': { moment: 'Northfield’s $2.4 billion laid out by policy and by actual weight: buyouts 17.5% against a 15% target, private credit and real assets short, and $1,008 million of it in assets that cannot be sold in a week.', visual: 'bridge' },
+    'fund-structures-fees-and-carry': { moment: 'Ironbridge Capital Partners IV’s gross proceeds poured down its waterfall: return of capital, the 8% preferred return, the GP’s catch-up, then 80/20, until the GP holds exactly 20% of the $1,768 million profit.', visual: 'bridge' },
+    'measuring-private-returns': { moment: 'Northfield’s Ironbridge IV calls and distributions on a dated line: a J-curve, a net IRR of 11.4% and TVPI of 1.66, then the same flows put into the market index give a Kaplan–Schoar PME of 1.58.', visual: 'timeline' },
+    'private-equity': { moment: 'Ironbridge IV’s seven deals summed: $1,865 million in, $3,905.5 million out or marked, $1,506 million of the gain from EBITDA growth, $304.5 million from multiples and $230 million from paying down debt.', visual: 'bridge' },
+    'venture-capital': { moment: 'Brewbox’s cap table round by round, then its payoff by exit value: at $20 million the preferred take everything, at $60 million every class converts and the founders’ 25% is worth $15 million.', visual: 'payoff' },
+    'private-credit': { moment: 'A Tern unitranche loan at the 3.85% benchmark plus 5.75%, bought at 98: a 10.38% yield, less a 1.225% expected loss, then levered once and paid for its fees: 9.22% to the investors.', visual: 'bridge' },
+    'hedge-fund-strategies': { moment: 'Kittiwake buys Morrow & Pike at $36.90 against Harbour Street’s $38.00: 4.0% if the deal completes, −16.3% if it breaks, and a price that says the market gives completion an 89.8% chance.', visual: 'payoff' },
+    'real-estate': { moment: 'Riverside Distribution Centre bought at a 5.5% cap rate: seven years of NOI and a sale at a 6% cap, unlevered 6.91%, then a 55% mortgage at 5.95% lifts it to 7.88% while year-one cash-on-cash falls to 3.28%.', visual: 'growth' },
+    'commodities-and-infrastructure': { moment: 'A coffee futures position rolled four times up a contango curve: spot −6.87%, roll yield −5.34%, collateral +3.97%, total −8.23% for the year.', visual: 'growth' },
+    'smoothed-returns-and-biases': { moment: 'The Ashgrove property fund’s calm appraisal returns unsmoothed with ρ = 0.6: volatility doubles from 5.1% to 10.0% and the Sharpe ratio falls from 1.54 to 0.83.', visual: 'curve' },
+    'due-diligence-and-allocation': { moment: 'Private credit’s weight year by year with and without new commitments: existing funds pay back and it fades towards zero, until $72 million a year brings it to 7% in year four.', visual: 'curve' },
+  },
 };
 
 /** Proposed modules and lessons for the finance courses not yet written, from the benchmark review in FINANCE_PLAN.md. */

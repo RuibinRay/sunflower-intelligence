@@ -2,7 +2,7 @@
 // review. Ormside Chemicals, Ivel Logistics, Wharfe Water, Hawkshead Labs, Kelda Foods, Garrow
 // Group, Esk Valley Foods, Swale Brewing, Sowerby Mills, Ravel Retail and every figure about them are fictional and
 // introduced here.
-import * as DL from '../../../core/deals.js?v=48';
+import * as DL from '../../../core/deals.js?v=49';
 
 const pc = (x, d = 1) => (x * 100).toFixed(d);
 const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2);
