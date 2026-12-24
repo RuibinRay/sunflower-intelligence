@@ -1,14 +1,14 @@
 // studio.js — assembles the Company Valuation Studio: the toolbar (guided or advanced mode, learning level, the six
 // steps, project actions), the three panels, and the saved-project handling.
-import { h, $, $$, download } from '../core/dom.js?v=47';
-import * as IO from '../core/valuation-io.js?v=47';
-import { verdict } from '../core/ui.js?v=47';
-import { state, on, loadProject, loadExample, newProject, loadSaved, clearSaved, setMode, setLevel, setStep, resetAssumptions } from './state.js?v=47';
-import { segmented, btn } from './ui.js?v=47';
-import { LEVELS } from '../data/valuation-tutorials.js?v=47';
-import { renderDataPanel } from './panel-data.js?v=47';
-import { renderModelPanel } from './panel-model.js?v=47';
-import { renderInsightsPanel } from './panel-insights.js?v=47';
+import { h, $, $$, download } from '../core/dom.js?v=48';
+import * as IO from '../core/valuation-io.js?v=48';
+import { verdict } from '../core/ui.js?v=48';
+import { state, on, loadProject, loadExample, newProject, loadSaved, clearSaved, setMode, setLevel, setStep, resetAssumptions } from './state.js?v=48';
+import { segmented, btn } from './ui.js?v=48';
+import { LEVELS } from '../data/valuation-tutorials.js?v=48';
+import { renderDataPanel } from './panel-data.js?v=48';
+import { renderModelPanel } from './panel-model.js?v=48';
+import { renderInsightsPanel } from './panel-insights.js?v=48';
 
 const STEPS = ['Company and data', 'Choose models', 'Assumptions and results', 'Risks', 'Scenarios', 'Report'];
 
